@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto'
 import {readdir, stat} from 'node:fs/promises'
 import {basename, dirname, join, relative, sep} from 'node:path'
+import {Readable} from 'node:stream'
 import {setTimeout as wait} from 'node:timers/promises'
 import {Client} from 'basic-ftp'
 import pkg from '../package.json' with {type:'json'}
@@ -65,6 +66,8 @@ async function upload(client, files) {
     throw new Error()
   }
 
+  await confirmTarget(client, entries)
+
   const directories = new Map([['.', entries]])
   let current = '.'
   let count = 0
@@ -108,6 +111,26 @@ async function upload(client, files) {
     failure = 'Could not remove default.php.'
     await client.remove('default.php')
   }
+}
+
+// One small file shows whether the site really serves this folder.
+async function confirmTarget(client, entries) {
+  const name = 'deploy-' + randomUUID() + '.txt'
+  const text = randomUUID()
+  failure = 'Cannot write to FTP_DIR.'
+  try {
+    await client.uploadFrom(Readable.from([text]), name)
+    if (!await check('/' + name, 200, text)) return
+    if (!launch && !await check('/' + name, 401)) {
+      console.log('The site asks for a password, so FTP_DIR could not be confirmed.')
+      return
+    }
+  } finally {
+    await client.remove(name).catch(() => {})
+  }
+  failure = 'FTP_DIR is not the folder this site is served from. No site files were uploaded.'
+  if (entries.some(entry => entry.name === 'public_html' && entry.isDirectory)) failure += ' It holds public_html: try that folder.'
+  throw new Error()
 }
 
 async function check(path, status, content) {

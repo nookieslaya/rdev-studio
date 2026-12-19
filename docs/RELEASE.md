@@ -4,7 +4,9 @@
 
 Create a GitHub environment named `production` and add a required reviewer.
 Set environment secrets `FTP_HOST`, `FTP_USER` and `FTP_PASSWORD`.
-Optional secrets are `FTP_PORT` (21) and `FTP_DIR` (/).
+The optional secret is `FTP_PORT` (21). Set the environment variable `FTP_DIR` (/)
+to the folder the site is served from, often `/public_html`. The script confirms it
+with one small test file before it uploads the site.
 Use an account scoped to the site. If the server's certificate names another host
 (shared hosting often does), set the environment variable `FTP_TLS_NAME` to a name
 on that certificate. The certificate is always checked.
