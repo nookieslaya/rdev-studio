@@ -19,6 +19,7 @@ Set the environment variable `SITE_URL` to override the origin in `site/routes.j
 2. In Actions → Deploy → Run workflow, enter the release commit as `ref`
    (`main` is the default). Leave `launch` off.
 3. Review the selected commit and test results before approving production.
+   Browser tests run again only when this commit has not passed them yet.
    The upload preserves the panel's root `.htaccess` and any `default.php`.
 4. Sign in and preview `/index.html` directly if the placeholder takes priority.
    Check the gallery and effect pages.

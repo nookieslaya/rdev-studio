@@ -22,6 +22,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       commit: ${{ steps.source.outputs.commit }}
     steps:
@@ -35,8 +38,31 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps
-      - run: npm test
+      - name: Look for browser tests of this commit
+        id: tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          result=none
+          for _ in $(seq 90); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$COMMIT&event=push" \
+              -q '.workflow_runs[0] | if . == null then "none" elif .status == "completed" then .conclusion else "running" end')
+            [ "$result" = running ] || break
+            sleep 10
+          done
+          echo "Browser tests: $result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          [ "$result" != failure ]
+      - name: Build
+        if: steps.tests.outputs.result == 'success'
+        run: npm run build
+      - name: Install browsers
+        if: steps.tests.outputs.result != 'success'
+        run: npx playwright install --with-deps
+      - name: Build and test
+        if: steps.tests.outputs.result != 'success'
+        run: npm test
       - uses: actions/upload-artifact@v4
         with:
           name: dist

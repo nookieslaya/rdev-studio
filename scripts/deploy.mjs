@@ -51,11 +51,36 @@ async function inventory() {
   return files.sort((a, b) => order(a.path) - order(b.path))
 }
 
-async function upload(client, files) {
+// Shared hosting sometimes does not answer. Refused logins and certificates are not retried.
+async function connect() {
+  for (let attempt = 1; ; attempt++) {
+    const client = new Client()
+    try {
+      await client.access({host, port:+port, user, password, secure:true, secureOptions:{rejectUnauthorized:true, ...(FTP_TLS_NAME && {servername:FTP_TLS_NAME})}})
+      return client
+    } catch (error) {
+      client.close()
+      const temporary = !error.code || ['ETIMEDOUT', 'ECONNRESET', 'ECONNREFUSED', 'EAI_AGAIN'].includes(error.code)
+      if (attempt === 4 || !temporary) throw error
+      console.log('No answer from the FTP server, trying again.')
+      await wait(attempt * 3000)
+    }
+  }
+}
+
+async function upload(files) {
   failure = 'Check FTP_HOST, FTP_PORT, FTP_USER, FTP_PASSWORD and FTP_DIR.'
   if (!host || !user || !password || !target || !Number.isInteger(+port) || +port < 1 || +port > 65535) throw new Error()
   failure = 'FTPS connection, certificate verification or login failed.'
-  await client.access({host, port:+port, user, password, secure:true, secureOptions:{rejectUnauthorized:true, ...(FTP_TLS_NAME && {servername:FTP_TLS_NAME})}})
+  const client = await connect()
+  try {
+    await transfer(client, files)
+  } finally {
+    client.close()
+  }
+}
+
+async function transfer(client, files) {
   await client.send('PROT P')
   failure = 'Cannot open or list FTP_DIR.'
   await client.cd(target)
@@ -152,12 +177,7 @@ async function check(path, status, content) {
 try {
   if (!folder || folder.startsWith('--') || (flag !== undefined && !launch) || extra !== undefined) throw new Error()
   const files = await inventory()
-  const client = new Client()
-  try {
-    await upload(client, files)
-  } finally {
-    client.close()
-  }
+  await upload(files)
   if (launch) {
     const results = await Promise.all([
       check('/', 200, pkg.version), check('/effects/flow/', 200),
