@@ -1,5 +1,7 @@
 import { check, test, expect, go, effects } from './helpers.js'
 test('menu previews and keyboard', async ({ page: p }) => {
+  // It visits every effect, over a second each on a slow machine.
+  test.setTimeout(120000)
   await go(p)
   const panel = p.locator('.menu-panel')
   await p.hover('.menu-button')
