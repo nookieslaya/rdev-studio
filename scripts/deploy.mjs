@@ -9,12 +9,13 @@ import {origin} from '../site/routes.js'
 
 const [folder, flag, extra] = process.argv.slice(2)
 const launch = flag === '--launch'
+const checkOnly = flag === '--check'
 const {FTP_HOST = '', FTP_TLS_NAME, FTP_PORT:port = '21', FTP_USER:user, FTP_PASSWORD:password,
   FTP_DIR:target = '/', SITE_URL} = process.env
 // Hosting panels show the address as ftp://name/.
 const host = FTP_HOST.trim().replace(/^ftps?:\/\//i, '').replace(/\/+$/, '')
 const wordpress = /^(wp-config\.php|wp-content|wp-admin|wp-includes)$/i
-let failure = 'Usage: node scripts/deploy.mjs <folder> [--launch]'
+let failure = 'Usage: node scripts/deploy.mjs <folder> [--launch | --check]'
 
 function order(path) {
   if (path === 'index.html') return 4
@@ -27,7 +28,7 @@ async function inventory() {
   const files = []
   const required = new Set(['index.html', '404.html', 'assets', 'sitemap.xml'])
   if (launch) required.add('.htaccess')
-  else console.log('Skipped root .htaccess to preserve panel password rules.')
+  else if (!checkOnly) console.log('Skipped root .htaccess to preserve panel password rules.')
   failure = 'Cannot read local release folder.'
   for (const entry of await readdir(folder, {recursive:true, withFileTypes:true})) {
     const local = join(entry.parentPath, entry.name)
@@ -91,6 +92,7 @@ async function transfer(client, files) {
     throw new Error()
   }
 
+  if (checkOnly) return console.log('Connection, login and folder are fine. Nothing was changed.')
   await confirmTarget(client, entries)
 
   const directories = new Map([['.', entries]])
@@ -175,7 +177,7 @@ async function check(path, status, content) {
 }
 
 try {
-  if (!folder || folder.startsWith('--') || (flag !== undefined && !launch) || extra !== undefined) throw new Error()
+  if (!folder || folder.startsWith('--') || (flag !== undefined && !launch && !checkOnly) || extra !== undefined) throw new Error()
   const files = await inventory()
   await upload(files)
   if (launch) {

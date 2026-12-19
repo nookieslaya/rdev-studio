@@ -11,12 +11,16 @@ on:
         description: Replace panel rules, remove default.php and check the public site
         type: boolean
         default: false
+      check:
+        description: Only test the FTP connection, change nothing
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: production-ftps
+  group: ${{ inputs.check && 'ftp-check' || 'production-ftps' }}
   cancel-in-progress: false
 
 jobs:
@@ -70,27 +74,64 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  # One approval starts all machines. The first one the FTP server answers uploads.
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.build.outputs.commit }}
           persist-credentials: false
+      # Older releases do not have this script.
+      - uses: actions/checkout@v4
+        with:
+          path: current
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v4
+      - name: Test the FTP server
+        id: reach
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
+        run: node current/scripts/reach.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: machine-${{ github.run_attempt }}-${{ matrix.machine }}-${{ steps.reach.outputs.answer }}
+          path: current/scripts/reach.mjs
+          retention-days: 1
+      - name: Choose the machine
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MACHINE: ${{ matrix.machine }}
+          MACHINES: ${{ strategy.job-total }}
+          ANSWER: ${{ steps.reach.outputs.answer }}
+        run: node current/scripts/reach.mjs --pick
+      - if: steps.pick.outputs.use
+        run: npm ci
+      - if: steps.pick.outputs.use
+        uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
       - name: Upload over FTPS
+        if: steps.pick.outputs.use
         env:
           LAUNCH: ${{ inputs.launch }}
+          CHECK: ${{ inputs.check }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_TLS_NAME: ${{ vars.FTP_TLS_NAME }}
           FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
@@ -99,7 +140,9 @@ jobs:
           FTP_DIR: ${{ vars.FTP_DIR || '/' }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
-          if [ "$LAUNCH" = true ]; then
+          if [ "$CHECK" = true ]; then
+            node scripts/deploy.mjs dist --check
+          elif [ "$LAUNCH" = true ]; then
             node scripts/deploy.mjs dist --launch
           else
             node scripts/deploy.mjs dist

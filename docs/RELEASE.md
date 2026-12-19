@@ -36,6 +36,12 @@ Set the environment variable `SITE_URL` to override the origin in `site/routes.j
    This replaces the panel rules, removes the host's root `default.php`
    and checks the home page, Flow, a missing page and `/llms.txt`.
 
+## When the FTP server does not answer
+
+The hosting seems to refuse some GitHub machines. After one approval six machines start
+and the first one that gets an answer uploads. If none does, nothing is uploaded: use
+**Re-run all jobs**. Run Deploy with `check` to test the connection without any change.
+
 ## Rollback
 
 Run Deploy again with an older trusted release tag as `ref` and approve it.
