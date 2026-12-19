@@ -8,8 +8,10 @@ import {origin} from '../routes.js'
 
 const [folder, flag, extra] = process.argv.slice(2)
 const launch = flag === '--launch'
-const {FTP_HOST:host, FTP_PORT:port = '21', FTP_USER:user, FTP_PASSWORD:password,
+const {FTP_HOST = '', FTP_TLS_NAME, FTP_PORT:port = '21', FTP_USER:user, FTP_PASSWORD:password,
   FTP_DIR:target = '/', SITE_URL} = process.env
+// Hosting panels show the address as ftp://name/.
+const host = FTP_HOST.trim().replace(/^ftps?:\/\//i, '').replace(/\/+$/, '')
 const wordpress = /^(wp-config\.php|wp-content|wp-admin|wp-includes)$/i
 let failure = 'Usage: node scripts/deploy.mjs <folder> [--launch]'
 
@@ -52,7 +54,7 @@ async function upload(client, files) {
   failure = 'Check FTP_HOST, FTP_PORT, FTP_USER, FTP_PASSWORD and FTP_DIR.'
   if (!host || !user || !password || !target || !Number.isInteger(+port) || +port < 1 || +port > 65535) throw new Error()
   failure = 'FTPS connection, certificate verification or login failed.'
-  await client.access({host, port:+port, user, password, secure:true, secureOptions:{rejectUnauthorized:true}})
+  await client.access({host, port:+port, user, password, secure:true, secureOptions:{rejectUnauthorized:true, ...(FTP_TLS_NAME && {servername:FTP_TLS_NAME})}})
   await client.send('PROT P')
   failure = 'Cannot open or list FTP_DIR.'
   await client.cd(target)

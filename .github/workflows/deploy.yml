@@ -66,6 +66,7 @@ jobs:
         env:
           LAUNCH: ${{ inputs.launch }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_TLS_NAME: ${{ vars.FTP_TLS_NAME }}
           FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
