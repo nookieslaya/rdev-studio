@@ -4,12 +4,20 @@ Interactive effects as native HTML elements. The ESM package includes its styles
 
 The site has a home page (`/`), a gallery (`/gallery/`) of live tiles with search, filters, sorting and favorites, and a page for every effect (`/effects/<slug>/`) with a preview, code, a guide and a settings table. The selected filters are kept in the query, for example `/gallery/?category=photo&sort=name`. `⌘K` or `Ctrl K` opens search.
 
+### Folders
+
+- `elements/`, `effects/` and `react/`: the library, published to npm.
+- `site/`: the website. The preview of every effect is in `site/demos/`.
+- `examples/`: ready sections built from the library's elements.
+- `public/`: photos, fonts and other files served as they are.
+- `tests/` and `scripts/`: browser tests, share images and deployment.
+
 ### Adding an effect to the gallery
 
-1. Add an entry at the top of the list in `catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
-2. Connect the effect page in the `demos` map in `detail.js`.
-3. Describe how to add and customize the effect in `effect-guide.js`, under the same name. The interaction hint comes from the preview.
-4. List its attributes and CSS variables in `props.js`. If it wraps something other than one photo, add the content to `example.js`.
+1. Add an entry at the top of the list in `site/catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
+2. Add its preview to `site/demos/` and connect it in the `demos` map in `site/detail.js`.
+3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview.
+4. List its attributes and CSS variables in `site/props.js`. If it wraps something other than one photo, add the content to `site/example.js`.
 
 Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/` and the `templates` category.
 

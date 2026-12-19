@@ -1,9 +1,9 @@
-import {installCommand} from './command.js'
-import markup from './examples/preset/form.html?raw'
-import styles from './examples/preset/form.css?raw'
-import './examples/preset/form.css'
-import behavior from './examples/preset/behavior.js?raw'
-import {connectPreset} from './examples/preset/behavior.js'
+import {installCommand} from '../command.js'
+import markup from '../../examples/preset/form.html?raw'
+import styles from '../../examples/preset/form.css?raw'
+import '../../examples/preset/form.css'
+import behavior from '../../examples/preset/behavior.js?raw'
+import {connectPreset} from '../../examples/preset/behavior.js'
 
 export function initPreset() {
   const find = selector => document.querySelector(selector)

@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import js from './effects/slats/slats.js?raw'
-import css from './effects/slats/slats.css?raw'
-import rect from './effects/photo-rect.js?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/slats/slats.js?raw'
+import css from '../../effects/slats/slats.css?raw'
+import rect from '../../effects/photo-rect.js?raw'
 
 export function initSlats() {
   document.title = 'Slats · rdev/studio'

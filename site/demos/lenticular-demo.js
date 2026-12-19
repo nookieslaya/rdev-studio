@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/lenticular/lenticular.css?raw'
-import js from './effects/lenticular/lenticular.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/lenticular/lenticular.css?raw'
+import js from '../../effects/lenticular/lenticular.js?raw'
 
 export function initLenticular() {
   const find = selector => document.querySelector(selector)

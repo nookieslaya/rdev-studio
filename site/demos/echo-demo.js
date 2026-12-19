@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from './effects/echo/echo.js?raw'
-import css from './effects/echo/echo.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/echo/echo.js?raw'
+import css from '../../effects/echo/echo.css?raw'
 
 export function initEcho() {
   document.title = 'Echo · rdev/studio'

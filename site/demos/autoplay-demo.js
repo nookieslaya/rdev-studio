@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/autoplay/autoplay.css?raw'
-import js from './effects/autoplay/autoplay.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/autoplay/autoplay.css?raw'
+import js from '../../effects/autoplay/autoplay.js?raw'
 
 // [name, label, min, max, start, values to visit]
 const filters = [['brightness', 'Brightness', .4, 1.6, 1, '1.35 0.7'], ['contrast', 'Contrast', .4, 1.8, 1, '1.5 0.75'], ['saturate', 'Saturation', 0, 2, 1, '1.8 0.2']]

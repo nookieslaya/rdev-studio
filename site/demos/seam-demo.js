@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/seam/seam.css?raw'
-import js from './effects/seam/seam.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/seam/seam.css?raw'
+import js from '../../effects/seam/seam.js?raw'
 
 export function initSeam() {
   const find = selector => document.querySelector(selector)

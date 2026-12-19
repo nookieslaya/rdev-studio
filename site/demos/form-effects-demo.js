@@ -1,22 +1,22 @@
-import {installCommand} from './command.js'
-import signatureCSS from './effects/signature/signature.css?raw'
-import signatureJS from './effects/signature/signature.js?raw'
-import traceCSS from './effects/check-trace/check-trace.css?raw'
-import magnetCSS from './effects/magnet/magnet.css?raw'
-import magnetJS from './effects/magnet/magnet.js?raw'
+import {installCommand} from '../command.js'
+import signatureCSS from '../../effects/signature/signature.css?raw'
+import signatureJS from '../../effects/signature/signature.js?raw'
+import traceCSS from '../../effects/check-trace/check-trace.css?raw'
+import magnetCSS from '../../effects/magnet/magnet.css?raw'
+import magnetJS from '../../effects/magnet/magnet.js?raw'
 
-import scaleJS from './effects/scale/scale.js?raw'
-import scaleCSS from './effects/scale/scale.css?raw'
+import scaleJS from '../../effects/scale/scale.js?raw'
+import scaleCSS from '../../effects/scale/scale.css?raw'
 
-import noteCSS from './effects/field-note/field-note.css?raw'
-import noteJS from './effects/field-note/field-note.js?raw'
+import noteCSS from '../../effects/field-note/field-note.css?raw'
+import noteJS from '../../effects/field-note/field-note.js?raw'
 
-import receiptCSS from './effects/receipt/receipt.css?raw'
+import receiptCSS from '../../effects/receipt/receipt.css?raw'
 import {initReceiptDemo} from './receipt-demo.js'
 import receiptDemoSource from './receipt-demo.js?raw'
 
-import fileDropCSS from './effects/file-drop/file-drop.css?raw'
-import fileDropJS from './effects/file-drop/file-drop.js?raw'
+import fileDropCSS from '../../effects/file-drop/file-drop.css?raw'
+import fileDropJS from '../../effects/file-drop/file-drop.js?raw'
 
 const examples = {
   'file-drop': {

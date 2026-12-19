@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/flow/flow.css?raw'
-import js from './effects/flow/flow.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/flow/flow.css?raw'
+import js from '../../effects/flow/flow.js?raw'
 
 export function initFlow() {
   const find = selector => document.querySelector(selector)

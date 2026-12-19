@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from "./effects/ripple/ripple.js?raw"
-import css from "./effects/ripple/ripple.css?raw"
+import {installCommand} from '../command.js'
+import js from "../../effects/ripple/ripple.js?raw"
+import css from "../../effects/ripple/ripple.css?raw"
 
 export function initRipple() {
 	document.title = "Ripple · rdev/studio"

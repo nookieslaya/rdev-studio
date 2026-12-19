@@ -1,8 +1,8 @@
-import {installCommand} from './command.js'
-import { fitFan } from './fit-fan.js'
-import markup from './examples/hero/hero.html?raw'
-import css from './examples/hero/hero.css?raw'
-import './examples/hero/hero.css'
+import {installCommand} from '../command.js'
+import { fitFan } from '../fit-fan.js'
+import markup from '../../examples/hero/hero.html?raw'
+import css from '../../examples/hero/hero.css?raw'
+import '../../examples/hero/hero.css'
 
 export function initHero() {
   const find = selector => document.querySelector(selector)

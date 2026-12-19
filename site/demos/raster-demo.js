@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import js from './effects/raster/raster.js?raw'
-import rect from './effects/photo-rect.js?raw'
-import css from './effects/raster/raster.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/raster/raster.js?raw'
+import rect from '../../effects/photo-rect.js?raw'
+import css from '../../effects/raster/raster.css?raw'
 
 export function initRaster() {
   document.title = 'Raster · rdev/studio'

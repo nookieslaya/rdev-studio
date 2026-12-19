@@ -1,9 +1,9 @@
 import {cpSync, readFileSync} from 'node:fs'
 import {basename, extname, resolve} from 'node:path'
-import {installCommand} from './command.js'
-import {properties} from './props.js'
-import {categories, effects} from './catalog.js'
-import {origin, homeUrl, galleryUrl, effectUrl} from './routes.js'
+import {installCommand} from './site/command.js'
+import {properties} from './site/props.js'
+import {categories, effects} from './site/catalog.js'
+import {origin, homeUrl, galleryUrl, effectUrl} from './site/routes.js'
 
 const {name:packageName, version, description} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)))
 const archive = packageName.replace(/^@/, '').replace('/', '-') + '-' + version + '.tgz'

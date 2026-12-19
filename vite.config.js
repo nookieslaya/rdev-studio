@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {defineConfig} from 'vite'
 
-import {effects} from './catalog.js'
+import {effects} from './site/catalog.js'
 import {pages} from './vite.pages.js'
 
 const items = Object.fromEntries(effects.filter(effect => effect.category !== 'templates' && effect.slug !== 'preset')

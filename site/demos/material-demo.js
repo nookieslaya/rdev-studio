@@ -1,9 +1,9 @@
-import {installCommand} from './command.js'
-import bevelCSS from './effects/bevel/bevel.css?raw'
-import bevelJS from './effects/bevel/bevel.js?raw'
-import pressCSS from './effects/press/press.css?raw'
-import pressJS from './effects/press/press.js?raw'
-import halftoneCSS from './effects/halftone/halftone.css?raw'
+import {installCommand} from '../command.js'
+import bevelCSS from '../../effects/bevel/bevel.css?raw'
+import bevelJS from '../../effects/bevel/bevel.js?raw'
+import pressCSS from '../../effects/press/press.css?raw'
+import pressJS from '../../effects/press/press.js?raw'
+import halftoneCSS from '../../effects/halftone/halftone.css?raw'
 
 const materials = {
   bevel: {

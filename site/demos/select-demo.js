@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from './effects/select-motion/select-motion.js?raw'
-import css from './effects/select-motion/select-motion.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/select-motion/select-motion.js?raw'
+import css from '../../effects/select-motion/select-motion.css?raw'
 
 export function initSelectMotion() {
   const $ = selector => document.querySelector(selector)

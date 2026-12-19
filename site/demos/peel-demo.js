@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/peel/peel.css?raw'
-import js from './effects/peel/peel.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/peel/peel.css?raw'
+import js from '../../effects/peel/peel.js?raw'
 
 export function initPeel() {
   const find = selector => document.querySelector(selector)

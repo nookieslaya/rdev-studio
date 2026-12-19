@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test'
 export { expect }
-export { effects } from '../catalog.js'
+export { effects } from '../site/catalog.js'
 export const test = base.extend({
   expected404: ['', { option: true }],
   page: async ({ page, browserName, baseURL, expected404 }, use) => {

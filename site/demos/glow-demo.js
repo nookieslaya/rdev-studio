@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import css from './effects/glow/glow.css?raw'
-import js from './effects/glow/glow.js?raw'
-import {glowCards, glowCard} from './glow-cards.js'
+import {installCommand} from '../command.js'
+import css from '../../effects/glow/glow.css?raw'
+import js from '../../effects/glow/glow.js?raw'
+import {glowCards, glowCard} from '../glow-cards.js'
 
 export function initGlow() {
   const find = selector => document.querySelector(selector)

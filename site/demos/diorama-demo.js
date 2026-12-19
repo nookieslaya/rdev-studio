@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from './effects/diorama/diorama.js?raw'
-import css from './effects/diorama/diorama.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/diorama/diorama.js?raw'
+import css from '../../effects/diorama/diorama.css?raw'
 
 export function initDiorama() {
   document.title = 'Diorama · rdev/studio'

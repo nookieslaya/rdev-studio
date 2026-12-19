@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from './effects/fragment/fragment.js?raw'
-import css from './effects/fragment/fragment.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/fragment/fragment.js?raw'
+import css from '../../effects/fragment/fragment.css?raw'
 
 const $=s=>document.querySelector(s)
 export function initFragment() {

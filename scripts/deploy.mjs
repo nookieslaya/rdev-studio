@@ -4,7 +4,7 @@ import {basename, dirname, join, relative, sep} from 'node:path'
 import {setTimeout as wait} from 'node:timers/promises'
 import {Client} from 'basic-ftp'
 import pkg from '../package.json' with {type:'json'}
-import {origin} from '../routes.js'
+import {origin} from '../site/routes.js'
 
 const [folder, flag, extra] = process.argv.slice(2)
 const launch = flag === '--launch'

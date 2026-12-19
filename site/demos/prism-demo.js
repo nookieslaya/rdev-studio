@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import js from './effects/prism/prism.js?raw'
-import rect from './effects/photo-rect.js?raw'
-import css from './effects/prism/prism.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/prism/prism.js?raw'
+import rect from '../../effects/photo-rect.js?raw'
+import css from '../../effects/prism/prism.css?raw'
 
 export function initPrism() {
   document.title = 'Prism · rdev/studio'

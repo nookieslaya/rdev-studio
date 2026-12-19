@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import css from './effects/aperture/aperture.css?raw'
-import js from './effects/aperture/aperture.js?raw'
+import {installCommand} from '../command.js'
+import css from '../../effects/aperture/aperture.css?raw'
+import js from '../../effects/aperture/aperture.js?raw'
 
 export function initAperture() {
   const find = selector => document.querySelector(selector)

@@ -1,6 +1,6 @@
-import {installCommand} from './command.js'
-import js from './effects/spotlight/spotlight.js?raw'
-import css from './effects/spotlight/spotlight.css?raw'
+import {installCommand} from '../command.js'
+import js from '../../effects/spotlight/spotlight.js?raw'
+import css from '../../effects/spotlight/spotlight.css?raw'
 
 export function initSpotlight() {
   document.title = 'Spotlight · rdev/studio'

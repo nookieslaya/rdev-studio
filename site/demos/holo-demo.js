@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import css from './effects/holo/holo.css?raw'
-import js from './effects/holo/holo.js?raw'
-import {holoCard, artArea} from './holo-card.js'
+import {installCommand} from '../command.js'
+import css from '../../effects/holo/holo.css?raw'
+import js from '../../effects/holo/holo.js?raw'
+import {holoCard, artArea} from '../holo-card.js'
 
 const patterns = {cosmos:'Stardust', rainbow:'Rainbow bands', cracked:'Cracked mirror'}
 

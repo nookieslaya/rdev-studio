@@ -1,7 +1,7 @@
-import {installCommand} from './command.js'
-import { fitFan } from './fit-fan.js'
-import css from './effects/card-fan/card-fan.css?raw'
-import js from './effects/card-fan/card-fan.js?raw'
+import {installCommand} from '../command.js'
+import { fitFan } from '../fit-fan.js'
+import css from '../../effects/card-fan/card-fan.css?raw'
+import js from '../../effects/card-fan/card-fan.js?raw'
 
 const photos = [['aurora', 'Aurora over a forest', 'rainbow'], ['wave', 'Ocean wave in the sun', 'cosmos'], ['tiger', 'Tiger up close', 'cosmos'], ['lorikeet', 'Rainbow lorikeet', 'rainbow'], ['jellyfish', 'Glowing jellyfish', 'cosmos']]
 

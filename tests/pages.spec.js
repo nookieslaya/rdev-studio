@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { origin, homeUrl, galleryUrl, effectUrl } from '../routes.js'
+import { origin, homeUrl, galleryUrl, effectUrl } from '../site/routes.js'
 import { test, expect, effects, go, clipboard } from './helpers.js'
 
 const { name, version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)))

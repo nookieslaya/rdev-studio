@@ -1,8 +1,8 @@
 import {mkdir, writeFile} from 'node:fs/promises'
 import {chromium} from '@playwright/test'
-import {effects} from '../catalog.js'
-import {mountEffect} from '../mount.js'
-import {homeUrl, galleryUrl} from '../routes.js'
+import {effects} from '../site/catalog.js'
+import {mountEffect} from '../site/mount.js'
+import {homeUrl, galleryUrl} from '../site/routes.js'
 
 const base = new URL(process.argv[2])
 const output = new URL('../public/og/', import.meta.url)
