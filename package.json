@@ -1,0 +1,83 @@
+{
+  "name": "@rdev-studio/styles",
+  "version": "0.30.0",
+  "description": "Interactive effects as native HTML elements.",
+  "main": "./lib/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build:lib": "vite build --config vite.library.js",
+    "prepack": "npm run build:lib",
+    "pack:demo": "npm pack --pack-destination public",
+    "predev": "npm run pack:demo",
+    "prebuild": "npm run pack:demo",
+    "build": "vite build",
+    "test": "playwright test",
+    "og": "node scripts/og.mjs"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "css",
+    "animation",
+    "react",
+    "vue",
+    "svelte"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "basic-ftp": "6.2.6",
+    "vite": "^8.3.8"
+  },
+  "files": [
+    "lib",
+    "react"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./fragment": "./lib/fragment.js",
+    "./spotlight": "./lib/spotlight.js",
+    "./select-motion": "./lib/select-motion.js",
+    "./raster": "./lib/raster.js",
+    "./diorama": "./lib/diorama.js",
+    "./prism": "./lib/prism.js",
+    "./slats": "./lib/slats.js",
+    "./echo": "./lib/echo.js",
+    "./ripple": "./lib/ripple.js",
+    "./react": {
+      "types": "./react/index.d.ts",
+      "import": "./react/index.js"
+    },
+    "./signature": "./lib/signature.js",
+    "./check-trace": "./lib/check-trace.js",
+    "./field-note": "./lib/field-note.js",
+    "./receipt": "./lib/receipt.js",
+    "./file-drop": "./lib/file-drop.js",
+    "./bevel": "./lib/bevel.js",
+    "./press": "./lib/press.js",
+    "./halftone": "./lib/halftone.js",
+    "./lenticular": "./lib/lenticular.js",
+    "./aperture": "./lib/aperture.js",
+    "./peel": "./lib/peel.js",
+    "./seam": "./lib/seam.js",
+    "./scale": "./lib/scale.js",
+    "./magnet": "./lib/magnet.js",
+    "./holo": "./lib/holo.js",
+    "./flow": "./lib/flow.js",
+    "./autoplay": "./lib/autoplay.js",
+    "./glow": "./lib/glow.js",
+    "./card-fan": "./lib/card-fan.js"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

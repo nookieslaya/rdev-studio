@@ -1,0 +1,38 @@
+:host { display: inline-block; max-width: 100%; vertical-align: middle; touch-action: pan-y; }
+:host([hidden]) { display: none; }
+.viewport { perspective: 900px; border-radius: inherit; }
+.card {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: inherit;
+  /* A transparent outline makes browsers smooth the edges of a tilted card. */
+  outline: 1px solid transparent;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+::slotted(*) { display: block; }
+::slotted(img) { width: 100%; height: auto; }
+.foil, .glare { position: absolute; pointer-events: none; }
+.foil {
+  inset: var(--holo-area, 0);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--holo-strength, .8) * (.35 + .65 * var(--on, 0)));
+}
+.foil::before, .foil::after { content: ''; position: absolute; inset: 0; }
+/* A moving band of light decides which part of the foil is bright. */
+.foil::after {
+  mix-blend-mode: multiply;
+  background: linear-gradient(112deg, #333 18%, #fff 42%, #bbb 50%, #fff 58%, #333 82%) var(--px, 50%) var(--py, 50%) / 260% 260%;
+}
+.rainbow::before {
+  background:
+    repeating-linear-gradient(90deg, #0007 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(112deg, #d8405f 0, #cf9a35 5%, #6fae4a 10%, #34a8a6 15%, #4b68d1 20%, #a04fc4 25%, #d8405f 30%) var(--px, 50%) var(--py, 50%) / 320% 320%;
+  filter: brightness(.8) saturate(1.15);
+}
+.cosmos::before, .cracked::before {
+  background-size: 300px 300px;
+  filter: hue-rotate(calc(var(--x, 0) * 150deg + var(--y, 0) * 110deg));
+}
+.glare {
+  inset: 0; mix-blend-mode: overlay; opacity: calc(var(--on, 0) * .75);
+  background: radial-gradient(farthest-corner circle at var(--px, 50%) var(--py, 50%), #fffc 0, #fff4 22%, #0000 48%, #0007 100%);
+}
+@media (prefers-reduced-motion: reduce) { .card { transform: none; } }

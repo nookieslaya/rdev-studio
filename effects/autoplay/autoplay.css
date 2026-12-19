@@ -1,0 +1,6 @@
+:host { display: block; position: relative; }
+:host([hidden]) { display: none; }
+div { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; color: var(--rdev-accent, #ff7a4d); filter: drop-shadow(0 3px 5px #0005); }
+svg { display: block; transform-origin: top left; transition: scale .12s; }
+.pressed svg { scale: .78; }
+span { position: absolute; top: 18px; left: 12px; background: var(--rdev-accent, #ff7a4d); color: #1d0c05; padding: 3px 9px; border-radius: 4px 10px 10px; white-space: nowrap; font: 600 12px/1.4 system-ui; }

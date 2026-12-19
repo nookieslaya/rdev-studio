@@ -1,0 +1,44 @@
+:where(rdev-scale:not([hidden])) {
+  display: inline-grid;
+  position: relative;
+  vertical-align: middle;
+}
+:where(rdev-scale > input[type="range"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  accent-color: var(--rdev-accent, currentColor);
+}
+:where(rdev-scale)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: .5em;
+  inset-block-start: calc(100% + 2px);
+  block-size: .55em;
+  color: var(--rdev-accent, currentColor);
+  background: linear-gradient(var(--scale-direction, to right), currentColor var(--scale-progress, 0%), transparent var(--scale-progress, 0%)),
+    color-mix(in srgb, currentColor 28%, transparent);
+  mask-image: repeating-linear-gradient(var(--scale-direction, to right), black 0 2px, transparent 2px var(--scale-step, 8px));
+  transform-origin: top;
+  transform: scaleY(.35);
+  opacity: .85;
+}
+:where(rdev-scale:has(> input:enabled:is(:focus-visible, :active)))::after {
+  transform: scaleY(1);
+  opacity: .85;
+}
+:where(rdev-scale:has(> input:dir(rtl))) { --scale-direction: to left; }
+@media (hover: hover) {
+  :where(rdev-scale:has(> input:enabled:hover))::after {
+    transform: scaleY(1);
+    opacity: .85;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(rdev-scale)::after {
+    transition-property: transform, opacity;
+    transition-duration: var(--rdev-duration, 240ms);
+    transition-timing-function: var(--rdev-ease, cubic-bezier(.22,.75,.3,1));
+  }
+}

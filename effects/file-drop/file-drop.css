@@ -1,0 +1,26 @@
+:where(rdev-file-drop:not([hidden])) {
+  position: relative;
+  display: inline-grid;
+  min-inline-size: 0;
+}
+:where(rdev-file-drop input[type=file]) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+:where(rdev-file-drop)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 2px solid var(--rdev-accent, currentColor);
+  border-radius: inherit;
+  opacity: 0;
+}
+:where(rdev-file-drop[data-file-over], rdev-file-drop:has(input:focus-visible))::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(rdev-file-drop)::after {
+    transition: opacity var(--rdev-duration, 240ms) var(--rdev-ease, cubic-bezier(.22,.75,.3,1));
+  }
+}

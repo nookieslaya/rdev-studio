@@ -1,0 +1,83 @@
+import {holoCard} from './holo-card.js'
+import {glowCards, glowCard} from './glow-cards.js'
+
+export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', forms:'Forms', templates:'Templates'}
+export const triggers = {hover:'Hover', move:'Pointer movement', click:'Click and type', auto:'Plays by itself'}
+
+const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
+const cabin = photo('cabin-2x', 'Cabin under the northern lights', 'width="600" height="600"')
+
+const fanOf = names => `<rdev-card-fan>${names.map((name, index) => `<rdev-holo pattern="${index % 2 ? 'rainbow' : 'cosmos'}">${photo(name, '')}</rdev-holo>`).join('')}</rdev-card-fan>`
+
+// Newest first. Add a new effect at the top, its demo in detail.js and its guide in effect-guide.js.
+// `terms` holds words people may search for that are missing from the title and blurb.
+export const effects = [
+  {slug:'flow', title:'Flow', category:'backgrounds', trigger:'auto', blurb:'A glowing ribbon of threads behind your content', terms:'background wave lines webgl shader hero aurora', full:true, stage:'#0c162a', tile:'<rdev-flow twist="2" wave="0.5" spread="0.4"></rdev-flow>'},
+  {slug:'autoplay', title:'Autoplay', category:'forms', trigger:'auto', blurb:'A drawn pointer shows how sliders work', terms:'cursor demo tour range tutorial', tile:'<rdev-autoplay><label>Warmth<input type="range" value="30" data-autoplay="80 25"></label><label>Grain<input type="range" value="60" data-autoplay="20 70"></label></rdev-autoplay>'},
+  {slug:'glow', title:'Glow', category:'cards', trigger:'move', blurb:'Card edges light up around the pointer', terms:'border spotlight bento pricing features shine', stage:'#0f1829', tile:`<rdev-glow>${glowCards.map(card => glowCard(card)).join('')}</rdev-glow>`},
+  {slug:'hero', title:'Card Fan Hero', category:'templates', trigger:'move', blurb:'A full opening section built around Card Fan', terms:'landing page header section hologram', stage:'#0b1220', tile:`<div class="hero-tile"><strong>Your headline<br>goes here</strong>${fanOf(['balloons', 'jellyfish', 'eruption', 'cabin-2x', 'lorikeet'])}</div>`},
+  {slug:'card-fan', title:'Card Fan', category:'photos', trigger:'move', blurb:'Cards open like a hand under one shared light', terms:'deck spread holo hologram hand poker', stage:'#16233b', tile:fanOf(['aurora', 'tiger', 'jellyfish'])},
+  {slug:'holo', title:'Hologram', category:'photo', trigger:'move', blurb:'Trading card foil that catches the light', terms:'holographic pokemon rainbow shine tilt', stage:'#16233b', tile:`<rdev-holo pattern="cosmos">${holoCard}</rdev-holo>`},
+  {slug:'bevel', title:'Bevel', category:'photo', trigger:'move', blurb:'A cut glass edge refracts the photo', terms:'reflection frame border', stage:'#22304a', tile:`<rdev-bevel>${photo('ice-cave', 'Ice cave lit from inside')}</rdev-bevel>`},
+  {slug:'press', title:'Press', category:'photo', trigger:'click', blurb:'The photo gives way under your finger', terms:'push hold spring dent', full:true, tile:`<rdev-press>${photo('wave', 'Ocean wave in the sun')}</rdev-press>`},
+  {slug:'halftone', title:'Halftone', category:'photo', trigger:'hover', blurb:'A photo turns into dot print', terms:'dots newspaper screen ink', full:true, tile:`<rdev-halftone>${photo('tiger', 'Tiger up close')}</rdev-halftone>`},
+  {slug:'lenticular', title:'Lenticular', category:'photos', trigger:'move', blurb:'The viewing angle switches between two photos', terms:'postcard lens two images', full:true, tile:`<rdev-lenticular orientation="auto">${photo('balloons', 'Hot air balloons at sunset')}${photo('milky-way', 'Milky Way over rocks', 'slot="back"')}</rdev-lenticular>`},
+  {slug:'aperture', title:'Aperture', category:'photos', trigger:'hover', blurb:'Shutter blades open onto a second photo', terms:'camera iris two images', full:true, tile:`<rdev-aperture>${photo('volcano', 'Volcano at dawn')}${photo('jellyfish', 'Glowing jellyfish', 'slot="back"')}</rdev-aperture>`},
+  {slug:'peel', title:'Peel', category:'photos', trigger:'move', blurb:'The corner of a photo curls like paper', terms:'page fold sticker two images', full:true, tile:`<rdev-peel>${photo('sun-parrot', 'Sun parakeet')}${photo('fox', '', 'slot="back"')}</rdev-peel>`},
+  {slug:'seam', title:'Seam', category:'photos', trigger:'move', blurb:'A thread stitches neighboring photos together', terms:'cards line spring sew', stage:'#16233b', tile:`<rdev-seam>${photo('aurora', 'Aurora over a forest', 'tabindex="0"')}${photo('volcano', 'Volcano at dawn', 'tabindex="0"')}</rdev-seam>`},
+  {slug:'file-drop', title:'File Drop', category:'forms', trigger:'click', blurb:'The file field glows under a dragged file', terms:'upload attachment drag', tile:'<label>Attach a file<rdev-file-drop><input type="file"></rdev-file-drop></label>'},
+  {slug:'preset', title:'Create Preset', category:'forms', trigger:'click', blurb:'A ready-made form built from several effects', terms:'pattern save example', tile:'<label>Preset name<rdev-signature><input type="search" placeholder="e.g. Soft light"></rdev-signature></label><label>Intensity<rdev-scale><input type="range" value="60"></rdev-scale></label>'},
+  {slug:'receipt', title:'Receipt', category:'forms', trigger:'click', blurb:'A check mark draws itself beside the message', terms:'success saved confirmation', tile:'<button type="button" data-save>Save changes</button><rdev-receipt></rdev-receipt>'},
+  {slug:'field-note', title:'Field Note', category:'forms', trigger:'click', blurb:'A hint appears below an invalid field', terms:'error validation message', tile:'<label>Email address<rdev-field-note message="Enter an email address, e.g. name@example.com."><input type="email" required placeholder="Click, then leave the field"></rdev-field-note></label>'},
+  {slug:'scale', title:'Scale', category:'forms', trigger:'click', blurb:'Tick marks light up behind the slider', terms:'range ruler', tile:'<label>Intensity<rdev-scale><input type="range" value="60"></rdev-scale></label>'},
+  {slug:'signature', title:'Signature', category:'forms', trigger:'click', blurb:'A line unrolls from where you click', terms:'input text field underline', tile:'<label>Search the library<rdev-signature><input type="search" placeholder="Effect name"></rdev-signature></label>'},
+  {slug:'check-trace', title:'Check Trace', category:'forms', trigger:'click', blurb:'The check mark is drawn in one stroke', terms:'checkbox tick', tile:'<label class="tile-check"><rdev-check-trace><input type="checkbox"></rdev-check-trace>Show grid</label><label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Snap to lines</label>'},
+  {slug:'magnet', title:'Magnet', category:'forms', trigger:'click', blurb:'The highlight slides to your choice', terms:'radio segmented switch', tile:'<fieldset><legend>Size</legend><rdev-magnet><label><input type="radio" name="tile-size"> S</label><label><input type="radio" name="tile-size" checked> M</label><label><input type="radio" name="tile-size"> L</label></rdev-magnet></fieldset>'},
+  {slug:'select-motion', title:'Select Motion', category:'forms', trigger:'click', blurb:'A select list that slides out softly', terms:'dropdown menu options', tile:'<label>File format<rdev-select-motion><select><option>WebP</option><option>AVIF</option><option>PNG</option><option>JPEG</option></select></rdev-select-motion></label>'},
+  {slug:'raster', title:'Raster', category:'photo', trigger:'move', blurb:'The pointer leaves a trail of pixels', terms:'pixelate mosaic', full:true, tile:`<rdev-raster>${photo('lorikeet', 'Rainbow lorikeet')}</rdev-raster>`},
+  {slug:'diorama', title:'Diorama', category:'photo', trigger:'move', blurb:'A flat photo gains depth', terms:'3d tilt relief parallax', stage:'#1b2c4a', tile:`<rdev-diorama>${photo('eruption', 'Ash cloud above a volcano')}</rdev-diorama>`},
+  {slug:'ripple', title:'Ripple', category:'text', trigger:'move', blurb:'Rings travel through letters as if on water', terms:'wave type heading', stage:'#132226', tile:'<rdev-ripple class="ripple-sample" style="color:#cde8e8">High tide.</rdev-ripple>'},
+  {slug:'echo', title:'Echo', category:'text', trigger:'move', blurb:'Letters split into two colors', terms:'glitch chromatic type heading', stage:'#2c1a33', tile:'<rdev-echo class="echo-sample">Reverb.</rdev-echo>'},
+  {slug:'spotlight', title:'Spotlight', category:'text', trigger:'move', blurb:'A beam of light colors the text', terms:'flashlight torch type heading', stage:'#171c26', tile:'<rdev-spotlight class="spotlight-sample" tabindex="0">Light<br>and shade.</rdev-spotlight>'},
+  {slug:'slats', title:'Slats', category:'photo', trigger:'hover', blurb:'Strips line up into one picture', terms:'blinds stripes', full:true, tile:`<rdev-slats orientation="vertical" count="9">${photo('balloons', 'Hot air balloons at sunset')}</rdev-slats>`},
+  {slug:'prism', title:'Prism', category:'photo', trigger:'move', blurb:'A band of glass splits the image', terms:'diffraction rainbow refraction', full:true, tile:`<rdev-prism>${photo('jellyfish', 'Glowing jellyfish')}</rdev-prism>`},
+  {slug:'fragment', title:'Fragment', category:'photo', trigger:'hover', blurb:'Scattered pieces snap into a photo', terms:'puzzle shatter lightning', stage:'#12283a', tile:`<rdev-fragment gap="16">${cabin}</rdev-fragment>`}
+]
+
+// Templates are built from effects, so they do not count as effects.
+export const effectCount = effects.filter(effect => effect.category !== 'templates').length
+
+const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+const index = new Map(effects.map(effect => [effect, plain([effect.title, effect.blurb, effect.terms, categories[effect.category], effect.tile.match(/rdev-[\w-]+/)[0]].join(' '))]))
+
+// Every typed word has to match, with or without diacritics.
+export const matches = (effect, query) => plain(query).split(/\s+/).every(word => index.get(effect).includes(word))
+
+// Storage may be blocked or hold data from an older version of the page.
+function readList(storage, key) {
+  try {
+    const list = JSON.parse(globalThis[storage].getItem(key))
+    return Array.isArray(list) ? list.filter(slug => effects.some(effect => effect.slug === slug)) : []
+  } catch { return [] }
+}
+export function remember(storage, key, value) {
+  try { globalThis[storage].setItem(key, value) } catch {}
+}
+export function recall(key) {
+  try { return sessionStorage.getItem(key) } catch { return null }
+}
+
+let favourites
+export function isFavourite(slug) {
+  favourites ??= new Set(readList('localStorage', 'rdev-favourites'))
+  return favourites.has(slug)
+}
+export function toggleFavourite(slug) {
+  isFavourite(slug) ? favourites.delete(slug) : favourites.add(slug)
+  remember('localStorage', 'rdev-favourites', JSON.stringify([...favourites]))
+}
+
+export function readOrder(selected) {
+  const order = readList('sessionStorage', 'gallery-order')
+  return order.length > 1 && order.includes(selected) ? order : effects.map(effect => effect.slug)
+}

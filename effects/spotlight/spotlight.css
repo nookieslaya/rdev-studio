@@ -1,0 +1,33 @@
+@property --spotlight-reach {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+
+.spotlight-text {
+  --spotlight-radius: 100px;
+  --spotlight-softness: 35%;
+  --spotlight-color: #bcff85;
+  --spotlight-ink: #acb9ae;
+  color: var(--spotlight-ink);
+}
+
+@supports (background-clip: text) {
+  .spotlight-text {
+    background-image: radial-gradient(
+      circle var(--spotlight-reach, 0px) at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      var(--spotlight-color) 0% calc(100% - var(--spotlight-softness)),
+      var(--spotlight-ink) 100%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+  .spotlight-text[data-lit] { --spotlight-reach: var(--spotlight-radius); }
+  @media (prefers-reduced-motion: no-preference) {
+    .spotlight-text { transition: --spotlight-reach 160ms ease-out; }
+  }
+}
+
+@media (forced-colors: active) {
+  .spotlight-text { background: none; color: CanvasText; }
+}

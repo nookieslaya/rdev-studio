@@ -1,0 +1,107 @@
+import {effectUrl, galleryUrl, galleryFilters} from './routes.js'
+import {effects, categories, triggers, matches, remember, isFavourite, toggleFavourite} from './catalog.js'
+import {mountEffect} from './mount.js'
+import {icon} from './icons.js'
+import {onShortcut} from './palette.js'
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+export function connectGallery() {
+  const find = selector => document.querySelector(selector)
+  const grid = find('.grid')
+  const filters = find('.filters')
+  const search = find('.gallery-search input')
+  const empty = find('.empty')
+  find('.gallery-search').hidden = false
+
+  const count = id => effects.filter(effect => effect.category === id).length
+  filters.querySelector('rdev-magnet').innerHTML = [['', 'All', effects.length], ...Object.entries(categories).map(([id, name]) => [id, name, count(id)])]
+    .map(([id, name, total]) => `<label><input type="radio" name="category" value="${id}">${name}<small>${total}</small></label>`).join('')
+  for (const [id, name] of Object.entries(triggers)) filters.trigger.append(new Option(name, id))
+
+  const tiles = new Map(effects.map(effect => [effect, createTile(effect)]))
+  grid.append(...tiles.values())
+
+  const read = () => Object.fromEntries(['category', 'trigger', 'sort'].map(name => [name, filters.elements[name].value]))
+  function restore() {
+    const params = galleryFilters(location.href)
+    // Unknown values from an edited address fall back to the first option.
+    const radios = [...filters.querySelectorAll('[name=category]')]
+    ;(radios.find(radio => radio.value === params.category) ?? radios[0]).checked = true
+    for (const name of ['trigger', 'sort']) {
+      const select = filters.elements[name]
+      select.value = params[name] ?? ''
+      if (select.selectedIndex < 0) select.selectedIndex = 0
+    }
+    search.value = params.q ?? ''
+  }
+  function apply() {
+    const {category, trigger, sort} = read()
+    const query = search.value.trim()
+    const ordered = [...effects]
+    if (sort === 'name') ordered.sort((a, b) => a.title.localeCompare(b.title, 'en'))
+    if (sort === 'favorites') ordered.sort((a, b) => isFavourite(b.slug) - isFavourite(a.slug))
+    const visible = ordered.filter(effect => (!category || effect.category === category) && (!trigger || effect.trigger === trigger) && matches(effect, query))
+    ordered.forEach((effect, position) => {
+      const tile = tiles.get(effect)
+      tile.hidden = !visible.includes(effect)
+      // Moving a tile reconnects its effect, so leave tiles that are already in place.
+      const occupant = grid.children[position]
+      if (occupant === tile) return
+      if (grid.moveBefore) grid.moveBefore(tile, occupant)
+      else grid.insertBefore(tile, occupant)
+    })
+    empty.hidden = visible.length > 0
+    empty.querySelector('p').textContent = query ? `Nothing matches “${query}” with the selected filters.` : 'No effect matches the selected filters.'
+    find('#gallery [role=status]').textContent = `${visible.length} ${visible.length === 1 ? 'effect' : 'effects'}`
+
+    const url = galleryUrl({category, trigger, sort, q:query}, location.href)
+    history.replaceState(history.state, '', url + location.hash)
+    remember('sessionStorage', 'gallery-url', url)
+    remember('sessionStorage', 'gallery-order', JSON.stringify(visible.map(effect => effect.slug)))
+  }
+  function applyWithMotion() {
+    if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply)
+    else apply()
+  }
+
+  filters.addEventListener('submit', event => event.preventDefault())
+  filters.addEventListener('change', applyWithMotion)
+  search.addEventListener('input', apply)
+  empty.querySelector('button').addEventListener('click', () => {
+    filters.reset()
+    filters.querySelector('[name=category]').checked = true
+    search.value = ''
+    apply()
+    search.focus()
+  })
+  onShortcut(() => { search.focus(); search.select() })
+  restore()
+  apply()
+
+  // Effects start when a tile comes near the screen. Endless motion stops again outside it.
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      const stage = target.querySelector('.tile-stage')
+      if (isIntersecting && !stage.hasChildNodes()) mountEffect(stage, effects.find(effect => effect.slug === target.dataset.slug))
+      stage.querySelector('rdev-fragment')?.toggleAttribute('paused', !isIntersecting)
+    }
+  }, {rootMargin:'300px'})
+  document.addEventListener('page-shown', () => { for (const tile of tiles.values()) observer.observe(tile) }, {once:true})
+}
+
+function createTile(effect) {
+  const tile = document.createElement('article')
+  tile.className = 'tile'
+  tile.dataset.slug = effect.slug
+  tile.style.viewTransitionName = 'tile-' + effect.slug
+  tile.innerHTML = `<div class="tile-stage"></div>
+    <div class="tile-info"><a href="${effectUrl(effect.slug)}"><h2>${effect.title}</h2><p>${effect.blurb}</p></a>
+    <button class="star" type="button" aria-label="Favorite: ${effect.title}" aria-pressed="${isFavourite(effect.slug)}">${icon('star')}</button></div>`
+  const star = tile.querySelector('.star')
+  star.addEventListener('click', () => {
+    toggleFavourite(effect.slug)
+    star.setAttribute('aria-pressed', isFavourite(effect.slug))
+  })
+  return tile
+}

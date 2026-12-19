@@ -1,0 +1,66 @@
+import {properties} from './props.js'
+
+// Build copy-ready code for one element in every supported technology.
+// Each line carries the setting it belongs to, so the page can point at it.
+const image = ['<img src="/photo.webp" alt="What it shows">']
+const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
+const content = {
+  lenticular:pair, aperture:pair, peel:pair,
+  flow:['<h1>Calm seas for busy teams</h1>'],
+  autoplay:['<input type="range" min="0" max="100" aria-label="Warmth" data-autoplay="80 25">'],
+  glow:['First', 'Second', 'Third'].map(name => `<article>${name} card</article>`),
+  'card-fan':['first', 'second', 'third'].map(name => `<img src="/${name}.webp" alt="What it shows">`),
+  seam:['<img src="/first.webp" alt="What it shows">', '<img src="/second.webp" alt="What it shows">'],
+  spotlight:['<h2>Light and shade</h2>'], ripple:['<h2>High tide</h2>'], echo:['<h2>Reverb</h2>'],
+  'select-motion':['<select name="format" aria-label="Format">', '  <option>WebP</option>', '  <option>PNG</option>', '</select>'],
+  signature:['<input name="query" aria-label="Search">'],
+  'check-trace':['<input type="checkbox" name="grid" aria-label="Show grid">'],
+  magnet:['<label><input type="radio" name="size" value="S"> S</label>', '<label><input type="radio" name="size" value="M"> M</label>'],
+  scale:['<input type="range" name="power" aria-label="Intensity">'],
+  'field-note':['<input type="email" name="email" aria-label="Email" required>'],
+  'file-drop':['<input type="file" name="attachment" aria-label="Attachment">'],
+  receipt:['Changes saved.']
+}
+const samples = {
+  '--rdev-accent':'#ff7a4d', '--rdev-error':'#ff8f8f', '--rdev-success':'#7fe0b8',
+  'aria-label':'Switch the photo', angle:'30', message:'Enter a valid email address.'
+}
+export const isFlag = row => row[2] === 'attribute present'
+export const isSlot = row => row[0].startsWith('slot')
+const isCss = row => row[0].startsWith('--') || row[2] === 'CSS property'
+export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? row[3]
+
+const componentName = key => key === 'fragment' ? 'FragmentCard' : key.replace(/(^|-)(\w)/g, (_, dash, letter) => letter.toUpperCase())
+
+function reactProp(row, value) {
+  if (isFlag(row)) return row[1]
+  // Props that wrap a CSS variable take plain numbers. The list offset is positive in React.
+  const number = /^-?[\d.]+(px|ms|%)?$/.test(value) && row[1] !== 'area'
+  if (!number) return `${row[1]}="${value}"`
+  const amount = parseFloat(value)
+  return `${row[1]}={${row[1] === 'offset' ? Math.abs(amount) : amount}}`
+}
+
+export function example(key, technology, values) {
+  const rows = properties[key].filter(row => values.has(row[0]))
+  const react = technology === 'React'
+  const tag = react ? componentName(key) : `rdev-${key}`
+  const inner = (content[key] ?? image).map(line => react ? line.replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
+  const attributes = [], styles = []
+  for (const row of rows) {
+    const value = values.get(row[0])
+    if (react && row[1]) attributes.push([reactProp(row, value), row[0]])
+    else if (!isCss(row)) attributes.push([isFlag(row) ? row[0] : `${row[0]}="${value}"`, row[0]])
+    else styles.push([react ? `${row[0].startsWith('--') ? `'${row[0]}'` : row[0]}: '${value}',` : `${row[0]}: ${value};`, row[0]])
+  }
+  const lines = attributes.map(([text, name]) => ['  ' + text, name])
+  if (styles.length) lines.push([react ? '  style={{' : '  style="'], ...styles.map(([text, name]) => ['    ' + text, name]), [react ? '  }}' : '  "'])
+  const element = [...(lines.length ? [['<' + tag], ...lines, ['>']] : [[`<${tag}>`]]), ...inner.map(line => ['  ' + line]), [`</${tag}>`]]
+  const indent = (list, depth) => list.map(([text, name]) => [' '.repeat(depth) + text, name])
+  if (react) return [[`import { ${tag} } from '@rdev-studio/styles/react'`], [''], ['export default function Example() {'], ['  return ('], ...indent(element, 4), ['  )'], ['}']]
+  const load = `  import '@rdev-studio/styles/${key}'`
+  if (technology === 'Vue') return [['<script setup>'], [load], ['</script>'], [''], ['<template>'], ...indent(element, 2), ['</template>']]
+  // Plain HTML loads the built file, so it needs no bundler.
+  if (technology === 'HTML') return [[`<script type="module" src="./lib/${key}.js"></script>`], [''], ...element]
+  return [['<script>'], [load], ['</script>'], [''], ...element]
+}

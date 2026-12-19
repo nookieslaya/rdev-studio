@@ -1,0 +1,26 @@
+.fragment-card{--gap:24px;--rotation:12deg;--speed:650ms;position:relative;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:min(54%,264px);aspect-ratio:1;padding:0;border:0;background:transparent;perspective:850px;cursor:pointer;isolation:isolate}
+.fragment-card::before{content:"";position:absolute;inset:-18%}
+.fragment-card:focus-visible{outline:2px dashed #147450;outline-offset:32px}
+.fragment-tile{display:block;position:relative;pointer-events:none;background-image:var(--fragment-image,var(--map));background-size:300% 300%;border-radius:5px;box-shadow:0 5px 0 -1px #204b37,0 10px 12px -4px #193f3a66;translate:calc(var(--x)*var(--gap)) calc(var(--y)*var(--gap));rotate:calc(var(--angle)*var(--rotation));transform:rotateY(calc(var(--rotation)*var(--x))) rotateX(calc(var(--rotation)*var(--y)*-.65))}
+.fragment-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #c0e5ad8c;opacity:.55}
+.has-glow .fragment-tile::after{opacity:1;box-shadow:inset 0 0 0 1px #e0ffcbad,0 0 7px #75e0a2aa}
+.is-joined .fragment-tile{--gap:0px;--rotation:0deg;transform:rotateY(0deg) rotateX(0deg);border-radius:0;box-shadow:none}
+.is-joined .fragment-tile:first-child{border-top-left-radius:5px}
+.is-joined .fragment-tile:nth-child(3){border-top-right-radius:5px}
+.is-joined .fragment-tile:nth-child(7){border-bottom-left-radius:5px}
+.is-joined .fragment-tile:nth-child(9){border-bottom-right-radius:5px}
+.is-joined .fragment-tile::after{opacity:0}
+.fragment-arcs{position:absolute;inset:-40%;width:180%;height:180%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.fragment-tile{transition:translate var(--speed) cubic-bezier(.22,.8,.22,1),rotate var(--speed),transform var(--speed),border-radius var(--speed),box-shadow var(--speed)}
+.fragment-tile::after{transition:opacity var(--speed)}
+.has-motion:not(.is-joined) .fragment-tile{animation:fragment-drift 5s calc(var(--i)*-.71s) ease-in-out infinite alternate}
+@keyframes fragment-drift{to{transform:rotateY(calc(var(--rotation)*var(--angle)*1.45)) rotateX(calc(var(--rotation)*var(--angle)*-1.3))}}
+}
+.fragment-impact{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+.fragment-impact::after{content:"";position:absolute;left:0;top:0;translate:-50% -50%;width:30px;height:2px;background:radial-gradient(ellipse,#eafff8 4%,#91f6d3 40%,transparent 73%);filter:drop-shadow(0 0 3px #53dcae)}
+.fragment-impact[data-edge=top]{top:0;left:var(--along)}
+.fragment-impact[data-edge=bottom]{bottom:0;left:var(--along)}
+.fragment-impact[data-edge=left]{left:0;top:var(--along)}
+.fragment-impact[data-edge=right]{right:0;top:var(--along)}
+.fragment-impact:is([data-edge=left],[data-edge=right])::after{width:2px;height:30px}

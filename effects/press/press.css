@@ -1,0 +1,12 @@
+:host { display: inline-block; max-width: 100%; vertical-align: middle; }
+:host([hidden]) { display: none; }
+.surface { position: relative; overflow: hidden; border-radius: inherit; isolation: isolate; }
+.content { user-select: none; }
+/* Safari drops a filter with feImage unless the element has a transform of its own. */
+[data-deformed] .content { filter: url(#indent); transform: translate(0); }
+::slotted(img) { display: block; width: 100%; -webkit-user-drag: none; }
+svg { position: absolute; width: 0; height: 0; pointer-events: none; }
+.surface::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--shade,0);
+  background: radial-gradient(circle var(--radius) at var(--x) var(--y), #14152268, #11131a39 39%, #fff2 64%, transparent 98%);
+}

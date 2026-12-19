@@ -1,0 +1,27 @@
+# Having our own rules also keeps the WordPress rules of the parent folder out.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # The folder can also be opened as rdev.website/effects/. Keep one address.
+  RewriteCond %{HTTP_HOST} ^(www\.)?rdev\.website$ [NC]
+  RewriteRule ^(.*)$ https://effects.rdev.website/$1 [R=301,L]
+  RewriteRule ^effects/?$ /gallery/ [R=301,L]
+</IfModule>
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType text/javascript .js
+  AddType application/gzip .tgz
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

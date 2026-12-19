@@ -1,0 +1,145 @@
+// Each entry describes the content passed to the wrapper and its configuration.
+// The interaction hint is shared with the live demo.
+const guides = {
+  holo: [
+    'Put an image or a whole HTML card inside `<rdev-holo>`. Set the width and corner radius on the wrapper. It works with any image file, including a scanned card.',
+    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`.'
+  ],
+  bevel: [
+    'Put one photo inside `<rdev-bevel>`. Set the width and corner radius on the wrapper. The reflection travels around the edge of the photo.',
+    'Set `--bevel-width` in pixels. A picture with straight lines makes it easy to compare how wide the refraction is.'
+  ],
+  press: [
+    'Put a photo inside `<rdev-press>`. Pressing bends the image right under the finger or pointer. Once the photo has focus, you can also hold Space or Enter.',
+    'Change `--press-radius` in pixels to set the radius of the dent. With reduced motion, shading marks the pressed spot instead.'
+  ],
+  halftone: [
+    'Wrap a photo or a heading in `<rdev-halftone>`. Choose the material in the preview, then hover over the card. Darker areas take more ink.',
+    'The `--halftone-pitch` property sets the distance between dots. Start at 8px and increase it to see the print structure up close.'
+  ],
+  fragment: [
+    'Put one photo with alt text inside `<rdev-fragment>`. Set the width of the card on that element.',
+    'Start with `gap` (distance in px) and `rotation` (in degrees). `speed` sets how long the pieces take to join, in ms. Add `no-lightning` to turn the lightning off.'
+  ],
+  lenticular: [
+    'Put two photos inside `<rdev-lenticular>` and give the second one `slot="back"`. Each end of the scale shows one complete photo.',
+    'With `orientation="auto"`, entering from the top or bottom selects the vertical axis, and entering from the sides the horizontal one. On touch screens, the edge closest to the finger decides. Add `orientation="vertical"` to move between the photos from top to bottom. The default is horizontal. Set `--lenticular-pitch` on the card. A smaller value gives finer ridges. Start at 6px.'
+  ],
+  aperture: [
+    'Put two photos inside `<rdev-aperture>` and give the second one `slot="back"`. The blades close in the middle and reveal the other photo.',
+    'The `duration` attribute sets the length of the full cycle in milliseconds. The default is 680.'
+  ],
+  peel: [
+    'Wrap a photo in `<rdev-peel>`. To show a second image underneath, add it next to the first one with `slot="back"`.',
+    'Set the peel time with `--rdev-duration` and the color of the back of the paper with `--peel-paper`. With a single photo, `--peel-limit` caps the size of the fold.'
+  ],
+  seam: [
+    'Put neighboring photos or cards directly inside one `<rdev-seam>`. Leave space between them with the CSS `gap` property so the thread is visible.',
+    'The `--seam-strength` property takes values from 0 to 100. Start at 60. Set the thread color with `--rdev-accent`.'
+  ],
+  raster: [
+    'Put one photo inside `<rdev-raster>`. Move across different parts of the image to see the trail come back into focus.',
+    'The `cell` attribute sets the size of a single pixel and `radius` the reach of the effect. Both values are in pixels.'
+  ],
+  diorama: [
+    'Wrap a photo in `<rdev-diorama>`. The depth is easiest to see in a photo with both bright and dark areas.',
+    'Set `tilt` in degrees to change the tilt, and `depth` in pixels to make the relief stronger or weaker.'
+  ],
+  prism: [
+    'Put a photo inside `<rdev-prism>`. The shift is clearest on lines that cross the band of glass.',
+    'Set `band` and `depth` in pixels. The `angle` attribute fixes the angle in degrees. Leave it out if the slant should follow the pointer.'
+  ],
+  slats: [
+    'Put a photo inside `<rdev-slats>`. Leave the card, then enter from another side to change the order in which the strips line up.',
+    'Choose `orientation="vertical"` or `orientation="horizontal"`. The `count` attribute sets the number of strips from 3 to 24.'
+  ],
+  spotlight: [
+    'Put a heading or a paragraph inside `<rdev-spotlight>`. The text should inherit its color so the beam can change it.',
+    'Set `--spotlight-color` for the lit letters and `--spotlight-ink` for the rest. Change the size and softness with `--spotlight-radius` and `--spotlight-softness`.'
+  ],
+  ripple: [
+    'Wrap text in `<rdev-ripple>`. Keep the pointer over the letters to watch the wave move.',
+    'The `radius` attribute sets the area of the effect and `strength` the amount of distortion. Both values are in pixels.'
+  ],
+  echo: [
+    'Put text inside `<rdev-echo>`. Set the base color of the letters in CSS as usual.',
+    'Change the colors of the reflections with `--echo-left` and `--echo-right`. Set `spread` in pixels to move them further from the letters.'
+  ],
+  'select-motion': [
+    'Put a single `<select>` with its options directly inside `<rdev-select-motion>`. Connect the field to a label. In React, pass value and onChange to the select.',
+    'Set `--select-duration` and `--select-offset`. Browsers that support `appearance: base-select` animate the list of options. Others use the system picker.'
+  ],
+  signature: [
+    'Put a text input or a textarea inside `<rdev-signature>`. Connect the field to a label. Keyboard focus unrolls the line from the middle.',
+    'The `--signature-thickness` property sets the thickness of the line, and `--signature-inset` the distance from its ends to the sides of the field.'
+  ],
+  'check-trace': [
+    'Put an `<input type="checkbox">` directly inside `<rdev-check-trace>`. Wrap both in a label, or connect the label to the field with for and id.',
+    'Style the shape and background of the checkbox itself. Set the color of the mark with `--rdev-accent` and the timing with `--rdev-duration`.'
+  ],
+  scale: [
+    'Wrap a horizontal `<input type="range">` in `<rdev-scale>`. Set min, max and step on the field itself.',
+    'The `--scale-step` property sets the distance between tick marks. The active part of the scale takes its color from `--rdev-accent`.'
+  ],
+  'field-note': [
+    'Wrap one field in `<rdev-field-note>` and give the field a rule, such as required. Leaving an invalid field shows the message. Correcting the value removes it.',
+    'The `message` attribute on the wrapper sets your own text. Leave it out to show the message that matches the cause of the error. `--rdev-error` changes the color of the bar.'
+  ],
+  'file-drop': [
+    'Put a labeled `<input type="file">` inside `<rdev-file-drop>`. Read the selected file from input.files or from FormData.',
+    'Add `multiple` to the field to accept several files. Set the shape of the drop area with `border-radius` on the wrapper.'
+  ],
+  receipt: [
+    'Put an empty `<rdev-receipt>` in your form. After a successful save, set its textContent. In React, pass the message as a child of the Receipt component.',
+    'Clear the text when editing starts again. The `--rdev-success` property sets the color of the check mark.'
+  ],
+  magnet: [
+    'Put labels with radio buttons inside `<rdev-magnet>`. Place each input directly in its label and give all of them the same name.',
+    'Set `border-radius` on the labels to shape the highlight. Set `--rdev-accent` and `--rdev-duration` on the group.'
+  ],
+  flow: [
+    'Put your content inside `<rdev-flow>`. The ribbon is drawn behind it and fills the whole element, so give the element a background and enough padding or height.',
+    'Keep text readable: place it where the ribbon is calm, or put a gradient between the text and the ribbon.',
+    'The animation runs only while the element is on screen. With reduced motion the ribbon stands still.'
+  ],
+  autoplay: [
+    'Wrap your `<input type="range">` fields in `<rdev-autoplay>`. The pointer visits them one by one and sends the same `input` events as a person, so your page needs no extra code.',
+    'Choose the values it visits with `data-autoplay="1.35 0.7"` on a field. Without it the pointer picks them itself.',
+    'A mouse, a touch or keyboard focus stops the pointer at once. It comes back about four seconds after the person has left. With reduced motion it never starts.'
+  ],
+  glow: [
+    'Put your cards directly inside `<rdev-glow>`. Each direct child is one card and keeps its own styles. The light follows its border and `border-radius`.',
+    'The group is a grid that fits as many cards as it can. Set your own `grid-template-columns` and `gap` on it when you need another layout.',
+    'Set `--glow-color` on the group, or on a single card to give it its own color. Adjust the light with `--glow-size`, `--glow-width` and `--glow-fill`.'
+  ],
+  'card-fan': [
+    'Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or any other element, and their number is up to you. Wrap the content of a card in `<rdev-holo>` and the foil will follow the light shared by the whole fan.',
+    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
+  ],
+  hero: [
+    'Copy the complete section from the Code tab and replace the headline, links and images. It is made of `<rdev-card-fan>` and `<rdev-holo>`, so it needs no script of its own.',
+    'Add or remove cards freely, the fan centers them by itself. Change the colors with `--hero-background`, `--hero-accent` and `--fan-glow`, and the fan with `--fan-card` and `--fan-step`.'
+  ],
+  preset: [
+    'Copy the complete form from the Code tab. Enter a name, choose the intensity and attach a thumbnail if you like. Saving keeps the data in IndexedDB in this browser.',
+    'Set `--rdev-accent` on the form to change the color of every field. You can pass your own save function to connectPreset as the second argument.'
+  ]
+}
+
+export function renderGuide(panel, key, hint) {
+  const [setup, settings] = guides[key]
+  for (const [label, content] of [['How to add it', setup], ['How to try it', hint], ['How to customize it', settings]]) {
+    const heading = document.createElement('h3')
+    heading.textContent = label
+    const paragraph = document.createElement('p')
+    for (const [index, part] of content.split('`').entries()) {
+      if (index % 2 === 0) paragraph.append(part)
+      else {
+        const code = document.createElement('code')
+        code.textContent = part
+        paragraph.append(code)
+      }
+    }
+    panel.append(heading, paragraph)
+  }
+}

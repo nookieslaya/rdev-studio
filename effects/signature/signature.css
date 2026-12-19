@@ -1,0 +1,13 @@
+:where(rdev-signature:not([hidden])) { position: relative; display: inline-grid; vertical-align: middle; }
+:where(rdev-signature)::after {
+  content: ''; pointer-events: none; position: absolute; inset-inline: var(--signature-inset, .85em); inset-block-end: .28em;
+  block-size: var(--signature-thickness, 2px); border-radius: 999px; background: var(--rdev-accent, currentColor);
+  transform-origin: var(--signature-origin, 50%) center; transform: scaleX(0);
+}
+:where(rdev-signature:focus-within)::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(rdev-signature)::after { transition: transform var(--rdev-duration, 240ms) var(--rdev-ease, cubic-bezier(.22,.75,.3,1)); }
+}
+@media (forced-colors: active) {
+  :where(rdev-signature)::after { background: Highlight; }
+}

@@ -1,0 +1,29 @@
+# Changelog
+
+## 0.30.0
+
+- Renamed the npm package to `@rdev-studio/styles` and added copyable npm and plain HTML examples.
+- Added page addresses, browser tests and the MIT licence.
+- Added a custom 404 page, sitemap, search engine files and hosting rules.
+- Added contributor and release guides and manual FTPS deployment with launch checks.
+
+## 0.28.0
+
+- Tightened the type and element scale.
+- Fixed previews that were cut off.
+
+## 0.27.0
+
+- Added Flow and Autoplay.
+- Added a live code section and restyled code panels.
+
+## 0.26.0
+
+- Added Glow.
+- Fixed cropped photos in Slats.
+
+## 0.25.1
+
+- Fixed nested controls, cropped photos and state after reconnecting.
+
+Earlier versions through 0.25.0 introduced the live gallery, Hologram, Card Fan and a hero template.

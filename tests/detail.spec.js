@@ -1,0 +1,48 @@
+import { check, test, expect, go, clipboard } from './helpers.js'
+test('live settings and remembered technology', async ({ page: p }) => {
+  const go = async (s) => {
+    await p.goto('/effects/' + s + '/')
+    await p.waitForSelector('#detail:not([hidden])')
+  }
+  const code = () => p.locator('#settings-example code').textContent()
+  const tab = (n) => p.locator('.properties').getByRole('tab', { name: n, exact: true }).click()
+  await go('fragment')
+  await tab('HTML')
+  check('live values shown', /gap="24"/.test(await code()))
+  await p.locator('#ranges input').first().fill('40')
+  await p.waitForFunction(() => document.querySelector('#settings-example').textContent.includes('gap="40"'))
+  await p.locator('#glow').uncheck()
+  await p.waitForFunction(() => document.querySelector('#settings-example').textContent.includes('no-glow'))
+  await tab('React')
+  check('flag in React', /glow=\{false\}/.test(await code()) && /gap=\{40\}/.test(await code()))
+  await p.locator('.settings-table button', { hasText: 'rotation' }).click()
+  check('click removes setting', !/rotation/.test(await code()))
+  await go('signature')
+  check('technology remembered', /from '@rdev-studio\/styles\/react'/.test(await code()))
+})
+
+test('tabs and copy', async ({ page }) => {
+  await go(page, '/effects/fragment/')
+  await page.locator('#show-preview').press('End')
+  await expect(page.locator('#guide')).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('#source')).toBeVisible()
+  await clipboard(page)
+  for (const [button, code] of [
+    ['#copy', '#source code'],
+    ['.properties .copy-example', '#settings-example code'],
+  ]) {
+    await page.locator(button).click()
+    expect(await page.evaluate(() => window.copied)).toBe((await page.locator(code).textContent()).trimEnd())
+  }
+})
+test('flow color updates preview and examples', async ({ page }) => {
+  await go(page, '/effects/flow/')
+  await page.locator('input[name="--flow-to"]').evaluate((input) => {
+    input.value = '#00ff88'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await expect(page.locator('.stage rdev-flow')).toHaveCSS('--flow-to', /00ff88/)
+  await page.locator('#show-code').click()
+  await expect(page.locator('#source code')).toContainText('#00ff88')
+})

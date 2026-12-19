@@ -1,0 +1,18 @@
+:host { display: inline-block; max-width: 100%; vertical-align: middle; }
+:host([hidden]) { display: none; }
+.surface { position: relative; isolation: isolate; overflow: hidden; border-radius: inherit; }
+::slotted(img) { display: block; width: 100%; }
+.surface::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, black 0%, #666 43%, #ccc 65%, white 90%) 0 0 / var(--halftone-pitch, 8px) var(--halftone-pitch, 8px);
+}
+:host(:is(:focus-visible, :active)) .surface { background: white; filter: grayscale(1) contrast(19); }
+:host(:is(:focus-visible, :active)) .surface::after { opacity: .5; }
+@media (hover: hover) {
+  :host(:hover) .surface { background: white; filter: grayscale(1) contrast(19); }
+  :host(:hover) .surface::after { opacity: .5; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surface { transition: filter 200ms ease-out; }
+  .surface::after { transition: opacity 200ms ease-out; }
+}

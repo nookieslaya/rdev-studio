@@ -1,0 +1,25 @@
+:where(rdev-field-note:not([hidden])) { display: inline-grid; }
+:where(.rdev-field-note-message) {
+  order: 1;
+  font-size: .85em;
+  line-height: 1.4;
+}
+:where(.rdev-field-note-message:not(:empty)) {
+  position: relative;
+  margin-block-start: .55em;
+  padding-inline-start: .75em;
+}
+:where(.rdev-field-note-message:not(:empty))::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: .12em;
+  border-inline-start: 2px solid var(--rdev-error, var(--rdev-accent, currentColor));
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.rdev-field-note-message:not(:empty))::before {
+    animation: rdev-note-stroke var(--rdev-duration, 240ms) var(--rdev-ease, cubic-bezier(.22,.75,.3,1));
+  }
+}
+@keyframes rdev-note-stroke { from { transform: scaleY(0); } }

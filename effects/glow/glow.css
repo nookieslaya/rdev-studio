@@ -1,0 +1,17 @@
+:host { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+:host([hidden]) { display: none; }
+::slotted(*) { box-sizing: border-box; min-width: 0; }
+/* One light for the whole group. Every card shows only the part that falls on it. */
+.light { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+.reach { position: absolute; width: var(--glow-size, 280px); visibility: hidden; }
+.ring { position: absolute; top: 0; left: 0; --tone: var(--card-color, var(--glow-color, var(--rdev-accent, #d1f68a))); }
+.ring::before, .ring::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.ring::before {
+  padding: var(--glow-width, 1.5px);
+  background: radial-gradient(circle var(--glow-size, 280px) at var(--x) var(--y), color-mix(in srgb, var(--tone), #fff 45%), var(--tone) 32%, transparent);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ring::after {
+  background: radial-gradient(circle var(--glow-size, 280px) at var(--x) var(--y), var(--tone), transparent 85%);
+  opacity: var(--glow-fill, .1);
+}

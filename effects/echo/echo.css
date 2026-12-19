@@ -1,0 +1,4 @@
+:host { display: block; }
+:host([hidden]) { display: none; }
+.content { display: flow-root; }
+svg { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }

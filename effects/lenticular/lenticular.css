@@ -1,0 +1,36 @@
+:host { display: inline-block; max-width: 100%; vertical-align: middle; }
+:host([hidden]) { display: none; }
+.frame { position: relative; border-radius: inherit; perspective: 950px; }
+.print { position: relative; overflow: hidden; border-radius: inherit; background: #181a19; }
+::slotted(img) { display: block; width: 100%; }
+.reverse, .foil, input { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reverse {
+  background: inherit;
+  mask-image: repeating-linear-gradient(var(--ridge-angle, 90deg), #000 0 var(--visible), transparent var(--visible) var(--pitch));
+}
+::slotted([slot=back]) { width: 100%; height: 100%; object-fit: contain; }
+.print[data-first] .reverse { visibility: hidden; }
+.print[data-last] .reverse { mask-image: none; }
+.foil {
+  pointer-events: none;
+  opacity: var(--glint, 0);
+  background: linear-gradient(var(--foil-angle, 107deg), transparent 28%, #fff5 48%, transparent 65%) var(--foil-position, var(--light, 50%) 0) / var(--foil-size, 300% 100%),
+    repeating-linear-gradient(var(--ridge-angle, 90deg), #fff3 0 1px, transparent 1px var(--pitch));
+}
+input { opacity: 0; margin: 0; cursor: ew-resize; }
+.frame:has(input[aria-orientation=vertical]) {
+  --ridge-angle: 180deg;
+  --foil-angle: 197deg;
+  --foil-size: 100% 300%;
+}
+.frame:has(input[aria-orientation=vertical]) .foil { --foil-position: 0 var(--light, 50%); }
+input[aria-orientation=vertical] { writing-mode: vertical-lr; direction: ltr; cursor: ns-resize; }
+.frame:has(input:focus-visible) { outline: 2px solid var(--rdev-accent, currentColor); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .frame:has(input[aria-orientation=vertical]) .print { transform: rotateX(calc(-1 * var(--tilt, 0deg))); }
+  .print { transform: rotateY(var(--tilt, 0deg)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reverse { mask-image: none; opacity: var(--blend, 0); }
+  .foil { display: none; }
+}

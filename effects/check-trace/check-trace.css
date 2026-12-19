@@ -1,0 +1,21 @@
+:where(rdev-check-trace > input[type="checkbox"]) {
+  appearance: none; display: inline-grid; place-items: center; vertical-align: middle;
+  inline-size: 1.15em; block-size: 1.15em; border: 1px solid currentColor;
+  color: inherit; background-color: transparent; box-sizing: border-box;
+}
+:where(rdev-check-trace > input[type="checkbox"])::before {
+  content: ''; grid-area: 1 / 1; inline-size: 78%; block-size: 78%;
+  background: var(--rdev-accent, currentColor);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m3 12 6 6L21 5' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+:where(rdev-check-trace > input:checked)::before { clip-path: inset(0); }
+:where(rdev-check-trace > input:indeterminate)::before { mask: none; block-size: 2px; clip-path: inset(0); }
+:where(rdev-check-trace > input:disabled) { opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(rdev-check-trace > input)::before { transition: clip-path var(--rdev-duration, 240ms) var(--rdev-ease, cubic-bezier(.22,.75,.3,1)); }
+}
+@media (forced-colors: active) {
+  :where(rdev-check-trace > input[type="checkbox"]) { appearance: auto; }
+  :where(rdev-check-trace > input)::before { content: none; }
+}

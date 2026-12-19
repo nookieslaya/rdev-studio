@@ -1,0 +1,14 @@
+import {connectCardFan} from '../effects/card-fan/card-fan.js'
+import css from '../effects/card-fan/card-fan.css?inline'
+
+if (globalThis.customElements && !customElements.get('rdev-card-fan')) {
+  customElements.define('rdev-card-fan', class extends HTMLElement {
+    #dispose
+    constructor() {
+      super()
+      this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="glow" aria-hidden="true"></div><div class="fan"></div>`
+    }
+    connectedCallback() { this.#dispose = connectCardFan(this, this.shadowRoot.querySelector('.fan'), this.shadowRoot.querySelector('.glow')) }
+    disconnectedCallback() { this.#dispose?.() }
+  })
+}

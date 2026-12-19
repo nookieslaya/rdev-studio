@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <!-- page metadata -->
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="{{home}}" aria-label="rdev/studio home"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a>
+    <nav class="site-nav" aria-label="Main"><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel"><i class="menu-icon" data-icon="menu"></i><span>Effects</span><i class="menu-chevron" data-icon="chevron"></i></button><a href="{{gallery}}">Gallery</a><a href="#install">Install</a></nav>
+    <label class="search gallery-search" hidden><i data-icon="search"></i><input type="search" aria-label="Search effects" placeholder="Search effects" autocomplete="off" spellcheck="false"><kbd></kbd></label>
+    <button class="search open-search" type="button" aria-haspopup="dialog" hidden><i data-icon="search"></i><span>Search effects</span><kbd></kbd></button>
+    <a class="download" download href="/{{archive}}"><i data-icon="download"></i><span>Download package</span></a>
+  </div>
+    <div class="menu-panel" id="menu-panel" hidden>
+      <div class="menu-groups"></div>
+      <div class="menu-preview"><div class="tile-stage"></div><strong></strong><p></p></div>
+      <div class="menu-links"><a href="{{gallery}}">Full gallery<i data-icon="forward"></i></a><a href="#install">Install<i data-icon="forward"></i></a></div>
+    </div>
+  </header>
+  <main id="home" hidden>
+    <section class="fan-hero">
+      <div class="hero-copy">
+        <h1>Effects you want to&nbsp;touch</h1>
+        <p><strong data-total></strong> for photos, cards, backgrounds, text and forms. Add them like any HTML tag and tune them to fit your project.</p>
+        <div class="hero-actions"><a href="{{gallery}}">Browse effects<i data-icon="forward"></i></a><a href="#install">Install</a><a href="{{hero}}">Use this hero</a></div>
+      </div>
+      <rdev-card-fan track="page"></rdev-card-fan>
+    </section>
+    <section class="native">
+      <div class="section-head"><h2>One effect, any project</h2><p>Every effect is a native HTML element. It works without a framework, and in React, Vue and Svelte you use it like any other tag.</p></div>
+      <div class="native-panel">
+        <div class="native-code">
+          <div class="frameworks" role="tablist" aria-label="Technology"></div>
+          <div class="code-file"><span>index.html</span><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+          <pre id="framework-code" role="tabpanel" tabindex="0"><code></code></pre>
+          <p class="framework-note"></p>
+        </div>
+        <div class="native-live"></div>
+      </div>
+      <ul class="facts"><li><strong>No runtime dependencies</strong> in the package</li><li><strong>Up to 5 kB</strong> per effect, compressed</li><li><strong>52 kB</strong> for all effects together</li></ul>
+    </section>
+    <section class="studio">
+      <div class="section-head"><h2>Tune it by eye. Take the code.</h2><p>Move a slider and the effect and its code change together.</p></div>
+      <div class="studio-grid">
+        <div class="studio-code code-card">
+          <div class="code-file"><span>index.html</span><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+          <pre tabindex="0" role="region" aria-label="Code of the example"><code></code></pre>
+        </div>
+        <div class="studio-demo">
+          <rdev-flow aria-hidden="true">
+            <div class="harbor">
+              <div><strong>Harbor</strong> Product <span>Pricing</span> About</div>
+              <h3>Calm seas for busy teams</h3>
+              <p>Keep projects and plans in one place.</p>
+              <b>Get started</b>
+            </div>
+          </rdev-flow>
+          <rdev-autoplay>
+            <label class="range" for="studio-twist"><span>Twist <output aria-hidden="true"></output></span><input id="studio-twist" name="twist" type="range" min="0" max="4" step="0.05" value="1.6" data-autoplay="2.8 0.8"></label>
+            <label class="range" for="studio-wave"><span>Wave <output aria-hidden="true"></output></span><input id="studio-wave" name="wave" type="range" min="0" max="1" step="0.01" value="0.45" data-autoplay="0.76 0.28"></label>
+            <label class="range" for="studio-spread"><span>Spread <output aria-hidden="true"></output></span><input id="studio-spread" name="spread" type="range" min="0" max="1" step="0.01" value="0.35" data-autoplay="0.72 0.32"></label>
+            <label class="range" for="studio-angle"><span>Angle <output aria-hidden="true"></output></span><input id="studio-angle" name="angle" type="range" min="-45" max="45" step="1" value="-12" data-autoplay="14 -18"></label>
+            <label class="range" for="studio-speed"><span>Speed <output aria-hidden="true"></output></span><input id="studio-speed" name="speed" type="range" min="0" max="2" step="0.01" value="0.55" data-autoplay="1.3 0.45"></label>
+            <div class="studio-colors" role="group" aria-label="Colors"><span>Colors</span><input type="color" name="--flow-from" value="#ff7a4d" aria-label="Start color"><input type="color" name="--flow-to" value="#9cc4ff" aria-label="End color"></div>
+          </rdev-autoplay>
+        </div>
+      </div>
+    </section>
+    <section class="groups">
+      <div class="section-head"><h2>What do you want to bring to life?</h2><p>Start with what is already on your page. These previews work too.</p></div>
+      <rdev-glow class="group-grid"></rdev-glow>
+    </section>
+    <section class="tune">
+      <div class="tune-copy"><h2>One color, the whole form</h2><p>Effects share the same CSS variables. Set the accent once and every field follows.</p>
+        <fieldset class="swatches"><legend>Accent</legend></fieldset>
+        <div class="code-card"><div class="code-file"><span>styles.css</span><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="Code with the color"><code></code></pre></div>
+      </div>
+      <form class="tile-form tune-form" aria-label="Example form">
+        <label>Collection name<rdev-signature><input type="search" placeholder="e.g. Mountain shots"></rdev-signature></label>
+        <label>Intensity<rdev-scale><input type="range" value="64"></rdev-scale></label>
+        <fieldset><legend>Layout</legend><rdev-magnet><label><input type="radio" name="layout" checked> Grid</label><label><input type="radio" name="layout"> List</label><label><input type="radio" name="layout"> Mosaic</label></rdev-magnet></fieldset>
+        <label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Show captions</label>
+      </form>
+    </section>
+  </main>
+  <main id="missing" hidden>
+    <section class="intro">
+      <h1>Page not found</h1>
+      <p>This effect may have moved or never existed.</p>
+      <div class="hero-actions"><a href="{{gallery}}">Browse effects<i data-icon="forward"></i></a><a href="{{home}}">Home</a></div>
+    </section>
+  </main>
+  <main id="gallery" hidden>
+    <div class="gallery-head">
+      <h1>Effect gallery</h1>
+      <p>Every tile is live. Hover, touch or click before you choose.</p>
+    </div>
+    <form class="filters" aria-label="Filters and sorting">
+      <fieldset class="categories"><legend class="visually-hidden">Category</legend><rdev-magnet></rdev-magnet></fieldset>
+      <label class="picker">Interaction<rdev-select-motion><select name="trigger"><option value="">Any</option></select></rdev-select-motion></label>
+      <label class="picker">Sort<rdev-select-motion><select name="sort"><option value="">Newest</option><option value="name">Alphabetical</option><option value="favorites">Favorites first</option></select></rdev-select-motion></label>
+    </form>
+    <p class="visually-hidden" role="status"></p>
+    <div class="grid"></div>
+    <div class="empty" hidden><h2>No matching effects</h2><p></p><button type="button">Clear filters</button></div>
+  </main>
+  <main id="detail" hidden>
+    <nav class="effect-bar" aria-label="Effect navigation">
+      <a class="back" href="{{gallery}}"><i data-icon="back"></i>Gallery</a>
+      <div class="crumb"><a class="crumb-category" href="{{gallery}}">Single photo</a> <span aria-hidden="true">/</span> <strong>Fragment</strong></div>
+      <div class="neighbours"><a class="previous" rel="prev"><i data-icon="back"></i><span></span></a><a class="next" rel="next"><span></span><i data-icon="forward"></i></a></div>
+    </nav>
+    <section class="intro">
+      <div class="title-row"><h1>Fragment</h1><button class="star" type="button" aria-label="Favorite" aria-pressed="false"><i data-icon="star"></i></button></div>
+      <p>Nine pieces of a photo join into one picture under the pointer.</p>
+    </section>
+      <div class="workspace">
+        <section class="preview" aria-label="Preview, code and guide">
+          <div class="panel-head">
+            <div class="tabs" role="tablist" aria-label="Effect view">
+              <button id="show-preview" role="tab" aria-controls="view" aria-selected="true" class="tab active"><i data-icon="eye"></i>Preview</button>
+              <button id="show-code" role="tab" aria-controls="source" aria-selected="false" tabindex="-1" class="tab"><i data-icon="code"></i>Code</button>
+              <button id="show-guide" role="tab" aria-controls="guide" aria-selected="false" tabindex="-1" class="tab">Guide</button>
+            </div>
+            <code class="component-tag">&lt;rdev-fragment&gt;</code>
+          </div>
+          <div id="view" role="tabpanel" aria-labelledby="show-preview">
+            <div class="stage">
+              <div class="frame" aria-hidden="true"></div>
+              <rdev-fragment id="art" aria-label="Join the photo of a cabin under the northern lights">
+                <img src="/photos/cabin.webp" srcset="/photos/cabin.webp 1x, /photos/cabin-2x.webp 2x" alt="Cabin under the northern lights">
+              </rdev-fragment>
+            </div>
+            <div class="hint"><i data-icon="mouse"></i><span>Hover over or touch the photo to join it</span></div>
+          </div>
+          <div id="guide" role="tabpanel" aria-labelledby="show-guide" tabindex="0" hidden></div>
+          <div id="source" role="tabpanel" aria-labelledby="show-code" hidden>
+            <div class="codebar"><select aria-label="Code file"></select><button id="copy" class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+            <pre tabindex="0" role="region" aria-label="Source code"><code></code></pre>
+          </div>
+        </section>
+        <aside class="controls">
+          <h2><i data-icon="sliders"></i>Parameters</h2>
+          <div class="settings">
+            <div class="group">Geometry</div><div id="ranges"></div>
+            <div class="divider"></div><div class="group">Visual effects</div>
+            <label class="toggle"><i data-icon="sun"></i>Edge glow<input type="checkbox" id="glow" role="switch" checked></label>
+            <label class="toggle"><i data-icon="bolt"></i>Lightning<input type="checkbox" id="lightning" role="switch" checked></label>
+            <div class="divider"></div><button id="reset"><i data-icon="reset"></i>Reset to defaults</button>
+          </div>
+        </aside>
+      </div>
+    <section class="properties" id="settings" aria-labelledby="properties-title">
+      <h2 id="properties-title">Settings</h2>
+      <p class="properties-intro">In HTML, Vue and Svelte these are attributes and CSS variables, in React they are props. Click a name to add the setting to the example. The sliders in the preview change this code too. The HTML example assumes that the <code>lib</code> folder from the package sits next to your page.</p>
+      <div class="settings-layout">
+        <div class="settings-table"><table><thead><tr><th scope="col">HTML and CSS</th><th scope="col">React</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody></tbody></table></div>
+        <div class="settings-code code-card">
+          <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+          <div class="code-file"><span></span></div>
+          <pre id="settings-example" role="tabpanel" tabindex="0"><code></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section id="install">
+    <h2>Install</h2>
+    <ul class="steps">
+      <li><h3>With npm</h3><p>For React, Vue, Svelte or any project with a build tool.</p>
+        <div class="command"><span aria-hidden="true">$</span><code id="install-command"></code><button id="copy-command" aria-label="Copy the install command" title="Copy command"><i data-icon="copy"></i></button></div>
+        <div class="code-card"><div class="code-file"><span>main.js</span><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="Example"><code data-language="js">import '{{packageName}}/slats'</code></pre></div></li>
+      <li><h3>Plain HTML</h3><p>Paste this into a page. Nothing to install.</p>
+        <div class="code-card"><div class="code-file"><span>index.html</span><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="Example"><code>&lt;script type="module" src="https://cdn.jsdelivr.net/npm/{{packageName}}@{{version}}/lib/slats.js">&lt;/script&gt;
+
+&lt;rdev-slats&gt;
+  &lt;img src="balloons.webp" alt="Hot air balloons"&gt;
+&lt;/rdev-slats&gt;</code></pre></div></li>
+    </ul>
+  </section>
+  <footer class="site-footer"><a class="brand" href="{{home}}"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a><p>Interactive effects as native HTML elements</p><nav aria-label="Footer"><a href="{{gallery}}">Gallery</a><a href="#install">Install</a><a download href="/{{archive}}">Package {{version}}</a></nav></footer>
+  <dialog class="palette" aria-label="Search effects" closedby="any">
+    <label class="search"><i data-icon="search"></i><input type="search" role="combobox" aria-label="Search effects" aria-expanded="true" aria-controls="palette-results" aria-autocomplete="list" placeholder="Name, material or form field" autocomplete="off" spellcheck="false"></label>
+    <ul id="palette-results" role="listbox" aria-label="Effects"></ul>
+    <p class="palette-empty" role="status"></p>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

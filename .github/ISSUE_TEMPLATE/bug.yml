@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a problem with an effect or the site.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, version and device
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example and steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true

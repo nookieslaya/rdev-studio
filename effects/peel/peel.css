@@ -1,0 +1,31 @@
+:host { display: inline-block; max-width: 100%; vertical-align: middle; }
+:host([hidden]) { display: none; }
+.surface {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: inherit;
+  --size: min(var(--rdev-peel-length, 0px), var(--peel-limit, 128px));
+  --cut: 135deg; --flip-x: 1; --flip-y: 1;
+}
+.surface[data-back] { --size: var(--rdev-peel-length, 0px); }
+.surface[data-right] { --cut: 225deg; --flip-x: -1; }
+.surface[data-bottom] { --cut: 45deg; --flip-y: -1; }
+.surface[data-right][data-bottom] { --cut: 315deg; }
+.front { position: relative; mask-image: linear-gradient(var(--cut), transparent calc(var(--size) * .7071 - .6px), black calc(var(--size) * .7071)); }
+.surface[data-back] .back { background: var(--peel-background, #191b19); }
+.back { position: absolute; inset: 0; overflow: hidden; }
+::slotted(img) { display: block; width: 100%; }
+::slotted([slot=back]) { width: 100%; height: 100%; object-fit: contain; }
+.fold {
+  position: absolute; left: 0; top: 0; width: var(--size); height: var(--size);
+  transform: scale(var(--flip-x), var(--flip-y)); pointer-events: none;
+  filter: drop-shadow(2px 3px 3px #0006);
+}
+[data-right] .fold { left: auto; right: 0; }
+[data-bottom] .fold { top: auto; bottom: 0; }
+.fold::after {
+  content: ''; display: block; width: 100%; height: 100%;
+  clip-path: polygon(100% 0, 100% 95%, 95% 100%, 0 100%);
+  background: linear-gradient(135deg, #817e77 49%, #e1ded7 56%, var(--peel-paper, #fffaf0) 70%, #aaa69e);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surface { transition: --rdev-peel-length var(--rdev-duration, 220ms) cubic-bezier(.2,.75,.25,1); }
+}

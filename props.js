@@ -1,0 +1,148 @@
+// Public settings of every element, keyed by its name without the rdev- prefix.
+// Row: [name in HTML or CSS, React prop, accepted values, default, description].
+// A null React prop means the CSS variable is passed through `style`.
+const accent = (text, fallback = 'text color') => ['--rdev-accent', null, 'color', fallback, text]
+const duration = (text, fallback = '240ms') => ['--rdev-duration', null, 'time', fallback, text]
+const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', 'Easing of the motion.']
+const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
+
+export const properties = {
+  holo: [
+    ['pattern', 'pattern', 'cosmos, rainbow, cracked', 'cosmos', 'Foil pattern.'],
+    ['tilt', 'tilt', '0–30', '14', 'Maximum tilt of the card in degrees.'],
+    ['--holo-strength', 'strength', '0–1', '0.8', 'Strength of the foil.'],
+    ['--holo-area', 'area', 'distances from the edges', '0', 'Area covered by the foil. Zero covers the whole card.']
+  ],
+  bevel: [['--bevel-width', null, 'length', '10px', 'Width of the cut edge.']],
+  press: [['--press-radius', null, '20–220 px', '88px', 'Radius of the dent.']],
+  halftone: [['--halftone-pitch', null, 'length', '8px', 'Distance between the printed dots.']],
+  raster: [
+    ['cell', 'cell', '4–48', '12', 'Size of a mosaic pixel in px.'],
+    ['radius', 'radius', '12–240', '68', 'Radius of the trail in px.']
+  ],
+  diorama: [
+    ['tilt', 'tilt', '0–30', '14', 'Maximum tilt in degrees.'],
+    ['depth', 'depth', '0–50', '24', 'Strength of the relief in px.']
+  ],
+  prism: [
+    ['band', 'band', '0–300', '100', 'Width of the glass band in px.'],
+    ['depth', 'depth', '0–60', '18', 'Shift of the image inside the glass in px.'],
+    ['angle', 'angle', '0–360', 'follows the pointer', 'Fixed angle of the band in degrees.'],
+    ['no-spectrum', 'spectrum={false}', 'attribute present', 'colors on', 'Turns the rainbow tint off.'],
+    ['preview', 'preview', 'attribute present', 'off', 'Shows the band even without a pointer.']
+  ],
+  slats: [
+    ['count', 'count', '3–24', '9', 'Number of strips.'],
+    ['orientation', 'orientation', 'vertical, horizontal', 'vertical', 'Direction of the strips.']
+  ],
+  fragment: [
+    ['gap', 'gap', '0 or more', '24', 'Distance between the pieces in px.'],
+    ['rotation', 'rotation', '0 or more', '12', 'Rotation of the pieces in degrees.'],
+    ['speed', 'speed', '0 or more', '650', 'Time the pieces take to join, in ms.'],
+    ['no-glow', 'glow={false}', 'attribute present', 'glow on', 'Turns the edge glow off.'],
+    ['no-lightning', 'lightning={false}', 'attribute present', 'lightning on', 'Turns the lightning off.'],
+    ['paused', 'paused', 'attribute present', 'motion on', 'Stops the continuous motion.']
+  ],
+  lenticular: [
+    back,
+    ['orientation', 'orientation', 'auto, horizontal, vertical', 'horizontal', 'Axis along which the photos change.'],
+    ['--lenticular-pitch', null, '2–24 px', '6px', 'Distance between the lenses.'],
+    accent('Outline shown for keyboard focus.')
+  ],
+  aperture: [
+    back,
+    ['duration', 'duration', '0–3000', '680', 'Length of the full cycle in ms.'],
+    ['aria-label', 'aria-label', 'text', 'alt text of both photos', 'Your own description of the button for screen readers.'],
+    ['--aperture-background', null, 'color', '#171918', 'Background around the second photo.'],
+    accent('Outline shown for keyboard focus.')
+  ],
+  peel: [
+    ['slot="back"', 'slot="back"', 'photo', 'optional', 'Second photo revealed underneath.'],
+    ['--peel-limit', null, 'length', '128px', 'Largest fold with a single photo.'],
+    ['--peel-paper', null, 'color', '#fffaf0', 'Color of the back of the paper.'],
+    ['--peel-background', null, 'color', '#191b19', 'Background under the fold when there is a second photo.'],
+    duration('Duration of the peel.', '220ms')
+  ],
+  seam: [
+    ['--seam-strength', null, '0–100', '60', 'Strength of the stitch and the wave.'],
+    ['gap', null, 'CSS property', '1rem', 'Distance between the cards.'],
+    accent('Color of the thread.', '#d1f68a')
+  ],
+  spotlight: [
+    ['--spotlight-radius', 'radius', 'length, px in React', '100px', 'Radius of the beam.'],
+    ['--spotlight-softness', 'softness', '0–100%', '35%', 'Softness of the edge of the light.'],
+    ['--spotlight-color', 'color', 'color', '#bcff85', 'Color of the lit letters.'],
+    ['--spotlight-ink', 'ink', 'color', '#acb9ae', 'Color of the other letters.']
+  ],
+  ripple: [
+    ['radius', 'radius', '0–400', '120', 'Reach of the wave in px.'],
+    ['strength', 'strength', '0–60', '16', 'Amount of distortion in px.']
+  ],
+  echo: [
+    ['radius', 'radius', '0–400', '84', 'Reach of the effect in px.'],
+    ['spread', 'spread', '0–40', '6', 'Distance of the reflections from the letters in px.'],
+    ['--echo-left', 'leftColor', 'color', '#fd547e', 'Color of the left reflection.'],
+    ['--echo-right', 'rightColor', 'color', '#53e7fa', 'Color of the right reflection.']
+  ],
+  'select-motion': [
+    ['--select-duration', 'duration', 'time, ms in React', '180ms', 'Time the list takes to slide out.'],
+    ['--select-offset', 'offset', 'length, px in React', '-6px', 'Starting offset. In React, pass a positive number, e.g. 6.'],
+    accent('Color of the mark on the selected option.'), ['--rdev-ease', null, 'CSS easing', 'ease-out', 'Easing of the motion.']
+  ],
+  signature: [
+    ['--signature-thickness', null, 'length', '2px', 'Thickness of the line.'],
+    ['--signature-inset', null, 'length', '.85em', 'Distance from the line to the sides of the field.'],
+    accent('Color of the line.'), duration('Time the line takes to unroll.'), ease
+  ],
+  'check-trace': [accent('Color of the check mark.'), duration('Time the stroke takes to draw.'), ease],
+  magnet: [accent('Color of the highlight.'), duration('Time the highlight takes to slide.'), ease],
+  scale: [
+    ['--scale-step', null, 'length', '8px', 'Distance between the tick marks.'],
+    accent('Color of the active part.'), duration('Response time of the scale.'), ease
+  ],
+  'field-note': [
+    ['message', 'message', 'text', 'browser message', 'Your own hint text.'],
+    ['--rdev-error', null, 'color', '--rdev-accent', 'Color of the bar.'],
+    accent('Color of the bar when --rdev-error is not set.'), duration('Time the hint takes to appear.'), ease
+  ],
+  'file-drop': [accent('Color of the edge under a dragged file.'), duration('Response time of the edge.'), ease],
+  receipt: [
+    ['--rdev-success', null, 'color', '--rdev-accent', 'Color of the check mark.'],
+    accent('Color of the mark when --rdev-success is not set.'), duration('Time the mark takes to draw.'), ease
+  ],
+  flow: [
+    ['twist', 'twist', '0–4', '1.6', 'How many times the ribbon turns.'],
+    ['wave', 'wave', '0–1', '0.45', 'Height of the waves.'],
+    ['spread', 'spread', '0–1', '0.35', 'How far the threads spread apart.'],
+    ['angle', 'angle', '-45–45', '-12', 'Slope of the ribbon in degrees.'],
+    ['speed', 'speed', '0–2', '0.55', 'Speed of the movement. Zero stops it.'],
+    ['--flow-from', null, 'color', '#ff7a4d', 'Color at the left end.'],
+    ['--flow-to', null, 'color', '#9cc4ff', 'Color at the right end.']
+  ],
+  autoplay: [
+    ['label', 'label', 'text', 'rdev', 'Name shown next to the pointer.'],
+    accent('Color of the pointer and its label.', '#ff7a4d')
+  ],
+  glow: [
+    ['--glow-color', null, 'color', '#d1f68a', 'Color of the light, for the group or for a single card.'],
+    ['--glow-size', null, 'length', '280px', 'How far the light reaches.'],
+    ['--glow-width', null, 'length', '1.5px', 'Width of the lit edge.'],
+    ['--glow-fill', null, '0–1', '.1', 'Strength of the light inside the cards.']
+  ],
+  'card-fan': [
+    ['track', 'track', 'self, page', 'self', 'Where the light follows the pointer: over the fan or across the whole page.'],
+    ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.'],
+    ['--fan-card', null, 'length', 'min(38vw, 200px)', 'Width of a card.'],
+    ['--fan-glow', null, 'color', 'transparent', 'Color of the light on the background.']
+  ],
+  hero: [
+    ['--hero-background', null, 'color', '#0b1220', 'Background of the section.'],
+    ['--hero-text', null, 'color', '#eef3fb', 'Color of the text.'],
+    ['--hero-accent', null, 'color', '#ff7a4d', 'Color of the main button.'],
+    ['--hero-accent-text', null, 'color', '#1d0c05', 'Text color of the main button.'],
+    ['--fan-glow', null, 'color', '#2b4a96', 'Color of the light behind the cards.'],
+    ['--fan-card', null, 'length', 'clamp(210px, 12vw + 140px, 370px)', 'Width of a card.'],
+    ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.']
+  ],
+  preset: [accent('Shared color of every field in the form.', '#d1f68a')]
+}
