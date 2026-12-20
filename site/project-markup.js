@@ -71,7 +71,8 @@ function render(node, jsx, pad = '', ref = false) {
   const children = [...node.childNodes].filter(n => n.nodeType === 1 || (n.nodeType === 3 && n.data.trim()))
   if (!children.length && jsx) return start + ' />'
   // Preserve inline spacing around words, icons and explicit line breaks.
-  const multiline = children.length && children.every(n => n.nodeType === 1)
+  const words = !jsx && node.matches('span,small,h1,h2,h3,p,a,button,strong,label')
+  const multiline = !words && children.length && children.every(n => n.nodeType === 1)
   const indent = multiline ? pad + '  ' : pad
   const content = children.map(child => (multiline ? '\n' + indent : '') + render(child, jsx, indent)).join('')
   return start + '>' + content + (multiline ? '\n' + pad : '') + '</' + tag + '>'

@@ -98,8 +98,9 @@ test('registry lists standalone components for every effect', async ({request}) 
 const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.31.0/public/'
 const library = `https://cdn.jsdelivr.net/npm/@rdev-studio/styles@${version}/lib/`
 
-async function draw(page, file) {
+async function draw(page, file, size) {
   const preview = await page.context().newPage()
+  await preview.setViewportSize(size)
   const errors = []
   preview.on('pageerror', error => errors.push(error.message))
   preview.on('console', message => {
@@ -114,8 +115,9 @@ async function draw(page, file) {
   })
   await preview.route('https://example.test/**', route => {
     const path = new URL(route.request().url()).pathname
-    if (path === '/') return route.fulfill({contentType:'text/html', body:
-      '<!doctype html><style>' + file('style.css') + '</style>' + file('index.html') +
+    // StackBlitz serves the page as UTF-8 too.
+    if (path === '/') return route.fulfill({contentType:'text/html; charset=utf-8', body:
+      '<!doctype html><meta charset="utf-8"><style>' + file('style.css') + '</style>' + file('index.html') +
       '<script type="module" src="/index.js"></script>'})
     if (path === '/favicon.ico') return route.fulfill({status:204})
     const body = file(path.slice(1)).replace("import './style.css'", '')
@@ -135,7 +137,7 @@ async function draw(page, file) {
 function appearance(stage, slug) {
   const frame = stage.getBoundingClientRect()
   const nodes = [...stage.querySelectorAll('*')].filter(el =>
-    !el.closest('[slot=copies],dialog') && (el.localName === 'rdev-' + slug ||
+    !el.closest('[slot=copies],dialog') && el.getClientRects().length && (el.localName === 'rdev-' + slug ||
       [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())))
   return nodes.map(el => {
     const {fontFamily, fontSize, fontWeight, lineHeight, color, backgroundColor} = getComputedStyle(el)
@@ -156,8 +158,6 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       return route.fulfill({contentType:'text/html', body:'Intercepted'})
     })
     await go(page, '/effects/' + slug + '/')
-    // Equal containing blocks keep viewport and container units comparable.
-    await page.addStyleTag({content:'#detail .stage { width:100vw; --stage-height:100dvh !important; }'})
     const stage = page.locator('.stage')
     const slider = page.locator('.settings input[type=range]').first()
     if (await slider.count()) await slider.press('ArrowRight')
@@ -187,6 +187,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       }
     })
     const expected = await stage.evaluate(appearance, slug)
+    const size = await stage.evaluate(el => ({width:el.clientWidth, height:el.clientHeight}))
     const settings = await stage.locator('rdev-' + slug).first().evaluate((el, rows) =>
       rows.flatMap(([key, prop]) => {
         if (key.startsWith('::') || key.startsWith('slot') || key === 'preview') return []
@@ -232,13 +233,15 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
         for (const path of ['src/main.jsx','src/Example.jsx']) await transformWithOxc(file(path), path)
         continue
       }
-      const {preview, errors} = await draw(page, file)
+      const {preview, errors} = await draw(page, file, size)
       await expect(preview.locator('rdev-' + slug).first()).toBeVisible()
       await expect.poll(async () => {
         const actual = await preview.locator('.stage').evaluate(appearance, slug)
-        return actual.map(({x, y, ...style}, index) => {
+        // The window has the size of the stage, so only rounding may differ.
+        return actual.map((item, index) => {
           const ref = expected[index]
-          return {...style, x:Math.abs(ref?.x - x) < 2 ? ref.x : x, y:Math.abs(ref?.y - y) < 2 ? ref.y : y}
+          const close = key => Math.abs(parseFloat(ref?.[key]) - parseFloat(item[key])) < 2 ? ref[key] : item[key]
+          return {...item, x:close('x'), y:close('y'), fontSize:close('fontSize'), lineHeight:close('lineHeight')}
         })
       }).toEqual(expected)
       expect(errors).toEqual([])

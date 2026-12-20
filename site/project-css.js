@@ -15,6 +15,14 @@ function selectors(text) {
   return [...list, text.slice(start).trim()]
 }
 
+// The build joins selector lists into one :is(). Open it again to drop the parts of other pages.
+function unwrap(selector) {
+  if (!selector.startsWith(':is(')) return [selector]
+  let depth = 1, end = 4
+  while (depth) depth += {'(':1, ')':-1}[selector[end++]] ?? 0
+  return end === selector.length ? selectors(selector.slice(4, -1)) : [selector]
+}
+
 function simplify(root, selector) {
   return selector.replace(/^#detail /, '').replace(':not(.preset-stage)', '')
     .replace(/\[data-theme="?([\w-]+)"?\]/g, (_, theme) => '.' + theme.toLowerCase())
@@ -35,7 +43,7 @@ function matches(root, selector) {
   }
 }
 
-export function projectCss(root, sheets) {
+export function projectCss(root, sheets, ratio) {
   const fonts = [], animations = [], variables = new Map()
   const fixed = root.querySelector(':scope > rdev-flow, .scene.dock')
   const size = '--stage-height: 100dvh; min-height: var(--stage-height);' +
@@ -46,11 +54,14 @@ export function projectCss(root, sheets) {
       if (rule instanceof CSSFontFaceRule) fonts.push(rule)
       else if (rule instanceof CSSKeyframesRule) animations.push(rule)
       else if (rule.selectorText) {
-        const list = selectors(rule.selectorText)
+        const list = selectors(rule.selectorText).flatMap(unwrap)
           .map(s => simplify(root, s))
           .filter(s => matches(root, s))
         if (!list.length) continue
+        // In the project the stage fills the window, so sizes taken from the window grow to match.
         let css = rule.style.cssText
+        if (!list.some(s => s.includes('dialog'))) css = css.replace(/\b([\d.]+)([dsl]?v([wh]))\b/g,
+          (_, size, unit, side) => +(size * ratio[side]).toFixed(1) + unit)
         if (list.includes(':root')) {
           for (const key of rule.style) {
             if (key.startsWith('--')) variables.set(key, rule.style.getPropertyValue(key).trim())

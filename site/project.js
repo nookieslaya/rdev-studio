@@ -10,7 +10,7 @@ export function openProject({slug, title, blurb}, technology, scene, target = '_
   const {root, tags} = projectStage(scene)
   const behavior = sources[scene.behavior]
   const code = markup(root, tags, react, behavior)
-  const css = projectCss(root, scene.sheets)
+  const css = projectCss(root, scene.sheets, scene.ratio)
   const head = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

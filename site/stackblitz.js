@@ -2,6 +2,13 @@ let scene, pending, submit
 
 export function rememberStage(stage, behavior) {
   scene = {stage, behavior, markup:stage.outerHTML, sheets:[...document.styleSheets]}
+  measure()
+}
+
+// How much larger the window is than the stage. A hidden stage keeps the last values.
+function measure() {
+  const {clientWidth:width, clientHeight:height} = scene.stage
+  if (width && height) scene.ratio = {w:innerWidth / width, h:innerHeight / height}
 }
 
 function preload() {
@@ -20,6 +27,7 @@ export function openButton(effect, technology) {
   button.onpointerenter = button.onfocus = preload
   button.onclick = () => {
     const language = technology()
+    measure()
     if (submit) return submit(effect, language, scene)
     const target = 'example-' + Date.now()
     const tab = window.open('', target)
