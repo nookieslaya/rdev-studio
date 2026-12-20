@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.32.0
 
 - Added Contour, Warp, Swell, Ticker, Dock and Orbit with React components and gallery variants.
 - Fixed `<Counter prefix>` in React 19, where it stopped the whole component tree.
