@@ -443,7 +443,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .scene { width:100%; text-align:center; color:white; }
 .scene h3 { margin:18px 0; font-size:min(10cqw,68px,8vh); line-height:1; letter-spacing:-.04em; }
 .scene small { font-size:clamp(11px,2cqw,14px); letter-spacing:.1em; }
-.scene:not(.dock) button { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
+.scene:not(.dock,.bubble) button { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
 .stage rdev-contour { --ground:#efebd7; color:#183d31; background:var(--ground); }
 .stage rdev-contour[data-theme=Night] { --ground:#08172e; color:white; }
 .stage rdev-contour[data-theme=Chalk] { --ground:#303c34; color:white; }
@@ -466,3 +466,63 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .stage rdev-orbit { background:#15172a; border-radius:26px; padding:clamp(18px,4cqw,36px); box-shadow:inset 0 0 0 1px #ffffff24; width:min(86%,340px); }
 .scene.orbit h3 { font-size:48px; margin:12px 0; }
 .scene.orbit button { width:100%; background:#323255; color:white; }
+
+.tile-stage:has(> :is(rdev-badge,rdev-arc,rdev-rotor,rdev-bubble)) { container-type:inline-size; grid-template-columns:100%; }
+.tile-stage :is(rdev-fluid,rdev-beams) { position:absolute; inset:0; }
+.tile-stage rdev-badge { width:100%; align-self:start; }
+.tile-stage rdev-badge > div { background:#fcf9eb; padding:6cqw; font:bold 6cqw/1.1 system-ui; }
+.tile-stage rdev-arc { width:100%; font-size:2cqw; }
+.tile-stage rdev-arc img { width:33cqw; height:42cqw; object-fit:cover; }
+.tile-stage rdev-rotor { color:#241e32; font-size:17cqw; }
+.tile-stage rdev-bubble { font-size:4cqw; }
+.scene:is(.fluid,.beams,.badge,.arc,.rotor,.bubble) { display:grid; grid-template-columns:100%; align-self:stretch; align-items:center; }
+.scene :is(rdev-fluid,rdev-beams) { align-self:stretch; display:grid; align-items:center; text-shadow:0 2px 18px #09052899; }
+.scene:is(.fluid,.beams,.badge,.arc,.rotor,.bubble) h3 { font-family:"Funnel Display",sans-serif; }
+/* Scenes follow the height of the stage too, so a wide and low window shows all of them. */
+.scene.fluid h3 { font-size:min(17cqw,var(--stage-height)*.27); line-height:.81; letter-spacing:-.07em; font-weight:840; margin:.28em auto; }
+.scene dialog { width:min(90vw,420px); margin:auto; padding:24px; border:0; border-radius:16px; }
+.scene dialog::backdrop { background:#050a18aa; }
+.scene button svg { vertical-align:middle; }
+.scene.fluid span { color:#eaff68; }
+.scene:is(.rotor,.fluid) button { font-weight:650; padding:13px 22px; }
+.scene.fluid button { background:#eaff68; }
+.scene rdev-beams { align-items:end; text-align:left; }
+.scene.beams rdev-beams div { padding:min(18%,var(--stage-height) * .2) 7% min(7%,var(--stage-height) * .1); background:linear-gradient(transparent,#030917ce); }
+.scene.beams h3 { font-size:min(10cqw,82px,var(--stage-height) * .17); margin:2% 0 0; line-height:1.16; }
+.scene.beams p { color:#e1ebff; font-size:clamp(14px,2.6cqw,20px); }
+.scene.badge { position:relative; background:radial-gradient(#38294b33 1px,transparent 1.5px) 0 0/14px 14px,#ff865d; color:#201832; }
+.conf { position:absolute; left:6%; top:10%; text-align:left; }
+.conf h3 { font-size:7cqw; }
+.scene rdev-badge { width:100%; }
+.scene .lanyard { transform-origin:50% 0; align-self:start; justify-self:end; padding-bottom:38px; width:54%; }
+.pass{background:#fcf9eb;color:#171634;width:min(224px,67cqw);padding:19px;text-align:left;font-size:15px;line-height:1.2}
+.pass small { display:block; font-size:10px; }
+.pass img{height:136px;margin:14px auto;border-radius:6px}
+.pass strong{display:block;font:700 33px/1.1 'Funnel Display';letter-spacing:-.04em}
+.pass hr{height:26px;border:none;background:repeating-linear-gradient(90deg,#121028 0 2px,transparent 2px 4px,#121028 4px 5px,transparent 5px 8px,#121028 8px 13px,transparent 13px 15px);margin:18px 0 0}
+.pass[slot]{padding-top:45px}
+.pass[slot] strong{margin:21px 0}
+.pass[slot] hr{margin-bottom:20px}
+.scene img { display:block; width:100%; object-fit:cover; }
+.scene.arc article { min-width:0; }
+.scene.arc { color:#f5f2d9; padding-top:min(6%,var(--stage-height) * .06); }
+.scene.arc figure { overflow:hidden; border-radius:16px; box-shadow:0 6px 24px #0007; border:3px solid #eef3fb; background:#151f33; margin:0; width:clamp(155px,min(32cqw,var(--stage-height) * .45),260px); height:clamp(205px,min(40cqw,var(--stage-height) * .55),315px); position:relative; color:white; }
+.scene.arc img,.scene.bubble img { height:100%; }
+.scene.arc figcaption { position:absolute; inset:auto 0 0; padding:42px 14px 14px; background:linear-gradient(transparent,#000b); text-align:left; }
+.scene.rotor { color:#241e32; text-align:left; }
+.stage:has(> .scene.rotor)::before, .stage:has(> .scene.rotor)::after { display:none; }
+.scene.rotor article { padding:0 6%; }
+.scene.rotor h3 { font-size:min(7.6cqw,var(--stage-height) * .14); line-height:1.44; margin:.6em 0; white-space:nowrap; }
+.scene rdev-rotor { --rotor-padding:0 .12em; }
+.scene.rotor button { background:#211b2c; color:white; }
+.scene.bubble { background:linear-gradient(145deg,#859af5,#efc1dc); justify-items:center; }
+.scene.bubble .app { width:90%; min-width:0; padding:min(4%,var(--stage-height) * .06); background:white; color:#1b2440; border-radius:18px; box-shadow:0 18px 45px #39275636; text-align:left; }
+.scene rdev-bubble { margin:min(4%,var(--stage-height) * .05) 0; font-size:clamp(13px,2.1cqw,17px); justify-content:space-between; }
+.scene rdev-bubble button { flex:auto; }
+.scene.bubble .preview { position:relative; border-radius:12px; overflow:hidden; height:clamp(150px,min(31cqw,var(--stage-height) * .42),280px); }
+.scene.bubble .preview h3 { position:absolute; inset:auto 0 0; color:white; background:linear-gradient(transparent,#000a); padding:8% 5% 4%; font-size:7cqw; margin:0; }
+@container (max-width:540px) {
+  .conf { position:static; order:1; justify-self:start; margin:0 6% 22px; }
+  .conf h3 { margin:0; }
+  .scene .lanyard { width:100%; padding-bottom:36px; }
+}

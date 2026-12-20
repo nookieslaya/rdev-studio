@@ -20,25 +20,39 @@ const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
+  const bubble = name === 'bubble'
+  const rotating = declaration.endsWith(', Rotating')
   const playable = /,\s*Playable$/.test(declaration)
-  const props = declaration.replace(/,\s*Playable$/, '')
+  const props = declaration.replace(/,\s*(Playable|Rotating)$/, '')
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
   const map = attributes[component]
+  const extra = rotating ? 'Rotating' : bubble ? 'BubbleChange' : playable ? 'Playable' : null
+  const definition = extra ? types.split('\n').find(line => line.startsWith('type ' + extra + ' =')) : ''
   return `'use client'
 
-import {createElement, forwardRef, useEffect} from 'react'
-${base}type Props = Omit<HTMLAttributes<HTMLElement>, 'style'> & {style?: Style} & ${props}
-${playable ? types.match(/type Playable = .*/)[0] + '\n' : ''}
-${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${playable ? 'Playable' : 'HTMLElement'}, Props>(
-  function ${component}({children, className, ...props}, ref) {
+import {createElement, forwardRef, useEffect${bubble ? ', useImperativeHandle, useRef' : ''}} from 'react'
+${base}${definition}
+type Props = Omit<HTMLAttributes<HTMLElement>, 'style'${bubble ? " | 'onChange'" : ''}> & {style?: Style} & ${props}
+
+${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
+  function ${component}({children, className, ${bubble ? 'onChange, ' : ''}...props}, ref) {
     useEffect(() => {
       // @ts-ignore The bundled JavaScript registers the element as a side effect.
       void import('./element.js')
     }, [])
-    return createElement('rdev-${name}', {
+${bubble ? `    const host = useRef<HTMLElement>(null)
+    useImperativeHandle(ref, () => host.current!, [])
+    useEffect(() => {
+      if (!onChange) return
+      const node = host.current!
+      const listener = onChange as EventListener
+      node.addEventListener('change', listener)
+      return () => node.removeEventListener('change', listener)
+    }, [onChange])
+` : ''}    return createElement('rdev-${name}', {
       ...${map ? 'attributes(props)' : 'props'},
       class: className,
-      ref
+      ref${bubble ? ': host' : ''}
     }, children)
   }
 )

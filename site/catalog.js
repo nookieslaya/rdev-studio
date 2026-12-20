@@ -29,6 +29,12 @@ export const dockLinks = url => shortcuts.map(([,path],i) => {
 }).join('')
 
 export const effects = [
+  {slug:'fluid', title:'Fluid', category:'backgrounds', trigger:'move', blurb:'Stir two colors into flowing trails', terms:'stir two colors into flowing trails', stage:'#100a32', tile:`<rdev-fluid></rdev-fluid>`},
+  {slug:'beams', title:'Beams', category:'backgrounds', trigger:'move', blurb:'Guide shafts of light through drifting dust', terms:'guide shafts of light through drifting dust', stage:'#051218', tile:`<rdev-beams></rdev-beams>`},
+  {slug:'badge', title:'Badge', category:'cards', trigger:'click', blurb:'Drag and flip a hanging conference pass', terms:'drag and flip a hanging conference pass', stage:'#ff865d', tile:`<rdev-badge length="40"><div>STUDIO<br>Guest</div><div slot="back">2027</div></rdev-badge>`},
+  {slug:'arc', title:'Arc', category:'photos', trigger:'click', blurb:'Swipe through photos along a curve', terms:'swipe through photos along a curve', stage:'#173932', tile:`<rdev-arc>${deck}</rdev-arc>`},
+  {slug:'rotor', title:'Rotor', category:'text', trigger:'auto', blurb:'Cycle through words one letter at a time', terms:'cycle through words one letter at a time', stage:'#f6f1e6', tile:`<rdev-rotor><span>Create</span><span>Explore</span><span>Play</span></rdev-rotor>`},
+  {slug:'bubble', title:'Bubble', category:'navigation', trigger:'move', blurb:'A liquid highlight follows the selected link', terms:'a liquid highlight follows the selected link', stage:'#859af5', tile:`<rdev-bubble><button tabindex="-1">Home</button><button tabindex="-1">Studio</button><button tabindex="-1">Work</button></rdev-bubble>`},
   {slug:'contour', title:'Contour', category:'backgrounds', trigger:'auto', blurb:'Terrain rises under the pointer and ripples on click', terms:'topographic map contour lines terrain webgl shader', stage:'#efeede', tile:`<rdev-contour></rdev-contour>`},
   {slug:'warp', title:'Warp', category:'backgrounds', trigger:'auto', blurb:'Steer through stars and hold to stretch their trails', terms:'stars space starfield hyperspace snow canvas', stage:'#080a20', tile:`<rdev-warp></rdev-warp>`},
   {slug:'swell', title:'Swell', category:'text', trigger:'move', blurb:'Letters grow heavier near the pointer', terms:'variable font weight typography heading', stage:'#ff7045', tile:`<rdev-swell>Swell</rdev-swell>`},

@@ -19,6 +19,30 @@ function command(text) {
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
+  fluid: [
+    'Wrap a festival heading and buttons in `<rdev-fluid>`. Give the background some height and move or tap to stir the colors.',
+    'Set `strength`, `swirl` and `fade` from 0 to 1. Adjust `speed` for the flow rate. Mix `--fluid-from` and `--fluid-to` over `--fluid-ground`.'
+  ],
+  beams: [
+    'Put a product headline inside `<rdev-beams>`. Move across the light to steer it.',
+    'Choose `top-left`, `top` or `top-right` for `origin`. Adjust `spread` and `length` for the fan, `speed` for drift and `strength` for brightness. Set `--beams-color` and `--beams-accent` for the light.'
+  ],
+  badge: [
+    'Place the front in `<rdev-badge>` and add a second child with `slot="back"`. Drag the card or flip it with a click or Enter. Style `::part(card)`, `::part(clip)` and `::part(strap)` separately.',
+    'Set `length` in pixels. Higher `gravity` speeds up the swing and higher `damping` shortens it. Print `strap-text` in `--badge-ink` on `--badge-strap`.'
+  ],
+  arc: [
+    'Place photos or links inside `<rdev-arc>`. Drag or use arrow keys to center an item. Use `{index}` and `{total}` in the status message.',
+    'Set `bend` from −1 to 1 and `gap` in pixels. Set `autoplay` in seconds or leave it at zero for manual control. Customize the announcement with `status`.'
+  ],
+  rotor: [
+    'Inside `<rdev-rotor>`, use one child per word or separate lines. The first word completes the accessible sentence. Call `next()` or `play()` to advance.',
+    'Choose `roll`, `slide`, `flip` or `blur` for `effect`. Set `interval`, `stagger` and `duration` in milliseconds. Style the word with `--rotor-background` and `--rotor-padding`.'
+  ],
+  bubble: [
+    'Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`.',
+    'Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track.'
+  ],
   contour: [
     'Wrap a padded heading or hero in `<rdev-contour>`.',
     'Set `density` for the number of lines, `speed` for drift and `strength` for the height of peaks. Color valleys with `--contour-line` and peaks with `--contour-accent`.'

@@ -16,8 +16,8 @@ function clipped(stages) {
     if (!box.width) continue
     for (const el of stage.querySelectorAll('*')) {
       if (el.closest('.frame,[hidden]') || el.matches('option,source,style,path,circle,rect')) continue
-      // A ticker is an endless band: it clips its own items, and only the band has to fit.
-      if (el.parentElement.closest('rdev-ticker')) continue
+      // Ticker and Arc clip their own continuous tracks.
+      if (el.parentElement.closest('rdev-ticker,rdev-arc')) continue
       const r = el.getBoundingClientRect()
       if (r.width < 3 || r.height < 3) continue
       // The lower edges of hero cards deliberately disappear into the stage.

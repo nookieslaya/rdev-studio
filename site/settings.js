@@ -26,7 +26,8 @@ export function connectSettings(section, effect) {
     return element.style.getPropertyValue(row[0]) || element.closest('form')?.style.getPropertyValue(row[0]) || null
   }
   const settings = () => {
-    const values = new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? sample(row)]))
+    const fallback = row => key === 'bubble' && row[0] === 'value' ? 'Home' : sample(row)
+    const values = new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? fallback(row)]))
     if (element?.hasAttribute('data-colorful')) values.set('colorful', true)
     return values
   }
@@ -61,7 +62,7 @@ export function connectSettings(section, effect) {
       heading.append(button)
     }
     const kind = document.createElement('small')
-    kind.textContent = isPart(row) ? 'CSS part' : name.startsWith('--') ? 'CSS variable' : isSlot(row) ? 'photo attribute' : values === 'CSS property' ? 'CSS' : 'attribute'
+    kind.textContent = isPart(row) ? 'CSS part' : name.startsWith('--') ? 'CSS variable' : isSlot(row) ? (key === 'badge' ? 'content slot' : 'photo attribute') : values === 'CSS property' ? 'CSS' : 'attribute'
     heading.append(kind)
     line.append(heading)
     // Words such as "required" explain the default. Everything else is a literal value.

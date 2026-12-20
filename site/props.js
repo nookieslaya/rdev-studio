@@ -7,6 +7,58 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  fluid: [
+    ['strength', 'strength', 'number', '.85', 'Pointer force.'],
+    ['swirl', 'swirl', 'number', '.7', 'Vortex strength.'],
+    ['fade', 'fade', 'number', '.65', 'Trail persistence.'],
+    ['speed', 'speed', 'number', '1', 'Flow rate.'],
+    ['--fluid-from', 'from', 'color', '#5141ea', 'First dye.'],
+    ['--fluid-to', 'to', 'color', '#ee308f', 'Second dye.'],
+    ['--fluid-ground', 'ground', 'color', '#100a32', 'Base color.'],
+  ],
+  beams: [
+    ['origin', 'origin', 'top | top-left | top-right', 'top-left', 'Light source.'],
+    ['spread', 'spread', 'number', '.85', 'Fan width.'],
+    ['length', 'length', 'number', '1', 'Beam reach.'],
+    ['speed', 'speed', 'number', '1', 'Dust speed.'],
+    ['strength', 'strength', 'number', '.8', 'Brightness.'],
+    ['--beams-color', 'color', 'color', '#afffd1', 'Main light.'],
+    ['--beams-accent', 'accent', 'color', '#ffe4a3', 'Secondary light.'],
+  ],
+  badge: [
+    ['length', 'length', 'number', '145', 'Strap length in pixels.'],
+    ['gravity', 'gravity', 'number', '1800', 'Downward acceleration.'],
+    ['damping', 'damping', 'number', '.015', 'Energy loss.'],
+    ['strap-text', 'strapText', 'text', 'empty string', 'Repeating label.'],
+    ['--badge-strap', 'strap', 'color', '#4433dd', 'Ribbon color.'],
+    ['--badge-ink', 'ink', 'color', '#ffffff', 'Print color.'],
+    ['slot="back"', 'slot="back"', 'content', 'optional', 'Reverse side.'],
+    ['::part(card)', null, 'CSS', 'inherited', 'Card.'],
+    ['::part(strap)', null, 'CSS', 'inherited', 'Strap.'],
+    ['::part(clip)', null, 'CSS', 'inherited', 'Clip.'],
+  ],
+  arc: [
+    ['bend', 'bend', 'number', '.55', 'Signed curvature.'],
+    ['gap', 'gap', 'number', '16', 'Spacing in pixels.'],
+    ['autoplay', 'autoplay', 'number', '0', 'Seconds between slides, zero disables.'],
+    ['status', 'status', 'text', '{index} / {total}', 'Announcement template.'],
+  ],
+  rotor: [
+    ['effect', 'effect', 'roll | slide | flip | blur', 'roll', 'Letter transition.'],
+    ['interval', 'interval', 'number', '2400', 'Pause in milliseconds.'],
+    ['stagger', 'stagger', 'number', '26', 'Letter delay in milliseconds.'],
+    ['duration', 'duration', 'number', '550', 'Transition in milliseconds.'],
+    ['--rotor-background', 'background', 'color', '#d7ff70', 'Word background.'],
+    ['--rotor-padding', 'padding', 'length', '0', 'Word padding.'],
+  ],
+  bubble: [
+    ['goo', 'goo', 'number', '.75', 'Stretch amount.'],
+    ['duration', 'duration', 'number', '550', 'Transition in milliseconds.'],
+    ['value', 'value', 'text', 'first item', 'Selected value or label.'],
+    ['--bubble-color', 'color', 'color', '#a5c1ff', 'Highlight.'],
+    ['--bubble-ink', 'ink', 'color', '#111237', 'Selected text.'],
+    ['--bubble-background', 'background', 'color', '#eef2ff', 'Track.'],
+  ],
   contour: [
     ['density', 'density', '1–30', '7', 'Lines per level.'],
     ['speed', 'speed', '0+', '1', 'Drift rate.'],

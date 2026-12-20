@@ -1,10 +1,16 @@
 'use client'
 
-import {createElement, forwardRef, useEffect} from 'react'
+import {createElement, forwardRef, useEffect, useImperativeHandle, useRef} from 'react'
 import * as attributes from './attributes.js'
 
 // Register each element after hydration. The server emits the original children.
 const register = {
+  fluid: () => import('@rdev-studio/styles/fluid'),
+  beams: () => import('@rdev-studio/styles/beams'),
+  badge: () => import('@rdev-studio/styles/badge'),
+  arc: () => import('@rdev-studio/styles/arc'),
+  rotor: () => import('@rdev-studio/styles/rotor'),
+  bubble: () => import('@rdev-studio/styles/bubble'),
   contour: () => import('@rdev-studio/styles/contour'),
   warp: () => import('@rdev-studio/styles/warp'),
   swell: () => import('@rdev-studio/styles/swell'),
@@ -117,3 +123,21 @@ export const Swell = effectComponent('swell')
 export const Ticker = effectComponent('ticker', attributes.Ticker)
 export const Dock = effectComponent('dock', attributes.Dock)
 export const Orbit = effectComponent('orbit', attributes.Orbit)
+export const Fluid = effectComponent('fluid', attributes.Fluid)
+export const Beams = effectComponent('beams', attributes.Beams)
+export const Badge = effectComponent('badge', attributes.Badge)
+export const Arc = effectComponent('arc')
+export const Rotor = effectComponent('rotor', attributes.Rotor)
+const BubbleElement = effectComponent('bubble', attributes.Bubble)
+
+export const Bubble = forwardRef(function Bubble({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(BubbleElement, {...props, ref: host})
+})

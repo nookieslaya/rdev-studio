@@ -274,7 +274,7 @@ for (const name of ['warp', 'contour'])
     ).toBe(0)
   })
 
-for (const name of ['warp', 'contour', 'dock', 'swell', 'orbit', 'ticker']) {
+for (const name of ['fluid', 'beams', 'badge', 'arc', 'rotor', 'bubble', 'warp', 'contour', 'dock', 'swell', 'orbit', 'ticker']) {
   test(name + ' responds to live reduced motion and reconnects', async ({ page }) => {
     const el = await open(page, name)
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -338,7 +338,7 @@ test('Contour restores its canvas after losing a context', async ({ page }) => {
     .toBe(true)
 })
 
-for (const name of ['contour', 'warp', 'swell', 'ticker', 'dock', 'orbit']) {
+for (const name of ['fluid', 'beams', 'badge', 'arc', 'rotor', 'bubble', 'contour', 'warp', 'swell', 'ticker', 'dock', 'orbit']) {
   test(name + ' scene fits phone, tablet and desktop stages', async ({ page }) => {
     await go(page, '/effects/' + name + '/')
     for (const width of [360, 820, 1440]) {

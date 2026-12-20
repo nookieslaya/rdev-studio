@@ -1,0 +1,29 @@
+:host {
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  position: relative;
+  background: var(--rotor-background, #d7ff70);
+  border-radius: 0.23em;
+  padding: var(--rotor-padding, 0);
+}
+span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  overflow: hidden;
+}
+div {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+i,
+b {
+  font: inherit;
+  display: inline-block;
+  white-space: pre;
+}
+i {
+  grid-area: 1/1;
+  width: max-content;
+}

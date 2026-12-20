@@ -93,11 +93,11 @@ function connectStudio() {
 
 const groups = {
   photo:['Depth, glass, print and foil on a single photo.', `<rdev-diorama>${photo('eruption', 'Ash cloud above a volcano')}</rdev-diorama>`],
-  photos:['Transitions between photos, guided by hand.', `<rdev-peel>${photo('sun-parrot', 'Sun parakeet')}${photo('fox', '', 'slot="back"')}</rdev-peel>`],
-  cards:['Swipe through a stack or spin a ring of cards.', `<rdev-stack spread="9">${deck}</rdev-stack>`],
-  text:['Split letters, reveal words and count up numbers.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
-  backgrounds:['Move through ribbons, terrain and northern lights.', '<rdev-aurora>After dark.</rdev-aurora>'],
-  navigation:['Shortcuts that grow on hover or focus.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
+  photos:['Drag a photo carousel or turn a page.', `<rdev-peel>${photo('sun-parrot', 'Sun parakeet')}${photo('fox', '', 'slot="back"')}</rdev-peel>`],
+  cards:['Swipe a stack, spin a ring or flip a badge.', `<rdev-stack spread="9">${deck}</rdev-stack>`],
+  text:['Split letters, rotate words and count up numbers.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
+  backgrounds:['Stir ink, steer light beams or explore terrain.', '<rdev-aurora>After dark.</rdev-aurora>'],
+  navigation:['Magnify shortcuts or slide a highlight between links.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
   forms:['Trace a checkmark or slide through a scale.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
     <fieldset><legend>Format</legend><rdev-magnet><label><input type="radio" name="format" checked> WebP</label><label><input type="radio" name="format"> AVIF</label><label><input type="radio" name="format"> PNG</label></rdev-magnet></fieldset>
     <label>Quality<rdev-scale><input type="range" value="72"></rdev-scale></label>

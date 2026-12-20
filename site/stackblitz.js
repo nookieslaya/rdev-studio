@@ -18,7 +18,7 @@ function styles({slug, category}) {
     navigation:'--dock-icon: white; max-width: 100%;',
     forms:'width: min(85vw, 22rem);',
     cards:slug === 'orbit' ? 'padding: 2rem; border-radius: 1.5rem; background: #192945;' : slug === 'stack' ? 'width: min(60vw, 14rem);' : 'width: min(90vw, 54rem);',
-    photos:slug === 'card-fan' && 'width: 100%;'
+    photos:['arc','card-fan'].includes(slug) && 'width: 100%;'
   }[category] || 'width: min(86vw, 28rem);'
   return `* { box-sizing: border-box; }
 body { margin: 0; background: #0c162a; color: #f5f8ff; font: 1.25rem/1.45 system-ui, sans-serif; text-align: center; }
@@ -27,6 +27,9 @@ rdev-${slug} { ${['magnet', 'check-trace', 'receipt', 'select-motion'].includes(
 h1, h2 { margin: 0; font-size: clamp(2rem, 8vw, 6rem); line-height: 1.1; }
 img { display: block; width: 100%; object-fit: cover; }
 article { padding: 3rem 1rem; border-radius: 1rem; background: #192945; }
+rdev-arc img { width: min(52vw, 18rem); aspect-ratio: 4/5; }
+rdev-badge > div { padding: 3rem 2rem; }
+rdev-rotor { color: #141629; }
 rdev-glow { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
 input, select, label { font: inherit; color: inherit; accent-color: #ff906c; }
 input, select { max-width: 100%; padding: .7rem; border: 1px solid #657899; border-radius: .6rem; background: #192945; }

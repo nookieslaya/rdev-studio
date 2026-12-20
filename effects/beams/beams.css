@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--beams-color, #afffd1) 55%, transparent),
+      transparent 75%
+    ),
+    #051218;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}

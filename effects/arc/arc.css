@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+div {
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+  padding-block: 3em;
+  outline-offset: -4px;
+}
+::slotted(*) {
+  grid-area: 1/1;
+  position: relative;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+}

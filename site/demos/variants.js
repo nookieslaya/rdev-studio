@@ -1,11 +1,12 @@
 import { colors, deck } from '../catalog.js'
+import gl from '../../effects/gl.js?raw'
 import surface from '../../effects/surface.js?raw'
 import { mountScene } from './scenes.js'
 import { content, example } from '../example.js'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -22,6 +23,89 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  fluid: [
+    [
+      strength,
+      ['swirl', 'Swirl', 0, 1, 0.05],
+      ['fade', 'Fade', 0, 1, 0.05],
+      speed,
+      ['--from', 'First color', 'color'],
+      ['--to', 'Second color', 'color'],
+      ['--ground', 'Background', 'color'],
+    ],
+    {
+      Ink: [0.85, 0.7, 0.65, 1, '#5141ea', '#ee308f', '#100a32'],
+      Neon: [1, 1, 0.8, 1.5, '#00a697', '#ac29ff', '#080825'],
+      Mist: [0.5, 0.3, 0.35, 0.5, '#547189', '#9974af', '#1b2944'],
+    },
+  ],
+  beams: [
+    [
+      ['origin', 'Origin', { top: 'Top', 'top-left': 'Top left', 'top-right': 'Top right' }],
+      ['spread', 'Spread', 0.1, 2, 0.05],
+      ['length', 'Reach', 0.1, 3, 0.1],
+      speed,
+      strength,
+      color,
+      accent,
+    ],
+    {
+      Forest: ['top-left', 0.85, 1, 1, 0.8, '#afffd1', '#ffe4a3'],
+      Stage: ['top', 0.65, 1.5, 1.5, 1, '#bd80ff', '#479cff'],
+      Depth: ['top-right', 1.25, 1.2, 0.6, 0.75, '#008aff', '#75ffe1'],
+    },
+  ],
+  badge: [
+    [
+      ['length', 'Length (px)', 60, 210, 5],
+      ['gravity', 'Gravity', 400, 4000, 100],
+      ['damping', 'Damping', 0.005, 0.05, 0.001],
+      ['--strap', 'Strap', 'color'],
+      ['--ink', 'Print', 'color'],
+    ],
+    {
+      Conference: [145, 1800, 0.015, '#4433dd', '#ffffff'],
+      Light: [185, 700, 0.009, '#b0ff64', '#142920'],
+      Heavy: [100, 3500, 0.03, '#181821', '#ff875b'],
+    },
+  ],
+  arc: [
+    [
+      ['bend', 'Bend', -1, 1, 0.05],
+      ['gap', 'Gap (px)', 0, 70, 1],
+      ['autoplay', 'Autoplay (s)', 0, 10, 0.5],
+    ],
+    { Arch: [0.55, 16, 0], Valley: [-0.6, 22, 3], Straight: [0, 10, 0] },
+  ],
+  rotor: [
+    [
+      ['effect', 'Motion', { roll: 'Roll', slide: 'Slide', flip: 'Flip', blur: 'Blur' }],
+      ['interval', 'Interval (ms)', 500, 5000, 100],
+      ['stagger', 'Letter delay (ms)', 0, 100, 1],
+      ['duration', 'Duration (ms)', 100, 1500, 10],
+      ['--background', 'Word background', 'color'],
+    ],
+    {
+      Roll: ['roll', 2400, 26, 550, '#d7ff70'],
+      Slide: ['slide', 2000, 18, 420, '#a9d8ff'],
+      Flip: ['flip', 2200, 35, 600, '#ffb297'],
+      Blur: ['blur', 1800, 20, 800, '#ddbaff'],
+    },
+  ],
+  bubble: [
+    [
+      ['goo', 'Goo', 0, 1, 0.05],
+      ['duration', 'Duration (ms)', 100, 1500, 10],
+      color,
+      ['--ink', 'Text', 'color'],
+      ['--background', 'Background', 'color'],
+    ],
+    {
+      Drop: [0.75, 550, '#a5c1ff', '#111237', '#eef2ff'],
+      Spring: [1, 700, '#fea77e', '#341610', '#fff1e8'],
+      Calm: [0.3, 920, '#8beac6', '#103224', '#e5faf3'],
+    },
+  ],
   contour: [
     [['density', 'Density', 2, 14, 1], speed, strength, ['--line', 'Lines', 'color'], accent],
     {
@@ -277,9 +361,9 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     }
   }
   group.firstChild.click()
-  if (['swell', 'counter', 'assemble', 'cipher'].includes(name)) {
+  if (['rotor', 'swell', 'counter', 'assemble', 'cipher'].includes(name)) {
     const actions = add(panel, 'div', '', 'variant-actions')
-    add(actions, 'button', 'Replay').onclick = () => el.play()
+    add(actions, 'button', name === 'rotor' ? 'Next word' : 'Replay').onclick = () => el.play()
     if (name === 'counter')
       add(actions, 'button', 'Random number').onclick = () => {
         mark(null)
@@ -304,7 +388,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
   files['motion.js'] = motion
-  if (['contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface
+  if (['fluid', 'beams'].includes(name)) files['gl.js'] = gl
+  if (['fluid', 'beams', 'contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface
   if (category === 'text' && name !== 'ticker') files['letters.js'] = letters
   return files
 }

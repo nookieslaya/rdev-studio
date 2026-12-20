@@ -5,6 +5,12 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  fluid: ['<h2>Sound wave</h2>'],
+  beams: ['<h2>Silence in stereo</h2>'],
+  badge: ['<div>Studio guest</div>', '<div slot="back">Main stage</div>'],
+  arc: ['balloons','jellyfish','eruption','lorikeet','cabin-2x'].map(name=>`<img src="/photos/${name}.webp" alt="${name}">`),
+  rotor: ['<span>draw</span>', '<span>inspire</span>', '<span>surprise</span>'],
+  bubble: ['<button>Home</button>', '<button>Albums</button>', '<button>Favorites</button>'],
   contour:['<h2>Beyond the tree line</h2>'],
   warp:['<h2>Perseid night</h2>'],
   swell:['City after dark'],
@@ -34,6 +40,7 @@ export const content = {
   receipt:['Changes saved.']
 }
 const samples = {
+  'strap-text':'STUDIO',
   '--holo-image':'linear-gradient(gold, violet)',
   '--rdev-accent':'#ff7a4d', '--rdev-error':'#ff8f8f', '--rdev-success':'#7fe0b8',
   'aria-label':'Switch the photo', angle:'30', message:'Enter a valid email address.'

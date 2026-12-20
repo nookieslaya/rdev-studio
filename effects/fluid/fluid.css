@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 20%, var(--fluid-from, #5141ea), transparent 65%),
+    radial-gradient(at 85% 85%, var(--fluid-to, #ee308f), transparent 60%), var(--fluid-ground, #100a32);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}

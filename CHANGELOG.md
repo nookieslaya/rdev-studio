@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Fluid, Beams, Badge, Arc, Rotor and Bubble custom elements and React components.
+
 ## 0.32.0
 
 - Added Contour, Warp, Swell, Ticker, Dock and Orbit with React components and gallery variants.

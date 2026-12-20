@@ -3,9 +3,11 @@ import type {CSSProperties, ForwardRefExoticComponent, HTMLAttributes, RefAttrib
 // React's own style type rejects CSS variables such as --rdev-accent.
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}
 type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticComponent<
-  Omit<HTMLAttributes<HTMLElement>, 'style'> & {style?: Style} & Props & RefAttributes<Node>
+  Omit<HTMLAttributes<HTMLElement>, 'style' | (keyof Props & 'onChange')> & {style?: Style} & Props & RefAttributes<Node>
 >
 
+type Rotating = HTMLElement & {play(): void, next(): void}
+type BubbleChange = (event: CustomEvent<{value: string, item: HTMLElement}>) => void
 type Playable = HTMLElement & {play(): void}
 
 export const FragmentCard: Effect<{
@@ -195,4 +197,59 @@ export const Orbit: Effect<{
   count?: number
   color?: string
   width?: number | string
+}>
+
+export const Fluid: Effect<{
+  strength?: number
+  swirl?: number
+  fade?: number
+  speed?: number
+  from?: string
+  to?: string
+  ground?: string
+}>
+
+export const Beams: Effect<{
+  origin?: 'top' | 'top-left' | 'top-right'
+  spread?: number
+  length?: number
+  speed?: number
+  strength?: number
+  color?: string
+  accent?: string
+}>
+
+export const Badge: Effect<{
+  length?: number
+  gravity?: number
+  damping?: number
+  strapText?: string
+  strap?: string
+  ink?: string
+}>
+
+export const Arc: Effect<{
+  bend?: number
+  gap?: number
+  autoplay?: number
+  status?: string
+}>
+
+export const Rotor: Effect<{
+  effect?: 'roll' | 'slide' | 'flip' | 'blur'
+  interval?: number
+  stagger?: number
+  duration?: number
+  background?: string
+  padding?: string | number
+}, Rotating>
+
+export const Bubble: Effect<{
+  onChange?: BubbleChange
+  goo?: number
+  duration?: number
+  value?: string
+  color?: string
+  ink?: string
+  background?: string
 }>

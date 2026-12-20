@@ -139,3 +139,51 @@ export const Orbit = ({color, width, style, ...props}) => ({
     ...style
   }
 })
+
+export const Fluid = ({from, to, ground, style, ...props}) => ({
+  ...props,
+  style: {
+    '--fluid-from': from,
+    '--fluid-to': to,
+    '--fluid-ground': ground,
+    ...style
+  }
+})
+
+export const Beams = ({color, accent, style, ...props}) => ({
+  ...props,
+  style: {
+    '--beams-color': color,
+    '--beams-accent': accent,
+    ...style
+  }
+})
+
+export const Badge = ({strap, ink, strapText, style, ...props}) => ({
+  ...props,
+  'strap-text': strapText,
+  style: {
+    '--badge-strap': strap,
+    '--badge-ink': ink,
+    ...style
+  }
+})
+
+export const Rotor = ({background, padding, style, ...props}) => ({
+  ...props,
+  style: {
+    '--rotor-background': background,
+    '--rotor-padding': typeof padding === 'number' ? padding + 'px' : padding,
+    ...style
+  }
+})
+
+export const Bubble = ({color, ink, background, style, ...props}) => ({
+  ...props,
+  style: {
+    '--bubble-color': color,
+    '--bubble-ink': ink,
+    '--bubble-background': background,
+    ...style
+  }
+})

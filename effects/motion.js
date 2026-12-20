@@ -12,6 +12,11 @@ export function motion(host, options, init) {
     last = 0,
     reduced = preference.matches
   const active = () => visible && !document.hidden && !signal.aborted
+  let timer
+  const later = (ms, fn) => {
+    clearTimeout(timer)
+    if (fn && active() && !reduced) timer = setTimeout(fn, ms)
+  }
   const wake = () => {
     if (active() && !frame)
       frame = requestAnimationFrame((t) => {
@@ -23,8 +28,9 @@ export function motion(host, options, init) {
       })
   }
 
-  const { setup, draw, finish, resize, play } = init({ signal, attr, num, wake, reduced: () => reduced })
+  const { setup, draw, finish, resize, play } = init({ later, signal, attr, num, wake, reduced: () => reduced })
   const sync = () => {
+    clearTimeout(timer)
     cancelAnimationFrame(frame)
     frame = last = 0
     reduced = preference.matches
@@ -52,6 +58,7 @@ export function motion(host, options, init) {
     io.disconnect()
     ro.disconnect()
     mo.disconnect()
+    clearTimeout(timer)
     cancelAnimationFrame(frame)
   }
   setup()

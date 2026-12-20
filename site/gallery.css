@@ -94,6 +94,7 @@ main, #install { width: min(100%, var(--wide)); margin-inline: auto; padding-inl
 .title-row { display: flex; align-items: center; gap: 10px; }
 #detail .stage:not(.preset-stage) { --stage-height: clamp(400px, 58dvh, 660px); height: auto; min-height: var(--stage-height); max-height: none; }
 #detail .stage.flow-stage { height: var(--stage-height); }
+#detail .stage.flow-stage:has(.scene:is(.arc,.bubble,.badge,.rotor,.fluid,.beams)) { height: auto; }
 #detail .workspace { margin-bottom: 32px; }
 .holo-stage { background: #131d2e; }
 .holo-stage::before { background: radial-gradient(ellipse at 50% 40%, #223454, transparent 70%); filter: none; opacity: .8; }
