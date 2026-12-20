@@ -42,7 +42,9 @@ test('Badge flips one face at a time and the strap settles after dragging', asyn
   const heading = await page.locator('.conf').boundingBox()
   expect(heading.y).toBeGreaterThanOrEqual(start.y + start.height)
   await drag(page, card, 40)
-  await expect.poll(async () => (await card.boundingBox()).x).toBeGreaterThan(start.x + 10)
+  // The card tilts while it follows, so its outer edge says little about the way it went.
+  const moved = () => card.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)
+  await expect.poll(moved).toBeGreaterThan(10)
   const frame = await page.locator('.scene.badge').boundingBox()
   const dragged = await card.boundingBox()
   expect(dragged.x + dragged.width).toBeLessThanOrEqual(frame.x + frame.width + 1)
