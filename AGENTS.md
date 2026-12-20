@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-A library of visual effects as native custom elements, with a React adapter and a site that shows them. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, above all "Settings and parts". How to add an effect is described in the [README](README.md#adding-an-effect-to-the-gallery).
+A library of visual effects as native custom elements, with a React adapter and a site that shows them. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, above all "Settings and parts". How to add an effect is described in [Add an effect](CONTRIBUTING.md#add-an-effect).
 
 ## Where things are
 
@@ -22,7 +22,7 @@ A library of visual effects as native custom elements, with a React adapter and 
 
 - An element that uses no new setting must look exactly as before.
 - Keep the code small and the comments short. Code, comments and site text are in English.
-- A new setting also belongs in `site/props.js`, `site/effect-guide.js`, `react/index.d.ts`, `README.md` and `CHANGELOG.md` ("Unreleased").
+- A new setting also belongs in `site/props.js`, `site/effect-guide.js`, `react/index.d.ts`, `docs/EFFECTS.md` and `CHANGELOG.md` ("Unreleased").
 - Tests wait for states, never for fixed times.
 - Do not commit, push, publish, deploy, change the version or add dependencies unless the task says so.
 - Run `node --check` on changed JavaScript files and `npm run build`. End with the list of changed files and anything you could not check.

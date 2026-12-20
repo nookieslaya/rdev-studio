@@ -1,369 +1,106 @@
-# rdev/studio
+<div align="center">
+  <br>
+  <a href="https://effects.rdev.website">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nookieslaya/rdev-studio/main/docs/readme/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/nookieslaya/rdev-studio/main/docs/readme/logo-light.png" alt="rdev/studio" height="56">
+    </picture>
+  </a>
+  <h3>Effects you want to touch.</h3>
+  <p>46 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
+  <p>
+    <a href="https://www.npmjs.com/package/@rdev-studio/styles"><img alt="npm version" src="https://img.shields.io/npm/v/%40rdev-studio%2Fstyles?style=flat&label=npm&color=27272a&labelColor=18181b"></a>
+    <a href="https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-27272a?style=flat&labelColor=18181b"></a>
+  </p>
+  <p>
+    <a href="https://effects.rdev.website/gallery/"><strong>Gallery</strong></a> ·
+    <a href="#installation"><strong>Installation</strong></a> ·
+    <a href="https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md"><strong>Documentation</strong></a> ·
+    <a href="https://github.com/nookieslaya/rdev-studio/blob/main/CHANGELOG.md"><strong>Changelog</strong></a>
+  </p>
+  <br>
+</div>
 
-Interactive effects as native HTML elements. The ESM package includes its styles and has no runtime dependencies.
+<a href="https://effects.rdev.website/gallery/">
+  <img src="https://raw.githubusercontent.com/nookieslaya/rdev-studio/main/docs/readme/effects.webp" alt="Six effects from the library: Fluid, Badge, Arc, Beams, Card Fan and Contour" width="100%">
+</a>
 
-The site has a home page (`/`), a gallery (`/gallery/`) of live tiles with search, filters, sorting and favorites, and a page for every effect (`/effects/<slug>/`) with a preview, code, a guide and a settings table. The selected filters are kept in the query, for example `/gallery/?category=photo&sort=name`. `⌘K` or `Ctrl K` opens search.
+## What's inside
 
-### Folders
+Every effect has a live preview with controls, ready code and a guide. Open any of them in StackBlitz with your own settings.
 
-- `elements/`, `effects/` and `react/`: the library, published to npm.
-- `site/`: the website. The preview of every effect is in `site/demos/`.
-- `examples/`: ready sections built from the library's elements.
-- `public/`: photos, fonts and other files served as they are.
-- `tests/` and `scripts/`: browser tests, share images and deployment.
+| Category | Count | Effects |
+| --- | ---: | --- |
+| [Photos](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#photos) | 15 | Hologram foil, card fans, curved galleries, peeling corners |
+| [Text](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#text) | 9 | Rotating words, scrambled letters, counters, tickers |
+| [Forms](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#forms) | 9 | Selects, sliders, checkboxes, file fields, messages |
+| [Backgrounds](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#backgrounds) | 7 | Fluid color, light beams, northern lights, terrain lines |
+| [Cards](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#cards) | 4 | Hanging badges, glowing edges, swipeable stacks |
+| [Navigation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#navigation) | 2 | A magnifying dock and a liquid highlight |
 
-### Adding an effect to the gallery
-
-1. Add an entry at the top of the list in `site/catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
-2. Add its preview to `site/demos/` and connect it in the `demos` map in `site/detail.js`.
-3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview.
-4. List its attributes and CSS variables in `site/props.js`. If it wraps something other than one photo, add the content to `site/example.js`.
-
-Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/` and the `templates` category.
-
-All photos are CC0. Their authors and sources are listed in `public/photos/CREDITS.md`.
+- **No runtime dependencies.** Import one effect or all of them.
+- **Made for every visitor.** Mouse, touch and keyboard work, and reduced motion is respected.
+- **Light on the page.** Animation stops off screen and in hidden tabs.
 
 ## Installation
 
-Run `npm install @rdev-studio/styles` in your project.
+```sh
+npm install @rdev-studio/styles
+```
 
-Or copy a standalone React component and its custom element into your project with shadcn.
+Or copy the source of one effect into a React project with [shadcn](https://ui.shadcn.com):
 
 ```sh
-npx shadcn@latest add https://effects.rdev.website/r/slats.json
+npx shadcn@latest add https://effects.rdev.website/r/holo.json
 ```
 
-Replace `slats` with any [registry name](https://effects.rdev.website/r/registry.json). The Guide tab has the command for each effect. Use **Open in StackBlitz** to try your settings in HTML or React.
+## Usage
 
-Import the effects once in code that runs in the browser:
-
-```js
-import '@rdev-studio/styles'
-```
-
-You can also import a single effect with `import '@rdev-studio/styles/fragment'` or `import '@rdev-studio/styles/spotlight'`. In plain HTML, use `<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.33.0/lib/slats.js"></script>` or download the package, copy the `lib` folder to your server and add `<script type="module" src="./lib/index.js"></script>`.
-
-## Customization
-
-The listed settings and parts are stable. Other inner classes can change between releases.
-
-1. Adjust a setting, for example `<Magnet strength={0.4}>` in React.
-2. Style a named part in page CSS, for example `rdev-holo::part(glare) { display: none; }`.
-3. Copy the source for deeper changes, such as changing the pivot in `effects/card-fan/card-fan.css`.
-
-Your own class (`className` in React) is enough to give one card its own look:
-
-```css
-.my-card { width: 320px; border-radius: 24px; --holo-strength: .5; }
-.my-card img { filter: sepia(.4); }
-.my-card::part(glare) { opacity: .3; }
-```
-
-A class cannot reach the other inner layers, because the shadow DOM keeps them apart from page CSS. Form effects have no shadow DOM, so plain CSS works on all of their parts.
-
-## Card Fan
+**HTML, Vue and Svelte**
 
 ```html
-<rdev-card-fan track="page" style="--fan-step: 12deg; --fan-card: 200px">
-  <rdev-holo pattern="cosmos"><img src="/forest.webp" alt="Forest"></rdev-holo>
-  <rdev-holo pattern="rainbow"><img src="/lake.webp" alt="Mountain lake"></rdev-holo>
-  <rdev-holo pattern="cosmos"><img src="/city.webp" alt="City at night"></rdev-holo>
-</rdev-card-fan>
-```
+<script type="module">
+  import '@rdev-studio/styles/holo'
+</script>
 
-Import `@rdev-studio/styles/card-fan`, and `@rdev-studio/styles/holo` for the foil. Every direct child is one card: a photo, a link or any other element. The fan opens like a hand, and one light moves over all `<rdev-holo>` cards inside. `track="page"` lets the light follow the pointer across the whole page. Set the angle with `--fan-step`, the card width with `--fan-card` and the light on the background with `--fan-glow`. On touch screens, scrolling moves the light. In React, use `CardFan`.
-
-Cards keep their width, so the outer ones are cut off when the fan has too little room. Add `fit` to `<rdev-card-fan>` (React: `<CardFan fit>`) to shrink them instead. `--fan-card`, or `min(38vw, 200px)` without it, is then the largest width. The calculation assumes 5:7 cards. Style the light with `rdev-card-fan::part(glow)`.
-
-A complete opening section built from these two elements is in `examples/hero` and on the **Card Fan Hero** page of the site.
-
-## Hologram
-
-```html
-<rdev-holo pattern="cosmos" tilt="14" style="width: 20rem; border-radius: 14px; --holo-strength: .8">
+<rdev-holo pattern="cosmos" tilt="14">
   <img src="/card.webp" alt="Trading card">
 </rdev-holo>
 ```
 
-Import `@rdev-studio/styles/holo` and wrap an image or a whole HTML card. The `pattern` attribute picks the foil: `cosmos` (default), `rainbow` or `cracked`. `tilt` sets the tilt from 0 to 30 degrees. The `--holo-strength` property (0–1) controls the strength of the foil and `--holo-area` the area it covers as distances from the edges, e.g. `12% 6% 31% 6%` for the artwork only. The effect works with a mouse, touch and the arrow keys. With reduced motion, the card does not tilt. In React, use `Holo` with the `pattern`, `tilt`, `strength` and `area` props.
+In Vue, [mark `rdev-*` tags as custom elements](https://vuejs.org/guide/extras/web-components.html#using-custom-elements-in-vue).
 
-Style the tilting surface with `::part(card)`, the pattern layer with `::part(foil)` and the reflection with `::part(glare)`. Use `--holo-image` (React prop `image`) to replace the pattern with any CSS image, including a gradient or `url(/foil.png)`. Transparent areas let the card show through.
-
-```css
-rdev-holo { --holo-image: linear-gradient(gold, violet); }
-```
-
-## Fragment
-
-```html
-<rdev-fragment gap="24" rotation="12" speed="650">
-  <img src="/lake.jpg" alt="Mountain lake">
-</rdev-fragment>
-```
-
-Set `--fragment-color` (React prop `color`) to tint the glow and lightning. Wrap one photo. The component reads its proportions, its alt text and the variant the browser picked from `srcset`. Set the width in CSS on `rdev-fragment`. The numeric attributes are the gap in pixels, the rotation in degrees and the joining time in milliseconds. The boolean attributes `no-glow`, `no-lightning` and `paused` turn off the glow, the lightning and the continuous motion.
-
-## Spotlight
-
-```html
-<rdev-spotlight style="--spotlight-color: #187845; --spotlight-ink: #334139">
-  <h2>Light and shade</h2>
-  <p>Move the pointer over the letters.</p>
-</rdev-spotlight>
-```
-
-Wrap text or text elements that inherit their color. Set `--spotlight-radius` (100px by default) and `--spotlight-softness` (35%) to change the size and softness of the beam. Every instance has its own settings. The effect works with a mouse, touch and the keyboard.
-
-## Prism
-
-```html
-<rdev-prism band="100" angle="22" depth="18">
-  <img src="/architecture.webp" alt="Geometric building">
-</rdev-prism>
-```
-
-Import the whole package or `@rdev-studio/styles/prism`. Wrap one photo. The `band` and `depth` attributes set the width of the band and the shift of the image in pixels. The `angle` attribute sets the angle of the line in degrees from 0 to 360 (0° is vertical, 90° is horizontal). Without it, the slant follows the height of the pointer. Add `no-spectrum` for the effect without the color tint. Move the prism with the pointer, touch or the arrow keys once the card has focus.
-
-## Slats
-
-Import `@rdev-studio/styles/slats` or the whole package. Set `orientation="vertical"` or `orientation="horizontal"`. The `count` attribute sets the number of strips from 3 to 24 (9 by default).
-
-```html
-<rdev-slats orientation="vertical" count="9">
-  <img src="/balloons.webp" alt="Hot air balloons at sunset">
-</rdev-slats>
-```
-
-Enter from any edge. A tap toggles the state, and so do Enter and Space after you move to the photo with Tab.
-
-## React and TypeScript
-
-In an app with React 18 or 19, import components from `@rdev-studio/styles/react`. Styles and the registration of the matching HTML element are included. The adapter has TypeScript declarations and passes `children`, `ref`, `className` and `style`, including CSS variables such as `--rdev-accent`. Server rendering sends the content, and the browser turns on the interaction after mounting.
+**React 18 and 19**, with TypeScript types
 
 ```jsx
-import { Slats } from '@rdev-studio/styles/react'
+import { Holo } from '@rdev-studio/styles/react'
 
-export function Photo({horizontal = false}) {
-  return (
-    <Slats orientation={horizontal ? 'horizontal' : 'vertical'} count={9}>
-      <img src="/balloons.jpg" alt="Hot air balloons" />
-    </Slats>
-  )
-}
+<Holo pattern="cosmos" tilt={14}>
+  <img src="/card.webp" alt="Trading card" />
+</Holo>
 ```
 
-| Component | Content | Effect props |
-| --- | --- | --- |
-| Fluid | Hero content | strength, swirl, fade, speed, from, to, ground |
-| Beams | Hero content | origin, spread, length, speed, strength, color, accent |
-| Badge | Front and optional child with slot="back" | length, gravity, damping, strapText, strap, ink |
-| Arc | Photos or links | bend, gap, autoplay, status |
-| Rotor | Words | effect, interval, stagger, duration, background, padding |
-| Bubble | Buttons or links | value, goo, duration, color, ink, background, onChange |
-| CardFan | Any number of cards | track, fit |
-| FragmentCard | One photo | gap, rotation, speed, glow, lightning, paused, color |
-| Spotlight | Text or headings | radius (px), softness (%), color, ink |
-| SelectMotion | A native select with options | duration (ms), offset (px) |
-| Raster | One photo | cell (px), radius (px) |
-| Diorama | One photo | tilt (degrees), depth (px) |
-| Prism | One photo | angle, band, depth, spectrum, preview |
-| Ripple | Text or headings | radius (px), strength (px) |
-| Echo | Text or headings | radius (px), spread (px), leftColor, rightColor |
-| Slats | One photo | orientation, count |
+**Without a build step**
 
-React is an optional dependency. In HTML apps, keep importing `@rdev-studio/styles` or a single effect.
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.33.0/lib/holo.js"></script>
+```
 
-## Echo
+## Make it yours
 
-Import `@rdev-studio/styles/echo` and wrap text in `<rdev-echo radius="84" spread="6">`. Both values are in pixels. The radius sets the area under the pointer, and the spread the distance of the reflections from the letters. In React, use the `Echo` component with the same props.
-
-The color of the letters comes from the CSS of the text. Set the left and right reflections separately with the CSS properties `--echo-left` and `--echo-right`, or in React with the `leftColor` and `rightColor` props. The default reflections are `#fd547e` and `#53e7fa`.
-
-## Ripple
-
-Import `@rdev-studio/styles/ripple` and wrap text in `<rdev-ripple radius="120" strength="16">`. The radius and the amount of distortion are in pixels. In React, use the `Ripple` component. The wave lasts as long as the pointer hovers, a finger is held down or the text has keyboard focus. With reduced motion, a static distortion appears instead.
-
-## Diorama
-
-Import `@rdev-studio/styles/diorama` and wrap a photo in `<rdev-diorama tilt="14" depth="24">`. The `tilt` attribute sets the maximum tilt in degrees, and `depth` the strength of the relief in pixels, calculated from the brightness of the photo. Turn the card with the pointer, a finger or the arrow keys once it has focus. In React, use the `Diorama` component with the same props.
-
-## Raster
-
-Import `@rdev-studio/styles/raster` and wrap a photo in `<rdev-raster cell="12" radius="68">`. In React, use the `Raster` component. The attributes set the pixel size and the radius of the trail in pixels. The effect works with a pointer, touch and the arrow keys. With reduced motion, only the local pixelation remains.
-
-## Select Motion
-
-Import `@rdev-studio/styles/select-motion` and put your single `<select>` directly inside `<rdev-select-motion>`. In React, use `<SelectMotion>` and pass `value`, `onChange`, `name` and other properties directly to the field. The form and the label stay plain HTML.
-
-Style the field, the options and `select::picker(select)` in your own CSS. The effect sets the animation and `appearance: base-select` in browsers that support it. Set the time and the offset with `--select-duration` and `--select-offset`. Older browsers show the system list. With reduced motion, the transition is immediate.
-
-## Forms and shared motion style
-
-Set the tokens on a form or on a single component:
+Use attributes for behavior, CSS variables for looks and `::part()` for the layers inside.
 
 ```css
-form {
-  --rdev-accent: #d1f68a;
-  --rdev-duration: 240ms;
-  --rdev-ease: cubic-bezier(.22,.75,.3,1);
-}
+.my-card { width: 320px; border-radius: 24px; --holo-strength: .5; }
+.my-card::part(glare) { opacity: .3; }
 ```
 
-- **Signature** (`@rdev-studio/styles/signature`, React: `Signature`) — put one text input or textarea inside `<rdev-signature>`. `--signature-thickness` controls the thickness of the line, and `--signature-inset` its distance from the sides of the field. Match the width of the wrapper to the field.
-- **Check Trace** (`@rdev-studio/styles/check-trace`, React: `CheckTrace`) — put a native checkbox directly inside `<rdev-check-trace>` and connect it to a label. The effect draws its own mark; you can set the shape, background and border of the checkbox in CSS.
-- **Field Note** (`@rdev-studio/styles/field-note`, React: `FieldNote`) — wrap one input, select or textarea in `<rdev-field-note>`. Set rules such as `required` on the field. The `message` attribute replaces the default browser message. Set the color of the bar with `--rdev-error`.
-- **Receipt** (`@rdev-studio/styles/receipt`, React: `Receipt`) — put an empty `<rdev-receipt></rdev-receipt>` in the form. After a successful save, set its `textContent`, or in React pass the text as a child. Empty text removes the message. `--rdev-success` controls the color of the mark.
-- **File Drop** (`@rdev-studio/styles/file-drop`, React: `FileDrop`) — wrap one labeled `input[type="file"]`. Dropping a file inside the wrapper updates the native field and fires `input` and `change`. With `multiple`, all dropped files are accepted; without it, only the first. Shape the wrapper with `border-radius`.
-- **Scale** (`@rdev-studio/styles/scale`, React: `Scale`) — wrap a horizontal `input[type="range"]` in `<rdev-scale>`. Set the distance between the tick marks with `--scale-step`.
-- **Magnet** (`@rdev-studio/styles/magnet`, React: `Magnet`) — put labels inside `<rdev-magnet>`, each with a directly nested radio button of the same name. Name the group with a fieldset and a legend. The highlight takes the shape of the label. Set its opacity with `--magnet-strength` (0–1, default 0.2) or the React `strength` prop. Magnet uses light DOM and low-specificity `:where()` rules, so page CSS can style the highlight directly with `rdev-magnet > label:has(> :checked)::before`.
+All settings are in the [documentation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md) and on the page of each effect.
 
-In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code tab. The reduced motion preference turns the animations off but still marks the active field or the selected value.
+## Contributing
 
-## Backgrounds, animated text, navigation and cards
-
-Import each effect by its lowercase name, for example `@rdev-studio/styles/dots`. Import the matching component from `@rdev-studio/styles/react`. Dots and Aurora use `from` and `to` for background colors. Cipher uses `color`. Assemble, Cipher and Counter expose `::part(text)` and `ref.current.play()` after registration.
-
-## Fluid
-
-Wrap a festival heading and buttons in `<rdev-fluid>`. Give the background some height and move or tap to stir the colors. Set `strength`, `swirl` and `fade` from 0 to 1. Adjust `speed` for the flow rate. Mix `--fluid-from` and `--fluid-to` over `--fluid-ground`. Import `Fluid` from `@rdev-studio/styles/react`.
-
-## Beams
-
-Put a product headline inside `<rdev-beams>`. Move across the light to steer it. Choose `top-left`, `top` or `top-right` for `origin`. Adjust `spread` and `length` for the fan, `speed` for drift and `strength` for brightness. Set `--beams-color` and `--beams-accent` for the light. Import `Beams` from `@rdev-studio/styles/react`.
-
-## Badge
-
-Place the front in `<rdev-badge>` and add a second child with `slot="back"`. Drag the card or flip it with a click or Enter. Set `length` in pixels. Higher `gravity` speeds up the swing and higher `damping` shortens it. Print `strap-text` in `--badge-ink` on `--badge-strap`. Style `::part(card)`, `::part(clip)` and `::part(strap)` separately. Import `Badge` from `@rdev-studio/styles/react`.
-
-## Arc
-
-Place photos or links inside `<rdev-arc>`. Drag or use arrow keys to center an item. Use `{index}` and `{total}` in the status message. Set `bend` from −1 to 1 and `gap` in pixels. Set `autoplay` in seconds or leave it at zero for manual control. Customize the announcement with `status`. Import `Arc` from `@rdev-studio/styles/react`.
-
-## Rotor
-
-Inside `<rdev-rotor>`, use one child per word or separate lines. The first word completes the accessible sentence. Call `next()` or `play()` to advance. Choose `roll`, `slide`, `flip` or `blur` for `effect`. Set `interval`, `stagger` and `duration` in milliseconds. Style the word with `--rotor-background` and `--rotor-padding`. Import `Rotor` from `@rdev-studio/styles/react`.
-
-## Bubble
-
-Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
-
-## Contour
-
-Wrap a padded heading or hero in `<rdev-contour>`. Set `density` for the number of lines, `speed` for drift and `strength` for the height of peaks. Color valleys with `--contour-line` and peaks with `--contour-accent`. Import `Contour` from `@rdev-studio/styles/react`.
-
-## Warp
-
-Give `<rdev-warp>` a dark background and some height. Set `direction="down"` for falling stars or use `forward` for flight. Adjust `speed`, star `count` and trail `strength`. Choose `--warp-color` and `--warp-accent` for the stars. Import `Warp` from `@rdev-studio/styles/react`.
-
-## Swell
-
-Put plain text in `<rdev-swell>` and use a variable font. Call `play()` to repeat the wave. Set `from` and `to` to font weights. The `radius` in pixels controls how many letters respond at once. Import `Swell` from `@rdev-studio/styles/react`.
-
-## Ticker
-
-Wrap short phrases or images in `<rdev-ticker>`. Hover or focus to pause. Set `speed` in pixels per second. Use a negative value to move right or `boost="0"` to ignore scrolling. Set `--ticker-gap` between items and `--ticker-fade` at each edge. Import `Ticker` from `@rdev-studio/styles/react`.
-
-## Dock
-
-Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`. Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`. Import `Dock` from `@rdev-studio/styles/react`.
-
-## Orbit
-
-Wrap a card or button in `<rdev-orbit>` and set its border radius. Set `speed` in pixels per second, `length` as a fraction of the outline and `count` from 1 to 3. Use `--orbit-color`, `--orbit-width` and `::part(light)` to style the light. Import `Orbit` from `@rdev-studio/styles/react`.
-
-## Dots
-
-Wrap content in `<rdev-dots>` and give it padding or height. Set `pattern` and `speed` for the waves, then adjust `spacing`, `size`, `strength`, `--dots-from` and `--dots-to`.
-
-## Aurora
-
-Wrap content in `<rdev-aurora>` and allow space for the sky. The pointer lights up the curtains and a click sends a flare across the sky. Move the lights with `level` to keep text on the dark part. Tune `height`, `speed` and `strength`, then choose `--aurora-from` and `--aurora-to`.
-
-## Assemble
-
-Put plain text inside `<rdev-assemble>` in a heading. Choose an entrance with `from`. Set `duration` and `stagger` in milliseconds. Call `play()` to repeat.
-
-## Cipher
-
-Put plain text in `<rdev-cipher>`. Each letter reserves its final width. Choose a `charset`, set `duration` in milliseconds and tint the scramble with `--cipher-color`. Call `play()` to repeat.
-
-## Counter
-
-Put the formatted fallback inside `<rdev-counter>` and set `value` to the number. Choose `locale`, `decimals`, `prefix` and `suffix` for formatting. Set `duration` in milliseconds and call `play()` to repeat.
-
-## Stack
-
-Place images with alt text inside `<rdev-stack>`. Set the stack width and aspect ratio in CSS. The whole stack is one button, so links inside the cards cannot be clicked. Adjust `spread` and `rotation`. Translate `label` and `status` using `{index}`, `{count}` and `{name}`.
-
-## Flow
-
-Import `@rdev-studio/styles/flow` and put your content inside `<rdev-flow>`. In React, use `Flow`. A glowing ribbon of threads moves behind the content. Give the element a background and enough padding or height.
-
-```html
-<rdev-flow twist="1.6" wave="0.45" spread="0.35" angle="-12" speed="0.55"
-  style="--flow-from: #ff7a4d; --flow-to: #9cc4ff">
-  <h1>Calm seas for busy teams</h1>
-</rdev-flow>
-```
-
-The ribbon needs WebGL. Without it the element shows a still gradient. With reduced motion the ribbon stands still.
-
-## Autoplay
-
-Import `@rdev-studio/styles/autoplay` and wrap your range inputs in `<rdev-autoplay>`. In React, use `Autoplay`. Style the pointer with `::part(pointer)` and its name tag with `::part(label)`. A drawn pointer moves the sliders and sends the same `input` events as a person. It stops at once when someone uses a mouse, touch or the keyboard, and never starts with reduced motion.
-
-```html
-<rdev-autoplay label="rdev">
-  <label>Warmth <input type="range" value="30" data-autoplay="80 25"></label>
-</rdev-autoplay>
-```
-
-`data-autoplay` lists the values to visit. `--rdev-accent` sets the color of the pointer.
-
-## Glow
-
-Import `@rdev-studio/styles/glow` and put your cards directly inside `<rdev-glow>`. In React, use `Glow` from `@rdev-studio/styles/react`. One light follows the pointer along the card edges and crosses from one card to the next. Each card keeps its own styles.
-
-```html
-<rdev-glow style="--glow-size: 280px">
-  <article style="--glow-color: #ff7a4d">First card</article>
-  <article style="--glow-color: #9cc4ff">Second card</article>
-</rdev-glow>
-```
-
-Set `--glow-color` on the group or on a single card. `--glow-size`, `--glow-width` and `--glow-fill` control the reach, the width of the lit edge and the light inside the cards. Change the layout with your own `grid-template-columns` and `gap`.
-
-## Seam
-
-Import `@rdev-studio/styles/seam` and wrap neighboring photos or cards in `<rdev-seam>`. In React, use `Seam` from `@rdev-studio/styles/react`. Each direct child is one card. Control the space with `gap` and the thread color with `--rdev-accent`. The effect also responds to focus moving between cards and to consecutive taps.
-
-`--seam-strength` (0–100, 60 by default) controls the strength. Zero gives the subtle variant. Higher values increase the arc of the thread, the springiness of the edges and the wave at the point of contact.
-
-## Peel
-
-Import `@rdev-studio/styles/peel` and wrap a photo in `<rdev-peel>` (React: `Peel`). An optional second photo with `slot="back"` is a decorative layer under the fold. With a second photo, moving from a corner past the middle reveals the whole picture. Touch toggles the view, and keyboard focus reveals the layer underneath. `--rdev-duration` controls the peel time. With a single photo, set the largest fold with `--peel-limit`, the paper color with `--peel-paper` and the corner radius on the wrapper.
-
-## Aperture
-
-Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (React: `Aperture`). Give the second one `slot="back"`. Use `--aperture-color` (React prop `color`) to tint the shaded blades. The blades close and open around the fixed center of the photo. The `duration` attribute sets the length of the full cycle of closing and opening in milliseconds (680 by default). Touch or Enter switches the photo, Escape closes the aperture. The button is described by the `alt` texts of both photos; set `aria-label` on `<rdev-aperture>` to use your own description.
-
-## Lenticular
-
-Import `@rdev-studio/styles/lenticular` and put two photos inside `<rdev-lenticular>` (React: `Lenticular`). The second photo needs `slot="back"`. The CSS property `--lenticular-pitch` sets the distance between the lenses (6 px by default). With `orientation="auto"`, entering from the top or bottom selects the vertical axis, and entering from the sides the horizontal one. On touch screens, the edge closest to the finger decides. By default, horizontal movement changes the balance between the two photos. Set `orientation="vertical"` to move from top to bottom or back.
-
-## Bevel, Press and Halftone
-
-| Effect | HTML import | React component | Content and settings |
-| --- | --- | --- | --- |
-| Bevel | `@rdev-studio/styles/bevel` | `Bevel` | A photo in `<rdev-bevel>`. `--bevel-width` sets the width of the cut, and `border-radius` sets its shape. Use `--bevel-color` (React prop `color`) for the edge light. |
-| Press | `@rdev-studio/styles/press` | `Press` | A photo in `<rdev-press>`. `--press-radius` sets the radius of the dent in pixels. Hold a finger, the mouse, Space or Enter. |
-| Halftone | `@rdev-studio/styles/halftone` | `Halftone` | A photo or text in `<rdev-halftone>`. `--halftone-pitch` sets the distance between the dots. The effect turns on when hovered, held or focused with the keyboard. |
-
-## Tests and social cards
-
-- `npm test` runs the browser tests. Run `npx playwright install` once first.
-- `npm run og -- <base url>` generates social cards from a running site.
+Bug reports and ideas are welcome in [issues](https://github.com/nookieslaya/rdev-studio/issues). To work on the code, read the [contributing guide](https://github.com/nookieslaya/rdev-studio/blob/main/CONTRIBUTING.md).
 
 ## Licence
 
-The code is licensed under the [MIT Licence](LICENSE). Photos are [CC0](public/photos/CREDITS.md). Fonts are distributed under the SIL Open Font License (OFL), with licence files in [public/fonts](public/fonts).
+Code is [MIT](https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE), photos are [CC0](https://github.com/nookieslaya/rdev-studio/blob/main/public/photos/CREDITS.md) and fonts use the [SIL Open Font License](https://github.com/nookieslaya/rdev-studio/tree/main/public/fonts).

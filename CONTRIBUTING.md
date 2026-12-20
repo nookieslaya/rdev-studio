@@ -4,9 +4,26 @@
 
 Run `npm install` and `npm run dev`. Open the local address Vite prints.
 
+## Folders
+
+- `elements/`, `effects/` and `react/`: the library, published to npm.
+- `site/`: the website. The preview of every effect is in `site/demos/`.
+- `examples/`: ready sections built from the library's elements.
+- `public/`: photos, fonts and other files served as they are.
+- `tests/` and `scripts/`: browser tests, share images and deployment.
+
 ## Add an effect
 
-Follow [Adding an effect to the gallery](README.md#adding-an-effect-to-the-gallery).
+1. Add an entry at the top of the list in `site/catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
+2. Add its preview to `site/demos/` and connect it in the `demos` map in `site/detail.js`.
+3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview.
+4. List its attributes and CSS variables in `site/props.js`. If it wraps something other than one photo, add the content to `site/example.js`.
+
+Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/` and the `templates` category.
+
+All photos are CC0. Their authors and sources are listed in [CREDITS.md](public/photos/CREDITS.md).
+
+Describe the effect and its settings in [docs/EFFECTS.md](docs/EFFECTS.md) and update the counts in the README.
 
 ## Settings and parts
 
@@ -23,6 +40,8 @@ Settings and parts are a stable promise. Add names without renaming existing one
 
 Run `npx playwright install` once, then `npm test` to run the browser tests.
 Run `npm run compare` to check that existing effects still look like the published version, or `npm run check` for both.
+
+Run `npm run og -- <base url>` to make social cards from a running site.
 
 ## Report a bug
 
