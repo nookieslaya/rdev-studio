@@ -12,7 +12,6 @@ import noteCSS from '../../effects/field-note/field-note.css?raw'
 import noteJS from '../../effects/field-note/field-note.js?raw'
 
 import receiptCSS from '../../effects/receipt/receipt.css?raw'
-import {initReceiptDemo} from './receipt-demo.js'
 import receiptDemoSource from './receipt-demo.js?raw'
 
 import fileDropCSS from '../../effects/file-drop/file-drop.css?raw'
@@ -95,7 +94,6 @@ export function initFormEffect(key) {
   form.className = 'field-demo'
   form.innerHTML = effect.html
   form.addEventListener('submit', event => event.preventDefault())
-  if (key === 'receipt') initReceiptDemo(form)
   $('#art').replaceWith(form)
   const settings = $('.settings')
   const reset = $('#reset')

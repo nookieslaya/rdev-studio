@@ -3,7 +3,6 @@ import './style.css'
 import './gallery.css'
 import '../examples/hero/hero.css'
 import './site.css'
-import '../elements/index.js'
 import './holo-card.css'
 import {legacyUrl, readRoute} from './routes.js'
 import {drawIcons} from './icons.js'
@@ -24,6 +23,7 @@ async function showPage() {
     document.title = 'Effect gallery · rdev/studio'
     document.querySelector('.site-nav > a').setAttribute('aria-current', 'page')
   }
+  if (page !== 'detail') await import('../elements/index.js')
   drawIcons()
   connectInstall()
   connectMenu()

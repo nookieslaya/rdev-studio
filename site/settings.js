@@ -83,8 +83,8 @@ export function connectSettings(section, effect) {
   for (const row of rows) if (!isSlot(row) && live(row) !== null) chosen.add(row[0])
   if (!chosen.size) chosen.add(rows.find(row => !isSlot(row))[0])
 
-  document.querySelector('.panel-head').append(openButton(effect, () => 'HTML', settings))
-  const open = openButton(effect, () => technology, settings)
+  document.querySelector('.panel-head').append(openButton(effect, () => 'HTML'))
+  const open = openButton(effect, () => technology)
   section.querySelector('.settings-head .copy-example').before(open)
   const list = section.querySelector('.frameworks')
   const panel = section.querySelector('#settings-example')

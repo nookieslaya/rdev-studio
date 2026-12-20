@@ -1,3 +1,4 @@
+import {rememberStage} from './stackblitz.js'
 import {effectUrl, galleryUrl, galleryBack, readRoute} from './routes.js'
 import {renderGuide} from './effect-guide.js'
 import {connectSettings} from './settings.js'
@@ -36,6 +37,13 @@ const selected = readRoute(location.href).slug
 const current = catalog.find(effect => effect.slug === selected)
 for (const name of variantNames) demos.set(name, () => initVariantDemo(current))
 const files = demos.get(selected)()
+// Save authored children before registration adds slots, copies and motion styles.
+const behavior = {fluid:'dialog', rotor:'dialog', orbit:'confirm', contour:'confirm'}[selected] ?? selected
+const behaviors = import.meta.glob('./demos/behaviors/*.js', {eager:true})
+const path = './demos/behaviors/' + behavior + '.js'
+rememberStage($('.stage'), behaviors[path] && path)
+await import('../elements/index.js')
+behaviors[path]?.connect($('.stage'))
 const reactExamples = {
   ripple: ['Ripple', 'radius={120} strength={16}', '<h2>High tide.</h2>'],
   echo: ['Echo', 'radius={84} spread={6}', '<h2>Reverb.</h2>'],

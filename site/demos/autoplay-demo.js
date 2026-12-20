@@ -20,16 +20,6 @@ export function initAutoplay() {
   find('#art').replaceWith(demo)
   const autoplay = demo.querySelector('rdev-autoplay')
   const sliders = [...demo.querySelectorAll('input')]
-  function paint() {
-    for (const input of sliders) {
-      input.closest('label').querySelector('output').value = input.value
-      input.style.setProperty('--fill', (input.value - input.min) / (input.max - input.min) * 100 + '%')
-    }
-    demo.querySelector('img').style.filter = sliders.map(input => `${input.name}(${input.value})`).join(' ')
-  }
-  autoplay.addEventListener('input', paint)
-  paint()
-
   const reset = find('#reset')
   const settings = find('.settings')
   settings.innerHTML = `<label class="text-setting">Label<input name="label" type="text" maxlength="24" value="rdev"></label>
@@ -45,7 +35,7 @@ export function initAutoplay() {
   reset.onclick = () => {
     for (const input of [label, color, ...sliders]) input.value = input.defaultValue
     update()
-    paint()
+    autoplay.dispatchEvent(new Event('input'))
   }
   update()
   const name = () => (label.value || 'rdev').replaceAll('&', '&amp;').replaceAll('"', '&quot;')

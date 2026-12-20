@@ -58,38 +58,6 @@ stay with you</rdev-rotor></h3><button>Meet the studio ${arrow}</button></articl
   ],
 }
 
-// Keep the entire swing in the preview, including on narrow stages.
-function fitPass(host, stage) {
-  const mount = host.parentElement
-  const card = host.shadowRoot.querySelector('[part=card]')
-  let scale = 1,
-    shift = 0
-  const observer = new MutationObserver(() => {
-    const box = card.getBoundingClientRect()
-    const frame = stage.getBoundingClientRect()
-    if (frame.width <= 4 || !box.width) return
-    const bounds = mount.getBoundingClientRect()
-    const pivot = (bounds.left + bounds.right) / 2 - shift
-    const left = (box.left - pivot - shift) / scale
-    const right = (box.right - pivot - shift) / scale
-    scale = Math.min(1, (frame.width - 4) / Math.max(1, right - left))
-    shift = Math.max(
-      frame.left + 2 - pivot - left * scale,
-      Math.min(0, frame.right - 2 - pivot - right * scale),
-    )
-    mount.style.transform = `translateX(${shift}px) scale(${scale})`
-  })
-  observer.observe(card, { attributes: true, attributeFilter: ['style'] })
-  // On a low stage the strap starts above it, so the whole card stays in view.
-  const fitHeight = () => {
-    const height = parseFloat(getComputedStyle(stage.parentElement).minHeight)
-    const low = stage.clientWidth > 540 && height - mount.offsetHeight
-    mount.style.marginTop = Math.min(0, low || 0) + 'px'
-  }
-  new ResizeObserver(() => requestAnimationFrame(fitHeight)).observe(host, { box: 'border-box' })
-  addEventListener('resize', fitHeight)
-}
-
 export function mountScene(name, el) {
   const scene = scenes[name]
   if (!scene) return
@@ -103,13 +71,6 @@ export function mountScene(name, el) {
     el.replaceChildren(...preview.childNodes)
     preview.replaceWith(el)
     document.querySelector('#art').replaceWith(wrapper)
-    if (name === 'badge') fitPass(el, wrapper)
-    if (name === 'bubble')
-      el.addEventListener('change', ({ detail }) => {
-        wrapper.querySelector('h3').textContent = detail.item.textContent
-        wrapper.querySelector('img').src =
-          '/photos/' + ['balloons', 'fox', 'sun-parrot', 'cabin-2x', 'eruption'][detail.value] + '.webp'
-      })
     if (name === 'fluid' || name === 'rotor') {
       const dialog = document.createElement('dialog')
       dialog.innerHTML = '<p></p><form method="dialog"><button>Close</button></form>'
@@ -117,7 +78,6 @@ export function mountScene(name, el) {
         name === 'fluid'
           ? 'July 18 · Waterfront electronica　 /　 July 19 · Jazz stage　 /　 July 20 · Sunrise concert'
           : 'Studio Punkt　 /　 Website strategy, design and development.'
-      wrapper.querySelector('button').onclick = () => dialog.showModal()
       wrapper.append(dialog)
     }
     return
@@ -129,52 +89,8 @@ export function mountScene(name, el) {
   } else {
     wrapper.replaceWith(el)
     el.append(wrapper)
-    const button = wrapper.querySelector('button')
-    button.onclick = () => {
-      button.textContent = { orbit: 'Pro selected', warp: 'Reminder set', contour: 'Ridge trail · 36 km' }[
-        name
-      ]
-    }
   }
   if (name === 'swell') el.textContent = 'City after\ndark'
-  if (name === 'warp') {
-    const time = wrapper.querySelector('time')
-    const end = Date.now() + 12 * 86400000
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    let visible = false,
-      timer
-    function tick() {
-      clearTimeout(timer)
-      if (!time.isConnected) return
-      const seconds = Math.max(0, Math.floor((end - Date.now()) / 1000))
-      time.textContent = [
-        Math.floor(seconds / 86400),
-        Math.floor(seconds / 3600) % 24,
-        Math.floor(seconds / 60) % 60,
-        seconds % 60,
-      ]
-        .map((n) => String(n).padStart(2, '0'))
-        .join(' : ')
-      if (seconds && visible && !document.hidden && !preference.matches) timer = setTimeout(tick, 1000)
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      tick()
-    })
-    observer.observe(time)
-    preference.addEventListener('change', tick)
-    document.addEventListener('visibilitychange', tick)
-    tick()
-  }
-  if (name === 'dock') {
-    const photos = ['fox', 'lorikeet', 'balloons', 'ice-cave', 'cabin']
-    Array.from(el.children).forEach((button, i) => {
-      button.onclick = () => {
-        wrapper.querySelector('img').src = '/photos/' + photos[i] + '.webp'
-        wrapper.querySelector('h3').textContent = button.getAttribute('aria-label')
-      }
-    })
-  }
   if (name === 'ticker') {
     const photos = wrapper.lastElementChild
     photos.innerHTML = ['fox', 'lorikeet', 'wave', 'tiger', 'jellyfish']
