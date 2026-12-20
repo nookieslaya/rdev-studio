@@ -1,5 +1,5 @@
 import {effectUrl, galleryUrl} from './routes.js'
-import {effects, effectCount, categories, dockLinks} from './catalog.js'
+import {effects, effectCount, categories, dockLinks, colors, deck} from './catalog.js'
 import {highlight, codeLines, languageOf} from './highlight.js'
 import {icon} from './icons.js'
 import {play} from './play.js'
@@ -94,16 +94,19 @@ function connectStudio() {
 const groups = {
   photo:['Depth, glass, print and foil on a single photo.', `<rdev-diorama>${photo('eruption', 'Ash cloud above a volcano')}</rdev-diorama>`],
   photos:['Transitions between photos, guided by hand.', `<rdev-peel>${photo('sun-parrot', 'Sun parakeet')}${photo('fox', '', 'slot="back"')}</rdev-peel>`],
-  text:['Light, water and echo inside the letters.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
-  forms:['Fields that respond to every move.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
+  cards:['Swipe through a stack or spin a ring of cards.', `<rdev-stack spread="9">${deck}</rdev-stack>`],
+  text:['Split letters, reveal words and count up numbers.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
+  backgrounds:['Move through ribbons, terrain and northern lights.', '<rdev-aurora>After dark.</rdev-aurora>'],
+  navigation:['Shortcuts that grow on hover or focus.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
+  forms:['Trace a checkmark or slide through a scale.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
     <fieldset><legend>Format</legend><rdev-magnet><label><input type="radio" name="format" checked> WebP</label><label><input type="radio" name="format"> AVIF</label><label><input type="radio" name="format"> PNG</label></rdev-magnet></fieldset>
     <label>Quality<rdev-scale><input type="range" value="72"></rdev-scale></label>
     <label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Add captions</label></div>`],
-  navigation:['Explore a row of shortcuts.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
 }
 function connectGroups() {
   find('.group-grid').innerHTML = Object.entries(groups).map(([id, [text, live]]) => `<article class="group-card" data-group="${id}"><div class="group-live">${live}</div>
     <a href="${galleryUrl({category:id})}"><h3>${categories[id]}<small>${effects.filter(effect => effect.category === id).length}</small></h3><p>${text}</p>${icon('forward')}</a></article>`).join('')
+  find('.group-grid').querySelectorAll('rdev-dock > a').forEach((link, i) => link.style.setProperty('--dock-item', colors[i]))
   // Each preview shows its movement once, when most of it is visible.
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) if (isIntersecting) { observer.unobserve(target); play(target) }

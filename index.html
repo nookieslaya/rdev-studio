@@ -9,14 +9,14 @@
 <body>
   <header><div class="bar">
     <a class="brand" href="{{home}}" aria-label="rdev/studio home"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a>
-    <nav class="site-nav" aria-label="Main"><button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel"><i class="menu-icon" data-icon="menu"></i><span>Effects</span><i class="menu-chevron" data-icon="chevron"></i></button><a href="{{gallery}}">Gallery</a><a href="#install">Install</a></nav>
+    <nav class="site-nav" aria-label="Main"><button class="menu-button" aria-label="Effects" type="button" aria-expanded="false" aria-controls="menu-panel"><i class="menu-icon" data-icon="menu"></i><span>Effects</span><i class="menu-chevron" data-icon="chevron"></i></button><a href="{{gallery}}">Gallery</a><a href="#install">Install</a></nav>
     <label class="search gallery-search" hidden><i data-icon="search"></i><input type="search" aria-label="Search effects" placeholder="Search effects" autocomplete="off" spellcheck="false"><kbd></kbd></label>
     <button class="search open-search" type="button" aria-haspopup="dialog" hidden><i data-icon="search"></i><span>Search effects</span><kbd></kbd></button>
     <a class="download" download href="/{{archive}}"><i data-icon="download"></i><span>Download package</span></a>
   </div>
     <div class="menu-panel" id="menu-panel" hidden>
-      <div class="menu-groups"></div>
-      <div class="menu-preview"><div class="tile-stage"></div><strong></strong><p></p></div>
+      <div class="menu-groups"><div class="menu-tabs"></div></div>
+      <div class="menu-preview" inert><div class="tile-stage"></div><strong></strong><p></p></div>
       <div class="menu-links"><a href="{{gallery}}">Full gallery<i data-icon="forward"></i></a><a href="#install">Install<i data-icon="forward"></i></a></div>
     </div>
   </header>
