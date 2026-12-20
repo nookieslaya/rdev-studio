@@ -2,7 +2,7 @@ import { categories } from '../site/catalog.js'
 import { check, test, expect, go, effects } from './helpers.js'
 test('menu previews and keyboard', async ({ page: p }) => {
   // It visits every effect, over a second each on a slow machine.
-  test.setTimeout(120000)
+  test.setTimeout(240000)
   await go(p)
   const panel = p.locator('.menu-panel')
   await p.hover('.menu-button')
@@ -25,9 +25,11 @@ test('menu previews and keyboard', async ({ page: p }) => {
       (await p.locator('.menu-preview > strong').textContent()) === 'Hologram',
   )
 
+  let shown
   for (const s of await panel.locator('[data-slug]').evaluateAll((a) => a.map((x) => x.dataset.slug))) {
     const category = effects.find(effect => effect.slug === s).category
-    await panel.locator(`[data-group="${category}"]`).click()
+    if (category !== shown) await panel.locator(`[data-group="${category}"]`).click()
+    shown = category
     await p.hover(`.menu-panel [data-slug=${s}]`)
     await p.waitForFunction(
       (s) =>
