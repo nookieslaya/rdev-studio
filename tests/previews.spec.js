@@ -22,8 +22,10 @@ function clipped(stages) {
       if (r.width < 3 || r.height < 3) continue
       // The lower edges of hero cards deliberately disappear into the stage.
       const sink = el.closest('.fan-hero rdev-card-fan,.hero-tile rdev-card-fan') && !el.closest('strong')
+      // On a low stage the strap of Badge starts above it. The card itself is checked.
+      const strap = el.matches('.lanyard, rdev-badge')
       const overflow = Math.round(
-        Math.max(box.top - r.top, box.left - r.left, r.right - box.right, sink ? 0 : r.bottom - box.bottom),
+        Math.max(strap ? 0 : box.top - r.top, box.left - r.left, r.right - box.right, sink ? 0 : r.bottom - box.bottom),
       )
       if (overflow > 2)
         failures.push([stage.closest('.tile')?.dataset.slug, el.localName, el.className, overflow])

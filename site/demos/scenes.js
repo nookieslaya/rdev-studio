@@ -65,7 +65,8 @@ export function mountScene(name, el) {
   wrapper.className = 'scene ' + name
   wrapper.innerHTML = scene[1]
   document.querySelector('.hint span').textContent = scene[0]
-  const preview = wrapper.querySelector('rdev-' + name)
+  // Scenes with a slot get the element there; another one may already be part of the scene.
+  const preview = !wrapper.querySelector('slot') && wrapper.querySelector('rdev-' + name)
   if (preview) {
     for (const attr of preview.attributes) el.setAttribute(attr.name, attr.value)
     el.replaceChildren(...preview.childNodes)
