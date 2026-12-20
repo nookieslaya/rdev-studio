@@ -6,7 +6,7 @@ if (globalThis.customElements && !customElements.get('rdev-card-fan')) {
     #dispose
     constructor() {
       super()
-      this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="glow" aria-hidden="true"></div><div class="fan"></div>`
+      this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="glow" part="glow" aria-hidden="true"></div><div class="fan"></div>`
     }
     connectedCallback() { this.#dispose = connectCardFan(this, this.shadowRoot.querySelector('.fan'), this.shadowRoot.querySelector('.glow')) }
     disconnectedCallback() { this.#dispose?.() }

@@ -99,7 +99,10 @@ export const Signature = effectComponent('signature')
 
 export const CheckTrace = effectComponent('check-trace')
 
-export const Magnet = effectComponent('magnet')
+export const Magnet = effectComponent('magnet', ({strength, style, ...props}) => ({
+  ...props,
+  style: {'--magnet-strength': strength, ...style}
+}))
 export const Scale = effectComponent('scale')
 export const FieldNote = effectComponent('field-note')
 export const Receipt = effectComponent('receipt')
@@ -121,7 +124,10 @@ export const Holo = effectComponent('holo', ({strength, area, style, ...props}) 
   }
 }))
 
-export const CardFan = effectComponent('card-fan')
+export const CardFan = effectComponent('card-fan', ({fit, ...props}) => ({
+  ...props,
+  fit: fit ? '' : undefined
+}))
 export const Glow = effectComponent('glow')
 export const Flow = effectComponent('flow')
 export const Autoplay = effectComponent('autoplay')

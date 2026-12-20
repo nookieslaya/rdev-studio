@@ -63,7 +63,7 @@ export const Signature: Effect<object>
 
 export const CheckTrace: Effect<object>
 
-export const Magnet: Effect<object>
+export const Magnet: Effect<{strength?: number}>
 export const Scale: Effect<object>
 export const FieldNote: Effect<{message?: string}>
 export const Receipt: Effect<object>
@@ -83,7 +83,7 @@ export const Holo: Effect<{
 }>
 
 // Every direct child is one card.
-export const CardFan: Effect<{track?: 'self' | 'page'}>
+export const CardFan: Effect<{track?: 'self' | 'page', fit?: boolean}>
 export const Glow: Effect<object>
 export const Flow: Effect<{
   twist?: number

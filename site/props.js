@@ -11,7 +11,10 @@ export const properties = {
     ['pattern', 'pattern', 'cosmos, rainbow, cracked', 'cosmos', 'Foil pattern.'],
     ['tilt', 'tilt', '0–30', '14', 'Maximum tilt of the card in degrees.'],
     ['--holo-strength', 'strength', '0–1', '0.8', 'Strength of the foil.'],
-    ['--holo-area', 'area', 'distances from the edges', '0', 'Area covered by the foil. Zero covers the whole card.']
+    ['--holo-area', 'area', 'distances from the edges', '0', 'Area covered by the foil. Zero covers the whole card.'],
+    ['::part(card)', 'CSS', '—', '—', 'The tilting card.'],
+    ['::part(foil)', 'CSS', '—', '—', 'Set background-image on ::part(foil)::before to replace the pattern.'],
+    ['::part(glare)', 'CSS', '—', '—', 'The reflection above the foil.']
   ],
   bevel: [['--bevel-width', null, 'length', '10px', 'Width of the cut edge.']],
   press: [['--press-radius', null, '20–220 px', '88px', 'Radius of the dent.']],
@@ -95,7 +98,10 @@ export const properties = {
     accent('Color of the line.'), duration('Time the line takes to unroll.'), ease
   ],
   'check-trace': [accent('Color of the check mark.'), duration('Time the stroke takes to draw.'), ease],
-  magnet: [accent('Color of the highlight.'), duration('Time the highlight takes to slide.'), ease],
+  magnet: [
+    accent('Color of the highlight.'), duration('Time the highlight takes to slide.'), ease,
+    ['--magnet-strength', 'strength', '0–1', '0.2', 'Opacity of the highlight.']
+  ],
   scale: [
     ['--scale-step', null, 'length', '8px', 'Distance between the tick marks.'],
     accent('Color of the active part.'), duration('Response time of the scale.'), ease
@@ -132,8 +138,10 @@ export const properties = {
   'card-fan': [
     ['track', 'track', 'self, page', 'self', 'Where the light follows the pointer: over the fan or across the whole page.'],
     ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.'],
-    ['--fan-card', null, 'length', 'min(38vw, 200px)', 'Width of a card.'],
-    ['--fan-glow', null, 'color', 'transparent', 'Color of the light on the background.']
+    ['fit', 'fit', 'attribute present', 'off', 'Shrinks the cards when the fan has too little room. Made for 5 / 7 cards.'],
+    ['--fan-card', null, 'length', 'min(38vw, 200px)', 'Width of a card. With fit, the largest width.'],
+    ['--fan-glow', null, 'color', 'transparent', 'Color of the light on the background.'],
+    ['::part(glow)', 'CSS', '—', '—', 'The light behind the cards.']
   ],
   hero: [
     ['--hero-background', null, 'color', '#0b1220', 'Background of the section.'],

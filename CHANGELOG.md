@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Magnet highlight strength and CSS parts for Hologram and Card Fan.
+- Added the `fit` attribute to Card Fan. It shrinks the cards when the fan has too little room.
+
 ## 0.30.0
 
 - Renamed the npm package to `@rdev-studio/styles` and added copyable npm and plain HTML examples.

@@ -11,6 +11,8 @@ export function connectCardFan(host, fan, glow) {
   // Give each child its own place and count outward from the middle one.
   function arrange() {
     const cards = [...host.children]
+    const half = (cards.length - 1) / 2
+    fan.style.setProperty('--fan-half', half)
     while (fan.children.length > cards.length) fan.lastElementChild.remove()
     cards.forEach((card, index) => {
       if (!fan.children[index]) {
@@ -21,7 +23,7 @@ export function connectCardFan(host, fan, glow) {
         place.append(slot)
         fan.append(place)
       }
-      fan.children[index].style.setProperty('--index', index - (cards.length - 1) / 2)
+      fan.children[index].style.setProperty('--index', index - half)
       card.slot = 'card-' + index
     })
   }
@@ -76,6 +78,21 @@ export function connectCardFan(host, fan, glow) {
     across((innerHeight - area.top) / (innerHeight + area.height))
   }, options)
 
+  let room
+  let resizeFrame
+  function measure() {
+    const width = fan.clientWidth
+    if (width === room) return
+    room = width
+    fan.style.setProperty('--fan-room', width + 'px')
+  }
+  measure()
+  // Defer writes to avoid a ResizeObserver loop in WebKit.
+  const resize = new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame)
+    resizeFrame = requestAnimationFrame(measure)
+  })
+  resize.observe(host)
   arrange()
   const children = new MutationObserver(arrange)
   children.observe(host, {childList:true})
@@ -93,5 +110,12 @@ export function connectCardFan(host, fan, glow) {
     })
   }, {threshold:.2})
   appear.observe(host)
-  return () => { events.abort(); children.disconnect(); stop(); cancelAnimationFrame(frame) }
+  return () => {
+    events.abort()
+    children.disconnect()
+    resize.disconnect()
+    stop()
+    cancelAnimationFrame(resizeFrame)
+    cancelAnimationFrame(frame)
+  }
 }

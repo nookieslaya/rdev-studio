@@ -7,7 +7,7 @@ if (globalThis.customElements && !customElements.get('rdev-holo')) {
     #effect
     constructor() {
       super()
-      this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="viewport"><div class="card"><slot></slot><div class="foil" aria-hidden="true"></div><div class="glare" aria-hidden="true"></div></div></div>`
+      this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="viewport"><div class="card" part="card"><slot></slot><div class="foil" part="foil" aria-hidden="true"></div><div class="glare" part="glare" aria-hidden="true"></div></div></div>`
     }
     connectedCallback() {
       if (!this.hasAttribute('tabindex')) this.tabIndex = 0

@@ -2,7 +2,7 @@
 :where(rdev-magnet > label) { position: relative; isolation: isolate; }
 :where(rdev-magnet > label:has(> input[type="radio"]:checked))::before {
   content: ''; pointer-events: none; position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit; background: var(--rdev-accent, currentColor); opacity: .2;
+  border-radius: inherit; background: var(--rdev-accent, currentColor); opacity: var(--magnet-strength, .2);
   transform-origin: top left;
 }
 @media (prefers-reduced-motion: no-preference) {

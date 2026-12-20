@@ -1,4 +1,4 @@
-:host { display: block; position: relative; isolation: isolate; overflow-x: clip; --fan-width: var(--fan-card, min(38vw, 200px)); }
+:host { display: block; position: relative; isolation: isolate; overflow-x: clip; }
 :host([hidden]) { display: none; }
 /* The light that moves over the cards can also fall on the wall behind them. */
 .glow {
@@ -6,7 +6,16 @@
   background: radial-gradient(closest-side, var(--fan-glow, transparent), transparent);
   opacity: .6; transform: translateX(calc((var(--light-x, .5) - .5) * 32%));
 }
-.fan { display: grid; justify-content: center; padding-block: calc(var(--fan-width) * .17) calc(var(--fan-width) * .55); }
+.fan {
+  --fan-width: var(--fan-card, min(38vw, 200px));
+  display: grid; justify-content: center;
+  padding-block: calc(var(--fan-width) * .17) calc(var(--fan-width) * .55);
+}
+/* The widest card that keeps the outer ones inside. max() stands in for abs(), which older browsers lack. */
+:host([fit]) .fan {
+  --fan-angle: calc(var(--fan-half, 2) * var(--fan-step, 12deg));
+  --fan-width: min(var(--fan-card, 200px), var(--fan-room, 100vw) * .94 / (7.82 * max(sin(var(--fan-angle)), -1 * sin(var(--fan-angle))) + cos(var(--fan-angle))));
+}
 /* Every card turns around one point far below, like cards held in a hand. */
 .place { grid-area: 1 / 1; width: var(--fan-width); rotate: calc(var(--index) * var(--fan-step, 12deg)); transform-origin: 50% 270%; }
 ::slotted(*) { display: block; box-sizing: border-box; width: 100%; }

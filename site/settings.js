@@ -6,7 +6,8 @@ import {codeLines, languageOf} from './highlight.js'
 const technologies = ['HTML', 'React', 'Vue', 'Svelte']
 
 export function connectSettings(section, key) {
-  const rows = properties[key]
+  const isPart = row => row[0].startsWith('::part(')
+  const rows = properties[key].filter(row => !isPart(row))
   const code = section.querySelector('pre code')
   const element = document.querySelector(`.stage rdev-${key}`)
   // Templates consist of several elements and have their own ready code in the Code tab.
@@ -34,12 +35,12 @@ export function connectSettings(section, key) {
   }
 
   const text = value => Object.assign(document.createElement('code'), {textContent:value})
-  for (const row of rows) {
+  for (const row of properties[key]) {
     const [name, react, values, fallback, description] = row
     const line = section.querySelector('tbody').insertRow()
     const heading = document.createElement('th')
     heading.scope = 'row'
-    if (isSlot(row) || complete) heading.append(text(name))
+    if (isPart(row) || isSlot(row) || complete) heading.append(text(name))
     else {
       const button = document.createElement('button')
       button.type = 'button'
@@ -53,7 +54,7 @@ export function connectSettings(section, key) {
       heading.append(button)
     }
     const kind = document.createElement('small')
-    kind.textContent = name.startsWith('--') ? 'CSS variable' : isSlot(row) ? 'photo attribute' : values === 'CSS property' ? 'CSS' : 'attribute'
+    kind.textContent = isPart(row) ? 'CSS part' : name.startsWith('--') ? 'CSS variable' : isSlot(row) ? 'photo attribute' : values === 'CSS property' ? 'CSS' : 'attribute'
     heading.append(kind)
     line.append(heading)
     // Words such as "required" explain the default. Everything else is a literal value.

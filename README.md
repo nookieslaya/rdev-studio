@@ -35,6 +35,14 @@ import '@rdev-studio/styles'
 
 You can also import a single effect with `import '@rdev-studio/styles/fragment'` or `import '@rdev-studio/styles/spotlight'`. In plain HTML, use `<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.30.0/lib/slats.js"></script>` or download the package, copy the `lib` folder to your server and add `<script type="module" src="./lib/index.js"></script>`.
 
+## Customization
+
+The listed settings and parts are stable. Other inner classes can change between releases.
+
+1. Adjust a setting, for example `<Magnet strength={0.4}>` in React.
+2. Style a named part in page CSS, for example `rdev-holo::part(glare) { display: none; }`.
+3. Copy the source for deeper changes, such as changing the pivot in `effects/card-fan/card-fan.css`.
+
 ## Card Fan
 
 ```html
@@ -47,6 +55,8 @@ You can also import a single effect with `import '@rdev-studio/styles/fragment'`
 
 Import `@rdev-studio/styles/card-fan`, and `@rdev-studio/styles/holo` for the foil. Every direct child is one card: a photo, a link or any other element. The fan opens like a hand, and one light moves over all `<rdev-holo>` cards inside. `track="page"` lets the light follow the pointer across the whole page. Set the angle with `--fan-step`, the card width with `--fan-card` and the light on the background with `--fan-glow`. On touch screens, scrolling moves the light. In React, use `CardFan`.
 
+Cards keep their width, so the outer ones are cut off when the fan has too little room. Add `fit` to `<rdev-card-fan>` (React: `<CardFan fit>`) to shrink them instead. `--fan-card`, or 200px without it, is then the largest width. The calculation assumes 5:7 cards. Style the light with `rdev-card-fan::part(glow)`.
+
 A complete opening section built from these two elements is in `examples/hero` and on the **Card Fan Hero** page of the site.
 
 ## Hologram
@@ -58,6 +68,12 @@ A complete opening section built from these two elements is in `examples/hero` a
 ```
 
 Import `@rdev-studio/styles/holo` and wrap an image or a whole HTML card. The `pattern` attribute picks the foil: `cosmos` (default), `rainbow` or `cracked`. `tilt` sets the tilt from 0 to 30 degrees. The `--holo-strength` property (0–1) controls the strength of the foil and `--holo-area` the area it covers as distances from the edges, e.g. `12% 6% 31% 6%` for the artwork only. The effect works with a mouse, touch and the arrow keys. With reduced motion, the card does not tilt. In React, use `Holo` with the `pattern`, `tilt`, `strength` and `area` props.
+
+Style the tilting surface with `::part(card)`, the pattern layer with `::part(foil)` and the reflection with `::part(glare)`. To replace the pattern from page CSS, use the foil’s pseudo-element.
+
+```css
+rdev-holo::part(foil)::before { background-image: linear-gradient(gold, violet); }
+```
 
 ## Fragment
 
@@ -120,7 +136,7 @@ export function Photo({horizontal = false}) {
 
 | Component | Content | Effect props |
 | --- | --- | --- |
-| CardFan | Any number of cards | track |
+| CardFan | Any number of cards | track, fit |
 | FragmentCard | One photo | gap, rotation, speed, glow, lightning, paused |
 | Spotlight | Text or headings | radius (px), softness (%), color, ink |
 | SelectMotion | A native select with options | duration (ms), offset (px) |
@@ -175,7 +191,7 @@ form {
 - **Receipt** (`@rdev-studio/styles/receipt`, React: `Receipt`) — put an empty `<rdev-receipt></rdev-receipt>` in the form. After a successful save, set its `textContent`, or in React pass the text as a child. Empty text removes the message. `--rdev-success` controls the color of the mark.
 - **File Drop** (`@rdev-studio/styles/file-drop`, React: `FileDrop`) — wrap one labeled `input[type="file"]`. Dropping a file inside the wrapper updates the native field and fires `input` and `change`. With `multiple`, all dropped files are accepted; without it, only the first. Shape the wrapper with `border-radius`.
 - **Scale** (`@rdev-studio/styles/scale`, React: `Scale`) — wrap a horizontal `input[type="range"]` in `<rdev-scale>`. Set the distance between the tick marks with `--scale-step`.
-- **Magnet** (`@rdev-studio/styles/magnet`, React: `Magnet`) — put labels inside `<rdev-magnet>`, each with a directly nested radio button of the same name. Name the group with a fieldset and a legend. The highlight takes the shape of the label.
+- **Magnet** (`@rdev-studio/styles/magnet`, React: `Magnet`) — put labels inside `<rdev-magnet>`, each with a directly nested radio button of the same name. Name the group with a fieldset and a legend. The highlight takes the shape of the label. Set its opacity with `--magnet-strength` (0–1, default 0.2) or the React `strength` prop. Magnet uses light DOM and low-specificity `:where()` rules, so page CSS can style the highlight directly with `rdev-magnet > label:has(> :checked)::before`.
 
 In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code tab. The reduced motion preference turns the animations off but still marks the active field or the selected value.
 

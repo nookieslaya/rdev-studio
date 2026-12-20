@@ -3,7 +3,7 @@
 const guides = {
   holo: [
     'Put an image or a whole HTML card inside `<rdev-holo>`. Set the width and corner radius on the wrapper. It works with any image file, including a scanned card.',
-    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`.'
+    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`. Customize the pattern with `rdev-holo::part(foil)::before`.'
   ],
   bevel: [
     'Put one photo inside `<rdev-bevel>`. Set the width and corner radius on the wrapper. The reflection travels around the edge of the photo.',
@@ -95,7 +95,7 @@ const guides = {
   ],
   magnet: [
     'Put labels with radio buttons inside `<rdev-magnet>`. Place each input directly in its label and give all of them the same name.',
-    'Set `border-radius` on the labels to shape the highlight. Set `--rdev-accent` and `--rdev-duration` on the group.'
+    'Set `border-radius` on the labels to shape the highlight. Set `--rdev-accent` and `--rdev-duration` on the group. Adjust opacity with `--magnet-strength` or style `rdev-magnet > label:has(> :checked)::before` directly.'
   ],
   flow: [
     'Put your content inside `<rdev-flow>`. The ribbon is drawn behind it and fills the whole element, so give the element a background and enough padding or height.',
@@ -114,7 +114,7 @@ const guides = {
   ],
   'card-fan': [
     'Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or any other element, and their number is up to you. Wrap the content of a card in `<rdev-holo>` and the foil will follow the light shared by the whole fan.',
-    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
+    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `fit` to shrink the cards when the fan has too little room. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
   ],
   hero: [
     'Copy the complete section from the Code tab and replace the headline, links and images. It is made of `<rdev-card-fan>` and `<rdev-holo>`, so it needs no script of its own.',

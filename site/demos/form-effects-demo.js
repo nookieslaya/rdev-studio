@@ -102,6 +102,7 @@ export function initFormEffect(key) {
   settings.innerHTML = `<div class="group">Motion style</div>
     <label class="range"><span>Transition time <output></output></span><input name="duration" type="range" min="0" max="700" step="10" value="240"></label>
     <label class="light-color">Accent<input name="accent" type="color" value="#ff7a4d"></label>
+    ${key === 'magnet' ? '<label class="range"><span>Highlight strength <output></output></span><input name="strength" type="range" min="0" max="100" value="20"></label>' : ''}
     ${key === 'signature' ? '<label class="range"><span>Line thickness <output></output></span><input name="thickness" type="range" min="1" max="6" value="2"></label>' : ''}
     <div class="divider"></div>`
   settings.append(reset)
@@ -109,9 +110,13 @@ export function initFormEffect(key) {
   function update() {
     for (const input of controls) {
       if (input.type === 'color') { form.style.setProperty('--rdev-accent', input.value); continue }
-      const time = input.name === 'duration'
-      const value = `${input.value}${time ? 'ms' : 'px'}`
-      form.style.setProperty(time ? '--rdev-duration' : '--signature-thickness', value)
+      const [property, unit] = {
+        duration:['--rdev-duration', 'ms'],
+        thickness:['--signature-thickness', 'px'],
+        strength:['--magnet-strength', '%']
+      }[input.name]
+      const value = input.value + unit
+      form.style.setProperty(property, unit === '%' ? input.value / 100 : value)
       input.closest('label').querySelector('output').value = value
       input.setAttribute('aria-valuetext', value)
       input.style.setProperty('--fill', `${(input.value-input.min)/(input.max-input.min)*100}%`)
