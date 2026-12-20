@@ -93,3 +93,27 @@ test('text tiles play again when pointed at or focused', async ({ page }) => {
     if (name === 'cipher') await expect.poll(() => effect.locator('em').allTextContents().then((t) => t.join(''))).toBe(final)
   }
 })
+test('tiles that follow the pointer receive it', async ({ page }) => {
+  await go(page, '/gallery/')
+  // The ticker tile reacts to the whole tile instead, and a template has no element of its own.
+  for (const { slug } of effects.filter((effect) => effect.trigger === 'move' && effect.slug !== 'ticker' && effect.category !== 'templates')) {
+    const stage = page.locator(`.tile[data-slug=${slug}] .tile-stage`)
+    await stage.scrollIntoViewIfNeeded()
+    const effect = stage.locator('rdev-' + slug).first()
+    await expect(effect).toBeVisible()
+    await effect.evaluate((el) => el.addEventListener('pointermove', () => (el.dataset.reached = ''), { once: true }))
+    await effect.hover()
+    await expect(effect, slug).toHaveAttribute('data-reached', '')
+  }
+})
+test('the dock tile grows under the pointer without taking keyboard focus', async ({ page }) => {
+  await go(page, '/gallery/')
+  const icons = page.locator('.tile[data-slug=dock] rdev-dock > button')
+  await icons.first().scrollIntoViewIfNeeded()
+  const width = async (index) => (await icons.nth(index).boundingBox()).width
+  const rest = await width(2)
+  await icons.nth(2).hover()
+  await expect.poll(() => width(2)).toBeGreaterThan(rest * 1.3)
+  expect(await width(1)).toBeGreaterThan(await width(0))
+  expect(await icons.evaluateAll((list) => list.every((icon) => icon.tabIndex === -1))).toBe(true)
+})

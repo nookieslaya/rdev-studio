@@ -1,11 +1,9 @@
-import {icons} from './catalog.js'
+import {icons, colors} from './catalog.js'
 import {properties} from './props.js'
-
 // Build copy-ready code for one element in every supported technology.
 // Each line carries the setting it belongs to, so the page can point at it.
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
-export const colors = ['#3369de','#cd3866','#b86908','#07816d','#8152c7']
 export const content = {
   contour:['<h2>Beyond the tree line</h2>'],
   warp:['<h2>Perseid night</h2>'],

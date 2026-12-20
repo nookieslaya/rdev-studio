@@ -435,7 +435,7 @@ pre code, .settings-code pre code { display: block; width: max-content; min-widt
 .tile-stage rdev-swell { font-size:23cqw; color:#261316; }
 .tile-stage rdev-ticker { width:100%; font-size:13cqw; color:#daff96; }
 .tile-stage rdev-orbit { padding:9cqw; border-radius:6cqw; background:#272449; font-size:8cqw; }
-.tile-stage rdev-dock { --dock-item-size:11cqw; --dock-gap:1.5cqw; }
+.tile-stage rdev-dock { --dock-item-size:10cqw; --dock-gap:1.5cqw; }
 .tile-stage rdev-ticker { pointer-events:none; }
 rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,white); }
 .scene { width:100%; text-align:center; color:white; }

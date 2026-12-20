@@ -1,7 +1,7 @@
-import { deck } from '../catalog.js'
+import { colors, deck } from '../catalog.js'
 import surface from '../../effects/surface.js?raw'
 import { mountScene } from './scenes.js'
-import { colors, content, example } from '../example.js'
+import { content, example } from '../example.js'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 const sources = import.meta.glob(
@@ -71,7 +71,7 @@ const demos = {
       ['--item-radius', 'Corner radius (%)', 0, 50, 1],
       ['--bar', 'Bar background', 'color'],
     ],
-    { Classic: [72, 200], Large: [96, 220], Focused: [72, 110], Colorful: [72, 200] },
+    { Colorful: [72, 200], Classic: [72, 200], Large: [96, 220], Focused: [72, 110] },
   ],
   orbit: [
     [

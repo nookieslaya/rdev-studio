@@ -116,7 +116,16 @@ test('Dock expands symmetrically in a falling wave and eases back', async ({ pag
 
 test('Dock controls update per-icon and shared example backgrounds', async ({ page }) => {
   const dock = await open(page, 'dock')
-  await page.getByRole('button', { name: 'Colorful' }).click()
+  // Colorful is what the page opens with, and what Reset returns to.
+  const colorful = page.getByRole('button', { name: 'Colorful' })
+  await expect(colorful).toHaveAttribute('aria-pressed', 'true')
+  const backgrounds = () =>
+    dock.locator('button').evaluateAll((list) => new Set(list.map((icon) => getComputedStyle(icon).backgroundColor)).size)
+  expect(await backgrounds()).toBe(5)
+  await page.getByRole('button', { name: 'Classic' }).click()
+  expect(await backgrounds()).toBe(1)
+  await page.locator('#reset').click()
+  await expect(colorful).toHaveAttribute('aria-pressed', 'true')
   expect(
     await dock.evaluate(
       (el) => new Set([...el.children].map((e) => getComputedStyle(e).backgroundColor)).size,

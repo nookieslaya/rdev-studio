@@ -21,6 +21,7 @@ const shortcuts = [
   ['Saved','M6 3h12v18l-6-4-6 4Z']
 ]
 const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${path}"/></svg>`
+export const colors = ['#3369de','#cd3866','#b86908','#07816d','#8152c7']
 export const icons = shortcuts.map(([label,path]) => `<button type="button" aria-label="${label}">${svg(path)}</button>`)
 export const dockLinks = url => shortcuts.map(([,path],i) => {
   const {slug,title} = effects[i]
@@ -32,7 +33,7 @@ export const effects = [
   {slug:'warp', title:'Warp', category:'backgrounds', trigger:'auto', blurb:'Steer through stars and hold to stretch their trails', terms:'stars space starfield hyperspace snow canvas', stage:'#080a20', tile:`<rdev-warp></rdev-warp>`},
   {slug:'swell', title:'Swell', category:'text', trigger:'move', blurb:'Letters grow heavier near the pointer', terms:'variable font weight typography heading', stage:'#ff7045', tile:`<rdev-swell>Swell</rdev-swell>`},
   {slug:'ticker', title:'Ticker', category:'text', trigger:'auto', blurb:'A continuous band changes direction as you scroll', terms:'marquee infinite loop carousel strip logos', stage:'#172d26', tile:`<rdev-ticker><span>Wildlife ✳</span><span>Landscapes ✳</span></rdev-ticker>`},
-  {slug:'dock', title:'Dock', category:'navigation', trigger:'move', blurb:'Icons grow in a wave under the pointer or keyboard focus', terms:'toolbar menu magnification icons shortcuts links', stage:'#232f58', tile:`<rdev-dock inert>${icons.join('')}</rdev-dock>`},
+  {slug:'dock', title:'Dock', category:'navigation', trigger:'move', blurb:'Icons grow in a wave under the pointer or keyboard focus', terms:'toolbar menu magnification icons shortcuts links', stage:'#232f58', tile:`<rdev-dock size="46" reach="110">${icons.map((icon, i) => icon.replace('<button', `<button tabindex="-1" style="--dock-item: ${colors[i]}"`)).join('')}</rdev-dock>`},
   {slug:'orbit', title:'Orbit', category:'cards', trigger:'auto', blurb:'A light follows the edge and catches up to the pointer', terms:'glowing border edge light pricing plan', stage:'#171631', tile:`<rdev-orbit><strong>Studio Pro</strong></rdev-orbit>`},
   {slug:'dots', title:'Dots', category:'backgrounds', trigger:'auto', blurb:'Waves of dots ripple around the pointer', terms:'background grid canvas particles halftone rain hero', stage:'#0c162a', tile:`<rdev-dots spacing="14" size="3" style="--dots-from:#3f5f9c"></rdev-dots>`},
   {slug:'aurora', title:'Aurora', category:'backgrounds', trigger:'auto', blurb:'Curtains of northern lights flare up under the pointer', terms:'background northern lights borealis sky night webgl shader hero', stage:'#0c162a', tile:`<rdev-aurora></rdev-aurora>`},
