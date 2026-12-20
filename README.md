@@ -43,6 +43,16 @@ The listed settings and parts are stable. Other inner classes can change between
 2. Style a named part in page CSS, for example `rdev-holo::part(glare) { display: none; }`.
 3. Copy the source for deeper changes, such as changing the pivot in `effects/card-fan/card-fan.css`.
 
+Your own class (`className` in React) is enough to give one card its own look:
+
+```css
+.my-card { width: 320px; border-radius: 24px; --holo-strength: .5; }
+.my-card img { filter: sepia(.4); }
+.my-card::part(glare) { opacity: .3; }
+```
+
+A class cannot reach the other inner layers, because the shadow DOM keeps them apart from page CSS. Form effects have no shadow DOM, so plain CSS works on all of their parts.
+
 ## Card Fan
 
 ```html
