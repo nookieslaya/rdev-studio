@@ -6,7 +6,7 @@ import { content, example } from '../example.js'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -23,6 +23,13 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  canopy: [[["label", "Label", "text"], ["still", "Still", "checkbox"], ["--width", "Width", 320, 1200, 10], ["--background", "Background", "color"], ["--ink", "Ink", "color"], ["--top-ink", "Top ink", "color"]], {"Norda": ["Menu", false, 780.0, "#ffffff", "#111111", "#ffffff"]}],
+  spill: [[["--color", "Color", "color"], ["--ink", "Ink", "color"], ["--shift", "Shift", 0, 30, 1], ["--rdev-duration", "Duration (ms)", 100, 2000, 50]], {"Norda": ["#ffffff", "#041614", 5.0, 550.0]}],
+  reveal: [[["effect", "Effect", {"rise": "Rise", "wipe": "Wipe", "focus": "Focus", "deal": "Deal"}], ["duration", "Duration", 100, 3000, 50], ["stagger", "Stagger", 0, 500, 10], ["distance", "Distance", 0, 160, 1]], {"Rise": ["rise", 900.0, 90.0, 56.0], "Wipe": ["wipe", 900.0, 90.0, 56.0], "Focus": ["focus", 900.0, 90.0, 56.0], "Deal": ["deal", 900.0, 90.0, 56.0]}],
+  pile: [[["--top", "Top", 0, 160, 1], ["--step", "Step", 0, 40, 1], ["scale", "Scale", 0, 1, 0.005], ["--shade", "Shade", 0, 1, 0.005]], {"Norda": [92.0, 14.0, 0.045, 0.22]}],
+  split: [[["value", "Value", 0, 100, 1], ["bend", "Bend", 0, 1, 0.005], ["label", "Label", "text"], ["--line", "Line", "color"], ["--ink", "Ink", "color"]], {"Norda": [50.0, 1.0, "Compare", "#ffffff", "#10211f"]}],
+  fold: [[["multiple", "Multiple", "checkbox"], ["speed", "Speed", 0.5, 2, 0.1]], {"Norda": [false, 1.0]}],
+  drift: [[["--zoom", "Zoom", 0, 1, 0.005]], {"Norda": [0.08]}],
   fluid: [
     [
       strength,
@@ -286,7 +293,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     for (const btn of group.children) btn.setAttribute('aria-pressed', String(btn === selected))
   }
   const controls = fields.map(([key, title, type, max, step]) => {
-    key = key.replace('--', '--' + name + '-')
+    if (!key.startsWith('--rdev-')) key = key.replace('--', '--' + name + '-')
     const select = typeof type === 'object'
     const range = typeof type === 'number'
     const label = add(
@@ -306,6 +313,12 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     else if (type === 'number') Object.assign(input, { type, min: 0, max: 99999999, step: 'any' })
     else input.type = type
     function apply() {
+      if (type === 'checkbox' && key !== 'none') {
+        el.toggleAttribute(key, input.checked)
+        if (input.checked) values.set(key, '')
+        else values.delete(key)
+        return
+      }
       if (key === 'none') {
         const color = panel.querySelector('[name="--dock-item"]')
         color.disabled = input.checked
@@ -314,6 +327,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
         return
       }
       const unit =
+        key === '--rdev-duration' ? 'ms' :
+        ['--spill-shift','--pile-top','--pile-step'].includes(key) ? 'px' :
         key.endsWith('-fade') || key.endsWith('-radius')
           ? '%'
           : key.endsWith('-width') || key.endsWith('-gap')
@@ -338,6 +353,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       if (key === '--dock-item' || key === 'none') colorful(false)
       mark(null)
       apply()
+      if (name === 'reveal') replay()
     }
     return (value) => {
       if (type === 'checkbox') input.checked = value
@@ -358,12 +374,17 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       if (name === 'dock') colorful(title === 'Colorful')
       const settings = name === 'dock' ? [...values, '#3979ee', false, 26, '#ffffff'] : values
       controls.forEach((set, i) => set(settings[i]))
+      if (name === 'reveal' && el.play) replay()
     }
   }
+  function replay() {
+    el.parentElement.scrollTop = el.offsetHeight
+    el.play()
+  }
   group.firstChild.click()
-  if (['rotor', 'swell', 'counter', 'assemble', 'cipher'].includes(name)) {
+  if (['reveal', 'rotor', 'swell', 'counter', 'assemble', 'cipher'].includes(name)) {
     const actions = add(panel, 'div', '', 'variant-actions')
-    add(actions, 'button', name === 'rotor' ? 'Next word' : 'Replay').onclick = () => el.play()
+    add(actions, 'button', name === 'rotor' ? 'Next word' : 'Replay').onclick = name === 'reveal' ? replay : () => el.play()
     if (name === 'counter')
       add(actions, 'button', 'Random number').onclick = () => {
         mark(null)
@@ -387,7 +408,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
-  files['motion.js'] = motion
+  if (!['canopy','drift','spill'].includes(name)) files['motion.js'] = motion
   if (['fluid', 'beams'].includes(name)) files['gl.js'] = gl
   if (['fluid', 'beams', 'contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface
   if (category === 'text' && name !== 'ticker') files['letters.js'] = letters

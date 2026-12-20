@@ -60,8 +60,12 @@ header { position: sticky; top: 0; z-index: 20; background: #0b1220f2; }
 
 .group-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
 .group-card { display: flex; flex-direction: column; grid-column: span 7; overflow: hidden; border-radius: 16px; }
-.group-card:nth-child(2), .group-card:nth-child(3), .group-card:nth-child(6) { grid-column: span 5; }
+.group-card:nth-child(2), .group-card:nth-child(3), .group-card:nth-child(6), .group-card:nth-child(7) { grid-column: span 5; }
 .group-live { position: relative; isolation: isolate; display: grid; place-items: center; flex: 1; min-height: 276px; padding: 26px; background: #0f1829; }
+.group-card[data-group=interface] .group-live { gap:20px; background:#0f3a35; }
+.interface-sample { width:min(100%,420px); padding:6px 18px; border-radius:14px; background:#f6f1e6; color:#10211f; }
+.interface-sample summary { padding:12px 0; font-weight:600; }
+.interface-sample p { margin:0; padding-bottom:14px; }
 .group-card[data-group=text] .group-live { background: #2c1a33; }
 .group-card[data-group=photo] .group-live { background: #1b2c4a; }
 .group-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -157,7 +161,7 @@ header { position: sticky; top: 0; z-index: 20; background: #0b1220f2; }
 .menu-icon { display: none !important; }
 .menu-chevron svg { width: 15px; height: 15px; }
 .menu-button[aria-expanded=true] .menu-chevron { rotate: 180deg; }
-.menu-panel { position: absolute; top: calc(100% - 4px); left: max(16px, calc((100vw - 1360px) / 2 + 26px)); display: grid; grid-template-columns: minmax(0, 1fr) 39%; grid-template-rows: minmax(0, 1fr) auto; width: min(calc(100vw - 32px), 960px); height: min(440px, 100dvh - 84px); overflow: hidden; border: 1px solid #34456a; border-radius: 16px; background: #131c30; box-shadow: 0 34px 80px -12px #02050ccc; }
+.menu-panel { position: absolute; top: calc(100% - 4px); left: max(16px, calc((100vw - 1360px) / 2 + 26px)); display: grid; grid-template-columns: minmax(0, 1fr) 39%; grid-template-rows: minmax(0, 1fr) auto; width: min(calc(100vw - 32px), 960px); height: min(488px, 100dvh - 84px); overflow: hidden; border: 1px solid #34456a; border-radius: 16px; background: #131c30; box-shadow: 0 34px 80px -12px #02050ccc; }
 .menu-groups { display: grid; grid-template-columns: 196px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .menu-tabs, .menu-groups section, .menu-preview { padding: 14px; overflow-y: auto; overscroll-behavior: contain; }
 .menu-tabs { border-right: 1px solid var(--line); }
@@ -443,7 +447,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .scene { width:100%; text-align:center; color:white; }
 .scene h3 { margin:18px 0; font-size:min(10cqw,68px,8vh); line-height:1; letter-spacing:-.04em; }
 .scene small { font-size:clamp(11px,2cqw,14px); letter-spacing:.1em; }
-.scene:not(.dock,.bubble) button { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
+.scene:not(.dock,.bubble,.canopy,.spill) button { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
 .stage rdev-contour { --ground:#efebd7; color:#183d31; background:var(--ground); }
 .stage rdev-contour[data-theme=Night] { --ground:#08172e; color:white; }
 .stage rdev-contour[data-theme=Chalk] { --ground:#303c34; color:white; }
@@ -526,3 +530,56 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
   .conf h3 { margin:0; }
   .scene .lanyard { width:100%; padding-bottom:36px; }
 }
+
+/* Norda travel previews */
+.norda { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; width:100%; height:var(--stage-height); overflow:auto; background:#0f3a35; color:white; font-family:"Funnel Sans",sans-serif; }
+.norda h3, .norda-scroll > section { font:550 min(9cqw,var(--stage-height)*.12)/1 "Funnel Display",sans-serif; letter-spacing:-.05em; }
+.norda-scroll { width:100%; height:100%; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.norda-scroll > section { display:grid; align-content:center; height:var(--stage-height); padding:10%; background:linear-gradient(#04161444,#04161488),url(/photos/aurora.webp) center/cover; }
+.norda-scroll > section:nth-of-type(even) { background-image:linear-gradient(#04161455,#04161488),url(/photos/cabin-2x.webp); }
+.norda-scroll small { margin-top:28px; }
+.norda a { color:inherit; text-decoration:none; }
+.norda header { font-size:clamp(11px,1.8cqw,16px); }
+.norda header b { font-size:24px; }
+.norda header nav a { padding-inline:1cqw; }
+.norda header > a, .norda-action button, .tile-stage rdev-spill button, .scene.spill .norda button { padding:16px 22px; background-color:#ff5630; color:#260b04; border-radius:99px; font-weight:600; }
+
+.scene.spill .norda h3 { margin-bottom:30px; }
+.scene.spill .norda button { display:flex; gap:12px; align-items:center; }
+.norda button svg { width:20px; stroke:currentColor; stroke-width:2; fill:none; }
+.norda rdev-reveal { display:grid; overflow:clip; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3cqw; padding:6%; text-align:left; min-height:var(--stage-height); }
+.norda img { min-height:0; display:block; width:100%; height:100%; object-fit:cover; }
+.norda .trip img { border-radius:18px; height:calc(var(--stage-height)*.31); }
+.norda .trip h3, .norda strong { font-size:4cqw; margin:10px 0 2px; }
+.pile .norda, .fold .norda { background:#f6f1e6; color:#10211f; }
+.norda rdev-pile { margin:5% auto; width:90%; padding-bottom:calc(var(--stage-height)*.3); }
+.norda article { display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:55% 45%; height:calc(var(--stage-height)*.53); margin-bottom:22px; background:var(--bg); color:var(--fg,white); overflow:hidden; border-radius:22px; text-align:left; }
+.norda article section { min-height:0; display:flex; flex-direction:column; justify-content:space-between; padding:6%; font-size:min(3cqw,var(--stage-height)*.037); }
+.norda article h3 { font-size:min(5cqw,var(--stage-height)*.08); margin:0; }
+.norda article p { margin:8px 0; }
+.norda rdev-split { width:90%; height:calc(var(--stage-height)*.8); border-radius:24px; }
+.norda .plain, .tile-stage rdev-split .plain { filter:saturate(.28) brightness(.62) contrast(.92); }
+.norda figcaption, .tile-stage rdev-split figcaption { position:absolute; bottom:6%; left:5%; padding:8px 14px; border-radius:99px; background:#031413bb; color:white; }
+.norda figure:nth-child(2) figcaption, .tile-stage rdev-split figure:nth-child(2) figcaption { left:auto; right:5%; }
+.fold .norda > div { width:85%; max-width:640px; padding-block:calc(var(--stage-height)*.03); text-align:left; }
+.norda summary { padding:2% 0; font-size:min(4.5cqw,var(--stage-height)*.05); border-top:1px solid #10211f44; }
+.norda .answer { background:#b9d4f2; padding:min(14px,var(--stage-height)*.022) 16px; font-size:clamp(13px,var(--stage-height)*.029,15px); line-height:1.45; border-radius:14px; margin-bottom:10px; }
+.norda .answer p { margin:0; }
+.drift .norda a { width:min(80%,var(--stage-height)*.8); text-align:left; }
+.norda rdev-drift { height:calc(var(--stage-height)*.66); border-radius:24px; margin-bottom:14px; }
+.tile-stage .norda-scroll { position:absolute; inset:0; scrollbar-width:none; background:url(/photos/cabin-2x.webp) center/cover; }
+.tile-stage .norda-scroll::after { content:''; display:block; height:160%; }
+.tile-stage rdev-canopy { --canopy-width:70%; }
+.tile-stage rdev-reveal { display:flex; gap:3%; width:90%; }
+.tile-stage rdev-reveal img { width:31%; aspect-ratio:.65; object-fit:cover; border-radius:12px; }
+.tile-stage rdev-pile { display:block; padding:8% 10% 30%; --pile-top:15px; }
+.tile-stage rdev-pile b { display:block; background:#ff5630; padding:12%; border-radius:16px; }
+.tile-stage rdev-pile b:nth-child(2) { background:#1c1b45; }
+.tile-stage rdev-pile b:nth-child(3) { background:#b9d4f2; color:#0c2340; }
+.tile-stage .norda-scroll:has(rdev-pile) { background:#0f3a35; }
+.tile-stage rdev-fold { width:85%; padding:18px; background:#f6f1e6; color:#10211f; border-radius:14px; }
+.tile-stage :is(rdev-drift,rdev-split) { width:82%; aspect-ratio:1.55; border-radius:16px; }
+
+.norda rdev-canopy > header, .tile-stage rdev-canopy > header { position:static; background:transparent; border:0; }
+.norda-action, .tile-stage rdev-spill { --spill-color:white; --spill-ink:#041614; }
+.fold .norda { align-items:safe center; }

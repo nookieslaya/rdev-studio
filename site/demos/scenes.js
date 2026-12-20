@@ -5,6 +5,28 @@ const arrow =
   '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 const scenes = {
+  canopy: ['Scroll down and back up', `<div class="norda"><div class="norda-scroll"><rdev-canopy scroller=".norda-scroll"><header><b>Norda</b><nav><a href="#trips">Trips</a><a href="#days">How it works</a><a href="#faq">Questions</a></nav><a href="#plan">Plan a trip</a></header></rdev-canopy><section>Stay up for the sky.<small>Scroll down ↓</small></section><section id="trips">Where we go next</section><section id="days">A day with us</section><section id="faq">Good to know</section><section id="plan">Plan a trip</section></div></div>`],
+  spill: ['Hover or press the button', `<div class="norda"><div><h3>The next dark sky<br>is in January.</h3><rdev-spill><button type="button" class="button solid">Save a place <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></rdev-spill></div></div>`],
+  reveal: ['Scroll down or replay an entrance', `<div class="norda"><div class="norda-scroll"><section>Where we go next<small>Scroll to explore ↓</small></section><rdev-reveal id="reveal">
+<a class="trip" href="#reveal"><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"><div><h3>Cabin nights</h3><span>5 days</span></div></a>
+<a class="trip" href="#reveal"><img src="/photos/ice-cave.webp" alt="Ice cave lit from inside"><div><h3>Under the glacier</h3><span>4 days</span></div></a>
+<a class="trip" href="#reveal"><img src="/photos/milky-way.webp" alt="Milky Way over rocks"><div><h3>Desert, no moon</h3><span>6 days</span></div></a>
+<a class="trip" href="#reveal"><img src="/photos/volcano.webp" alt="Volcano at dawn"><div><h3>First light</h3><span>7 days</span></div></a>
+</rdev-reveal></div></div>`],
+  pile: ['Scroll to stack the cards', `<div class="norda"><div class="norda-scroll"><h3>A day with us ↓</h3><rdev-pile>
+<article style="--bg:#0f3a35"><section><strong>09:00</strong><div><h3>Sleep in</h3><p>Nights are long here, so mornings are slow. Breakfast stays on the table until ten.</p></div></section><img src="/photos/fox.webp" alt="Fox resting in dry grass"></article>
+<article style="--bg:#ff5630;--fg:#2a0a02"><section><strong>13:00</strong><div><h3>Walk out</h3><p>Two or three hours on foot with a guide who grew up nearby. We lend you the boots.</p></div></section><img src="/photos/eruption.webp" alt="Volcanic eruption"></article>
+<article style="--bg:#b9d4f2;--fg:#0c2340"><section><strong>18:00</strong><div><h3>Eat together</h3><p>One long table, local food and the forecast for the night. Then we pick a spot.</p></div></section><img src="/photos/wave.webp" alt="Ocean wave in the sun"></article>
+<article style="--bg:#1c1b45"><section><strong>23:00</strong><div><h3>Look up</h3><p>We drive until the last street lamp is gone. Blankets, tea and nothing else to do.</p></div></section><img src="/photos/aurora.webp" alt="Northern lights over a forest"></article>
+</rdev-pile></div></div>`],
+  split: ['Drag the line or press the arrow keys', `<div class="norda"><rdev-split><figure><img class="plain" src="/photos/aurora.webp" alt="Northern lights as the eye sees them, pale and gray" draggable="false"><figcaption>Your eye</figcaption></figure><figure><img src="/photos/aurora.webp" alt="The same lights in a photo, green and purple" draggable="false"><figcaption>Camera</figcaption></figure></rdev-split></div>`],
+  fold: ['Select a question', `<div class="norda"><div><h3>Good to know</h3><rdev-fold>
+<details open><summary>What if we see no lights?</summary><div class="answer"><p>It happens. You can join another group that winter and pay only for the cabin.</p></div></details>
+<details><summary>How cold does it get?</summary><div class="answer"><p>Between −5 and −25 °C. We lend you a down jacket, boots and mittens, so pack only base layers.</p></div></details>
+<details><summary>Can I come alone?</summary><div class="answer"><p>Yes, about half of our guests do. You get your own room at no extra cost and share the table with everyone else.</p></div></details>
+<details><summary>Do I need a good camera?</summary><div class="answer"><p>A recent phone is enough. The guide will help you set a long exposure and lend you a tripod.</p></div></details>
+</rdev-fold></div></div>`],
+  drift: ['Hover or focus the trip', `<div class="norda"><a href="#cabin" id="cabin"><rdev-drift><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"></rdev-drift><strong>Cabin nights</strong>　5 days</a></div>`],
   fluid: [
     'Move or tap to stir the ink',
     `<rdev-fluid><div><small>GDAŃSK　 •　 18–20 VII 2027</small><h3>SOUND<span>${star}</span><br>WAVE</h3><button>View lineup ${arrow}</button></div></rdev-fluid>`,

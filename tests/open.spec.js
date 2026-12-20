@@ -83,9 +83,9 @@ test('registry lists standalone components for every effect', async ({request}) 
     }))
     const [element, wrapper] = item.files.map(file => file.content)
     expect(() => new Function(element)).not.toThrow()
-    if (name === 'swell') expect(wrapper).toContain('play(): void')
+    if (name === 'swell' || name === 'reveal') expect(wrapper).toContain('play(): void')
     if (name === 'rotor') expect(wrapper).toContain('next(): void')
-    if (name === 'bubble') expect(wrapper).toContain("addEventListener('change'")
+    if (name === 'bubble' || name === 'split') expect(wrapper).toContain("addEventListener('change'")
     if (name === 'badge') expect(wrapper).toContain('strap-text')
     if (name === 'dock') expect(wrapper).toContain('--dock-item-radius')
     expect(element).toContain(version)
@@ -186,6 +186,8 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
         tags:nodes.filter(n => n.localName.startsWith('rdev-')).map(n => n.localName.slice(5))
       }
     })
+    // The project opens at the top of the scene.
+    await stage.evaluate(el => el.querySelector('.norda-scroll')?.scrollTo(0, 0))
     const expected = await stage.evaluate(appearance, slug)
     const size = await stage.evaluate(el => ({width:el.clientWidth, height:el.clientHeight}))
     const settings = await stage.locator('rdev-' + slug).first().evaluate((el, rows) =>

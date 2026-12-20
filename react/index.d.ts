@@ -7,6 +7,7 @@ type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticCom
 >
 
 type Rotating = HTMLElement & {play(): void, next(): void}
+type SplitChange = (event: CustomEvent<{value: number}>) => void
 type BubbleChange = (event: CustomEvent<{value: string, item: HTMLElement}>) => void
 type Playable = HTMLElement & {play(): void}
 
@@ -253,3 +254,36 @@ export const Bubble: Effect<{
   ink?: string
   background?: string
 }>
+
+export const Canopy: Effect<{
+  label?: string
+  still?: boolean
+  scroller?: string
+}>
+
+export const Spill: Effect<{}>
+
+export const Reveal: Effect<{
+  effect?: 'rise' | 'wipe' | 'focus' | 'deal'
+  duration?: number
+  stagger?: number
+  distance?: number
+}, Playable>
+
+export const Pile: Effect<{
+  scale?: number
+}>
+
+export const Split: Effect<{
+  value?: number
+  bend?: number
+  label?: string
+  onChange?: SplitChange
+}>
+
+export const Fold: Effect<{
+  multiple?: boolean
+  speed?: number
+}>
+
+export const Drift: Effect<{}>

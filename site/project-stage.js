@@ -51,6 +51,7 @@ export function projectStage({markup, stage}) {
     el.textContent = live.textContent
   })
   sync('.dock img,.bubble img', (el, live) => el.setAttribute('src', live.getAttribute('src')))
+  sync('rdev-fold > details', (el, live) => el.toggleAttribute('open', live.hasAttribute('data-open')))
   sync('input', (el, live) => {
     if (el.matches('[type=checkbox],[type=radio]')) el.toggleAttribute('checked', live.checked)
     else if (el.type !== 'file' && (live.value || el.hasAttribute('value'))) el.defaultValue = live.value

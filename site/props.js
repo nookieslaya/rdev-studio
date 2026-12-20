@@ -7,6 +7,13 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  canopy: [["label", "label", "text", "Menu", "Accessible name of the menu button."], ["still", "still", "attribute present", "false", "Keep the bar on screen while scrolling down."], ["scroller", "scroller", "text", "window", "Selector of the scrolling ancestor the bar belongs to."], ["--canopy-width", null, "length", "780px", "Width of the floating bar."], ["--canopy-background", null, "color", "#ffffff", "Background of the floating bar and the open menu."], ["--canopy-ink", null, "color", "#111111", "Text color on that background."], ["--canopy-top-ink", null, "color", "#ffffff", "Text color at the top of the page, before scrolling."]],
+  spill: [["--spill-color", null, "color", "#111111", "Color that pours in."], ["--spill-ink", null, "color", "#ffffff", "Text color on the poured color."], ["--spill-shift", null, "length", "5px", "How far an SVG icon inside moves."], ["--rdev-duration", null, "time", "550ms", "Time to fill and to drain."]],
+  reveal: [["effect", "effect", "rise | wipe | focus | deal", "rise", "How items arrive."], ["duration", "duration", "number", "900", "Entrance time in milliseconds."], ["stagger", "stagger", "number", "90", "Delay between items in milliseconds."], ["distance", "distance", "number", "56", "How far items travel in pixels."]],
+  pile: [["--pile-top", null, "length", "92px", "Distance from the top where cards stop."], ["--pile-step", null, "length", "14px", "How much of each covered card stays visible."], ["scale", "scale", "number", "0.045", "How much a card shrinks for every card on top of it, from 0 to 1."], ["--pile-shade", null, "number", "0.22", "How much a covered card darkens, from 0 to 1."]],
+  split: [["value", "value", "number", "50", "Position of the line from 0 to 100."], ["bend", "bend", "number", "1", "How much the line bends while it moves, from 0 to 1."], ["label", "label", "text", "Compare", "Accessible name of the control."], ["--split-line", null, "color", "#ffffff", "Color of the line and the handle."], ["--split-ink", null, "color", "#10211f", "Color of the arrows on the handle."]],
+  fold: [["multiple", "multiple", "attribute present", "false", "Let several answers stay open."], ["speed", "speed", "number", "1", "Speed of the motion from 0.5 to 2."]],
+  drift: [["--drift-zoom", null, "number", "0.08", "How much the photo grows: 0.08 is 8%."]],
   fluid: [
     ['strength', 'strength', 'number', '.85', 'Pointer force.'],
     ['swirl', 'swirl', 'number', '.7', 'Vortex strength.'],

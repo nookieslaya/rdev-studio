@@ -1,0 +1,13 @@
+@property --split-line { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --split-ink { syntax: '<color>'; inherits: true; initial-value: #10211f; }
+
+rdev-split { position: relative; display: block; overflow: hidden; touch-action: pan-y; user-select: none; cursor: ew-resize; }
+rdev-split > :nth-child(-n+2) { object-fit:cover; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+rdev-split > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+rdev-split > svg path { fill: none; stroke: var(--split-line, #fff); stroke-width: 3; }
+rdev-split > i { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--split-line, #fff); color: var(--split-ink, #10211f); pointer-events: none; }
+rdev-split > i svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+rdev-split > input { position: absolute; inset:50% auto auto 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+rdev-split:has(input:focus-visible) { outline: 3px solid var(--accent,currentColor); outline-offset: 4px; }
+rdev-split > :first-child { display:block; position: relative; }
+rdev-split :where(img,picture) { display:block; width:100%; height:100%; object-fit:cover; }

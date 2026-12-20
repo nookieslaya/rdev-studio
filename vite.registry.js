@@ -20,13 +20,13 @@ const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
-  const bubble = name === 'bubble'
+  const bubble = name === 'bubble' || name === 'split'
   const rotating = declaration.endsWith(', Rotating')
   const playable = /,\s*Playable$/.test(declaration)
   const props = declaration.replace(/,\s*(Playable|Rotating)$/, '')
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
   const map = attributes[component]
-  const extra = rotating ? 'Rotating' : bubble ? 'BubbleChange' : playable ? 'Playable' : null
+  const extra = rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
   const definition = extra ? types.split('\n').find(line => line.startsWith('type ' + extra + ' =')) : ''
   return `'use client'
 

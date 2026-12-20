@@ -1,0 +1,9 @@
+@property --pile-top { syntax: '<length-percentage>'; inherits: true; initial-value: 92px; }
+@property --pile-step { syntax: '<length-percentage>'; inherits: true; initial-value: 14px; }
+
+rdev-pile { display: block; }
+rdev-pile > * { position: sticky; top: calc(var(--pile-top, 92px) + var(--pile-index, 0) * var(--pile-step, 14px)); }
+rdev-pile[flat] > * { position: static; }
+rdev-pile > * { transform-origin: 50% 0; scale:var(--pile-scale,1); }
+rdev-pile > *::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #041614; opacity: var(--pile-dark, 0); pointer-events: none; }
+rdev-pile[flat] > *::after { display:none; }

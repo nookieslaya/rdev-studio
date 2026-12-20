@@ -1,12 +1,17 @@
+export function numberSetting(host) {
+  const attr = (k) => host.getAttribute(k)
+  return (k, d, min = 0, max = Infinity) => {
+    const v = Number(attr(k))
+    return attr(k)?.trim() && Number.isFinite(v) && v >= min && v <= max ? v : d
+  }
+}
+
 export function motion(host, options, init) {
   const controller = new AbortController(),
     { signal } = controller
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   const attr = (k) => host.getAttribute(k)
-  const num = (k, d, min = 0, max = Infinity) => {
-    const v = Number(attr(k))
-    return attr(k)?.trim() && Number.isFinite(v) && v >= min && v <= max ? v : d
-  }
+  const num = numberSetting(host)
   let visible = false,
     frame = 0,
     last = 0,

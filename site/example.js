@@ -5,6 +5,13 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  canopy: ["<header><a href=\"/\">Norda</a><nav><a href=\"/trips\">Trips</a></nav></header>"],
+  spill: ["<button>Save a place</button>"],
+  reveal: ["<p>First light</p><p>Cabin nights</p>"],
+  pile: ["<article>Sleep in</article><article>Walk out</article>"],
+  split: ["<img src=\"/photos/cabin-2x.webp\" alt=\"Cabin under the northern lights\"><img src=\"/photos/ice-cave.webp\" alt=\"Ice cave lit from inside\">"],
+  fold: ["<details><summary>Can I come alone?</summary>Yes.</details>"],
+  drift: ["<img src=\"/photos/cabin-2x.webp\" alt=\"Cabin under the northern lights\">"],
   fluid: ['<h2>Sound wave</h2>'],
   beams: ['<h2>Silence in stereo</h2>'],
   badge: ['<div>Studio guest</div>', '<div slot="back">Main stage</div>'],

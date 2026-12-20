@@ -1,8 +1,10 @@
+import {effectCount} from '../site/catalog.js'
 import { check, test, expect, go, effects } from './helpers.js'
 test('sorted neighbours and back link', async ({ page: p }) => {
   await go(p, '/gallery/')
   const names = () => p.locator('.tile:visible h2').allTextContents()
   const slugs = await p.$$eval('.tile', (e) => e.map((x) => x.dataset.slug))
+  expect(effectCount).toBe(53)
   check('catalog tiles', slugs.length === effects.length)
   check('all selected', await p.locator('[name=category][value=""]').isChecked())
   await p.selectOption('[name=sort]', 'name')
@@ -109,6 +111,8 @@ test('tiles that follow the pointer receive it', async ({ page }) => {
 test('the dock tile grows under the pointer without taking keyboard focus', async ({ page }) => {
   await go(page, '/gallery/')
   const icons = page.locator('.tile[data-slug=dock] rdev-dock > button')
+  // Tiles are drawn when they come near the window.
+  await page.locator('.tile[data-slug=dock]').scrollIntoViewIfNeeded()
   await icons.first().scrollIntoViewIfNeeded()
   const width = async (index) => (await icons.nth(index).boundingBox()).width
   const rest = await width(2)

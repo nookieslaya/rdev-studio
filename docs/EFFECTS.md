@@ -2,7 +2,7 @@
 
 How to add and tune every effect. The [gallery](https://effects.rdev.website/gallery/) has a live preview, code and a settings table for each one.
 
-[Photos](#photos) · [Cards](#cards) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
+[Photos](#photos) · [Cards](#cards) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
 
 Import all effects with `import '@rdev-studio/styles'`, in code that runs in the browser. With shadcn, use any [registry name](https://effects.rdev.website/r/registry.json).
 
@@ -27,6 +27,30 @@ Your own class (`className` in React) is enough to give one card its own look:
 A class cannot reach the other inner layers, because the shadow DOM keeps them apart from page CSS. Form effects have no shadow DOM, so plain CSS works on all of their parts.
 
 ## Photos
+
+### Split
+
+Add two images or figures of the same size. The second one shows after the line. Drag it or use the arrow keys. The `change` event carries `detail.value`.
+
+```html
+<rdev-split><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"><img src="/photos/ice-cave.webp" alt="Ice cave lit from inside"></rdev-split>
+```
+
+- `value` (50): position of the line from 0 to 100.
+- `bend` (1): how much the line bends while it moves, from 0 to 1.
+- `label` (Compare): accessible name of the control.
+- `--split-line` (#ffffff): color of the line and the handle.
+- `--split-ink` (#10211f): color of the arrows on the handle.
+
+### Drift
+
+Wrap one photo and set the size of the frame in CSS. Inside a link or a button it reacts to the whole link, also on keyboard focus.
+
+```html
+<rdev-drift><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"></rdev-drift>
+```
+
+- `--drift-zoom` (0.08): how much the photo grows: 0.08 is 8%.
 
 ### Hologram
 
@@ -245,6 +269,22 @@ Import `@rdev-studio/styles/ripple` and wrap text in `<rdev-ripple radius="120" 
 
 ## Navigation
 
+### Canopy
+
+Wrap a header that holds a logo, a `<nav>` with links and an optional action. Below 800px the links move to a menu that the element builds for you. To use your own, add `data-menu` to the button and `data-panel` to the panel. Escape closes the menu.
+
+```html
+<rdev-canopy><header><a href="/">Norda</a><nav><a href="/trips">Trips</a></nav></header></rdev-canopy>
+```
+
+- `label` (Menu): accessible name of the menu button.
+- `still` (false): keep the bar on screen while scrolling down.
+- `scroller` (window): selector of the scrolling ancestor the bar belongs to.
+- `--canopy-width` (780px): width of the floating bar.
+- `--canopy-background` (#ffffff): background of the floating bar and the open menu.
+- `--canopy-ink` (#111111): text color on that background.
+- `--canopy-top-ink` (#ffffff): text color at the top of the page, before scrolling.
+
 ### Dock
 
 Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`. Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`. Import `Dock` from `@rdev-studio/styles/react`.
@@ -252,6 +292,58 @@ Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for o
 ### Bubble
 
 Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
+
+## Interface
+
+### Spill
+
+Wrap one button or link. The color enters where the pointer does and drains where it leaves. On touch it fills while pressed. If the button has a gradient or an image as its background, set it with `--spill-base`.
+
+```html
+<rdev-spill><button>Save a place</button></rdev-spill>
+```
+
+- `--spill-color` (#111111): color that pours in.
+- `--spill-ink` (#ffffff): text color on the poured color.
+- `--spill-shift` (5px): how far an SVG icon inside moves.
+- `--rdev-duration` (550ms): time to fill and to drain.
+
+### Reveal
+
+Wrap the elements that should arrive one after another. `rise` suits any content, `wipe` suits photos. Content in the first screen is never hidden. Call `play()` to repeat the entrance.
+
+```html
+<rdev-reveal><p>First light</p><p>Cabin nights</p></rdev-reveal>
+```
+
+- `effect` (rise): how items arrive.
+- `duration` (900): entrance time in milliseconds.
+- `stagger` (90): delay between items in milliseconds.
+- `distance` (56): how far items travel in pixels.
+
+### Pile
+
+Put each card directly inside and give it its own background. Cards stop below the top edge and the next one lands on them. When a card is taller than the window, they stay a plain list.
+
+```html
+<rdev-pile><article>Sleep in</article><article>Walk out</article></rdev-pile>
+```
+
+- `--pile-top` (92px): distance from the top where cards stop.
+- `--pile-step` (14px): how much of each covered card stays visible.
+- `scale` (0.045): how much a card shrinks for every card on top of it, from 0 to 1.
+- `--pile-shade` (0.22): how much a covered card darkens, from 0 to 1.
+
+### Fold
+
+Put native `<details>` elements inside, each starting with a `<summary>`. One answer is open at a time unless you add `multiple`. In React, keep each answer in one element.
+
+```html
+<rdev-fold><details><summary>Can I come alone?</summary>Yes.</details></rdev-fold>
+```
+
+- `multiple` (false): let several answers stay open.
+- `speed` (1): speed of the motion from 0.5 to 2.
 
 ## Forms
 

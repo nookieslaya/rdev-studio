@@ -187,3 +187,17 @@ export const Bubble = ({color, ink, background, style, ...props}) => ({
     ...style
   }
 })
+
+export const Canopy = ({still, ...props}) => ({...props, still: still ? '' : undefined})
+
+export const Spill = props => props
+
+export const Reveal = props => props
+
+export const Pile = props => props
+
+export const Split = props => props
+
+export const Fold = ({multiple, ...props}) => ({...props, multiple: multiple ? '' : undefined})
+
+export const Drift = props => props

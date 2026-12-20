@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Canopy, Spill, Reveal, Pile, Split, Fold and Drift custom elements and React components.
+
 ## 0.33.0
 
 - Added Fluid, Beams, Badge, Arc, Rotor and Bubble custom elements and React components.

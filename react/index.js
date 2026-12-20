@@ -10,6 +10,13 @@ const register = {
   badge: () => import('@rdev-studio/styles/badge'),
   arc: () => import('@rdev-studio/styles/arc'),
   rotor: () => import('@rdev-studio/styles/rotor'),
+  canopy: () => import('@rdev-studio/styles/canopy'),
+  spill: () => import('@rdev-studio/styles/spill'),
+  reveal: () => import('@rdev-studio/styles/reveal'),
+  pile: () => import('@rdev-studio/styles/pile'),
+  split: () => import('@rdev-studio/styles/split'),
+  fold: () => import('@rdev-studio/styles/fold'),
+  drift: () => import('@rdev-studio/styles/drift'),
   bubble: () => import('@rdev-studio/styles/bubble'),
   contour: () => import('@rdev-studio/styles/contour'),
   warp: () => import('@rdev-studio/styles/warp'),
@@ -141,3 +148,30 @@ export const Bubble = forwardRef(function Bubble({onChange, ...props}, ref) {
   }, [onChange])
   return createElement(BubbleElement, {...props, ref: host})
 })
+
+export const Canopy = effectComponent('canopy', attributes.Canopy)
+
+export const Spill = effectComponent('spill', attributes.Spill)
+
+export const Reveal = effectComponent('reveal', attributes.Reveal)
+
+export const Pile = effectComponent('pile', attributes.Pile)
+
+const SplitElement = effectComponent('split', attributes.Split)
+
+export const Split = forwardRef(function Split({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(SplitElement, {...props, ref: host})
+})
+
+
+export const Fold = effectComponent('fold', attributes.Fold)
+
+export const Drift = effectComponent('drift', attributes.Drift)

@@ -1,7 +1,7 @@
 import {holoCard} from './holo-card.js'
 import {glowCards, glowCard} from './glow-cards.js'
 
-export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', forms:'Forms', templates:'Templates'}
+export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', interface:'Interface', forms:'Forms', templates:'Templates'}
 export const triggers = {hover:'Hover', move:'Pointer movement', click:'Click and type', auto:'Plays by itself'}
 
 const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
@@ -29,6 +29,13 @@ export const dockLinks = url => shortcuts.map(([,path],i) => {
 }).join('')
 
 export const effects = [
+  {slug:'canopy', title:'Canopy', category:'navigation', trigger:'move', blurb:'A header folds into a floating bar as you scroll', terms:'navbar header sticky menu hamburger mobile navigation floating bar', stage:'#0f3a35', tile:`<div class="norda-scroll"><rdev-canopy scroller=".norda-scroll"><header>Norda<nav>Trips</nav></header></rdev-canopy></div>`},
+  {slug:'spill', title:'Spill', category:'interface', trigger:'hover', blurb:'Color pours into a button where the pointer enters', terms:'button hover fill cta link ink liquid', stage:'#0f3a35', tile:`<rdev-spill><button>Save a place →</button></rdev-spill>`},
+  {slug:'reveal', title:'Reveal', category:'interface', trigger:'auto', blurb:'Content arrives in sequence as you scroll', terms:'scroll animation fade in entrance appear stagger blur', stage:'#0f3a35', tile:`<rdev-reveal><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"><img src="/photos/ice-cave.webp" alt="Ice cave lit from inside"><img src="/photos/milky-way.webp" alt="Milky Way over rocks"></rdev-reveal>`},
+  {slug:'pile', title:'Pile', category:'interface', trigger:'move', blurb:'Cards stop at the top and stack up as you scroll', terms:'sticky stacking cards scroll steps features', stage:'#0f3a35', tile:`<div class="norda-scroll"><rdev-pile><b>Sleep in</b><b>Walk out</b><b>Look up</b></rdev-pile></div>`},
+  {slug:'split', title:'Split', category:'photos', trigger:'move', blurb:'Compare two photos across a line that bends', terms:'before after comparison slider compare image', stage:'#0f3a35', tile:`<rdev-split><figure><img class="plain" src="/photos/aurora.webp" alt="Northern lights as the eye sees them, pale and gray" draggable="false"><figcaption>Your eye</figcaption></figure><figure><img src="/photos/aurora.webp" alt="The same lights in a photo, green and purple" draggable="false"><figcaption>Camera</figcaption></figure></rdev-split>`},
+  {slug:'fold', title:'Fold', category:'interface', trigger:'click', blurb:'Answers unfold like paper under each question', terms:'accordion faq questions details collapse disclosure', stage:'#0f3a35', tile:`<rdev-fold><details><summary>Can I come alone?</summary>Yes, about half our guests do.</details></rdev-fold>`},
+  {slug:'drift', title:'Drift', category:'photo', trigger:'hover', blurb:'A photo grows and leans away from the pointer', terms:'image hover zoom parallax scale photo link', stage:'#0f3a35', tile:`<rdev-drift><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"></rdev-drift>`},
   {slug:'fluid', title:'Fluid', category:'backgrounds', trigger:'move', blurb:'Stir two colors into flowing trails', terms:'stir two colors into flowing trails', stage:'#100a32', tile:`<rdev-fluid></rdev-fluid>`},
   {slug:'beams', title:'Beams', category:'backgrounds', trigger:'move', blurb:'Guide shafts of light through drifting dust', terms:'guide shafts of light through drifting dust', stage:'#051218', tile:`<rdev-beams></rdev-beams>`},
   {slug:'badge', title:'Badge', category:'cards', trigger:'click', blurb:'Drag and flip a hanging conference pass', terms:'drag and flip a hanging conference pass', stage:'#ff865d', tile:`<rdev-badge length="40"><div>STUDIO<br>Guest</div><div slot="back">2027</div></rdev-badge>`},
@@ -80,7 +87,7 @@ export const effects = [
 ]
 
 // Templates are built from effects, so they do not count as effects.
-export const effectCount = effects.filter(effect => effect.category !== 'templates').length
+export const effectCount = effects.filter(effect => !['hero','preset'].includes(effect.slug)).length
 
 const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const index = new Map(effects.map(effect => [effect, plain([effect.title, effect.blurb, effect.terms, categories[effect.category], effect.tile.match(/rdev-[\w-]+/)[0]].join(' '))]))
