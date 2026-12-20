@@ -73,3 +73,23 @@ test('restore filters from address', async ({ page }) => {
   await expect(page.locator('.gallery-search input')).toHaveValue('echo')
   await expect(page.locator('.tile:visible h2')).toHaveText(['Echo'])
 })
+test('text tiles play again when pointed at or focused', async ({ page }) => {
+  await go(page, '/gallery/')
+  for (const [name, final] of [['assemble', 'Inplace.'], ['cipher', 'Signal'], ['counter', '$24,860']]) {
+    const tile = page.locator(`.tile[data-slug=${name}]`)
+    await tile.scrollIntoViewIfNeeded()
+    const effect = tile.locator('rdev-' + name)
+    await expect(effect.locator('b').first()).toBeAttached()
+    // Playing again rebuilds the letters.
+    await effect.evaluate((e) => {
+      e.plays = 0
+      new MutationObserver(() => e.plays++).observe(e.shadowRoot.querySelector('[part=text]'), { childList: true })
+    })
+    await tile.locator('.tile-info').hover()
+    await expect.poll(() => effect.evaluate((e) => e.plays)).toBe(1)
+    await tile.locator('a').focus()
+    await expect.poll(() => effect.evaluate((e) => e.plays)).toBe(2)
+    await expect(effect.locator('#read')).toHaveText(name === 'assemble' ? 'In place.' : final)
+    if (name === 'cipher') await expect.poll(() => effect.locator('em').allTextContents().then((t) => t.join(''))).toBe(final)
+  }
+})

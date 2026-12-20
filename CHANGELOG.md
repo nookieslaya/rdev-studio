@@ -1,13 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.31.0
 
 - Added Dots, Aurora, Assemble, Cipher, Counter and Stack with React adapters and live gallery variants.
-
+- Text effects play again when you point at their gallery tile.
 - Hologram accepts a CSS image in `--holo-image` (React prop `image`) to replace the pattern.
 - Added `--bevel-color`, `--fragment-color` and `--aperture-color` with React prop `color` and live preview controls.
 - Exposed Autoplay’s `::part(pointer)` and `::part(label)`.
-
 - Added Magnet highlight strength and CSS parts for Hologram and Card Fan.
 - Added the `fit` attribute to Card Fan. It accounts for wide angles and never enlarges cards beyond `--fan-card` or the default `min(38vw, 200px)`.
 

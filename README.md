@@ -33,7 +33,7 @@ Import the effects once in code that runs in the browser:
 import '@rdev-studio/styles'
 ```
 
-You can also import a single effect with `import '@rdev-studio/styles/fragment'` or `import '@rdev-studio/styles/spotlight'`. In plain HTML, use `<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.30.0/lib/slats.js"></script>` or download the package, copy the `lib` folder to your server and add `<script type="module" src="./lib/index.js"></script>`.
+You can also import a single effect with `import '@rdev-studio/styles/fragment'` or `import '@rdev-studio/styles/spotlight'`. In plain HTML, use `<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.31.0/lib/slats.js"></script>` or download the package, copy the `lib` folder to your server and add `<script type="module" src="./lib/index.js"></script>`.
 
 ## Customization
 
