@@ -1,3 +1,4 @@
+import {colorControl} from './color-control.js'
 import {installCommand} from '../command.js'
 import js from '../../effects/fragment/fragment.js?raw'
 import css from '../../effects/fragment/fragment.css?raw'
@@ -47,7 +48,8 @@ $('#reset').onclick=()=>{
   playback();updateCard()
 }
 playback();updateCard()
-const files={'fragment.js':js,'fragment.css':css,'Usage':`<!-- In your app folder:
+const color = colorControl(card, 'Glow and lightning', '#75e0a2')
+const files={'fragment.js':js,'fragment.css':css,get Usage() { return `<!-- In your app folder:
 ${installCommand}
 -->
 
@@ -55,8 +57,18 @@ ${installCommand}
   import '@rdev-studio/styles/fragment'
 </script>
 
-<rdev-fragment gap="24" rotation="12">
+<rdev-fragment gap="24" rotation="12"${color.css ? ` style="${color.css.slice(2)}"` : ''}>
   <img src="./photo.webp" alt="Cabin under the northern lights">
-</rdev-fragment>`}
+</rdev-fragment>` },
+get React() { return `import { FragmentCard } from '@rdev-studio/styles/react'
+
+export default function Card() {
+  return (
+    <FragmentCard gap={24} rotation={12}${color.react}>
+      <img src="/cabin.jpg" alt="Cabin under the northern lights" />
+    </FragmentCard>
+  )
+}` }}
+
 return files
 }

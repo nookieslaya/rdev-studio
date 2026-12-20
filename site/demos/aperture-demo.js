@@ -1,3 +1,4 @@
+import {colorControl} from './color-control.js'
 import {installCommand} from '../command.js'
 import css from '../../effects/aperture/aperture.css?raw'
 import js from '../../effects/aperture/aperture.js?raw'
@@ -19,6 +20,7 @@ export function initAperture() {
   find('.settings').innerHTML = '<label class="range"><span>Cycle time <output></output></span><input type="range" min="100" max="1200" value="680"></label>'
   find('.settings').append(reset)
   const slider = find('.settings input')
+  const color = colorControl(card, 'Blades', '#303438')
   function update() {
     card.setAttribute('duration', slider.value)
     slider.style.setProperty('--fill', (slider.value - 100) / 1100 * 100 + '%')
@@ -29,7 +31,7 @@ export function initAperture() {
   update()
   return {
     'aperture.css':css, 'aperture.js':js,
-    get Usage() { return `<!-- ${installCommand} -->\n<script type="module">import '@rdev-studio/styles/aperture'</script>\n<rdev-aperture duration="${slider.value}" style="width: min(100%, 28rem)">\n  ${images}\n</rdev-aperture>` },
-    get React() { return `import { Aperture } from '@rdev-studio/styles/react'\n\nexport default function Card() {\n  return (<Aperture duration={${slider.value}} style={{width:'min(100%, 28rem)'}}>\n  ${images}\n  </Aperture>)\n}` }
+    get Usage() { return `<!-- ${installCommand} -->\n<script type="module">import '@rdev-studio/styles/aperture'</script>\n<rdev-aperture duration="${slider.value}" style="width: min(100%, 28rem)${color.css}">\n  ${images}\n</rdev-aperture>` },
+    get React() { return `import { Aperture } from '@rdev-studio/styles/react'\n\nexport default function Card() {\n  return (<Aperture${color.react} duration={${slider.value}} style={{width:'min(100%, 28rem)'}}>\n  ${images}\n  </Aperture>)\n}` }
   }
 }

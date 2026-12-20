@@ -16,6 +16,7 @@
   opacity: calc(var(--holo-strength, .8) * (.35 + .65 * var(--on, 0)));
 }
 .foil::before, .foil::after { content: ''; position: absolute; inset: 0; }
+.foil > div { position: absolute; inset: 0; background: var(--holo-image) 50% / cover #000; }
 /* A moving band of light decides which part of the foil is bright. */
 .foil::after {
   mix-blend-mode: multiply;

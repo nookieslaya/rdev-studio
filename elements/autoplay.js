@@ -8,9 +8,9 @@ if (globalThis.customElements && !customElements.get('rdev-autoplay')) {
     constructor() {
       super()
       this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><slot></slot>
-        <div aria-hidden="true" hidden>
+        <div part="pointer" aria-hidden="true" hidden>
           <svg width="20" height="23" viewBox="0 0 20 23"><path d="M2 2L18 14L10 15L6 21Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          <span>rdev</span>
+          <span part="label">rdev</span>
         </div>`
     }
     attributeChangedCallback() { this.shadowRoot.querySelector('span').textContent = this.getAttribute('label') || 'rdev' }

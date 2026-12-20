@@ -45,7 +45,8 @@ const effectComponent = (name, attributes = props => props) =>
     }, children)
   })
 
-export const FragmentCard = effectComponent('fragment', ({glow = true, lightning = true, paused, ...props}) => ({
+export const FragmentCard = effectComponent('fragment', ({glow = true, lightning = true, paused, color, style, ...props}) => ({
+  style: {'--fragment-color': color, ...style},
   ...props,
   'no-glow': glow ? undefined : '',
   'no-lightning': lightning ? undefined : '',
@@ -109,17 +110,22 @@ export const Receipt = effectComponent('receipt')
 export const FileDrop = effectComponent('file-drop')
 export const Seam = effectComponent('seam')
 export const Peel = effectComponent('peel')
-export const Aperture = effectComponent('aperture')
+export const Aperture = effectComponent('aperture', ({color, style, ...props}) => ({
+  ...props, style: {'--aperture-color': color, ...style}
+}))
 export const Lenticular = effectComponent('lenticular')
-export const Bevel = effectComponent('bevel')
+export const Bevel = effectComponent('bevel', ({color, style, ...props}) => ({
+  ...props, style: {'--bevel-color': color, ...style}
+}))
 export const Press = effectComponent('press')
 export const Halftone = effectComponent('halftone')
 
-export const Holo = effectComponent('holo', ({strength, area, style, ...props}) => ({
+export const Holo = effectComponent('holo', ({strength, area, image, style, ...props}) => ({
   ...props,
   style: {
     '--holo-strength': strength,
     '--holo-area': area,
+    '--holo-image': image,
     ...style
   }
 }))

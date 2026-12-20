@@ -7,6 +7,7 @@ type Effect<Props> = ForwardRefExoticComponent<
 >
 
 export const FragmentCard: Effect<{
+  color?: string
   gap?: number
   rotation?: number
   speed?: number
@@ -70,19 +71,20 @@ export const Receipt: Effect<object>
 export const FileDrop: Effect<object>
 export const Seam: Effect<object>
 export const Peel: Effect<object>
-export const Aperture: Effect<{duration?: number}>
+export const Aperture: Effect<{duration?: number, color?: string}>
 export const Lenticular: Effect<{orientation?: 'auto' | 'horizontal' | 'vertical'}>
-export const Bevel: Effect<object>
+export const Bevel: Effect<{color?: string}>
 export const Press: Effect<object>
 export const Halftone: Effect<object>
 export const Holo: Effect<{
+  image?: string
   pattern?: 'cosmos' | 'rainbow' | 'cracked'
   tilt?: number
   strength?: number
   area?: string
 }>
 
-// Every direct child is one card.
+// With fit, each card shrinks from --fan-card or min(38vw, 200px).
 export const CardFan: Effect<{track?: 'self' | 'page', fit?: boolean}>
 export const Glow: Effect<object>
 export const Flow: Effect<{
@@ -93,5 +95,5 @@ export const Flow: Effect<{
   speed?: number
 }>
 
-// Wraps range inputs.
+// Wraps range inputs. Style ::part(pointer) and ::part(label).
 export const Autoplay: Effect<{label?: string}>

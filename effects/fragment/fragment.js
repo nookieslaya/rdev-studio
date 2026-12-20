@@ -238,6 +238,7 @@ export function createFragment(card) {
     const joined = card.classList.contains('is-joined')
     const paths = joined ? lightningPaths(perimeter(area)) : burst(area)
     const duration = between(135,230)
+    const {color, borderTopColor, outlineColor} = getComputedStyle(canvas)
     lastStrike = performance.now()
     function paint(now) {
       const age = (now-lastStrike)/duration
@@ -248,13 +249,13 @@ export function createFragment(card) {
       for (const {points,width:weight} of paths) {
         ctx.beginPath()
         points.forEach(({x,y}, i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y))
-        ctx.shadowColor = '#3beebd'
+        ctx.shadowColor = borderTopColor
         ctx.shadowBlur = 5*scale
-        ctx.strokeStyle = '#76ebc2'
+        ctx.strokeStyle = color
         ctx.lineWidth = weight*2.2
         ctx.stroke()
         ctx.shadowBlur = 0
-        ctx.strokeStyle = '#f3fff7'
+        ctx.strokeStyle = outlineColor
         ctx.lineWidth = weight
         ctx.stroke()
       }

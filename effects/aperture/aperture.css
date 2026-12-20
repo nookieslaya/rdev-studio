@@ -7,5 +7,14 @@ button:focus-visible { outline: 2px solid var(--rdev-accent, currentColor); outl
 .back { background: var(--aperture-background, #171918); clip-path: inset(50%); }
 ::slotted([slot=back]) { width: 100%; height: 100%; object-fit: contain; }
 svg { overflow: hidden; }
+#steel {
+  --dark: color-mix(in srgb, var(--aperture-color) 44%, black);
+  --mid: color-mix(in srgb, var(--aperture-color) 79%, black);
+  --end: color-mix(in srgb, var(--aperture-color) 48%, black);
+}
+#steel stop:first-child { stop-color: var(--dark, #141719); }
+#steel stop:nth-child(2) { stop-color: var(--aperture-color, #303438); }
+#steel stop:nth-child(3) { stop-color: var(--mid, #25292c); }
+#steel stop:last-child { stop-color: var(--end, #16181b); }
 .leaf { fill: url(#steel); stroke: #131517; stroke-width: .2; stroke-linejoin: round; }
 .lip { fill: none; stroke: #abb0af; stroke-opacity: .38; stroke-width: .22; stroke-linecap: round; }

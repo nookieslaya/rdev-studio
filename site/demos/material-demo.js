@@ -1,3 +1,4 @@
+import {colorControl} from './color-control.js'
 import {installCommand} from '../command.js'
 import bevelCSS from '../../effects/bevel/bevel.css?raw'
 import bevelJS from '../../effects/bevel/bevel.js?raw'
@@ -43,6 +44,7 @@ export function initMaterialDemo(key) {
   settings.innerHTML = `${choice}<label class="range"><span>${m.setting} <output></output></span><input type="range" min="${m.min}" max="${m.max}" value="${m.initial}"></label>`
   settings.append(reset)
   const slider = settings.querySelector('input')
+  const color = key === 'bevel' ? colorControl(card, 'Edge light', '#ffffff') : {css:'', react:''}
   const select = settings.querySelector('select')
   const photo = `<img src="${location.origin}/photos/${m.photo}.webp" alt="${m.alt}" />`
   const text = '<strong style="display:block;padding:.6em;background:#f2e9d5;color:#242124;font:900 clamp(3rem,10vw,6rem)/1 system-ui">Ink</strong>'
@@ -65,10 +67,10 @@ export function initMaterialDemo(key) {
   update()
   return {
     [m.id+'.css']:m.css, ...(m.js ? {[m.id+'.js']:m.js} : {}),
-    get Usage() { return `<!-- ${installCommand} -->\n<script type="module">import '@rdev-studio/styles/${m.id}'</script>\n<rdev-${m.id} style="width:min(100%,28rem); ${m.token}:${slider.value}px">\n  ${content()}\n</rdev-${m.id}>` },
+    get Usage() { return `<!-- ${installCommand} -->\n<script type="module">import '@rdev-studio/styles/${m.id}'</script>\n<rdev-${m.id} style="width:min(100%,28rem); ${m.token}:${slider.value}px${color.css}">\n  ${content()}\n</rdev-${m.id}>` },
     get React() {
       const child = select?.selectedIndex === 1 ? '<strong style={{display:"block",padding:".6em",background:"#f2e9d5",color:"#242124",font:"900 5rem/1 system-ui"}}>Ink</strong>' : photo
-      return `import { ${m.component} } from '@rdev-studio/styles/react'\n\nexport default function Card() {\n  return (\n    <${m.component} style={{width:'min(100%,28rem)', '${m.token}':'${slider.value}px'}}>\n      ${child}\n    </${m.component}>\n  )\n}`
+      return `import { ${m.component} } from '@rdev-studio/styles/react'\n\nexport default function Card() {\n  return (\n    <${m.component}${color.react} style={{width:'min(100%,28rem)', '${m.token}':'${slider.value}px'}}>\n      ${child}\n    </${m.component}>\n  )\n}`
     }
   }
 }

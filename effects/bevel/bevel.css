@@ -3,8 +3,13 @@
 .surface { position: relative; isolation: isolate; overflow: hidden; border-radius: inherit; }
 ::slotted(img) { display: block; width: 100%; }
 .light, .rim, .copy { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.light, .rim {
+  --bevel-rim: color-mix(in srgb, var(--bevel-color) 26.67%, transparent);
+  --bevel-edge: color-mix(in srgb, var(--bevel-color) 94.9%, transparent);
+  --bevel-halo: color-mix(in srgb, var(--bevel-color) 62.75%, transparent);
+}
 .light { border-radius: inherit; mask-image: radial-gradient(ellipse 90px 80px at var(--x, 50%) var(--y, 0%), black 8%, transparent 100%); opacity: var(--shine, 0); }
-.rim { box-sizing: border-box; border-radius: inherit; padding: var(--bevel-width, 10px); background: #fff4; mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0); mask-composite: exclude; }
+.rim { box-sizing: border-box; border-radius: inherit; padding: var(--bevel-width, 10px); background: var(--bevel-rim, #fff4); mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0); mask-composite: exclude; }
 .copy { transform: scale(1.055) translate(var(--dx, 0px),var(--dy, 0px)); filter: brightness(1.35) saturate(.82); }
-.light::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px #fffffff2, inset 0 0 5px 1px #ffffffa0; }
+.light::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--bevel-edge, #fffffff2), inset 0 0 5px 1px var(--bevel-halo, #ffffffa0); }
 @media (prefers-reduced-motion: no-preference) { .light { transition: opacity 140ms ease-out; } }

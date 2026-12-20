@@ -35,7 +35,6 @@ const selected = readRoute(location.href).slug
 const current = catalog.find(effect => effect.slug === selected)
 const files = demos.get(selected)()
 const reactExamples = {
-  fragment: ['FragmentCard', 'gap={24} rotation={12}', '<img src="/cabin.jpg" alt="Cabin under the northern lights" />'],
   ripple: ['Ripple', 'radius={120} strength={16}', '<h2>High tide.</h2>'],
   echo: ['Echo', 'radius={84} spread={6}', '<h2>Reverb.</h2>'],
   spotlight: ['Spotlight', 'radius={100} color="#42bf75"', '<h2>Light and shade</h2>'],

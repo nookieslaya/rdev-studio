@@ -17,18 +17,19 @@ test('Hologram page styles survive a pattern change', async ({ page }) => {
     document.body.insertAdjacentHTML('beforeend', '<rdev-holo id="trial">Card</rdev-holo>')
   })
   const card = page.locator('#trial')
-  const image = () => card.evaluate(host => getComputedStyle(host.shadowRoot.querySelector('[part="foil"]'), '::before').backgroundImage)
-  const original = await image()
+  const layer = card.locator('[part="foil"] > div')
+  await expect(layer).toHaveCSS('background-image', 'none')
+  await expect(layer).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.addStyleTag({ content: `
-    #trial::part(foil)::before { background-image: linear-gradient(red, blue); }
+    #trial { --holo-image: linear-gradient(red, blue); }
     #trial::part(glare) { display: none; }
   ` })
-  await expect.poll(image).not.toBe(original)
-  await expect.poll(image).toContain('rgb(255, 0, 0)')
+  await expect(layer).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+  await expect(layer).toHaveCSS('background-image', /linear-gradient/)
   await expect(card.locator('[part="glare"]')).toHaveCSS('display', 'none')
   await card.evaluate(host => host.setAttribute('pattern', 'rainbow'))
   await expect(card.locator('[part="foil"]')).toHaveClass(/rainbow/)
-  await expect.poll(image).toContain('rgb(255, 0, 0)')
+  await expect(layer).toHaveCSS('background-image', /linear-gradient/)
 })
 
 async function addFan(page, count) {
@@ -46,11 +47,11 @@ async function addFan(page, count) {
   return page.locator('#trial')
 }
 
-for (const count of [3, 5, 7]) {
-  test(`Card Fan fits ${count} cards in 320px`, async ({ page }) => {
+for (const [count, step] of [[3], [5], [7, '-12deg'], [5, '60deg']]) {
+  test(`Card Fan fits ${count} cards in 320px at ${step ?? 'default step'}`, async ({ page }) => {
     const fan = await addFan(page, count)
     await fan.evaluate(host => host.setAttribute('fit', ''))
-    if (count === 7) await fan.evaluate(host => host.style.setProperty('--fan-step', '-12deg'))
+    if (step) await fan.evaluate((host, angle) => host.style.setProperty('--fan-step', angle), step)
     await expect.poll(() => fan.evaluate(host => {
       const box = host.parentElement.getBoundingClientRect()
       return [...host.children].every(card => {
@@ -70,4 +71,45 @@ test('Card Fan only shrinks explicit widths with fit and restores them on resize
   await expect.poll(width).toBeLessThan(200)
   await fan.evaluate(host => { host.parentElement.style.width = '1000px' })
   await expect.poll(width).toBe(200)
+})
+
+test('Card Fan fit never enlarges a single card on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({width: 375, height: 700})
+  const fan = await addFan(page, 1)
+  const width = () => fan.evaluate(host => host.firstElementChild.getBoundingClientRect().width)
+  await expect.poll(width).toBeCloseTo(375 * .38, 1)
+  const original = await width()
+  await fan.evaluate(host => host.setAttribute('fit', ''))
+  await expect.poll(width).toBe(original)
+})
+
+for (const [key, selector, property, original] of [
+  ['bevel', '.rim', 'background-color', 'rgba(255, 255, 255, 0.267)'],
+  ['fragment', '.fragment-arcs', 'color', 'rgb(118, 235, 194)'],
+  ['aperture', '#steel stop:nth-child(2)', 'stop-color', 'rgb(48, 52, 56)']
+]) {
+  test(`${key} keeps its default until a color is chosen`, async ({ page }) => {
+    await go(page, `/effects/${key}/`)
+    const layer = page.locator(`.stage rdev-${key}`).locator(selector)
+    await expect(layer).toHaveCSS(property, original)
+    await page.locator('.settings input[type=color]').evaluate(input => {
+      input.value = '#ff0000'
+      input.dispatchEvent(new Event('input', {bubbles: true}))
+    })
+    await expect(page.locator('#settings-example code')).toContainText('#ff0000')
+    await expect(layer).not.toHaveCSS(property, original)
+    await page.locator('#reset').click()
+    await expect(layer).toHaveCSS(property, original)
+  })
+}
+
+test('Autoplay exposes its pointer and label to page CSS', async ({ page }) => {
+  await go(page, '/effects/autoplay/')
+  await page.addStyleTag({ content: `
+    rdev-autoplay::part(pointer) { color: red; }
+    rdev-autoplay::part(label) { background-color: blue; }
+  ` })
+  const demo = page.locator('.stage rdev-autoplay')
+  await expect(demo.locator('[part="pointer"]')).toHaveCSS('color', 'rgb(255, 0, 0)')
+  await expect(demo.locator('[part="label"]')).toHaveCSS('background-color', 'rgb(0, 0, 255)')
 })

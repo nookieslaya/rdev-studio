@@ -102,7 +102,13 @@ export function connectSettings(section, key) {
   }
   select(technologies.indexOf(technology))
 
+  const color = rows.find(row => row[0] === `--${key}-color`)
+  let previous = color && live(color)
   const observer = new MutationObserver(() => {
+    if (color && previous !== live(color)) {
+      previous = live(color)
+      previous ? chosen.add(color[0]) : chosen.delete(color[0])
+    }
     for (const row of rows.filter(isFlag)) live(row) === null ? chosen.delete(row[0]) : chosen.add(row[0])
     render()
   })

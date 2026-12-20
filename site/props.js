@@ -11,12 +11,16 @@ export const properties = {
     ['pattern', 'pattern', 'cosmos, rainbow, cracked', 'cosmos', 'Foil pattern.'],
     ['tilt', 'tilt', '0–30', '14', 'Maximum tilt of the card in degrees.'],
     ['--holo-strength', 'strength', '0–1', '0.8', 'Strength of the foil.'],
+    ['--holo-image', 'image', 'CSS image', 'built-in pattern', 'Replace the pattern with a URL or gradient.'],
     ['--holo-area', 'area', 'distances from the edges', '0', 'Area covered by the foil. Zero covers the whole card.'],
     ['::part(card)', 'CSS', '—', '—', 'The tilting card.'],
-    ['::part(foil)', 'CSS', '—', '—', 'Set background-image on ::part(foil)::before to replace the pattern.'],
+    ['::part(foil)', 'CSS', '—', '—', 'Foil layer.'],
     ['::part(glare)', 'CSS', '—', '—', 'The reflection above the foil.']
   ],
-  bevel: [['--bevel-width', null, 'length', '10px', 'Width of the cut edge.']],
+  bevel: [
+    ['--bevel-color', 'color', 'color', '#ffffff', 'Light on the cut edge.'],
+    ['--bevel-width', null, 'length', '10px', 'Width of the cut edge.']
+  ],
   press: [['--press-radius', null, '20–220 px', '88px', 'Radius of the dent.']],
   halftone: [['--halftone-pitch', null, 'length', '8px', 'Distance between the printed dots.']],
   raster: [
@@ -39,6 +43,7 @@ export const properties = {
     ['orientation', 'orientation', 'vertical, horizontal', 'vertical', 'Direction of the strips.']
   ],
   fragment: [
+    ['--fragment-color', 'color', 'color', '#75e0a2', 'Glow and lightning. Preserves the different tints.'],
     ['gap', 'gap', '0 or more', '24', 'Distance between the pieces in px.'],
     ['rotation', 'rotation', '0 or more', '12', 'Rotation of the pieces in degrees.'],
     ['speed', 'speed', '0 or more', '650', 'Time the pieces take to join, in ms.'],
@@ -53,6 +58,7 @@ export const properties = {
     accent('Outline shown for keyboard focus.')
   ],
   aperture: [
+    ['--aperture-color', 'color', 'color', '#303438', 'Blade color with shaded edges.'],
     back,
     ['duration', 'duration', '0–3000', '680', 'Length of the full cycle in ms.'],
     ['aria-label', 'aria-label', 'text', 'alt text of both photos', 'Your own description of the button for screen readers.'],
@@ -126,6 +132,8 @@ export const properties = {
     ['--flow-to', null, 'color', '#9cc4ff', 'Color at the right end.']
   ],
   autoplay: [
+    ['::part(pointer)', 'CSS', '—', '—', 'Drawn pointer.'],
+    ['::part(label)', 'CSS', '—', '—', 'Pointer name tag.'],
     ['label', 'label', 'text', 'rdev', 'Name shown next to the pointer.'],
     accent('Color of the pointer and its label.', '#ff7a4d')
   ],
@@ -139,7 +147,7 @@ export const properties = {
     ['track', 'track', 'self, page', 'self', 'Where the light follows the pointer: over the fan or across the whole page.'],
     ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.'],
     ['fit', 'fit', 'attribute present', 'off', 'Shrinks the cards when the fan has too little room. Made for 5 / 7 cards.'],
-    ['--fan-card', null, 'length', 'min(38vw, 200px)', 'Width of a card. With fit, the largest width.'],
+    ['--fan-card', null, 'length', 'min(38vw, 200px)', 'Width of a card. With fit, capped at this width (min(38vw, 200px) by default).'],
     ['--fan-glow', null, 'color', 'transparent', 'Color of the light on the background.'],
     ['::part(glow)', 'CSS', '—', '—', 'The light behind the cards.']
   ],

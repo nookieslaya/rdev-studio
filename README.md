@@ -55,7 +55,7 @@ The listed settings and parts are stable. Other inner classes can change between
 
 Import `@rdev-studio/styles/card-fan`, and `@rdev-studio/styles/holo` for the foil. Every direct child is one card: a photo, a link or any other element. The fan opens like a hand, and one light moves over all `<rdev-holo>` cards inside. `track="page"` lets the light follow the pointer across the whole page. Set the angle with `--fan-step`, the card width with `--fan-card` and the light on the background with `--fan-glow`. On touch screens, scrolling moves the light. In React, use `CardFan`.
 
-Cards keep their width, so the outer ones are cut off when the fan has too little room. Add `fit` to `<rdev-card-fan>` (React: `<CardFan fit>`) to shrink them instead. `--fan-card`, or 200px without it, is then the largest width. The calculation assumes 5:7 cards. Style the light with `rdev-card-fan::part(glow)`.
+Cards keep their width, so the outer ones are cut off when the fan has too little room. Add `fit` to `<rdev-card-fan>` (React: `<CardFan fit>`) to shrink them instead. `--fan-card`, or `min(38vw, 200px)` without it, is then the largest width. The calculation assumes 5:7 cards. Style the light with `rdev-card-fan::part(glow)`.
 
 A complete opening section built from these two elements is in `examples/hero` and on the **Card Fan Hero** page of the site.
 
@@ -69,10 +69,10 @@ A complete opening section built from these two elements is in `examples/hero` a
 
 Import `@rdev-studio/styles/holo` and wrap an image or a whole HTML card. The `pattern` attribute picks the foil: `cosmos` (default), `rainbow` or `cracked`. `tilt` sets the tilt from 0 to 30 degrees. The `--holo-strength` property (0–1) controls the strength of the foil and `--holo-area` the area it covers as distances from the edges, e.g. `12% 6% 31% 6%` for the artwork only. The effect works with a mouse, touch and the arrow keys. With reduced motion, the card does not tilt. In React, use `Holo` with the `pattern`, `tilt`, `strength` and `area` props.
 
-Style the tilting surface with `::part(card)`, the pattern layer with `::part(foil)` and the reflection with `::part(glare)`. To replace the pattern from page CSS, use the foil’s pseudo-element.
+Style the tilting surface with `::part(card)`, the pattern layer with `::part(foil)` and the reflection with `::part(glare)`. Use `--holo-image` (React prop `image`) to replace the pattern with any CSS image, including a gradient or `url(/foil.png)`. Transparent areas let the card show through.
 
 ```css
-rdev-holo::part(foil)::before { background-image: linear-gradient(gold, violet); }
+rdev-holo { --holo-image: linear-gradient(gold, violet); }
 ```
 
 ## Fragment
@@ -83,7 +83,7 @@ rdev-holo::part(foil)::before { background-image: linear-gradient(gold, violet);
 </rdev-fragment>
 ```
 
-Wrap one photo. The component reads its proportions, its alt text and the variant the browser picked from `srcset`. Set the width in CSS on `rdev-fragment`. The numeric attributes are the gap in pixels, the rotation in degrees and the joining time in milliseconds. The boolean attributes `no-glow`, `no-lightning` and `paused` turn off the glow, the lightning and the continuous motion.
+Set `--fragment-color` (React prop `color`) to tint the glow and lightning. Wrap one photo. The component reads its proportions, its alt text and the variant the browser picked from `srcset`. Set the width in CSS on `rdev-fragment`. The numeric attributes are the gap in pixels, the rotation in degrees and the joining time in milliseconds. The boolean attributes `no-glow`, `no-lightning` and `paused` turn off the glow, the lightning and the continuous motion.
 
 ## Spotlight
 
@@ -137,7 +137,7 @@ export function Photo({horizontal = false}) {
 | Component | Content | Effect props |
 | --- | --- | --- |
 | CardFan | Any number of cards | track, fit |
-| FragmentCard | One photo | gap, rotation, speed, glow, lightning, paused |
+| FragmentCard | One photo | gap, rotation, speed, glow, lightning, paused, color |
 | Spotlight | Text or headings | radius (px), softness (%), color, ink |
 | SelectMotion | A native select with options | duration (ms), offset (px) |
 | Raster | One photo | cell (px), radius (px) |
@@ -210,7 +210,7 @@ The ribbon needs WebGL. Without it the element shows a still gradient. With redu
 
 ## Autoplay
 
-Import `@rdev-studio/styles/autoplay` and wrap your range inputs in `<rdev-autoplay>`. In React, use `Autoplay`. A drawn pointer moves the sliders and sends the same `input` events as a person. It stops at once when someone uses a mouse, touch or the keyboard, and never starts with reduced motion.
+Import `@rdev-studio/styles/autoplay` and wrap your range inputs in `<rdev-autoplay>`. In React, use `Autoplay`. Style the pointer with `::part(pointer)` and its name tag with `::part(label)`. A drawn pointer moves the sliders and sends the same `input` events as a person. It stops at once when someone uses a mouse, touch or the keyboard, and never starts with reduced motion.
 
 ```html
 <rdev-autoplay label="rdev">
@@ -245,7 +245,7 @@ Import `@rdev-studio/styles/peel` and wrap a photo in `<rdev-peel>` (React: `Pee
 
 ## Aperture
 
-Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (React: `Aperture`). Give the second one `slot="back"`. The blades close and open around the fixed center of the photo. The `duration` attribute sets the length of the full cycle of closing and opening in milliseconds (680 by default). Touch or Enter switches the photo, Escape closes the aperture. The button is described by the `alt` texts of both photos; set `aria-label` on `<rdev-aperture>` to use your own description.
+Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (React: `Aperture`). Give the second one `slot="back"`. Use `--aperture-color` (React prop `color`) to tint the shaded blades. The blades close and open around the fixed center of the photo. The `duration` attribute sets the length of the full cycle of closing and opening in milliseconds (680 by default). Touch or Enter switches the photo, Escape closes the aperture. The button is described by the `alt` texts of both photos; set `aria-label` on `<rdev-aperture>` to use your own description.
 
 ## Lenticular
 
@@ -255,7 +255,7 @@ Import `@rdev-studio/styles/lenticular` and put two photos inside `<rdev-lenticu
 
 | Effect | HTML import | React component | Content and settings |
 | --- | --- | --- | --- |
-| Bevel | `@rdev-studio/styles/bevel` | `Bevel` | A photo in `<rdev-bevel>`. `--bevel-width` sets the width of the cut, and border-radius on the wrapper the shape of the edge. |
+| Bevel | `@rdev-studio/styles/bevel` | `Bevel` | A photo in `<rdev-bevel>`. `--bevel-width` sets the width of the cut, and `border-radius` sets its shape. Use `--bevel-color` (React prop `color`) for the edge light. |
 | Press | `@rdev-studio/styles/press` | `Press` | A photo in `<rdev-press>`. `--press-radius` sets the radius of the dent in pixels. Hold a finger, the mouse, Space or Enter. |
 | Halftone | `@rdev-studio/styles/halftone` | `Halftone` | A photo or text in `<rdev-halftone>`. `--halftone-pitch` sets the distance between the dots. The effect turns on when hovered, held or focused with the keyboard. |
 

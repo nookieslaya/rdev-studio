@@ -11,10 +11,10 @@
   display: grid; justify-content: center;
   padding-block: calc(var(--fan-width) * .17) calc(var(--fan-width) * .55);
 }
-/* The widest card that keeps the outer ones inside. max() stands in for abs(), which older browsers lack. */
+/* The horizontal span peaks at atan(7.82). */
 :host([fit]) .fan {
-  --fan-angle: calc(var(--fan-half, 2) * var(--fan-step, 12deg));
-  --fan-width: min(var(--fan-card, 200px), var(--fan-room, 100vw) * .94 / (7.82 * max(sin(var(--fan-angle)), -1 * sin(var(--fan-angle))) + cos(var(--fan-angle))));
+  --fan-angle: min(82.7deg, max(var(--fan-half, 2) * var(--fan-step, 12deg), -1 * var(--fan-half, 2) * var(--fan-step, 12deg)));
+  --fan-width: min(var(--fan-card, min(38vw, 200px)), var(--fan-room, 100vw) * .94 / (7.82 * sin(var(--fan-angle)) + cos(var(--fan-angle))));
 }
 /* Every card turns around one point far below, like cards held in a hand. */
 .place { grid-area: 1 / 1; width: var(--fan-width); rotate: calc(var(--index) * var(--fan-step, 12deg)); transform-origin: 50% 270%; }

@@ -3,11 +3,11 @@
 const guides = {
   holo: [
     'Put an image or a whole HTML card inside `<rdev-holo>`. Set the width and corner radius on the wrapper. It works with any image file, including a scanned card.',
-    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`. Customize the pattern with `rdev-holo::part(foil)::before`.'
+    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`. Replace the pattern with any CSS image in `--holo-image`, such as `url(/foil.png)` or a gradient.'
   ],
   bevel: [
     'Put one photo inside `<rdev-bevel>`. Set the width and corner radius on the wrapper. The reflection travels around the edge of the photo.',
-    'Set `--bevel-width` in pixels. A picture with straight lines makes it easy to compare how wide the refraction is.'
+    'Use `--bevel-color` for the edge light. Set `--bevel-width` in pixels. A picture with straight lines makes it easy to compare how wide the refraction is.'
   ],
   press: [
     'Put a photo inside `<rdev-press>`. Pressing bends the image right under the finger or pointer. Once the photo has focus, you can also hold Space or Enter.',
@@ -18,7 +18,7 @@ const guides = {
     'The `--halftone-pitch` property sets the distance between dots. Start at 8px and increase it to see the print structure up close.'
   ],
   fragment: [
-    'Put one photo with alt text inside `<rdev-fragment>`. Set the width of the card on that element.',
+    'Put one photo with alt text inside `<rdev-fragment>`. Set the width of the card on that element. Use `--fragment-color` for the glow and lightning.',
     'Start with `gap` (distance in px) and `rotation` (in degrees). `speed` sets how long the pieces take to join, in ms. Add `no-lightning` to turn the lightning off.'
   ],
   lenticular: [
@@ -26,7 +26,7 @@ const guides = {
     'With `orientation="auto"`, entering from the top or bottom selects the vertical axis, and entering from the sides the horizontal one. On touch screens, the edge closest to the finger decides. Add `orientation="vertical"` to move between the photos from top to bottom. The default is horizontal. Set `--lenticular-pitch` on the card. A smaller value gives finer ridges. Start at 6px.'
   ],
   aperture: [
-    'Put two photos inside `<rdev-aperture>` and give the second one `slot="back"`. The blades close in the middle and reveal the other photo.',
+    'Put two photos inside `<rdev-aperture>` and give the second one `slot="back"`. The blades close in the middle and reveal the other photo. Set `--aperture-color` to tint the shaded blades.',
     'The `duration` attribute sets the length of the full cycle in milliseconds. The default is 680.'
   ],
   peel: [
@@ -104,7 +104,7 @@ const guides = {
   ],
   autoplay: [
     'Wrap your `<input type="range">` fields in `<rdev-autoplay>`. The pointer visits them one by one and sends the same `input` events as a person, so your page needs no extra code.',
-    'Choose the values it visits with `data-autoplay="1.35 0.7"` on a field. Without it the pointer picks them itself.',
+    'Style the pointer and name tag with `::part(pointer)` and `::part(label)`. Choose the values it visits with `data-autoplay="1.35 0.7"` on a field. Without it the pointer picks them itself.',
     'A mouse, a touch or keyboard focus stops the pointer at once. It comes back about four seconds after the person has left. With reduced motion it never starts.'
   ],
   glow: [
@@ -114,7 +114,7 @@ const guides = {
   ],
   'card-fan': [
     'Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or any other element, and their number is up to you. Wrap the content of a card in `<rdev-holo>` and the foil will follow the light shared by the whole fan.',
-    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `fit` to shrink the cards when the fan has too little room. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
+    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `fit` to shrink the cards when the fan has too little room. The limit is `--fan-card` or `min(38vw, 200px)` by default. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
   ],
   hero: [
     'Copy the complete section from the Code tab and replace the headline, links and images. It is made of `<rdev-card-fan>` and `<rdev-holo>`, so it needs no script of its own.',

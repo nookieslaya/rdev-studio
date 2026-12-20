@@ -22,6 +22,7 @@ const content = {
   receipt:['Changes saved.']
 }
 const samples = {
+  '--holo-image':'linear-gradient(gold, violet)',
   '--rdev-accent':'#ff7a4d', '--rdev-error':'#ff8f8f', '--rdev-success':'#7fe0b8',
   'aria-label':'Switch the photo', angle:'30', message:'Enter a valid email address.'
 }
