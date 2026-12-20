@@ -1,4 +1,5 @@
 import {transformWithOxc} from 'vite'
+import {origin} from '../site/routes.js'
 import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
 import {readFileSync} from 'node:fs'
@@ -85,7 +86,8 @@ test('registry lists standalone components for every effect', async ({request}) 
     expect(() => new Function(element)).not.toThrow()
     if (name === 'swell' || name === 'reveal') expect(wrapper).toContain('play(): void')
     if (name === 'rotor') expect(wrapper).toContain('next(): void')
-    if (name === 'bubble' || name === 'split') expect(wrapper).toContain("addEventListener('change'")
+    if (name === 'squish') expect(wrapper).toContain('press(x: number')
+    if (['bubble','split','sidebar','bento'].includes(name)) expect(wrapper).toContain("addEventListener('change'")
     if (name === 'badge') expect(wrapper).toContain('strap-text')
     if (name === 'dock') expect(wrapper).toContain('--dock-item-radius')
     expect(element).toContain(version)
@@ -108,6 +110,8 @@ async function draw(page, file, size) {
   })
   await preview.emulateMedia({reducedMotion:'reduce'})
   const headers = {'access-control-allow-origin':'*'}
+  await preview.route(origin + '/photos/night-*', route =>
+    route.fulfill({path:'public' + new URL(route.request().url()).pathname, headers}))
   await preview.route('https://cdn.jsdelivr.net/**', route => {
     const url = route.request().url()
     const path = url.startsWith(library) ? 'lib/' + url.slice(library.length) : 'public/' + url.slice(assets.length)
@@ -178,7 +182,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       await document.fonts.ready
     })
     const {photos, texts, tags} = await stage.evaluate(el => {
-      const nodes = [...el.querySelectorAll('*')].filter(n => !n.closest('[slot=copies]'))
+      const nodes = [...el.querySelectorAll('*')].filter(n => !n.closest('[slot=copies],[data-chapter-stage]'))
       return {
         photos:nodes.filter(n => n.matches('img')).map(n => new URL(n.src).pathname.slice(1)),
         texts:nodes.filter(n => !n.matches('time,output')).flatMap(n =>
@@ -207,9 +211,9 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       const code = file(i ? 'src/Example.jsx' : 'index.html')
       const css = file(i ? 'src/style.css' : 'style.css')
       expect(code + css).not.toMatch(/data:|#detail|preset-stage|tile-stage|--reach:|--_extra/)
-      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!autoplay)|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
+      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!autoplay|squish-avoid)|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
       expect(css).toContain('100dvh')
-      for (const photo of photos) expect(code).toContain(assets + photo)
+      for (const photo of photos) expect(code).toContain((photo.startsWith('photos/night-') ? origin + '/' : assets) + photo)
       expect(code.match(/crossorigin="anonymous"/gi) ?? []).toHaveLength(photos.length)
       for (const text of texts) expect(code).toContain(text.replaceAll('&','&amp;'))
       for (const tag of tags) expect(code).toContain('<' + (i ? componentName(tag) : 'rdev-' + tag))
@@ -223,7 +227,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
           expect(code).toContain(value)
         } else expect(code).toContain((mapped ? prop : name) + '="' + value + '"')
       }
-      if (['badge','bubble','dock','fluid','rotor','warp','orbit','contour','receipt','autoplay'].includes(slug)) {
+      if (['sidebar','badge','bubble','dock','fluid','rotor','warp','orbit','contour','receipt','autoplay'].includes(slug)) {
         const behavior = file(i ? 'src/behavior.js' : 'behavior.js')
         expect(behavior).toContain('export function connect(root)')
         expect(behavior).toBe(posts[0].get('project[files][behavior.js]'))

@@ -101,10 +101,34 @@ function createTile(effect) {
   // Text effects play once when they appear. Pointing at the tile or focusing its link shows the motion again.
   const replay = () => tile.querySelector('rdev-reveal, rdev-rotor, rdev-swell, rdev-assemble, rdev-cipher, rdev-counter')?.play()
   tile.addEventListener('pointerenter', replay)
-  tile.querySelector('a').addEventListener('focus', replay)
+  tile.querySelector('.tile-info a').addEventListener('focus', replay)
   if (effect.slug === 'ticker') {
     for (const event of ['pointerenter', 'focusin', 'pointerleave', 'focusout'])
       tile.addEventListener(event, () => tile.querySelector('rdev-ticker')?.setAttribute('speed', tile.matches(':hover,:focus-within') ? '130' : '40'))
+  }
+  let pulse
+  if (['sideways','sidebar','bento','chapters','expand','curtain','squish'].includes(effect.slug)) {
+    for (const event of ['pointerenter','focusin','pointerleave','focusout']) tile.addEventListener(event, () => {
+      clearInterval(pulse)
+      const active = event === 'pointerenter' || event === 'focusin'
+      const stage = tile.firstElementChild
+      const box = stage.querySelector('.layout-mini')
+      box?.scrollTo({top:active ? box.clientHeight * .72 : 0, behavior:reduced.matches ? 'instant' : 'smooth'})
+      stage.querySelector('rdev-sidebar')?.toggleAttribute('rail', active)
+      const grid = stage.querySelector('rdev-bento')
+      if (grid) grid.open = active ? 0 : -1
+      const liquid = stage.querySelector('rdev-squish')
+      if (liquid && active && !reduced.matches) {
+        let x = .7
+        const press = () => {
+          if (!liquid.isConnected || reduced.matches || document.hidden || !tile.getClientRects().length) return clearInterval(pulse)
+          liquid.press(x,.42)
+          x = 1 - x
+        }
+        press()
+        pulse = setInterval(press,1100)
+      }
+    })
   }
   if (['canopy','pile','split','fold','spill','drift'].includes(effect.slug)) for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
     tile.addEventListener(event, () => {

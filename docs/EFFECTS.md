@@ -28,6 +28,16 @@ A class cannot reach the other inner layers, because the shadow DOM keeps them a
 
 ## Photos
 
+### Expand
+
+Wrap an image or video in a div. Add an optional two-span heading and an article or data-copy block on top. Set a poster on videos.
+
+```html
+<rdev-expand><div><h2><span>Rise</span> <span>early</span></h2><img src="/photos/balloons.webp" alt="Balloons"><article>Cappadocia</article></div></rdev-expand>
+```
+
+- `radius` (32) — Starting corner radius in pixels. Range 0–200.
+
 ### Split
 
 Add two images or figures of the same size. The second one shows after the line. Drag it or use the arrow keys. The `change` event carries `detail.value`.
@@ -183,6 +193,24 @@ Place images with alt text inside `<rdev-stack>`. Set the stack width and aspect
 
 ## Backgrounds
 
+### Squish
+
+Give the element a height. Mark text or controls with data-squish-avoid to keep them clear. Call press(x, y) with coordinates from 0 to 1 from the top left, including through a React ref.
+
+```html
+<rdev-squish><h2 data-squish-avoid="">Go on, squish it.</h2></rdev-squish>
+```
+
+- `amount` (0.32) — Fraction covered by drops. Range 0.15–0.6.
+- `size` (1) — Relative drop size. Range 0.4–2.
+- `thickness` (1) — Resistance to motion. Range 0.3–3.
+- `mix` (false) — Blend the colors.
+- `still` (false) — Stop idle movement.
+- `--squish-oil` (#ffefb5) — Base liquid.
+- `--squish-a` (#3445bb) — First dye.
+- `--squish-b` (#ed3164) — Second dye.
+- `--squish-c` (#3445bb) — Third dye, follows the first unless set.
+
 ### Fluid
 
 Wrap a festival heading and buttons in `<rdev-fluid>`. Give the background some height and move or tap to stir the colors. Set `strength`, `swirl` and `fade` from 0 to 1. Adjust `speed` for the flow rate. Mix `--fluid-from` and `--fluid-to` over `--fluid-ground`. Import `Fluid` from `@rdev-studio/styles/react`.
@@ -269,6 +297,25 @@ Import `@rdev-studio/styles/ripple` and wrap text in `<rdev-ripple radius="120" 
 
 ## Navigation
 
+### Sidebar
+
+Place a nav or role="navigation" before the page. Put link labels in spans beside icons. Supply a direct button and a menu button or let Sidebar create them. Set aria-current in your app. User folds reflect rail and emit change with detail.rail.
+
+```html
+<rdev-sidebar><nav><a href="/shop" aria-current="page">Shop</a></nav><main>Orders</main></rdev-sidebar>
+```
+
+- `breakpoint` (800) — Window width in pixels for desktop mode. Range 480–1600.
+- `rail` (false) — Start folded.
+- `duration` (290) — Menu motion in milliseconds. Range 0–2000.
+- `--sidebar-width` (220px) — Menu width. Range 140–400.
+- `--sidebar-rail-width` (68px) — Folded width. Range 48–140.
+- `--sidebar-highlight` (#dbeafe) — Active row color.
+- `open-label` (Open menu) — Accessible name for the open button.
+- `close-label` (Close menu) — Accessible name for the close button.
+- `collapse-label` (Collapse menu) — Accessible name for the collapse button.
+- `expand-label` (Expand menu) — Accessible name for the expand button.
+
 ### Canopy
 
 Wrap a header that holds a logo, a `<nav>` with links and an optional action. Below 800px the links move to a menu that the element builds for you. To use your own, add `data-menu` to the button and `data-panel` to the panel. Escape closes the menu.
@@ -294,6 +341,49 @@ Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for o
 Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
 
 ## Interface
+
+### Curtain
+
+Place an opaque cover first and the revealed content second. Tall footers scroll through to the end.
+
+```html
+<rdev-curtain><main>Work</main><footer>Contact</footer></rdev-curtain>
+```
+
+- `offset` (0) — Lift a short footer by this many pixels. Range 0–300.
+
+### Chapters
+
+Give every direct child an image or picture and some text. The sticky copies are decorative.
+
+```html
+<rdev-chapters><article><img src="/photos/night-seat.webp" alt="Seat">Vienna</article><article><img src="/photos/night-bunk.webp" alt="Bunk">Venice</article></rdev-chapters>
+```
+
+- `wipe` (0.42) — Scroll distance per wipe in viewport heights. Range 0.1–1.
+
+### Bento
+
+Put a button and a sibling details block inside each tile. Tiles without buttons stay plain. Set spans on individual tiles. The open property reflects the index. User changes emit change with detail.index. Escape closes the tile.
+
+```html
+<rdev-bento><article><button>Ravi</button><p>Bengal tiger</p></article></rdev-bento>
+```
+
+- `duration` (480) — Tile motion in milliseconds. Range 0–2000.
+- `open` (-1) — Zero-based tile index. Use -1 to close.
+- `--bento-span` (1) — Columns per closed tile. Range 1–2.
+- `--bento-open-span` (2) — Columns per expanded tile. Range 1–2.
+
+### Sideways
+
+Give each direct child a width smaller than the viewport. Focus brings its panel into view. Narrow screens and reduced motion use native horizontal scrolling.
+
+```html
+<rdev-sideways><img width="560" src="/photos/volcano.webp" alt="The crater"><img width="560" src="/photos/wave.webp" alt="Breakwater"></rdev-sideways>
+```
+
+- `breakpoint` (800) — Window width in pixels for desktop mode. Range 480–1600.
 
 ### Spill
 

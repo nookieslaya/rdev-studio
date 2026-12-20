@@ -13,6 +13,13 @@ const register = {
   canopy: () => import('@rdev-studio/styles/canopy'),
   spill: () => import('@rdev-studio/styles/spill'),
   reveal: () => import('@rdev-studio/styles/reveal'),
+  sideways: () => import('@rdev-studio/styles/sideways'),
+  sidebar: () => import('@rdev-studio/styles/sidebar'),
+  bento: () => import('@rdev-studio/styles/bento'),
+  chapters: () => import('@rdev-studio/styles/chapters'),
+  expand: () => import('@rdev-studio/styles/expand'),
+  curtain: () => import('@rdev-studio/styles/curtain'),
+  squish: () => import('@rdev-studio/styles/squish'),
   pile: () => import('@rdev-studio/styles/pile'),
   split: () => import('@rdev-studio/styles/split'),
   fold: () => import('@rdev-studio/styles/fold'),
@@ -175,3 +182,41 @@ export const Split = forwardRef(function Split({onChange, ...props}, ref) {
 export const Fold = effectComponent('fold', attributes.Fold)
 
 export const Drift = effectComponent('drift', attributes.Drift)
+
+export const Sideways = effectComponent('sideways', attributes.Sideways)
+
+const SidebarElement = effectComponent('sidebar', attributes.Sidebar)
+
+export const Sidebar = forwardRef(function Sidebar({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(SidebarElement, {...props, ref: host})
+})
+
+const BentoElement = effectComponent('bento', attributes.Bento)
+
+export const Bento = forwardRef(function Bento({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(BentoElement, {...props, ref: host})
+})
+
+export const Chapters = effectComponent('chapters', attributes.Chapters)
+
+export const Expand = effectComponent('expand', attributes.Expand)
+
+export const Curtain = effectComponent('curtain', attributes.Curtain)
+
+export const Squish = effectComponent('squish', attributes.Squish)

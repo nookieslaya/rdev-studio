@@ -4,7 +4,7 @@ test('sorted neighbours and back link', async ({ page: p }) => {
   await go(p, '/gallery/')
   const names = () => p.locator('.tile:visible h2').allTextContents()
   const slugs = await p.$$eval('.tile', (e) => e.map((x) => x.dataset.slug))
-  expect(effectCount).toBe(53)
+  expect(effectCount).toBe(60)
   check('catalog tiles', slugs.length === effects.length)
   check('all selected', await p.locator('[name=category][value=""]').isChecked())
   await p.selectOption('[name=sort]', 'name')
@@ -103,6 +103,13 @@ test('tiles that follow the pointer receive it', async ({ page }) => {
     await stage.scrollIntoViewIfNeeded()
     const effect = stage.locator('rdev-' + slug).first()
     await expect(effect).toBeVisible()
+    // Scroll effects play inside a small box while the pointer is anywhere on the tile.
+    const box = stage.locator('.layout-mini')
+    if (await box.count()) {
+      await stage.hover()
+      await expect.poll(() => box.evaluate((el) => el.scrollTop), slug).toBeGreaterThan(0)
+      continue
+    }
     await effect.evaluate((el) => el.addEventListener('pointermove', () => (el.dataset.reached = ''), { once: true }))
     await effect.hover()
     await expect(effect, slug).toHaveAttribute('data-reached', '')

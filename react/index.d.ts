@@ -287,3 +287,48 @@ export const Fold: Effect<{
 }>
 
 export const Drift: Effect<{}>
+
+type Squishable = HTMLElement & {press(x: number, y: number): void}
+type BentoChange = (event: CustomEvent<{index: number}>) => void
+type SidebarChange = (event: CustomEvent<{rail: boolean}>) => void
+
+export const Sideways: Effect<{
+  breakpoint?: number
+}>
+
+export const Sidebar: Effect<{
+  breakpoint?: number
+  rail?: boolean
+  duration?: number
+  openLabel?: string
+  closeLabel?: string
+  collapseLabel?: string
+  expandLabel?: string
+  onChange?: SidebarChange
+}>
+
+export const Bento: Effect<{
+  duration?: number
+  open?: number
+  onChange?: BentoChange
+}>
+
+export const Chapters: Effect<{
+  wipe?: number
+}>
+
+export const Expand: Effect<{
+  radius?: number
+}>
+
+export const Curtain: Effect<{
+  offset?: number
+}>
+
+export const Squish: Effect<{
+  amount?: number
+  size?: number
+  thickness?: number
+  mix?: boolean
+  still?: boolean
+}, Squishable>

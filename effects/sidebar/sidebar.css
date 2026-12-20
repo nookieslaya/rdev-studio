@@ -1,0 +1,50 @@
+rdev-sidebar{display:flex;align-items:start}
+rdev-sidebar>:not(nav,[role=navigation],button,dialog){flex:1;min-width:0}
+rdev-sidebar :is(nav,[role=navigation]){position:relative;box-sizing:border-box;width:var(--sidebar-width,220px);padding:12px;background:white;min-height:100svh}
+rdev-sidebar>:is(nav,[role=navigation]){position:sticky;top:0}
+rdev-sidebar :is(nav,[role=navigation]) :is(a,button,summary),rdev-sidebar>button{display:flex;align-items:center;gap:12px;padding:12px;position:relative;background:none;border:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+rdev-sidebar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+rdev-sidebar :is(nav,[role=navigation])>i:first-child{position:absolute;left:12px;right:12px;top:0;height:44px;background:var(--sidebar-highlight,#dbeafe);border-radius:8px}
+rdev-sidebar>button,rdev-sidebar:not(:defined) :is(nav,[role=navigation]) button{display:none}
+rdev-sidebar dialog{padding:0;margin:0;border:none;max-height:100dvh;height:100dvh;background:white;color:inherit}
+rdev-sidebar dialog::backdrop{background:#10182788}
+
+ rdev-sidebar:not([data-drawer])[rail]>:is(nav,[role=navigation]){width:var(--sidebar-rail-width,68px);z-index:3}
+ rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) span{position:absolute;inset-inline-start:100%;padding:8px;background:#172439;color:white;white-space:nowrap;clip-path:inset(50%);pointer-events:none}
+ rdev-sidebar:not([data-drawer])[rail] :is(a,button,summary):is(:hover,:focus-visible)>span{clip-path:none;z-index:2}
+
+ rdev-sidebar[data-drawer]{display:block}
+ rdev-sidebar[data-drawer]>:is(nav,[role=navigation]){position:static;min-height:auto}
+ rdev-sidebar[data-drawer]:defined>button{display:flex}
+@property --sidebar-highlight{syntax:"<color>";inherits:true;initial-value:#dbeafe}
+rdev-sidebar{overflow-x:clip}
+rdev-sidebar :is(nav,[role=navigation]) summary::-webkit-details-marker{display:none}
+rdev-sidebar :is(nav,[role=navigation]){flex:none;white-space:nowrap;overflow:visible}
+rdev-sidebar :is(nav,[role=navigation])>div{display:flex;align-items:center;gap:4px}
+rdev-sidebar :is(nav,[role=navigation]) button span{display:none}
+rdev-sidebar :is(nav,[role=navigation])>div strong{font-size:18px}
+rdev-sidebar>:is(nav,[role=navigation]){transition:width var(--menu-duration) ease}
+
+ rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) strong{display:none}
+ rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) button span{display:block}
+ rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) span{inset-inline-start:52px;border-radius:6px;line-height:20px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ rdev-sidebar dialog{
+   translate:var(--slide,-100%) 0;
+   transition:translate var(--menu-duration)
+ }
+ rdev-sidebar dialog[open]:not([closing]){translate:0}
+ rdev-sidebar dialog::backdrop{
+   opacity:0;
+   transition:opacity var(--menu-duration)
+ }
+ rdev-sidebar dialog[open]:not([closing])::backdrop{opacity:1}
+ @starting-style{
+   rdev-sidebar dialog[open]:not([closing]){translate:var(--slide,-100%) 0}
+   rdev-sidebar dialog[open]:not([closing])::backdrop{opacity:0}
+ }
+}
+@media(prefers-reduced-motion:reduce){rdev-sidebar>:is(nav,[role=navigation]){transition:none}}
+rdev-sidebar:dir(rtl) dialog{--slide:100%;margin-left:auto}
+@property --sidebar-width{syntax:"<length-percentage>";inherits:true;initial-value:220px}
+@property --sidebar-rail-width{syntax:"<length-percentage>";inherits:true;initial-value:68px}

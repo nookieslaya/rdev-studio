@@ -1,0 +1,10 @@
+rdev-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+rdev-bento>*{overflow:hidden;position:relative;grid-column:span var(--bento-span,1)}
+rdev-bento button{cursor:pointer}
+rdev-bento button:after{content:'';position:absolute;inset:0}
+rdev-bento:defined button[aria-expanded=false]+*{display:none}
+rdev-bento>[grown]{grid-column:span var(--bento-open-span,2);grid-row:span 2}
+@media(max-width:900px){rdev-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){rdev-bento{display:block}rdev-bento>*{margin-bottom:16px}}
+@property --bento-span{syntax:"<integer>";inherits:true;initial-value:1}
+@property --bento-open-span{syntax:"<integer>";inherits:true;initial-value:2}

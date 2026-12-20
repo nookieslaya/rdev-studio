@@ -1,0 +1,18 @@
+rdev-expand{display:block}
+rdev-expand>:first-child:has(img,video){position:relative;display:grid;place-items:center;overflow:clip;min-height:var(--expand-height,100svh)}
+rdev-expand>:first-child :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+rdev-expand :is(h1,h2,[role=heading]),rdev-expand :is(article,[data-copy]){position:relative;z-index:1}
+rdev-expand :is(h1,h2,[role=heading]) span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ rdev-expand[data-expand]{height:calc(2.6 * var(--expand-height))}
+ rdev-expand[data-expand]>:first-child{position:sticky;top:0;height:var(--expand-height,100svh)}
+ rdev-expand[data-expand]>:first-child>:is(h1,h2,[role=heading]){position:absolute;width:100%;display:flex;justify-content:center;gap:22vw}
+ rdev-expand[data-expand] :is(article,[data-copy]){opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ rdev-expand[data-expand] :is(img,video){clip-path:inset(32% 41% round 32px)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ rdev-expand[data-expand]>:first-child>:is(h1,h2,[role=heading]){flex-direction:column;align-items:center;gap:calc(min(85vw,50svh) + 6svh);font-size:min(19vw,15svh)}
+ rdev-expand[data-expand] :is(img,video){clip-path:inset(calc(50% - min(42.5vw,25svh)) calc(50% - min(34vw,20svh)) round 32px)}
+}

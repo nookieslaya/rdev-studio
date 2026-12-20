@@ -19,7 +19,7 @@ function clipped(stages) {
       // Ticker and Arc clip their own continuous tracks.
       if (el.parentElement.closest('rdev-ticker,rdev-arc')) continue
       // Scenes that show scrolling have their own scroll box, and closed answers are not drawn.
-      if (el.parentElement.closest('.norda-scroll') || (el.closest('details:not([open])') && !el.closest('summary'))) continue
+      if (el.parentElement.closest('.norda-scroll,.layout-mini') || (el.closest('details:not([open])') && !el.closest('summary'))) continue
       const r = el.getBoundingClientRect()
       if (r.width < 3 || r.height < 3) continue
       // The lower edges of hero cards deliberately disappear into the stage.

@@ -1,0 +1,2 @@
+rdev-curtain{display:block;isolation:isolate;overflow:clip}
+rdev-curtain>:first-child{position:relative;z-index:1}

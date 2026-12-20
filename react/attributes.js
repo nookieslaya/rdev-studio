@@ -201,3 +201,17 @@ export const Split = props => props
 export const Fold = ({multiple, ...props}) => ({...props, multiple: multiple ? '' : undefined})
 
 export const Drift = props => props
+
+export const Sideways = props => props
+
+export const Sidebar = ({rail, openLabel, closeLabel, collapseLabel, expandLabel, ...props}) => ({...props, rail: rail ? '' : undefined, 'open-label': openLabel, 'close-label': closeLabel, 'collapse-label': collapseLabel, 'expand-label': expandLabel})
+
+export const Bento = props => props
+
+export const Chapters = props => props
+
+export const Expand = props => props
+
+export const Curtain = props => props
+
+export const Squish = ({mix, still, ...props}) => ({...props, mix: mix ? '' : undefined, still: still ? '' : undefined})

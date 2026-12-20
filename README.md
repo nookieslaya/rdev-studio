@@ -7,7 +7,7 @@
     </picture>
   </a>
   <h3>Effects you want to touch.</h3>
-  <p>53 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
+  <p>60 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
   <p>
     <a href="https://www.npmjs.com/package/@rdev-studio/styles"><img alt="npm version" src="https://img.shields.io/npm/v/%40rdev-studio%2Fstyles?style=flat&label=npm&color=27272a&labelColor=18181b"></a>
     <a href="https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-27272a?style=flat&labelColor=18181b"></a>
@@ -31,13 +31,13 @@ Every effect has a live preview with controls, ready code and a guide. Open any 
 
 | Category | Count | Effects |
 | --- | ---: | --- |
-| [Photos](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#photos) | 17 | Hologram foil, card fans, curved galleries, peeling corners |
+| [Photos](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#photos) | 18 | Expand, hologram foil, card fans, curved galleries, peeling corners |
 | [Text](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#text) | 9 | Rotating words, scrambled letters, counters, tickers |
 | [Forms](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#forms) | 9 | Selects, sliders, checkboxes, file fields, messages |
-| [Backgrounds](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#backgrounds) | 7 | Fluid color, light beams, northern lights, terrain lines |
+| [Backgrounds](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#backgrounds) | 8 | Squish, fluid color, light beams, northern lights, terrain lines |
 | [Cards](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#cards) | 4 | Hanging badges, glowing edges, swipeable stacks |
-| [Navigation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#navigation) | 3 | Canopy, Dock and Bubble |
-| [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 4 | Spill, Reveal, Pile and Fold |
+| [Navigation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#navigation) | 4 | Sidebar, Canopy, Dock and Bubble |
+| [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 8 | Sideways, Bento, Chapters, Curtain, Spill, Reveal, Pile and Fold |
 
 - **No runtime dependencies.** Import one effect or all of them.
 - **Made for every visitor.** Mouse, touch and keyboard work, and reduced motion is respected.

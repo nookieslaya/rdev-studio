@@ -5,6 +5,13 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  sideways: ["<img width=\"560\" src=\"/photos/volcano.webp\" alt=\"The crater\"><img width=\"560\" src=\"/photos/wave.webp\" alt=\"Breakwater\">"],
+  sidebar: ["<nav><a href=\"/shop\" aria-current=\"page\">Shop</a></nav><main>Orders</main>"],
+  bento: ["<article><button>Ravi</button><p>Bengal tiger</p></article>"],
+  chapters: ["<article><img src=\"/photos/night-seat.webp\" alt=\"Seat\">Vienna</article><article><img src=\"/photos/night-bunk.webp\" alt=\"Bunk\">Venice</article>"],
+  expand: ["<div><h2><span>Rise</span> <span>early</span></h2><img src=\"/photos/balloons.webp\" alt=\"Balloons\"><article>Cappadocia</article></div>"],
+  curtain: ["<main>Work</main><footer>Contact</footer>"],
+  squish: ["<h2 data-squish-avoid=\"\">Go on, squish it.</h2>"],
   canopy: ["<header><a href=\"/\">Norda</a><nav><a href=\"/trips\">Trips</a></nav></header>"],
   spill: ["<button>Save a place</button>"],
   reveal: ["<p>First light</p><p>Cabin nights</p>"],

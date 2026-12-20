@@ -1,8 +1,10 @@
+import {origin} from './routes.js'
 import {properties} from './props.js'
 
 const photoTag = 'v0.31.0'
 const assets = `https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@${photoTag}/public`
-export const assetUrls = text => text.replace(/(?:https?:\/\/[^/\s"']+)?\/(photos|fonts)\//g, assets + '/$1/')
+// The train series was added after the pinned photo release.
+export const assetUrls = text => text.replace(/(?:https?:\/\/[^/\s"']+)?\/(photos|fonts)\//g, assets + '/$1/').replaceAll(assets + '/photos/night-', origin + '/photos/night-')
 
 function copyStyle(node, live, key) {
   node.style.setProperty(key, live.style.getPropertyValue(key))
@@ -51,6 +53,10 @@ export function projectStage({markup, stage}) {
     el.textContent = live.textContent
   })
   sync('.dock img,.bubble img', (el, live) => el.setAttribute('src', live.getAttribute('src')))
+  sync('rdev-sidebar nav a', (link, live) => {
+    if (live.hasAttribute('aria-current')) link.setAttribute('aria-current', live.getAttribute('aria-current'))
+    else link.removeAttribute('aria-current')
+  })
   sync('rdev-fold > details', (el, live) => el.toggleAttribute('open', live.hasAttribute('data-open')))
   sync('input', (el, live) => {
     if (el.matches('[type=checkbox],[type=radio]')) el.toggleAttribute('checked', live.checked)

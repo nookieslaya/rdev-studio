@@ -3,10 +3,11 @@ import gl from '../../effects/gl.js?raw'
 import surface from '../../effects/surface.js?raw'
 import { mountScene } from './scenes.js'
 import { content, example } from '../example.js'
+import layout from '../../effects/layout.js?raw'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -23,6 +24,13 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  sideways: [[["breakpoint", "Breakpoint", 480, 1600, 10]], {"Sideways": [800]}],
+  sidebar: [[["breakpoint", "Breakpoint", 480, 1600, 10], ["rail", "Rail", "checkbox"], ["duration", "Duration", 0, 2000, 10], ["--width", "Width", 140, 400, 1], ["--rail-width", "Rail width", 48, 140, 1], ["--highlight", "Highlight", "color"], ["open-label", "Open label", "text"], ["close-label", "Close label", "text"], ["collapse-label", "Collapse label", "text"], ["expand-label", "Expand label", "text"]], {"Sidebar": [800, false, 290, 220, 68, "#dbeafe", "Open menu", "Close menu", "Collapse menu", "Expand menu"]}],
+  bento: [[["duration", "Duration", 0, 2000, 10], ["open", "Open", -1, 4, 1], ["--span", "Span", 1, 2, 1], ["--open-span", "Open span", 1, 2, 1]], {"Bento": [480, -1, 1, 2]}],
+  chapters: [[["wipe", "Wipe", 0.1, 1, 0.01]], {"Chapters": [0.42]}],
+  expand: [[["radius", "Radius", 0, 200, 1]], {"Expand": [32]}],
+  curtain: [[["offset", "Offset", 0, 300, 1]], {"Curtain": [0]}],
+  squish: [[["amount", "Amount", 0.15, 0.6, 0.01], ["size", "Size", 0.4, 2, 0.05], ["thickness", "Thickness", 0.3, 3, 0.1], ["mix", "Mix", "checkbox"], ["still", "Still", "checkbox"], ["--oil", "Oil", "color"], ["--a", "Color 1", "color"], ["--b", "Color 2", "color"], ["--c", "Color 3", "color"]], {"Squish": [0.32, 1, 1, false, false, "#ffefb5", "#3445bb", "#ed3164", "#3445bb"]}],
   canopy: [[["label", "Label", "text"], ["still", "Still", "checkbox"], ["--width", "Width", 320, 1200, 10], ["--background", "Background", "color"], ["--ink", "Ink", "color"], ["--top-ink", "Top ink", "color"]], {"Norda": ["Menu", false, 780.0, "#ffffff", "#111111", "#ffffff"]}],
   spill: [[["--color", "Color", "color"], ["--ink", "Ink", "color"], ["--shift", "Shift", 0, 30, 1], ["--rdev-duration", "Duration (ms)", 100, 2000, 50]], {"Norda": ["#ffffff", "#041614", 5.0, 550.0]}],
   reveal: [[["effect", "Effect", {"rise": "Rise", "wipe": "Wipe", "focus": "Focus", "deal": "Deal"}], ["duration", "Duration", 100, 3000, 50], ["stagger", "Stagger", 0, 500, 10], ["distance", "Distance", 0, 160, 1]], {"Rise": ["rise", 900.0, 90.0, 56.0], "Wipe": ["wipe", 900.0, 90.0, 56.0], "Focus": ["focus", 900.0, 90.0, 56.0], "Deal": ["deal", 900.0, 90.0, 56.0]}],
@@ -382,6 +390,13 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     el.play()
   }
   group.firstChild.click()
+  if (name === 'bento' || name === 'sidebar') el.addEventListener('change', event => {
+    if (event.target !== el || !event.detail) return
+    const input = panel.querySelector(name === 'bento' ? '[name=open]' : '[name=rail]')
+    if (name === 'bento') input.value = event.detail.index
+    else input.checked = event.detail.rail
+    input.oninput()
+  })
   if (['reveal', 'rotor', 'swell', 'counter', 'assemble', 'cipher'].includes(name)) {
     const actions = add(panel, 'div', '', 'variant-actions')
     add(actions, 'button', name === 'rotor' ? 'Next word' : 'Replay').onclick = name === 'reveal' ? replay : () => el.play()
@@ -408,6 +423,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
+  if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']
+  if (files[name + '.js']?.includes('../layout.js')) files['layout.js'] = layout
   if (!['canopy','drift','spill'].includes(name)) files['motion.js'] = motion
   if (['fluid', 'beams'].includes(name)) files['gl.js'] = gl
   if (['fluid', 'beams', 'contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface

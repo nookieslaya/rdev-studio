@@ -20,13 +20,14 @@ const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
-  const bubble = name === 'bubble' || name === 'split'
+  const bubble = ['bubble','split','sidebar','bento'].includes(name)
   const rotating = declaration.endsWith(', Rotating')
   const playable = /,\s*Playable$/.test(declaration)
-  const props = declaration.replace(/,\s*(Playable|Rotating)$/, '')
+  const squish = name === 'squish'
+  const props = declaration.replace(/,\s*(Playable|Rotating|Squishable)$/, '')
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
   const map = attributes[component]
-  const extra = rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
+  const extra = squish ? "Squishable" : rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
   const definition = extra ? types.split('\n').find(line => line.startsWith('type ' + extra + ' =')) : ''
   return `'use client'
 
@@ -34,7 +35,7 @@ import {createElement, forwardRef, useEffect${bubble ? ', useImperativeHandle, u
 ${base}${definition}
 type Props = Omit<HTMLAttributes<HTMLElement>, 'style'${bubble ? " | 'onChange'" : ''}> & {style?: Style} & ${props}
 
-${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
+${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${squish ? "Squishable" : rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
   function ${component}({children, className, ${bubble ? 'onChange, ' : ''}...props}, ref) {
     useEffect(() => {
       // @ts-ignore The bundled JavaScript registers the element as a side effect.

@@ -1,0 +1,12 @@
+rdev-squish{
+ display:block;position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;
+ --squish-oil:#ffefb5;--squish-a:#3445bb;--squish-b:#ed3164;--squish-c:var(--squish-a);
+ background:
+ radial-gradient(ellipse 10% 12% at 87% 45%,var(--squish-b) 95%,transparent),
+ radial-gradient(ellipse 16% 10% at 56% 22%,var(--squish-a) 96%,transparent),
+ radial-gradient(ellipse 5% 4% at 24% 26%,var(--squish-b) 94%,transparent),
+ var(--squish-oil)
+}
+rdev-squish>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+rdev-squish:has(>canvas:not([hidden])){background-image:none}
+rdev-squish:not(:has(>canvas:not([hidden]))) [data-squish-avoid]{background:var(--squish-oil);box-shadow:0 0 12px 8px var(--squish-oil)}

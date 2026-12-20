@@ -68,7 +68,10 @@ function render(node, jsx, pad = '', ref = false) {
     start += sep + attrs.join(sep)
   }
   if (node.matches('img,br,hr,input')) return start + (jsx ? ' />' : '>')
-  const children = [...node.childNodes].filter(n => n.nodeType === 1 || (n.nodeType === 3 && n.data.trim()))
+  // A single space between two words in their own elements is part of the text.
+  const spaced = node.matches('h1,h2,h3,p')
+  const children = [...node.childNodes].filter(n =>
+    n.nodeType === 1 || (n.nodeType === 3 && (n.data.trim() || (spaced && n.data === ' '))))
   if (!children.length && jsx) return start + ' />'
   // Preserve inline spacing around words, icons and explicit line breaks.
   const words = !jsx && node.matches('span,small,h1,h2,h3,p,a,button,strong,label')

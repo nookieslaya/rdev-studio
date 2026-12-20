@@ -1,19 +1,27 @@
 // Keep native fields in light DOM so labels, validation and form submission work.
-export function registerFormEffect(tag, css, connect) {
+export function registerFormEffect(tag, css, connect, extend = (Base) => Base) {
   if (!globalThis.customElements || customElements.get(tag)) return
   const sheets = new WeakMap()
-  customElements.define(tag, class extends HTMLElement {
-    #dispose
-    connectedCallback() {
-      const root = this.getRootNode()
-      if (!sheets.get(root)?.isConnected) {
-        const sheet = this.ownerDocument.createElement('style')
-        sheet.textContent = css
-        ;(root.head ?? root).append(sheet)
-        sheets.set(root, sheet)
-      }
-      this.#dispose = connect?.(this)
-    }
-    disconnectedCallback() { this.#dispose?.() }
-  })
+  customElements.define(
+    tag,
+    extend(
+      class extends HTMLElement {
+        #dispose
+        connectedCallback() {
+          const root = this.getRootNode()
+          if (!sheets.get(root)?.isConnected) {
+            const sheet = this.ownerDocument.createElement('style')
+            sheet.textContent = css
+            ;(root.head ?? root).append(sheet)
+            sheets.set(root, sheet)
+          }
+          this.#dispose = connect?.(this)
+        }
+        disconnectedCallback() {
+          this.#dispose?.()
+          this.#dispose = undefined
+        }
+      },
+    ),
+  )
 }

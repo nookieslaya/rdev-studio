@@ -17,3 +17,6 @@ All photos in this folder come from StockSnap and are released under [CC0 1.0](h
 | `eruption.webp` | Yosh Ginsu | https://stocksnap.io/photo/volcano-explosion-JSP8IIUP4L |
 | `sun-parrot.webp` | Travel Photographer | https://stocksnap.io/photo/parrot-bird-YFZGHV9INZ |
 | `cabin.webp`, `cabin-2x.webp` | Stefan Stefancik | https://stocksnap.io/photo/nature-aurora-C2T1SICGPF |
+| `night-seat.webp` | rawpixel | https://www.rawpixel.com/image/6071829/free-public-domain-cc0-photo |
+| `night-bunk.webp` | Kalegin Michail kalegin | https://commons.wikimedia.org/wiki/File:Platzkart_(Unsplash).jpg |
+| `night-cabin.webp` | Olegushka | https://commons.wikimedia.org/wiki/File:Lux_UZ03505773_20130813.jpg |
