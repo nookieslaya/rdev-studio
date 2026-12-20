@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Contour, Warp, Swell, Ticker, Dock and Orbit with React components and gallery variants.
 - Fixed `<Counter prefix>` in React 19, where it stopped the whole component tree.
 - Fixed the Counter prefix and suffix leaving the line of the digits with a larger line height.
 - Open gallery examples with the selected settings in StackBlitz for HTML and React.

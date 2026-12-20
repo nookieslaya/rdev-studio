@@ -1,12 +1,17 @@
 import { deck } from '../catalog.js'
-import { content, example } from '../example.js'
+import surface from '../../effects/surface.js?raw'
+import { mountScene } from './scenes.js'
+import { colors, content, example } from '../example.js'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
-const sources = import.meta.glob('../../effects/{dots,aurora,assemble,cipher,counter,stack}/*.{js,css}', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
+const sources = import.meta.glob(
+  '../../effects/{contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+)
 const speed = ['speed', 'Speed', 0, 4, 0.1]
 const strength = ['strength', 'Strength', 0, 1, 0.05]
 const duration = ['duration', 'Duration (ms)', 100, 4000, 50]
@@ -14,7 +19,74 @@ const palette = [
   ['--from', 'First color', 'color'],
   ['--to', 'Second color', 'color'],
 ]
+const accent = ['--accent', 'Accent', 'color']
+const color = ['--color', 'Color', 'color']
 const demos = {
+  contour: [
+    [['density', 'Density', 2, 14, 1], speed, strength, ['--line', 'Lines', 'color'], accent],
+    {
+      Map: [7, 1, 0.85, '#577965', '#cf672d'],
+      Night: [9, 0.6, 1, '#426e98', '#72eed9'],
+      Chalk: [5, 0.4, 0.7, '#c7cbbb', '#fff3b7'],
+    },
+  ],
+  warp: [
+    [
+      speed,
+      ['count', 'Stars', 100, 1800, 50],
+      strength,
+      ['direction', 'Direction', { forward: 'Forward', down: 'Down' }],
+      color,
+      accent,
+    ],
+    {
+      Drift: [0.7, 750, 0.55, 'forward', '#d7ecff', '#9184ff'],
+      Journey: [2.5, 1200, 1, 'forward', '#7acfff', '#ff865e'],
+      Snow: [0.5, 500, 0.15, 'down', '#ffffff', '#badaff'],
+    },
+  ],
+  swell: [
+    [
+      ['radius', 'Radius', 25, 240, 5],
+      ['from', 'Starting weight', 300, 900, 50],
+      ['to', 'Ending weight', 300, 900, 50],
+    ],
+    { Gentle: [110, 350, 650], Bold: [170, 300, 900], Reverse: [130, 900, 300] },
+  ],
+  ticker: [
+    [
+      ['speed', 'Speed (px/s)', -200, 200, 5],
+      ['boost', 'Scroll boost', 0, 1, 0.05],
+      ['--gap', 'Gap (px)', 5, 90, 1],
+      ['--fade', 'Fade (%)', 0, 30, 1],
+    ],
+    { Calm: [40, 0.45, 32, 8], Fast: [130, 1, 50, 12], 'To the right': [-65, 0.7, 24, 4] },
+  ],
+  dock: [
+    [
+      ['size', 'Size (px)', 48, 128, 2],
+      ['reach', 'Reach (px)', 40, 320, 5],
+      ['--item', 'Icon background', 'color'],
+      ['none', 'No background', 'checkbox'],
+      ['--item-radius', 'Corner radius (%)', 0, 50, 1],
+      ['--bar', 'Bar background', 'color'],
+    ],
+    { Classic: [72, 200], Large: [96, 220], Focused: [72, 110], Colorful: [72, 200] },
+  ],
+  orbit: [
+    [
+      ['speed', 'Speed (px/s)', 0, 450, 5],
+      ['length', 'Length', 0.05, 1, 0.05],
+      ['count', 'Lights', 1, 3, 1],
+      color,
+      ['--width', 'Width (px)', 1, 6, 0.5],
+    ],
+    {
+      Calm: [120, 0.35, 1, '#81eaff', 2],
+      'Two lights': [180, 0.25, 2, '#d59cff', 2],
+      Neon: [315, 0.3, 3, '#bfff67', 3],
+    },
+  ],
   dots: [
     [
       ['pattern', 'Pattern', { swell: 'Waves', rings: 'Rings', fronts: 'Fronts', still: 'Still' }],
@@ -109,11 +181,16 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
         : name === 'cipher'
           ? 'Move over the letters or tap to decode again'
           : 'Press Replay to see the motion again'
-  if (name === 'stack') el.innerHTML = deck
-  else if (category === 'text') el.textContent = content[name][0]
+
   document.querySelector('.stage').classList.add('flow-stage')
   document.querySelector('.stage').style.background = stage
-  document.querySelector('#art').replaceWith(el)
+  const secondary = mountScene(name, el)
+  const art = document.querySelector('#art')
+  if (art) {
+    if (name === 'stack') el.innerHTML = deck
+    else if (category === 'text') el.textContent = content[name][0]
+    art.replaceWith(el)
+  }
   const panel = document.querySelector('.settings'),
     reset = panel.querySelector('#reset')
   panel.replaceChildren()
@@ -136,7 +213,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     )
     const caption = add(label, 'span', title)
     const output = range ? add(caption, 'output') : null
-    const input = add(label, select ? 'select' : 'input')
+    const input = add(select ? add(label, 'rdev-select-motion') : label, select ? 'select' : 'input')
     input.name = key
     input.setAttribute('aria-label', title)
     if (select) {
@@ -145,32 +222,62 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     else if (type === 'number') Object.assign(input, { type, min: 0, max: 99999999, step: 'any' })
     else input.type = type
     function apply() {
-      values.set(key, input.value)
+      if (key === 'none') {
+        const color = panel.querySelector('[name="--dock-item"]')
+        color.disabled = input.checked
+        values.set('--dock-item', input.checked ? 'none' : color.value)
+        el.style.setProperty('--dock-item', values.get('--dock-item'))
+        return
+      }
+      const unit =
+        key.endsWith('-fade') || key.endsWith('-radius')
+          ? '%'
+          : key.endsWith('-width') || key.endsWith('-gap')
+            ? 'px'
+            : key === '--dock-bar'
+              ? '38'
+              : ''
+      const value = input.value + unit
+      values.set(key, value)
       if (output) {
         output.value = input.value
         input.style.setProperty('--fill', (100 * (input.value - input.min)) / (input.max - input.min) + '%')
       }
-      if (key.startsWith('--')) el.style.setProperty(key, input.value)
+      if (key.startsWith('--')) el.style.setProperty(key, value)
       else if (el.getAttribute(key) !== input.value) el.setAttribute(key, input.value)
+      if (secondary) {
+        if (key.startsWith('--')) secondary.style.setProperty(key, value)
+        else secondary.setAttribute(key, key === 'speed' ? -value : value)
+      }
     }
     input.oninput = () => {
+      if (key === '--dock-item' || key === 'none') colorful(false)
       mark(null)
       apply()
     }
     return (value) => {
-      input.value = value
+      if (type === 'checkbox') input.checked = value
+      else input.value = value
       apply()
     }
   })
+  function colorful(on) {
+    values.set('colorful', on)
+    el.toggleAttribute('data-colorful', on)
+    Array.from(el.children).forEach((icon, i) => icon.style.setProperty('--dock-item', on ? colors[i] : ''))
+  }
   for (const [title, values] of Object.entries(presets)) {
     const btn = add(group, 'button', title)
     btn.onclick = () => {
       mark(btn)
-      controls.forEach((set, i) => set(values[i]))
+      if (name === 'contour') el.dataset.theme = title
+      if (name === 'dock') colorful(title === 'Colorful')
+      const settings = name === 'dock' ? [...values, '#3979ee', false, 26, '#ffffff'] : values
+      controls.forEach((set, i) => set(settings[i]))
     }
   }
   group.firstChild.click()
-  if (['counter', 'assemble', 'cipher'].includes(name)) {
+  if (['swell', 'counter', 'assemble', 'cipher'].includes(name)) {
     const actions = add(panel, 'div', '', 'variant-actions')
     add(actions, 'button', 'Replay').onclick = () => el.play()
     if (name === 'counter')
@@ -197,6 +304,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
   files['motion.js'] = motion
-  if (category === 'text') files['letters.js'] = letters
+  if (['contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface
+  if (category === 'text' && name !== 'ticker') files['letters.js'] = letters
   return files
 }

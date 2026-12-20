@@ -213,9 +213,33 @@ form {
 
 In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code tab. The reduced motion preference turns the animations off but still marks the active field or the selected value.
 
-## Backgrounds, animated text and cards
+## Backgrounds, animated text, navigation and cards
 
-Import each effect by its lowercase name, for example `@rdev-studio/styles/dots`. The React exports are `Dots`, `Aurora`, `Assemble`, `Cipher`, `Counter` and `Stack`. Use `from` and `to` for background colors and `color` for Cipher. The three text effects expose `::part(text)` and `ref.current.play()` after registration.
+Import each effect by its lowercase name, for example `@rdev-studio/styles/dots`. Import the matching component from `@rdev-studio/styles/react`. Dots and Aurora use `from` and `to` for background colors. Cipher uses `color`. Assemble, Cipher and Counter expose `::part(text)` and `ref.current.play()` after registration.
+
+## Contour
+
+Wrap a padded heading or hero in `<rdev-contour>`. Set `density` for the number of lines, `speed` for drift and `strength` for the height of peaks. Color valleys with `--contour-line` and peaks with `--contour-accent`. Import `Contour` from `@rdev-studio/styles/react`.
+
+## Warp
+
+Give `<rdev-warp>` a dark background and some height. Set `direction="down"` for falling stars or use `forward` for flight. Adjust `speed`, star `count` and trail `strength`. Choose `--warp-color` and `--warp-accent` for the stars. Import `Warp` from `@rdev-studio/styles/react`.
+
+## Swell
+
+Put plain text in `<rdev-swell>` and use a variable font. Call `play()` to repeat the wave. Set `from` and `to` to font weights. The `radius` in pixels controls how many letters respond at once. Import `Swell` from `@rdev-studio/styles/react`.
+
+## Ticker
+
+Wrap short phrases or images in `<rdev-ticker>`. Hover or focus to pause. Set `speed` in pixels per second. Use a negative value to move right or `boost="0"` to ignore scrolling. Set `--ticker-gap` between items and `--ticker-fade` at each edge. Import `Ticker` from `@rdev-studio/styles/react`.
+
+## Dock
+
+Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`. Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`. Import `Dock` from `@rdev-studio/styles/react`.
+
+## Orbit
+
+Wrap a card or button in `<rdev-orbit>` and set its border radius. Set `speed` in pixels per second, `length` as a fraction of the outline and `count` from 1 to 3. Use `--orbit-color`, `--orbit-width` and `::part(light)` to style the light. Import `Orbit` from `@rdev-studio/styles/react`.
 
 ## Dots
 

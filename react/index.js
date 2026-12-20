@@ -5,6 +5,12 @@ import * as attributes from './attributes.js'
 
 // Register each element after hydration. The server emits the original children.
 const register = {
+  contour: () => import('@rdev-studio/styles/contour'),
+  warp: () => import('@rdev-studio/styles/warp'),
+  swell: () => import('@rdev-studio/styles/swell'),
+  ticker: () => import('@rdev-studio/styles/ticker'),
+  dock: () => import('@rdev-studio/styles/dock'),
+  orbit: () => import('@rdev-studio/styles/orbit'),
   dots: () => import('@rdev-studio/styles/dots'),
   aurora: () => import('@rdev-studio/styles/aurora'),
   assemble: () => import('@rdev-studio/styles/assemble'),
@@ -105,3 +111,9 @@ export const Cipher = effectComponent('cipher', attributes.Cipher)
 export const Counter = effectComponent('counter', attributes.Counter)
 
 export const Stack = effectComponent('stack')
+export const Contour = effectComponent('contour', attributes.Contour)
+export const Warp = effectComponent('warp', attributes.Warp)
+export const Swell = effectComponent('swell')
+export const Ticker = effectComponent('ticker', attributes.Ticker)
+export const Dock = effectComponent('dock', attributes.Dock)
+export const Orbit = effectComponent('orbit', attributes.Orbit)

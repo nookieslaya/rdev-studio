@@ -25,7 +25,11 @@ export function connectSettings(section, effect) {
     if (!row[0].startsWith('--') && row[2] !== 'CSS property') return element.getAttribute(row[0])
     return element.style.getPropertyValue(row[0]) || element.closest('form')?.style.getPropertyValue(row[0]) || null
   }
-  const settings = () => new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? sample(row)]))
+  const settings = () => {
+    const values = new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? sample(row)]))
+    if (element?.hasAttribute('data-colorful')) values.set('colorful', true)
+    return values
+  }
   function render(focusName) {
     const values = settings()
     const file = {HTML:'index.html', React:'Example.jsx', Vue:'Example.vue', Svelte:'Example.svelte'}[technology]
@@ -120,7 +124,7 @@ export function connectSettings(section, effect) {
     render()
   })
   const watched = rows.map(row => row[0]).filter(name => !name.startsWith('--') && !name.includes('"'))
-  if (element) observer.observe(element, {attributes:true, attributeFilter:['style', ...watched]})
+  if (element) observer.observe(element, {attributes:true, attributeFilter:['style', 'data-colorful', ...watched]})
   const form = element?.closest('form')
   if (form) observer.observe(form, {attributes:true, attributeFilter:['style']})
 

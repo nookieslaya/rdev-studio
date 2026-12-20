@@ -1,10 +1,18 @@
+import {icons} from './catalog.js'
 import {properties} from './props.js'
 
 // Build copy-ready code for one element in every supported technology.
 // Each line carries the setting it belongs to, so the page can point at it.
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
+export const colors = ['#3369de','#cd3866','#b86908','#07816d','#8152c7']
 export const content = {
+  contour:['<h2>Beyond the tree line</h2>'],
+  warp:['<h2>Perseid night</h2>'],
+  swell:['City after dark'],
+  ticker:['<span>Wildlife ✳</span>', '<span>Forests ✳</span>', '<span>Oceans ✳</span>'],
+  dock:icons,
+  orbit:['<button>Choose Pro</button>'],
   lenticular:pair, aperture:pair, peel:pair,
   dots: ['<h2>Make waves</h2>'],
   aurora: ['<h2>Stay curious</h2>'],
@@ -53,6 +61,8 @@ export function example(key, technology, values) {
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
   let children = content[key] ?? image
+  if (key === 'dock' && values.get('colorful')) children = icons.map((icon,i) =>
+    icon.replace('<button ', react ? `<button style={{'--dock-item': '${colors[i]}'}} ` : `<button style="--dock-item: ${colors[i]}" `))
   if (key === 'counter') {
     const decimals = Number(values.get('decimals') || 0)
     const number = new Intl.NumberFormat(values.get('locale') || 'en', {
@@ -60,7 +70,7 @@ export function example(key, technology, values) {
     }).format(values.get('value') || 24860)
     children = [(values.get('prefix') || '') + number + (values.get('suffix') || '')]
   }
-  const inner = children.map(line => react ? line.replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
+  const inner = children.map(line => react ? line.replace(/stroke-width=/g,'strokeWidth=').replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
   const attributes = [], styles = []
   for (const row of rows) {
     const value = values.get(row[0])

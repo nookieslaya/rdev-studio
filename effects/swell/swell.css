@@ -1,0 +1,26 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  white-space: pre-line;
+}
+div span {
+  display: inline-block;
+  white-space: nowrap;
+}
+i,
+b {
+  display: inline-block;
+  font: inherit;
+  vertical-align: baseline;
+}
+b {
+  transform-origin: left center;
+}
+small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}

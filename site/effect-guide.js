@@ -19,6 +19,30 @@ function command(text) {
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
+  contour: [
+    'Wrap a padded heading or hero in `<rdev-contour>`.',
+    'Set `density` for the number of lines, `speed` for drift and `strength` for the height of peaks. Color valleys with `--contour-line` and peaks with `--contour-accent`.'
+  ],
+  warp: [
+    'Give `<rdev-warp>` a dark background and some height.',
+    'Set `direction="down"` for falling stars or use `forward` for flight. Adjust `speed`, star `count` and trail `strength`. Choose `--warp-color` and `--warp-accent` for the stars.'
+  ],
+  swell: [
+    'Put plain text in `<rdev-swell>` and use a variable font. Call `play()` to repeat the wave.',
+    'Set `from` and `to` to font weights. The `radius` in pixels controls how many letters respond at once.'
+  ],
+  ticker: [
+    'Wrap short phrases or images in `<rdev-ticker>`. Hover or focus to pause.',
+    'Set `speed` in pixels per second. Use a negative value to move right or `boost="0"` to ignore scrolling. Set `--ticker-gap` between items and `--ticker-fade` at each edge.'
+  ],
+  dock: [
+    'Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`.',
+    'Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`.'
+  ],
+  orbit: [
+    'Wrap a card or button in `<rdev-orbit>` and set its border radius.',
+    'Set `speed` in pixels per second, `length` as a fraction of the outline and `count` from 1 to 3. Use `--orbit-color`, `--orbit-width` and `::part(light)` to style the light.'
+  ],
   dots: [
     'Wrap content in `<rdev-dots>` and give it padding or height.',
     'Set `pattern` and `speed` for the waves, then adjust `spacing`, `size`, `strength`, `--dots-from` and `--dots-to`.'

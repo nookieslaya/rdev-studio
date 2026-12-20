@@ -99,9 +99,13 @@ function createTile(effect) {
     <div class="tile-info"><a href="${effectUrl(effect.slug)}"><h2>${effect.title}</h2><p>${effect.blurb}</p></a>
     <button class="star" type="button" aria-label="Favorite: ${effect.title}" aria-pressed="${isFavourite(effect.slug)}">${icon('star')}</button></div>`
   // Text effects play once when they appear. Pointing at the tile or focusing its link shows the motion again.
-  const replay = () => tile.querySelector('rdev-assemble, rdev-cipher, rdev-counter')?.play()
+  const replay = () => tile.querySelector('rdev-swell, rdev-assemble, rdev-cipher, rdev-counter')?.play()
   tile.addEventListener('pointerenter', replay)
   tile.querySelector('a').addEventListener('focus', replay)
+  if (effect.slug === 'ticker') {
+    for (const event of ['pointerenter', 'focusin', 'pointerleave', 'focusout'])
+      tile.addEventListener(event, () => tile.querySelector('rdev-ticker')?.setAttribute('speed', tile.matches(':hover,:focus-within') ? '130' : '40'))
+  }
   const star = tile.querySelector('.star')
   star.addEventListener('click', () => {
     toggleFavourite(effect.slug)

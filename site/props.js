@@ -7,6 +7,53 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  contour: [
+    ['density', 'density', '1–30', '7', 'Lines per level.'],
+    ['speed', 'speed', '0+', '1', 'Drift rate.'],
+    ['strength', 'strength', '0–1', '0.85', 'Peak height.'],
+    ['--contour-line', 'line', 'color', '#577965', 'Valley lines.'],
+    ['--contour-accent', 'accent', 'color', '#cf672d', 'Peak lines.']
+  ],
+  warp: [
+    ['speed', 'speed', '0+', '0.7', 'Flight speed.'],
+    ['count', 'count', '1–10000', '750', 'Stars.'],
+    ['strength', 'strength', '0–1', '0.55', 'Trail strength.'],
+    ['direction', 'direction', 'forward/down', 'forward', 'Flight direction.'],
+    ['--warp-color', 'color', 'color', '#d7ecff', 'Star color.'],
+    ['--warp-accent', 'accent', 'color', '#9184ff', 'Trail color.']
+  ],
+  swell: [
+    ['radius', 'radius', '1+', '110', 'Reach in pixels.'],
+    ['from', 'from', '1–1000', '350', 'Resting weight.'],
+    ['to', 'to', '1–1000', '650', 'Active weight.']
+  ],
+  ticker: [
+    ['speed', 'speed', '±5000', '40', 'Pixels per second. Negative values move right.'],
+    ['boost', 'boost', '0–1', '0.45', 'Scroll response.'],
+    ['--ticker-gap', 'gap', 'length', '32px', 'Item spacing.'],
+    ['--ticker-fade', 'fade', 'percentage', '8%', 'Edge fade.']
+  ],
+  dock: [
+    ['size', 'size', '1+', '72', 'Expanded size in pixels.'],
+    ['reach', 'reach', '1+', '200', 'Wave radius in pixels.'],
+    ['--dock-item', 'item', 'background', '#3979ee', 'Icon background.'],
+    ['--dock-item-radius', 'itemRadius', 'radius', '26%', 'Corner radius.'],
+    ['--dock-item-size', 'itemSize', 'length', '44px', 'Resting size.'],
+    ['--dock-icon', 'icon', 'color', 'inherit', 'Icon color.'],
+    ['--dock-icon-size', 'iconSize', 'percentage', '60%', 'Icon size.'],
+    ['--dock-gap', 'gap', 'length', '6px', 'Spacing.'],
+    ['--dock-bar', 'bar', 'background', '#ffffff38', 'Bar background.'],
+    ['::part(bar)', null, 'CSS', 'translucent', 'Bar.'],
+    ['::part(label)', null, 'CSS', 'dark', 'Tooltip.']
+  ],
+  orbit: [
+    ['speed', 'speed', '0+', '120', 'Pixels per second.'],
+    ['length', 'length', '0.01–1', '0.35', 'Lit fraction.'],
+    ['count', 'count', '1–3', '1', 'Lights.'],
+    ['--orbit-color', 'color', 'color', '#81eaff', 'Light color.'],
+    ['--orbit-width', 'width', 'length', '2px', 'Stroke width.'],
+    ['::part(light)', null, 'CSS', 'absolute', 'Light layer.']
+  ],
   dots: [
     ['spacing', 'spacing', '6–150', '21', 'Grid spacing in pixels.'],
     ['size', 'size', '0.1–30', '3', 'Dot radius in pixels.'],

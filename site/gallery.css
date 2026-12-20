@@ -114,7 +114,7 @@ main, #install { width: min(100%, var(--wide)); margin-inline: auto; padding-inl
 .palette-empty { margin: 0; padding: 18px; color: #a8b5ca; }
 .palette-empty:empty { display: none; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .filters { flex-wrap: wrap; }
   .categories { width: 100%; overflow-x: auto; scrollbar-width: none; }
 }

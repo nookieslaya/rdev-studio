@@ -414,3 +414,53 @@ pre code, .settings-code pre code { display: block; width: max-content; min-widt
   .settings-head .copy-example { margin-right: 0; }
 }
 .guide-command .copy-example span { font-size: var(--text-13); }
+
+.menu-groups [data-group=navigation] { grid-column:2; grid-row:3; }
+@media(max-width:1000px) {
+  .menu-groups [data-group=navigation] { grid-row:4; }
+}
+.group-card[data-group=navigation] { grid-column:1/-1; }
+.variant-field rdev-select-motion { width:60%; }
+.variant-field rdev-select-motion select { width:100%; }
+.variant-field input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
+@supports (appearance:base-select){
+  .variant-field rdev-select-motion select::picker(select){margin-top:6px;padding:6px;background:#0b1220;color:#eef3fb;border:1px solid #40516e;border-radius:12px;box-shadow:0 12px 32px #0009}
+  .variant-field rdev-select-motion option{padding:8px 12px;border-radius:8px}
+  .variant-field rdev-select-motion option:is(:hover,:focus-visible){background:#203657;outline:none}
+  .variant-field rdev-select-motion option:checked{color:var(--sky)}
+}
+
+:is(.tile-stage,.stage) > :is(rdev-contour,rdev-warp) { position:absolute; inset:0; display:grid; align-items:center; }
+.tile-stage:has(> :is(rdev-swell,rdev-ticker,rdev-dock,rdev-orbit)), .stage:has(.scene) { container-type:inline-size; grid-template-columns:minmax(0,1fr); }
+.tile-stage rdev-swell { font-size:23cqw; color:#261316; }
+.tile-stage rdev-ticker { width:100%; font-size:13cqw; color:#daff96; }
+.tile-stage rdev-orbit { padding:9cqw; border-radius:6cqw; background:#272449; font-size:8cqw; }
+.tile-stage rdev-dock { --dock-item-size:11cqw; --dock-gap:1.5cqw; }
+.tile-stage rdev-ticker { pointer-events:none; }
+rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,white); }
+.scene { width:100%; text-align:center; color:white; }
+.scene h3 { margin:18px 0; font-size:min(10cqw,68px,8vh); line-height:1; letter-spacing:-.04em; }
+.scene small { font-size:clamp(11px,2cqw,14px); letter-spacing:.1em; }
+.scene:not(.dock) button { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
+.stage rdev-contour { --ground:#efebd7; color:#183d31; background:var(--ground); }
+.stage rdev-contour[data-theme=Night] { --ground:#08172e; color:white; }
+.stage rdev-contour[data-theme=Chalk] { --ground:#303c34; color:white; }
+.scene.contour { text-align:left; color:inherit; padding:min(7%,32px); background:linear-gradient(90deg,var(--ground),transparent); height:100%; display:flex; flex-direction:column; justify-content:center; align-items:start; }
+.scene.contour button { background:#ff743e; }
+.scene.contour h3 { margin:12px 0; font-size:min(12cqw,7.5vh,68px); }
+.scene.contour p { margin:0 0 20px; }
+.stage rdev-warp { background:radial-gradient(ellipse,#29215d,#08091c 68%); }
+.scene.warp { background:radial-gradient(ellipse,#131332da,transparent 70%); }
+.scene time { display:block; font-size:min(7cqw,52px); font-variant-numeric:tabular-nums; margin-bottom:22px; }
+.scene.swell { color:#261316; }
+.scene.swell h3 { font-size:min(16cqw,12vh); }
+.scene.ticker { color:#daff96; }
+.scene.ticker rdev-ticker { margin-top:20px; font-size:min(12cqw,9vh); }
+.scene.ticker img { width:min(38cqw,24vh); height:min(29cqw,21vh); object-fit:cover; border-radius:12px; }
+.scene.dock { width:92%; height:85%; position:relative; isolation:isolate; text-align:left; border-radius:16px; background:black; padding:4%; display:flex; flex-direction:column; }
+.scene.dock > img { position:absolute; inset:0; z-index:-1; opacity:.65; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.scene.dock h3 { font-size:min(6cqw,46px); }
+.scene.dock rdev-dock { align-self:center; margin-top:auto; --dock-item-size:min(10cqw,52px); }
+.stage rdev-orbit { background:#15172a; border-radius:26px; padding:clamp(18px,4cqw,36px); box-shadow:inset 0 0 0 1px #ffffff24; width:min(86%,340px); }
+.scene.orbit h3 { font-size:48px; margin:12px 0; }
+.scene.orbit button { width:100%; background:#323255; color:white; }

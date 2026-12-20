@@ -14,9 +14,10 @@ const photos = [
 function styles({slug, category}) {
   const size = {
     backgrounds:'display: grid; place-items: center; width: 100%; min-height: 100dvh;',
-    text:'font-size: clamp(2rem, 8vw, 6rem); font-weight: 750;',
+    text:(slug === 'ticker' ? 'width: 100vw; ' : '') + 'font-size: clamp(2rem, 8vw, 6rem); font-weight: 750;',
+    navigation:'--dock-icon: white; max-width: 100%;',
     forms:'width: min(85vw, 22rem);',
-    cards:slug === 'stack' ? 'width: min(60vw, 14rem);' : 'width: min(90vw, 54rem);',
+    cards:slug === 'orbit' ? 'padding: 2rem; border-radius: 1.5rem; background: #192945;' : slug === 'stack' ? 'width: min(60vw, 14rem);' : 'width: min(90vw, 54rem);',
     photos:slug === 'card-fan' && 'width: 100%;'
   }[category] || 'width: min(86vw, 28rem);'
   return `* { box-sizing: border-box; }

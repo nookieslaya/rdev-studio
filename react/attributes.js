@@ -89,3 +89,53 @@ export const Counter = ({prefix, ...props}) => ({
   ...props,
   'data-prefix': prefix
 })
+
+export const Contour = ({line, accent, style, ...props}) => ({
+  ...props,
+  style: {
+    '--contour-line': line,
+    '--contour-accent': accent,
+    ...style
+  }
+})
+
+export const Warp = ({color, accent, style, ...props}) => ({
+  ...props,
+  style: {
+    '--warp-color': color,
+    '--warp-accent': accent,
+    ...style
+  }
+})
+
+export const Ticker = ({gap, fade, style, ...props}) => ({
+  ...props,
+  style: {
+    '--ticker-gap': typeof gap === 'number' ? gap + 'px' : gap,
+    '--ticker-fade': typeof fade === 'number' ? fade + '%' : fade,
+    ...style
+  }
+})
+
+export const Dock = ({item, itemRadius, itemSize, icon, iconSize, gap, bar, style, ...props}) => ({
+  ...props,
+  style: {
+    '--dock-item': item,
+    '--dock-item-radius': typeof itemRadius === 'number' ? itemRadius + '%' : itemRadius,
+    '--dock-item-size': typeof itemSize === 'number' ? itemSize + 'px' : itemSize,
+    '--dock-icon': icon,
+    '--dock-icon-size': typeof iconSize === 'number' ? iconSize + '%' : iconSize,
+    '--dock-gap': typeof gap === 'number' ? gap + 'px' : gap,
+    '--dock-bar': bar,
+    ...style
+  }
+})
+
+export const Orbit = ({color, width, style, ...props}) => ({
+  ...props,
+  style: {
+    '--orbit-color': color,
+    '--orbit-width': typeof width === 'number' ? width + 'px' : width,
+    ...style
+  }
+})

@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  min-width: 0;
+  --fade: var(--ticker-fade, 8%);
+}
+section {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    transparent
+  );
+}
+div,
+slot:not([name]) {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  white-space: nowrap;
+}
+slot:not([name]) {
+  gap: var(--ticker-gap, 32px);
+  padding-right: var(--ticker-gap, 32px);
+}
+section:focus-within {
+  mask: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  section {
+    overflow-x: auto;
+    mask: none;
+  }
+}
+slot[name] {
+  display: contents;
+}
+@media (prefers-reduced-motion: reduce) {
+  slot[name] {
+    display: none;
+  }
+}

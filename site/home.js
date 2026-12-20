@@ -1,5 +1,5 @@
 import {effectUrl, galleryUrl} from './routes.js'
-import {effects, effectCount, categories} from './catalog.js'
+import {effects, effectCount, categories, dockLinks} from './catalog.js'
 import {highlight, codeLines, languageOf} from './highlight.js'
 import {icon} from './icons.js'
 import {play} from './play.js'
@@ -98,7 +98,8 @@ const groups = {
   forms:['Fields that respond to every move.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
     <fieldset><legend>Format</legend><rdev-magnet><label><input type="radio" name="format" checked> WebP</label><label><input type="radio" name="format"> AVIF</label><label><input type="radio" name="format"> PNG</label></rdev-magnet></fieldset>
     <label>Quality<rdev-scale><input type="range" value="72"></rdev-scale></label>
-    <label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Add captions</label></div>`]
+    <label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Add captions</label></div>`],
+  navigation:['Explore a row of shortcuts.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
 }
 function connectGroups() {
   find('.group-grid').innerHTML = Object.entries(groups).map(([id, [text, live]]) => `<article class="group-card" data-group="${id}"><div class="group-live">${live}</div>

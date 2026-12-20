@@ -20,8 +20,8 @@ const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
-  const playable = declaration.endsWith(', Playable')
-  const props = declaration.replace(/, Playable$/, '')
+  const playable = /,\s*Playable$/.test(declaration)
+  const props = declaration.replace(/,\s*Playable$/, '')
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
   const map = attributes[component]
   return `'use client'

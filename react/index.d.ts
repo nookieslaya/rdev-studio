@@ -146,3 +146,53 @@ export const Stack: Effect<{
   label?: string
   status?: string
 }>
+
+export const Contour: Effect<{
+  density?: number
+  speed?: number
+  strength?: number
+  line?: string
+  accent?: string
+}>
+
+export const Warp: Effect<{
+  speed?: number
+  count?: number
+  strength?: number
+  direction?: 'forward' | 'down'
+  color?: string
+  accent?: string
+}>
+
+export const Swell: Effect<{
+  radius?: number
+  from?: number
+  to?: number
+}, Playable>
+
+export const Ticker: Effect<{
+  speed?: number
+  boost?: number
+  gap?: number | string
+  fade?: number | string
+}>
+
+export const Dock: Effect<{
+  size?: number
+  reach?: number
+  item?: string
+  itemRadius?: number | string
+  itemSize?: number | string
+  icon?: string
+  iconSize?: number | string
+  gap?: number | string
+  bar?: string
+}>
+
+export const Orbit: Effect<{
+  speed?: number
+  length?: number
+  count?: number
+  color?: string
+  width?: number | string
+}>

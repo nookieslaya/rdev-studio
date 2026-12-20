@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  position: relative;
+  width: max-content;
+  isolation: isolate;
+}
+div {
+  display: flex;
+  align-items: end;
+  gap: var(--dock-gap, 6px);
+  padding: 8px;
+  direction: ltr;
+}
+i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--dock-bar, #ffffff38);
+  border-radius: 20px;
+}
+span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  background: #131721;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 7px;
+  pointer-events: none;
+}

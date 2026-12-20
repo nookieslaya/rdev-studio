@@ -1,7 +1,7 @@
 import {holoCard} from './holo-card.js'
 import {glowCards, glowCard} from './glow-cards.js'
 
-export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', forms:'Forms', templates:'Templates'}
+export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', forms:'Forms', templates:'Templates'}
 export const triggers = {hover:'Hover', move:'Pointer movement', click:'Click and type', auto:'Plays by itself'}
 
 const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
@@ -13,7 +13,27 @@ export const deck = photo('balloons','Hot air balloons') + photo('jellyfish','Je
 
 // Newest first. Add a new effect at the top, its demo in detail.js and its guide in effect-guide.js.
 // `terms` holds words people may search for that are missing from the title and blurb.
+const shortcuts = [
+  ['Library','M4 4h16v16H4z M4 15l5-5 5 5 3-3 3 3'],
+  ['Favorites','M12 21L3 11C-1 4 8 1 12 7C16 1 25 4 21 11Z'],
+  ['Albums','M3 5h7l2 3h9v12H3Z'],
+  ['Explore','M12 2a10 10 0 1 0 .01 0 M16 8l-3 5-5 3 3-5Z'],
+  ['Saved','M6 3h12v18l-6-4-6 4Z']
+]
+const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${path}"/></svg>`
+export const icons = shortcuts.map(([label,path]) => `<button type="button" aria-label="${label}">${svg(path)}</button>`)
+export const dockLinks = url => shortcuts.map(([,path],i) => {
+  const {slug,title} = effects[i]
+  return `<a href="${url(slug)}" aria-label="${title}">${svg(path)}</a>`
+}).join('')
+
 export const effects = [
+  {slug:'contour', title:'Contour', category:'backgrounds', trigger:'auto', blurb:'Terrain rises under the pointer and ripples on click', terms:'topographic map contour lines terrain webgl shader', stage:'#efeede', tile:`<rdev-contour></rdev-contour>`},
+  {slug:'warp', title:'Warp', category:'backgrounds', trigger:'auto', blurb:'Steer through stars and hold to stretch their trails', terms:'stars space starfield hyperspace snow canvas', stage:'#080a20', tile:`<rdev-warp></rdev-warp>`},
+  {slug:'swell', title:'Swell', category:'text', trigger:'move', blurb:'Letters grow heavier near the pointer', terms:'variable font weight typography heading', stage:'#ff7045', tile:`<rdev-swell>Swell</rdev-swell>`},
+  {slug:'ticker', title:'Ticker', category:'text', trigger:'auto', blurb:'A continuous band changes direction as you scroll', terms:'marquee infinite loop carousel strip logos', stage:'#172d26', tile:`<rdev-ticker><span>Wildlife ✳</span><span>Landscapes ✳</span></rdev-ticker>`},
+  {slug:'dock', title:'Dock', category:'navigation', trigger:'move', blurb:'Icons grow in a wave under the pointer or keyboard focus', terms:'toolbar menu magnification icons shortcuts links', stage:'#232f58', tile:`<rdev-dock inert>${icons.join('')}</rdev-dock>`},
+  {slug:'orbit', title:'Orbit', category:'cards', trigger:'auto', blurb:'A light follows the edge and catches up to the pointer', terms:'glowing border edge light pricing plan', stage:'#171631', tile:`<rdev-orbit><strong>Studio Pro</strong></rdev-orbit>`},
   {slug:'dots', title:'Dots', category:'backgrounds', trigger:'auto', blurb:'Waves of dots ripple around the pointer', terms:'background grid canvas particles halftone rain hero', stage:'#0c162a', tile:`<rdev-dots spacing="14" size="3" style="--dots-from:#3f5f9c"></rdev-dots>`},
   {slug:'aurora', title:'Aurora', category:'backgrounds', trigger:'auto', blurb:'Curtains of northern lights flare up under the pointer', terms:'background northern lights borealis sky night webgl shader hero', stage:'#0c162a', tile:`<rdev-aurora></rdev-aurora>`},
   {slug:'assemble', title:'Assemble', category:'text', trigger:'auto', blurb:'Letters settle into place one by one', terms:'split text reveal heading scatter blur fold type', stage:'#0c162a', tile:`<rdev-assemble>In place.</rdev-assemble>`},
