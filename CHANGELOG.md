@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.34.0
 
 - Added Canopy, Spill, Reveal, Pile, Split, Fold and Drift custom elements and React components.
 
