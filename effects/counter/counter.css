@@ -1,0 +1,37 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+}
+#read {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+span,
+i,
+b {
+  display: inline-block;
+  font: inherit;
+}
+span {
+  white-space: nowrap;
+}
+[part] {
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+i {
+  width: 1ch;
+  height: 1.2em;
+  line-height: 1.2;
+  overflow: hidden;
+  vertical-align: bottom;
+  mask-image: linear-gradient(transparent, #000 17% 83%, transparent);
+}
+b {
+  display: block;
+  text-align: center;
+  white-space: pre;
+}

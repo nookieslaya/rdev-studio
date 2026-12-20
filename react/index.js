@@ -4,6 +4,12 @@ import {createElement, forwardRef, useEffect} from 'react'
 
 // Register each element after hydration. The server emits the original children.
 const register = {
+  dots: () => import('@rdev-studio/styles/dots'),
+  aurora: () => import('@rdev-studio/styles/aurora'),
+  assemble: () => import('@rdev-studio/styles/assemble'),
+  cipher: () => import('@rdev-studio/styles/cipher'),
+  counter: () => import('@rdev-studio/styles/counter'),
+  stack: () => import('@rdev-studio/styles/stack'),
   'flow': () => import('@rdev-studio/styles/flow'),
   'autoplay': () => import('@rdev-studio/styles/autoplay'),
   'glow': () => import('@rdev-studio/styles/glow'),
@@ -137,3 +143,24 @@ export const CardFan = effectComponent('card-fan', ({fit, ...props}) => ({
 export const Glow = effectComponent('glow')
 export const Flow = effectComponent('flow')
 export const Autoplay = effectComponent('autoplay')
+
+export const Dots = effectComponent('dots', ({from, to, style, ...props}) => ({
+  ...props,
+  style: {'--dots-from': from, '--dots-to': to, ...style}
+}))
+
+export const Aurora = effectComponent('aurora', ({from, to, style, ...props}) => ({
+  ...props,
+  style: {'--aurora-from': from, '--aurora-to': to, ...style}
+}))
+
+export const Assemble = effectComponent('assemble')
+
+export const Cipher = effectComponent('cipher', ({color, style, ...props}) => ({
+  ...props,
+  style: {'--cipher-color': color, ...style}
+}))
+
+export const Counter = effectComponent('counter')
+
+export const Stack = effectComponent('stack')

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Dots, Aurora, Assemble, Cipher, Counter and Stack with React adapters and live gallery variants.
+
 - Hologram accepts a CSS image in `--holo-image` (React prop `image`) to replace the pattern.
 - Added `--bevel-color`, `--fragment-color` and `--aperture-color` with React prop `color` and live preview controls.
 - Exposed Autoplay’s `::part(pointer)` and `::part(label)`.

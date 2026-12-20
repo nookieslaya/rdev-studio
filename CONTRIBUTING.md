@@ -22,6 +22,7 @@ Settings and parts are a stable promise. Add names without renaming existing one
 ## Tests
 
 Run `npx playwright install` once, then `npm test` to run the browser tests.
+Run `npm run compare` to check that existing effects still look like the published version, or `npm run check` for both.
 
 ## Report a bug
 

@@ -12,6 +12,8 @@
     "prebuild": "npm run pack:demo",
     "build": "vite build",
     "test": "playwright test",
+    "compare": "node scripts/compare.mjs",
+    "check": "npm run compare && npm test",
     "og": "node scripts/og.mjs"
   },
   "keywords": [
@@ -64,6 +66,12 @@
     "./scale": "./lib/scale.js",
     "./magnet": "./lib/magnet.js",
     "./holo": "./lib/holo.js",
+    "./dots": "./lib/dots.js",
+    "./aurora": "./lib/aurora.js",
+    "./assemble": "./lib/assemble.js",
+    "./cipher": "./lib/cipher.js",
+    "./counter": "./lib/counter.js",
+    "./stack": "./lib/stack.js",
     "./flow": "./lib/flow.js",
     "./autoplay": "./lib/autoplay.js",
     "./glow": "./lib/glow.js",

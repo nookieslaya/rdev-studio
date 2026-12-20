@@ -1,6 +1,30 @@
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
+  dots: [
+    'Wrap content in `<rdev-dots>` and give it padding or height.',
+    'Set `pattern` and `speed` for the waves, then adjust `spacing`, `size`, `strength`, `--dots-from` and `--dots-to`.'
+  ],
+  aurora: [
+    'Wrap content in `<rdev-aurora>` and allow space for the sky.',
+    'Move the lights with `level`. Tune `height`, `speed` and `strength`, then choose `--aurora-from` and `--aurora-to`.'
+  ],
+  assemble: [
+    'Put plain text inside `<rdev-assemble>` in a heading.',
+    'Choose an entrance with `from`. Set `duration` and `stagger` in milliseconds. Call `play()` to repeat.'
+  ],
+  cipher: [
+    'Put plain text in `<rdev-cipher>`. Each letter reserves its final width.',
+    'Choose a `charset`, set `duration` in milliseconds and tint the scramble with `--cipher-color`. Call `play()` to repeat.'
+  ],
+  counter: [
+    'Put the formatted fallback inside `<rdev-counter>` and set `value` to the number.',
+    'Choose `locale`, `decimals`, `prefix` and `suffix` for formatting. Set `duration` in milliseconds and call `play()` to repeat.'
+  ],
+  stack: [
+    'Place images with alt text inside `<rdev-stack>`. Set the stack width and aspect ratio in CSS.',
+    'Adjust `spread` and `rotation`. Translate `label` and `status` using `{index}`, `{count}` and `{name}`.'
+  ],
   holo: [
     'Put an image or a whole HTML card inside `<rdev-holo>`. Set the width and corner radius on the wrapper. It works with any image file, including a scanned card.',
     'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`. Replace the pattern with any CSS image in `--holo-image`, such as `url(/foil.png)` or a gradient.'

@@ -10,22 +10,22 @@ test('sorted neighbours and back link', async ({ page: p }) => {
   const n = await names()
   check('alphabetical', JSON.stringify(n) === JSON.stringify([...n].sort((a, b) => a.localeCompare(b, 'en'))))
   await p.locator('.categories label', { hasText: 'Text' }).click()
-  await p.waitForFunction(() => document.querySelectorAll('.tile:not([hidden])').length === 3)
+  await p.waitForFunction(() => document.querySelectorAll('.tile:not([hidden])').length === 6)
   check('url state', p.url().includes('category=text') && p.url().includes('sort=name'), p.url())
   await p.locator('.tile:visible a').first().click()
   await p.waitForSelector('#detail:not([hidden])')
   check(
     'neighbour order',
-    (await p.locator('.next span').textContent()) === 'Ripple',
+    (await p.locator('.next span').textContent()) === 'Cipher',
     await p.locator('h1').textContent(),
   )
   await p.locator('.next').click()
-  await expect(p.locator('.title-row h1')).toHaveText('Ripple')
+  await expect(p.locator('.title-row h1')).toHaveText('Cipher')
   await p.locator('.previous').click()
-  await expect(p.locator('.title-row h1')).toHaveText('Echo')
+  await expect(p.locator('.title-row h1')).toHaveText('Assemble')
   await p.locator('.back').click()
   await p.waitForSelector('#gallery:not([hidden])')
-  check('filters kept', (await names()).length === 3)
+  check('filters kept', (await names()).length === 6)
 })
 test('search, favourites and interactive tiles', async ({ page: p }) => {
   await go(p, '/gallery/')

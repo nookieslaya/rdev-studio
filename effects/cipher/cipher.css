@@ -1,0 +1,33 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+}
+#read {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+span,
+i,
+b {
+  display: inline-block;
+  font: inherit;
+}
+span {
+  white-space: nowrap;
+}
+i {
+  position: relative;
+}
+b {
+  visibility: hidden;
+}
+em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font: inherit;
+}

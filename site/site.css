@@ -379,3 +379,21 @@ pre code, .settings-code pre code { display: block; width: max-content; min-widt
   :is(.tab, .frameworks button, .copy-example, .button, .hero-actions a, .swatches label, #reset, .menu-links a) { min-height: 40px; }
   :is(.swatches label, .frameworks button) { align-items: center; }
 }
+
+:is(.tile-stage,.stage) > :is(rdev-dots,rdev-aurora) { position:absolute; inset:0; }
+:is(.tile-stage,.stage) > :is(rdev-assemble,rdev-cipher,rdev-counter) {
+  color:#e7f1ff; text-align:center; font-size:min(7vw,4rem); line-height:1.15; font-weight:700; max-width:90%;
+}
+.stage > rdev-assemble { width:11ch; }
+.stage > rdev-counter { font-size:min(10vw,5rem); }
+:is(.tile-stage,.stage) > rdev-stack { width:min(48%,180px,23dvh); aspect-ratio:4/5; }
+:is(.tile-stage,.stage) > rdev-stack img { object-fit:cover; border-radius:8%; }
+.tile-stage:has(> :is(rdev-stack,rdev-assemble,rdev-counter,rdev-cipher)) { container-type:inline-size; }
+.tile-stage > rdev-stack { width:34%; }
+.tile-stage > :is(rdev-assemble,rdev-cipher,rdev-counter) { font-size:14cqw; }
+.variants,.variant-actions { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.variants button,.variant-actions button,.variant-field :is(input,select) { background:#152033; color:#d5e1f6; border:1px solid #354969; border-radius:5px; font-size:var(--text-13); padding:7px; }
+.variants button[aria-pressed=true] { border-color:var(--accent); color:#ffd9cb; }
+.variant-field { display:flex; align-items:center; justify-content:space-between; font-size:var(--text-13); margin-bottom:12px; }
+.variant-field :is(input,select) { width:60%; }
+.settings:has(.variants) .light-color { margin-bottom:12px; }

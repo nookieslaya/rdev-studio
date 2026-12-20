@@ -4,8 +4,14 @@ import {properties} from './props.js'
 // Each line carries the setting it belongs to, so the page can point at it.
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
-const content = {
+export const content = {
   lenticular:pair, aperture:pair, peel:pair,
+  dots: ['<h2>Make waves</h2>'],
+  aurora: ['<h2>Stay curious</h2>'],
+  assemble: ['Everything in its place'],
+  cipher: ['Secret signal'],
+  counter: ['$24,860'],
+  stack: ['balloons','jellyfish','eruption','lorikeet','cabin-2x'].map(name=>`<img src="/photos/${name}.webp" alt="${name}">`),
   flow:['<h1>Calm seas for busy teams</h1>'],
   autoplay:['<input type="range" min="0" max="100" aria-label="Warmth" data-autoplay="80 25">'],
   glow:['First', 'Second', 'Third'].map(name => `<article>${name} card</article>`),
@@ -46,7 +52,15 @@ export function example(key, technology, values) {
   const rows = properties[key].filter(row => values.has(row[0]))
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
-  const inner = (content[key] ?? image).map(line => react ? line.replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
+  let children = content[key] ?? image
+  if (key === 'counter') {
+    const decimals = Number(values.get('decimals') || 0)
+    const number = new Intl.NumberFormat(values.get('locale') || 'en', {
+      minimumFractionDigits:decimals, maximumFractionDigits:decimals
+    }).format(values.get('value') || 24860)
+    children = [(values.get('prefix') || '') + number + (values.get('suffix') || '')]
+  }
+  const inner = children.map(line => react ? line.replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
   const attributes = [], styles = []
   for (const row of rows) {
     const value = values.get(row[0])

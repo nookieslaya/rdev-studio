@@ -205,6 +205,34 @@ form {
 
 In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code tab. The reduced motion preference turns the animations off but still marks the active field or the selected value.
 
+## Backgrounds, animated text and cards
+
+Import each effect by its lowercase name, for example `@rdev-studio/styles/dots`. The React exports are `Dots`, `Aurora`, `Assemble`, `Cipher`, `Counter` and `Stack`. Use `from` and `to` for background colors and `color` for Cipher. The three text effects expose `::part(text)` and `ref.current.play()` after registration.
+
+## Dots
+
+Wrap content in `<rdev-dots>` and give it padding or height. Set `pattern` and `speed` for the waves, then adjust `spacing`, `size`, `strength`, `--dots-from` and `--dots-to`.
+
+## Aurora
+
+Wrap content in `<rdev-aurora>` and allow space for the sky. The pointer lights up the curtains and a click sends a flare across the sky. Move the lights with `level` to keep text on the dark part. Tune `height`, `speed` and `strength`, then choose `--aurora-from` and `--aurora-to`.
+
+## Assemble
+
+Put plain text inside `<rdev-assemble>` in a heading. Choose an entrance with `from`. Set `duration` and `stagger` in milliseconds. Call `play()` to repeat.
+
+## Cipher
+
+Put plain text in `<rdev-cipher>`. Each letter reserves its final width. Choose a `charset`, set `duration` in milliseconds and tint the scramble with `--cipher-color`. Call `play()` to repeat.
+
+## Counter
+
+Put the formatted fallback inside `<rdev-counter>` and set `value` to the number. Choose `locale`, `decimals`, `prefix` and `suffix` for formatting. Set `duration` in milliseconds and call `play()` to repeat.
+
+## Stack
+
+Place images with alt text inside `<rdev-stack>`. Set the stack width and aspect ratio in CSS. The whole stack is one button, so links inside the cards cannot be clicked. Adjust `spread` and `rotation`. Translate `label` and `status` using `{index}`, `{count}` and `{name}`.
+
 ## Flow
 
 Import `@rdev-studio/styles/flow` and put your content inside `<rdev-flow>`. In React, use `Flow`. A glowing ribbon of threads moves behind the content. Give the element a background and enough padding or height.

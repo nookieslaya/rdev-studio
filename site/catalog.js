@@ -9,9 +9,17 @@ const cabin = photo('cabin-2x', 'Cabin under the northern lights', 'width="600" 
 
 const fanOf = names => `<rdev-card-fan>${names.map((name, index) => `<rdev-holo pattern="${index % 2 ? 'rainbow' : 'cosmos'}">${photo(name, '')}</rdev-holo>`).join('')}</rdev-card-fan>`
 
+export const deck = photo('balloons','Hot air balloons') + photo('jellyfish','Jellyfish') + photo('eruption','Volcanic eruption') + photo('lorikeet','Lorikeet') + photo('cabin-2x','Cabin under the northern lights')
+
 // Newest first. Add a new effect at the top, its demo in detail.js and its guide in effect-guide.js.
 // `terms` holds words people may search for that are missing from the title and blurb.
 export const effects = [
+  {slug:'dots', title:'Dots', category:'backgrounds', trigger:'auto', blurb:'Waves of dots ripple around the pointer', terms:'background grid canvas particles halftone rain hero', stage:'#0c162a', tile:`<rdev-dots spacing="14" size="3" style="--dots-from:#3f5f9c"></rdev-dots>`},
+  {slug:'aurora', title:'Aurora', category:'backgrounds', trigger:'auto', blurb:'Curtains of northern lights flare up under the pointer', terms:'background northern lights borealis sky night webgl shader hero', stage:'#0c162a', tile:`<rdev-aurora></rdev-aurora>`},
+  {slug:'assemble', title:'Assemble', category:'text', trigger:'auto', blurb:'Letters settle into place one by one', terms:'split text reveal heading scatter blur fold type', stage:'#0c162a', tile:`<rdev-assemble>In place.</rdev-assemble>`},
+  {slug:'cipher', title:'Cipher', category:'text', trigger:'auto', blurb:'Scrambled characters resolve into a message', terms:'decrypt scramble decode matrix hacker heading type', stage:'#0c162a', tile:`<rdev-cipher>Signal</rdev-cipher>`},
+  {slug:'counter', title:'Counter', category:'text', trigger:'auto', blurb:'Rolling digits count up to a formatted number', terms:'odometer count up stats price statistics ticker', stage:'#0c162a', tile:`<rdev-counter value="24860" prefix="$">$24,860</rdev-counter>`},
+  {slug:'stack', title:'Stack', category:'cards', trigger:'click', blurb:'Swipe a photo to send it behind the deck', terms:'pile swipe tinder drag photos carousel', stage:'#0c162a', tile:`<rdev-stack spread="9">${deck}</rdev-stack>`},
   {slug:'flow', title:'Flow', category:'backgrounds', trigger:'auto', blurb:'A glowing ribbon of threads behind your content', terms:'background wave lines webgl shader hero aurora', full:true, stage:'#0c162a', tile:'<rdev-flow twist="2" wave="0.5" spread="0.4"></rdev-flow>'},
   {slug:'autoplay', title:'Autoplay', category:'forms', trigger:'auto', blurb:'A drawn pointer shows how sliders work', terms:'cursor demo tour range tutorial', tile:'<rdev-autoplay><label>Warmth<input type="range" value="30" data-autoplay="80 25"></label><label>Grain<input type="range" value="60" data-autoplay="20 70"></label></rdev-autoplay>'},
   {slug:'glow', title:'Glow', category:'cards', trigger:'move', blurb:'Card edges light up around the pointer', terms:'border spotlight bento pricing features shine', stage:'#0f1829', tile:`<rdev-glow>${glowCards.map(card => glowCard(card)).join('')}</rdev-glow>`},

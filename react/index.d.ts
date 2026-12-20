@@ -2,9 +2,11 @@ import type {CSSProperties, ForwardRefExoticComponent, HTMLAttributes, RefAttrib
 
 // React's own style type rejects CSS variables such as --rdev-accent.
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}
-type Effect<Props> = ForwardRefExoticComponent<
-  Omit<HTMLAttributes<HTMLElement>, 'style'> & {style?: Style} & Props & RefAttributes<HTMLElement>
+type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticComponent<
+  Omit<HTMLAttributes<HTMLElement>, 'style'> & {style?: Style} & Props & RefAttributes<Node>
 >
+
+type Playable = HTMLElement & {play(): void}
 
 export const FragmentCard: Effect<{
   color?: string
@@ -97,3 +99,50 @@ export const Flow: Effect<{
 
 // Wraps range inputs. Style ::part(pointer) and ::part(label).
 export const Autoplay: Effect<{label?: string}>
+
+export const Dots: Effect<{
+  spacing?: number
+  size?: number
+  pattern?: 'swell' | 'rings' | 'fronts' | 'still'
+  speed?: number
+  strength?: number
+  from?: string
+  to?: string
+}>
+
+export const Aurora: Effect<{
+  speed?: number
+  height?: number
+  level?: number
+  strength?: number
+  from?: string
+  to?: string
+}>
+
+export const Assemble: Effect<{
+  from?: 'rise' | 'scatter' | 'fold' | 'focus'
+  duration?: number
+  stagger?: number
+}, Playable>
+
+export const Cipher: Effect<{
+  charset?: string
+  duration?: number
+  color?: string
+}, Playable>
+
+export const Counter: Effect<{
+  value?: number
+  prefix?: string
+  suffix?: string
+  decimals?: number
+  duration?: number
+  locale?: string
+}, Playable>
+
+export const Stack: Effect<{
+  spread?: number
+  rotation?: number
+  label?: string
+  status?: string
+}>

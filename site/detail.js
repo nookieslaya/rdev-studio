@@ -3,6 +3,7 @@ import {renderGuide} from './effect-guide.js'
 import {connectSettings} from './settings.js'
 import {connectCopy} from './copy.js'
 import {highlight, languageOf} from './highlight.js'
+import {initVariantDemo, variantNames} from './demos/variants.js'
 import {initFlow} from './demos/flow-demo.js'
 import {initAutoplay} from './demos/autoplay-demo.js'
 import {initMaterialDemo} from './demos/material-demo.js'
@@ -33,6 +34,7 @@ for (const slug of ['bevel', 'press', 'halftone']) demos.set(slug, () => initMat
 for (const slug of ['signature', 'check-trace', 'scale', 'field-note', 'receipt', 'file-drop', 'magnet']) demos.set(slug, () => initFormEffect(slug))
 const selected = readRoute(location.href).slug
 const current = catalog.find(effect => effect.slug === selected)
+for (const name of variantNames) demos.set(name, () => initVariantDemo(current))
 const files = demos.get(selected)()
 const reactExamples = {
   ripple: ['Ripple', 'radius={120} strength={16}', '<h2>High tide.</h2>'],
@@ -78,6 +80,9 @@ showFavourite()
 
 const code = $('#source code')
 const source = () => highlight(code, files[selector.value], languageOf(selector.value))
+if (variantNames.includes(selected)) {
+  new MutationObserver(source).observe($('.stage rdev-' + selected), {attributes:true})
+}
 selector.onchange = source
 source()
 connectCopy($('#copy'), code)

@@ -7,6 +7,50 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  dots: [
+    ['spacing', 'spacing', '6–150', '21', 'Grid spacing in pixels.'],
+    ['size', 'size', '0.1–30', '3', 'Dot radius in pixels.'],
+    ['pattern', 'pattern', 'swell, rings, fronts, still', 'swell', 'Wave shape.'],
+    ['speed', 'speed', '0–10', '0.7', 'Wave speed.'],
+    ['strength', 'strength', '0–1', '0.65', 'Vertical displacement.'],
+    ['--dots-from', 'from', 'color', '#243964', 'Shadow color.'],
+    ['--dots-to', 'to', 'color', '#9cc4ff', 'Highlight color.']
+  ],
+  aurora: [
+    ['speed', 'speed', '0–10', '0.8', 'Drift speed.'],
+    ['height', 'height', '0.1–3', '1.2', 'Ray length.'],
+    ['level', 'level', '-0.5–1', '0', 'Vertical position.'],
+    ['strength', 'strength', '0–3', '1.1', 'Brightness.'],
+    ['--aurora-from', 'from', 'color', '#52ffc9', 'Lower light.'],
+    ['--aurora-to', 'to', 'color', '#9955ff', 'Upper light.']
+  ],
+  assemble: [
+    ['from', 'from', 'rise, scatter, fold, focus', 'rise', 'Entrance motion.'],
+    ['duration', 'duration', 'ms', '750', 'Time per letter.'],
+    ['stagger', 'stagger', 'ms', '50', 'Delay between letters.'],
+    ['::part(text)', null, 'CSS', 'inherited', 'Visible text.']
+  ],
+  cipher: [
+    ['charset', 'charset', 'letters, digits, blocks or custom text', 'letters', 'Scramble alphabet.'],
+    ['duration', 'duration', 'ms', '1500', 'Time to decode.'],
+    ['--cipher-color', 'color', 'color', '#9cc4ff', 'Scrambled characters.'],
+    ['::part(text)', null, 'CSS', 'inherited', 'Visible text.']
+  ],
+  counter: [
+    ['value', 'value', 'number', '0', 'Final number.'],
+    ['prefix', 'prefix', 'text', '', 'Before the number.'],
+    ['suffix', 'suffix', 'text', '', 'After the number.'],
+    ['decimals', 'decimals', '0–20', '0', 'Fraction digits.'],
+    ['duration', 'duration', 'ms', '1600', 'Roll time.'],
+    ['locale', 'locale', 'language tag', 'en', 'Defaults to the page language, then English.'],
+    ['::part(text)', null, 'CSS', 'inherited', 'Visible text.']
+  ],
+  stack: [
+    ['spread', 'spread', '0–50', '16', 'Card offset in pixels.'],
+    ['rotation', 'rotation', '0–45', '7', 'Tilt in degrees.'],
+    ['label', 'label', 'text', 'Next card', 'Accessible button name.'],
+    ['status', 'status', 'text', 'Card {index} of {count}. {name}', 'Announcement template.']
+  ],
   holo: [
     ['pattern', 'pattern', 'cosmos, rainbow, cracked', 'cosmos', 'Foil pattern.'],
     ['tilt', 'tilt', '0–30', '14', 'Maximum tilt of the card in degrees.'],
