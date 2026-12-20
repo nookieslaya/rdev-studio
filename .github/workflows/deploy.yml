@@ -1,5 +1,9 @@
 name: Deploy
+# A pushed version tag releases to npm and to the public site after one approval.
+# A manual run only uploads the site.
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       ref:
@@ -35,12 +39,21 @@ jobs:
       - uses: actions/checkout@v4
         id: source
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.ref || github.ref_name }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+      - name: Check the version tag
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          node scripts/release.mjs --check "$GITHUB_REF_NAME"
+          place=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$COMMIT" -q .status)
+          case "$place" in identical|behind) ;; *) echo "::error::The tag is not on main."; exit 1;; esac
       - run: npm ci
       - name: Look for browser tests of this commit
         id: tests
@@ -49,9 +62,11 @@ jobs:
           COMMIT: ${{ steps.source.outputs.commit }}
         run: |
           result=none
-          for _ in $(seq 90); do
+          for attempt in $(seq 90); do
             result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$COMMIT&event=push" \
               -q '.workflow_runs[0] | if . == null then "none" elif .status == "completed" then .conclusion else "running" end')
+            # Tests of a commit pushed together with its tag may not be listed yet.
+            if [ "$result" = none ] && [ "$GITHUB_EVENT_NAME" = push ] && [ "$attempt" -lt 12 ]; then result=running; fi
             [ "$result" = running ] || break
             sleep 10
           done
@@ -73,6 +88,34 @@ jobs:
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
+
+  # npm trusts this workflow file, so there is no token to keep.
+  publish:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Publish to npm
+        run: |
+          package=$(node -p "const p = require('./package.json'); p.name + '@' + p.version")
+          if [ -n "$(npm view "$package" version 2>/dev/null)" ]; then
+            echo "$package is already on npm."
+          else
+            npm publish
+          fi
 
   # One approval starts all machines. The first one the FTP server answers uploads.
   deploy:
@@ -127,10 +170,13 @@ jobs:
         with:
           name: dist
           path: dist
+      - name: Wait for the package on npm
+        if: steps.pick.outputs.use && github.event_name == 'push'
+        run: node scripts/release.mjs --wait
       - name: Upload over FTPS
         if: steps.pick.outputs.use
         env:
-          LAUNCH: ${{ inputs.launch }}
+          LAUNCH: ${{ inputs.launch || github.event_name == 'push' }}
           CHECK: ${{ inputs.check }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_TLS_NAME: ${{ vars.FTP_TLS_NAME }}
@@ -147,3 +193,21 @@ jobs:
           else
             node scripts/deploy.mjs dist
           fi
+
+  notes:
+    needs: [build, publish, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - name: Describe the release on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release.mjs --notes > "$RUNNER_TEMP/notes.md"
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "rdev/studio ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"

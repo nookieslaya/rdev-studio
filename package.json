@@ -14,7 +14,10 @@
     "test": "playwright test",
     "compare": "node scripts/compare.mjs",
     "check": "npm run compare && npm test",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "preversion": "node scripts/release.mjs --ready",
+    "version": "node scripts/release.mjs && git add CHANGELOG.md README.md",
+    "release": "npm version -m \"Release %s\""
   },
   "keywords": [
     "web-components",

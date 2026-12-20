@@ -26,15 +26,31 @@ Set the environment variable `SITE_URL` to override the origin in `site/routes.j
 
 ## Publish and launch
 
-1. From the tested commit, confirm the version in `package.json`.
-   Run `npm ci`, then `npm publish` by hand and complete npm 2FA.
-   The package is public through `publishConfig`. Publish before launch
-   because Install links to this version on npm and the CDN.
-2. Verify the npm and CDN links. Tag the same commit with `git tag v<version>`
-   and push it with `git push origin v<version>`, substituting the version.
-3. Run Deploy with that tag as `ref` and enable `launch`. Approve production.
-   This replaces the panel rules, removes the host's root `default.php`
-   and checks the home page, Flow, a missing page and `/llms.txt`.
+1. On `main`, with everything committed and "Unreleased" filled in `CHANGELOG.md`:
+
+   ```sh
+   npm run release minor   # or patch
+   git push --follow-tags
+   ```
+
+   The first command changes the version in all files, commits and adds the tag.
+2. The tag starts Deploy. It checks the version, waits for the browser tests and builds.
+3. Approve production once. The workflow publishes to npm, waits until npm serves
+   the version, uploads the site, replaces the panel rules, checks the public pages
+   and describes the release on GitHub.
+
+If a step fails, use **Re-run failed jobs**. A version that is already on npm is skipped.
+A failed publish leaves the site unchanged.
+
+### npm setup, once
+
+On npmjs.com open the package, then Settings → Trusted publishing → GitHub Actions:
+user `nookieslaya`, repository `rdev-studio`, workflow `deploy.yml`, environment
+`production`. Under allowed actions select `npm publish`. The first release has to
+follow within two days, otherwise npm drops the setting and it has to be added again.
+
+Without this setting publish by hand: `npm ci`, `npm publish`, confirm in the browser,
+then use **Re-run failed jobs**.
 
 ## When the FTP server does not answer
 
