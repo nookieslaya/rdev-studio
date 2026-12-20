@@ -27,6 +27,14 @@ All photos are CC0. Their authors and sources are listed in `public/photos/CREDI
 
 Run `npm install @rdev-studio/styles` in your project.
 
+Or copy a standalone React component and its custom element into your project with shadcn.
+
+```sh
+npx shadcn@latest add https://effects.rdev.website/r/slats.json
+```
+
+Replace `slats` with any [registry name](https://effects.rdev.website/r/registry.json). The Guide tab has the command for each effect. Use **Open in StackBlitz** to try your settings in HTML or React.
+
 Import the effects once in code that runs in the browser:
 
 ```js

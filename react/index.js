@@ -1,6 +1,7 @@
 'use client'
 
 import {createElement, forwardRef, useEffect} from 'react'
+import * as attributes from './attributes.js'
 
 // Register each element after hydration. The server emits the original children.
 const register = {
@@ -51,28 +52,11 @@ const effectComponent = (name, attributes = props => props) =>
     }, children)
   })
 
-export const FragmentCard = effectComponent('fragment', ({glow = true, lightning = true, paused, color, style, ...props}) => ({
-  style: {'--fragment-color': color, ...style},
-  ...props,
-  'no-glow': glow ? undefined : '',
-  'no-lightning': lightning ? undefined : '',
-  paused: paused ? '' : undefined
-}))
+export const FragmentCard = effectComponent('fragment', attributes.FragmentCard)
 
-export const Prism = effectComponent('prism', ({spectrum = true, preview, ...props}) => ({
-  ...props,
-  'no-spectrum': spectrum ? undefined : '',
-  preview: preview ? '' : undefined
-}))
+export const Prism = effectComponent('prism', attributes.Prism)
 
-export const Echo = effectComponent('echo', ({leftColor, rightColor, style, ...props}) => ({
-  ...props,
-  style: {
-    '--echo-left': leftColor,
-    '--echo-right': rightColor,
-    ...style
-  }
-}))
+export const Echo = effectComponent('echo', attributes.Echo)
 
 export const Ripple = effectComponent('ripple')
 
@@ -82,85 +66,42 @@ export const Diorama = effectComponent('diorama')
 
 export const Slats = effectComponent('slats')
 
-export const Spotlight = effectComponent('spotlight', ({radius, softness, color, ink, style, ...props}) => ({
-  ...props,
-  style: {
-    '--spotlight-radius': radius == null ? undefined : `${radius}px`,
-    '--spotlight-softness': softness == null ? undefined : `${softness}%`,
-    '--spotlight-color': color,
-    '--spotlight-ink': ink,
-    ...style
-  }
-}))
+export const Spotlight = effectComponent('spotlight', attributes.Spotlight)
 
-export const SelectMotion = effectComponent('select-motion', ({duration, offset, style, ...props}) => ({
-  ...props,
-  style: {
-    '--select-duration': duration == null ? undefined : `${duration}ms`,
-    '--select-offset': offset == null ? undefined : `${-offset}px`,
-    ...style
-  }
-}))
+export const SelectMotion = effectComponent('select-motion', attributes.SelectMotion)
 
 export const Signature = effectComponent('signature')
 
 export const CheckTrace = effectComponent('check-trace')
 
-export const Magnet = effectComponent('magnet', ({strength, style, ...props}) => ({
-  ...props,
-  style: {'--magnet-strength': strength, ...style}
-}))
+export const Magnet = effectComponent('magnet', attributes.Magnet)
 export const Scale = effectComponent('scale')
 export const FieldNote = effectComponent('field-note')
 export const Receipt = effectComponent('receipt')
 export const FileDrop = effectComponent('file-drop')
 export const Seam = effectComponent('seam')
 export const Peel = effectComponent('peel')
-export const Aperture = effectComponent('aperture', ({color, style, ...props}) => ({
-  ...props, style: {'--aperture-color': color, ...style}
-}))
+export const Aperture = effectComponent('aperture', attributes.Aperture)
 export const Lenticular = effectComponent('lenticular')
-export const Bevel = effectComponent('bevel', ({color, style, ...props}) => ({
-  ...props, style: {'--bevel-color': color, ...style}
-}))
+export const Bevel = effectComponent('bevel', attributes.Bevel)
 export const Press = effectComponent('press')
 export const Halftone = effectComponent('halftone')
 
-export const Holo = effectComponent('holo', ({strength, area, image, style, ...props}) => ({
-  ...props,
-  style: {
-    '--holo-strength': strength,
-    '--holo-area': area,
-    '--holo-image': image,
-    ...style
-  }
-}))
+export const Holo = effectComponent('holo', attributes.Holo)
 
-export const CardFan = effectComponent('card-fan', ({fit, ...props}) => ({
-  ...props,
-  fit: fit ? '' : undefined
-}))
+export const CardFan = effectComponent('card-fan', attributes.CardFan)
 export const Glow = effectComponent('glow')
 export const Flow = effectComponent('flow')
 export const Autoplay = effectComponent('autoplay')
 
-export const Dots = effectComponent('dots', ({from, to, style, ...props}) => ({
-  ...props,
-  style: {'--dots-from': from, '--dots-to': to, ...style}
-}))
+export const Dots = effectComponent('dots', attributes.Dots)
 
-export const Aurora = effectComponent('aurora', ({from, to, style, ...props}) => ({
-  ...props,
-  style: {'--aurora-from': from, '--aurora-to': to, ...style}
-}))
+export const Aurora = effectComponent('aurora', attributes.Aurora)
 
 export const Assemble = effectComponent('assemble')
 
-export const Cipher = effectComponent('cipher', ({color, style, ...props}) => ({
-  ...props,
-  style: {'--cipher-color': color, ...style}
-}))
+export const Cipher = effectComponent('cipher', attributes.Cipher)
 
-export const Counter = effectComponent('counter')
+export const Counter = effectComponent('counter', attributes.Counter)
 
 export const Stack = effectComponent('stack')

@@ -37,7 +37,7 @@ export const isSlot = row => row[0].startsWith('slot')
 const isCss = row => row[0].startsWith('--') || row[2] === 'CSS property'
 export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? row[3]
 
-const componentName = key => key === 'fragment' ? 'FragmentCard' : key.replace(/(^|-)(\w)/g, (_, dash, letter) => letter.toUpperCase())
+export const componentName = key => key === 'fragment' ? 'FragmentCard' : key.replace(/(^|-)(\w)/g, (_, dash, letter) => letter.toUpperCase())
 
 function reactProp(row, value) {
   if (isFlag(row)) return row[1]

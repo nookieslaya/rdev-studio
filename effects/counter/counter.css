@@ -19,6 +19,8 @@ span {
   white-space: nowrap;
 }
 [part] {
+  /* The same as the reels, or the digits leave the line of the other signs. */
+  line-height: 1.2;
   white-space: pre;
   font-variant-numeric: tabular-nums;
 }

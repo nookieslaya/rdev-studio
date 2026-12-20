@@ -39,6 +39,7 @@ function entry(effect) {
 const guide = [
   '# rdev/studio', '', '> ' + description, '',
   'Install `' + packageName + '` with `' + installCommand + '`.', '',
+  `Copy a component with shadcn using \`npx shadcn@latest add ${origin}/r/<name>.json\`. See ${origin}/r/registry.json for names.`, '',
   '- HTML: Use `<script type="module" src="https://cdn.jsdelivr.net/npm/' + packageName + '@' + version + '/lib/slats.js"></script>` or download the package, copy the lib folder and add `<script type="module" src="./lib/index.js"></script>`. Wrap an image in `<rdev-slats>`.',
   "- React: `import { Slats } from '" + packageName + "/react'` and wrap an image in `<Slats>`.",
   "- Vue: Set `isCustomElement: tag => tag.startsWith('rdev-')` in the compiler options.",

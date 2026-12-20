@@ -113,3 +113,23 @@ test('Autoplay exposes its pointer and label to page CSS', async ({ page }) => {
   await expect(demo.locator('[part="pointer"]')).toHaveCSS('color', 'rgb(255, 0, 0)')
   await expect(demo.locator('[part="label"]')).toHaveCSS('background-color', 'rgb(0, 0, 255)')
 })
+
+test('React props never meet a read-only property of the element', async ({ page }) => {
+  const attributes = await import('../react/attributes.js')
+  const { properties } = await import('../site/props.js')
+  const { componentName } = await import('../site/example.js')
+  const passed = Object.entries(properties).flatMap(([slug, rows]) => {
+    const props = Object.fromEntries(rows.filter((row) => /^[a-z]/i.test(row[1] ?? '') && row[1] !== 'CSS').map((row) => [row[1], '1']))
+    const map = attributes[componentName(slug)] ?? ((same) => same)
+    return Object.keys(map(props)).map((name) => [slug, name])
+  })
+  expect(passed.length).toBeGreaterThan(40)
+  await go(page, '/')
+  const readOnly = await page.evaluate((list) => list.filter(([, name]) => {
+    for (let proto = HTMLElement.prototype; proto; proto = Object.getPrototypeOf(proto)) {
+      const own = Object.getOwnPropertyDescriptor(proto, name)
+      if (own) return !own.set && !own.writable
+    }
+  }), passed)
+  expect(readOnly).toEqual([])
+})

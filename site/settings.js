@@ -1,3 +1,4 @@
+import {openButton} from './stackblitz.js'
 import {connectCopy} from './copy.js'
 import {properties} from './props.js'
 import {example, isFlag, isSlot, sample} from './example.js'
@@ -5,7 +6,8 @@ import {codeLines, languageOf} from './highlight.js'
 
 const technologies = ['HTML', 'React', 'Vue', 'Svelte']
 
-export function connectSettings(section, key) {
+export function connectSettings(section, effect) {
+  const key = effect.slug
   const isPart = row => row[0].startsWith('::part(')
   const rows = properties[key].filter(row => !isPart(row))
   const code = section.querySelector('pre code')
@@ -23,8 +25,9 @@ export function connectSettings(section, key) {
     if (!row[0].startsWith('--') && row[2] !== 'CSS property') return element.getAttribute(row[0])
     return element.style.getPropertyValue(row[0]) || element.closest('form')?.style.getPropertyValue(row[0]) || null
   }
+  const settings = () => new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? sample(row)]))
   function render(focusName) {
-    const values = new Map(rows.filter(row => chosen.has(row[0])).map(row => [row[0], live(row) ?? sample(row)]))
+    const values = settings()
     const file = {HTML:'index.html', React:'Example.jsx', Vue:'Example.vue', Svelte:'Example.svelte'}[technology]
     const source = example(key, technology, values)
     const lines = codeLines(source.map(([text]) => text).join('\n'), languageOf(file))
@@ -75,6 +78,9 @@ export function connectSettings(section, key) {
   for (const row of rows) if (!isSlot(row) && live(row) !== null) chosen.add(row[0])
   if (!chosen.size) chosen.add(rows.find(row => !isSlot(row))[0])
 
+  document.querySelector('.panel-head').append(openButton(effect, () => 'HTML', settings))
+  const open = openButton(effect, () => technology, settings)
+  section.querySelector('.settings-head .copy-example').before(open)
   const list = section.querySelector('.frameworks')
   const panel = section.querySelector('#settings-example')
   const tabs = technologies.map((name, index) => {
@@ -95,6 +101,7 @@ export function connectSettings(section, key) {
   })
   function select(active) {
     technology = technologies[active]
+    open.hidden = active > 1
     try { localStorage.setItem('rdev-technology', technology) } catch {}
     tabs.forEach((tab, index) => { tab.setAttribute('aria-selected', index === active); tab.tabIndex = index === active ? 0 : -1 })
     panel.setAttribute('aria-labelledby', tabs[active].id)

@@ -1,3 +1,21 @@
+import {installCommand} from './command.js'
+import {connectCopy} from './copy.js'
+import {origin} from './routes.js'
+
+function command(text) {
+  const box = document.createElement('div')
+  box.className = 'guide-command'
+  const code = document.createElement('code')
+  code.textContent = text
+  const copy = document.createElement('button')
+  copy.className = 'copy-example'
+  copy.innerHTML = '<span>Copy</span>'
+  copy.setAttribute('aria-label', 'Copy ' + text)
+  connectCopy(copy, code)
+  box.append(code, copy)
+  return box
+}
+
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
@@ -165,5 +183,10 @@ export function renderGuide(panel, key, hint) {
       }
     }
     panel.append(heading, paragraph)
+    if (label === 'How to add it' && !['hero', 'preset'].includes(key)) {
+      const intro = document.createElement('p')
+      intro.textContent = 'Or copy the source into your project with shadcn'
+      panel.append(command(installCommand), intro, command(`npx shadcn@latest add ${origin}/r/${key}.json`))
+    }
   }
 }

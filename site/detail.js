@@ -86,7 +86,7 @@ if (variantNames.includes(selected)) {
 selector.onchange = source
 source()
 connectCopy($('#copy'), code)
-connectSettings($('.properties'), selected)
+connectSettings($('.properties'), current)
 renderGuide($('#guide'), selected, $('.hint span').textContent)
 const tabs = [...document.querySelectorAll('.tabs [role="tab"]')]
 function activateTab(active) {

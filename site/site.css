@@ -397,3 +397,20 @@ pre code, .settings-code pre code { display: block; width: max-content; min-widt
 .variant-field { display:flex; align-items:center; justify-content:space-between; font-size:var(--text-13); margin-bottom:12px; }
 .variant-field :is(input,select) { width:60%; }
 .settings:has(.variants) .light-color { margin-bottom:12px; }
+
+.stackblitz:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 40px; padding: 6px 9px; border-radius: 8px; color: #cbd7ea; font-size: var(--text-13); }
+.stackblitz:hover { background: #22304e; color: #fff; }
+.settings-head .stackblitz { margin-left: auto; }
+.guide-command { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; margin-bottom: 1rem; background: var(--code); border-radius: 10px; overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  .stackblitz span { display: none; }
+  .stackblitz { width: 40px; }
+}
+@media (max-width: 600px) {
+  .panel-head:has(.stackblitz) .tab { padding-inline: 6px; }
+  .panel-head:has(.stackblitz) .component-tag { display: none; }
+  .settings-head .frameworks { gap: 0; padding: 4px; }
+  .settings-head .frameworks button { padding-inline: 5px; }
+  .settings-head .copy-example { margin-right: 0; }
+}
+.guide-command .copy-example span { font-size: var(--text-13); }

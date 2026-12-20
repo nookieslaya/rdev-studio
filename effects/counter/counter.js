@@ -4,7 +4,7 @@ export function connectCounter(host) {
   const root = host.shadowRoot
   return motion(
     host,
-    { attributes: true, attributeFilter: ['value', 'prefix', 'suffix', 'locale', 'duration', 'decimals'] },
+    { attributes: true, attributeFilter: ['value', 'prefix', 'data-prefix', 'suffix', 'locale', 'duration', 'decimals'] },
     ({ signal, attr, num, wake, reduced }) => {
       const view = root.lastElementChild,
         read = root.querySelector('#read')
@@ -30,7 +30,7 @@ export function connectCounter(host) {
         const digitsFormat = new Intl.NumberFormat(locale)
         const symbols = Array.from({ length: 10 }, (_, i) => digitsFormat.format(i))
         const text =
-          (attr('prefix') || '') + format.format(num('value', 0, -Infinity)) + (attr('suffix') || '')
+          (attr('prefix') || attr('data-prefix') || '') + format.format(num('value', 0, -Infinity)) + (attr('suffix') || '')
         read.textContent = text
         view.replaceChildren()
         duration = num('duration', 1600, 1)
