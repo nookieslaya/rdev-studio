@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.35.0
 
 - Added Sideways, Sidebar, Bento, Chapters, Expand, Curtain and Squish with React adapters, live examples and registry components.
 
