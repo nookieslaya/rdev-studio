@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.37.0
 
 - Added Dialog with `duration`, `--dialog-veil`.
 - Added Tooltip with `delay`, `--tooltip-paper`, `--tooltip-ink`.
