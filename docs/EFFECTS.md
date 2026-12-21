@@ -369,6 +369,20 @@ Import `@rdev-studio/styles/ripple` and wrap text in `<rdev-ripple radius="120" 
 
 ## Navigation
 
+### Transition
+
+Put `<style>@view-transition { navigation: auto; }</style>` early in both same-origin document heads and load the module on both pages. Wrap one figure and one h2 per page; only the first rdev-transition on a page is active. Links and history stay native. Unsupported browsers navigate normally. The preview uses startViewTransition within this page.
+
+```html
+<!-- In the head of each document -->
+<style>@view-transition { navigation: auto; }</style>
+<script type="module" src="./lib/transition.js"></script>
+<!-- In the body -->
+<rdev-transition><figure><img src="/photos/volcano-morning.webp" alt="Volcano at dawn"></figure><h2>Fire line</h2></rdev-transition>
+```
+
+`duration` (300, 0–1000) — Duration in milliseconds. `--transition-rise` (14px, length) — Rise.
+
 ### Sidebar
 
 Place a nav or role="navigation" before the page. Put link labels in spans beside icons. Supply a direct button and a menu button or let Sidebar create them. Set aria-current in your app. User folds reflect rail and emit change with detail.rail.
@@ -413,6 +427,36 @@ Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for o
 Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
 
 ## Interface
+
+### Toast
+
+Call toast.show("Saved") or toast.show("Saved", "Undo", restore). Press wraps both controls. One polite status region announces additions. Hover, focus and hidden tabs pause dismissal. Swipe over 60px or choose Close. In React, show() exists once the element is defined: await `customElements.whenDefined("rdev-toast")` before calling it from a mount effect.
+
+```html
+<rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+```
+
+`duration` (6000, 1500–60000) — Duration in milliseconds. `--toast-paper` (#182021, color) — Background. `--toast-ink` (#ffffff, color) — Text.
+
+### Tooltip
+
+Give the hidden tooltip a unique id and reference it with aria-describedby. Touch skips hover. The pointer can move onto the tooltip without closing it. Keep essential information visible. The tooltip is fixed to the viewport, so keep it outside ancestors with transform, filter or contain, which would move or clip it.
+
+```html
+<rdev-tooltip><button type="button" aria-describedby="hint">Queue</button><span id="hint" role="tooltip" hidden>Review the saved settings</span></rdev-tooltip>
+```
+
+`delay` (360, 0–2000) — Delay in milliseconds. `--tooltip-paper` (#172223, color) — Background. `--tooltip-ink` (#ffffff, color) — Text.
+
+### Dialog
+
+Use a unique dialog id and matching commandfor. Escape, the backdrop, data-close and dismiss() return focus. In React, await `customElements.whenDefined("rdev-dialog")` before calling dismiss() from a mount effect. Native commandfor and closedby support determine script-free behavior.
+
+```html
+<rdev-dialog><button type="button" commandfor="info" command="show-modal">Details</button><dialog id="info" aria-label="Export details" closedby="any"><p>24 photos · 86 MB</p><form method="dialog"><button autofocus data-close>Close</button></form></dialog></rdev-dialog>
+```
+
+`duration` (310, 0–1200) — Duration in milliseconds. `--dialog-veil` (#11182788, color) — Backdrop.
 
 ### Curtain
 
@@ -518,6 +562,26 @@ Size the host and give each direct link or button rounded ends. Add data-fixed t
 `--toss-focus` (black) — Keyboard focus outline color.
 
 ## Forms
+
+### Progress
+
+Set progress.value from 0 to 100, or set max and use your own scale. Remove value for stripes. At 100 the fill changes color and shines once. Duration controls fill travel.
+
+```html
+<rdev-progress><progress value="35" max="100" aria-label="Export"></progress></rdev-progress>
+```
+
+`duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished.
+
+### Switch
+
+Label the native checkbox. Use checked for its initial state and listen for change. Duration controls the pulse.
+
+```html
+<rdev-switch><input type="checkbox" role="switch" name="gps" aria-label="Include GPS"></rdev-switch>
+```
+
+`duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off.
 
 ### Select Motion
 

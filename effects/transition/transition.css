@@ -1,0 +1,23 @@
+@property --transition-rise { syntax:"<length>"; inherits:true; initial-value:14px }
+rdev-transition { display:block }
+@media (prefers-reduced-motion:no-preference) {
+  rdev-transition > figure:first-of-type { view-transition-name:rdev-photo }
+  rdev-transition > h2:first-of-type { view-transition-name:rdev-title; width:fit-content }
+  :root:has(rdev-transition)::view-transition-group(rdev-photo), :root:has(rdev-transition)::view-transition-group(rdev-title) {
+    animation-duration:var(--transition-time,300ms);
+    animation-timing-function:cubic-bezier(.22,.72,.2,1);
+  }
+  :root:has(rdev-transition)::view-transition-old(rdev-photo),
+  :root:has(rdev-transition)::view-transition-new(rdev-photo),
+  :root:has(rdev-transition)::view-transition-old(rdev-title),
+  :root:has(rdev-transition)::view-transition-new(rdev-title) { animation-duration:var(--transition-time,300ms) }
+  :root:has(rdev-transition)::view-transition-old(root) { animation: rdev-page-out var(--transition-time,300ms) both }
+  :root:has(rdev-transition)::view-transition-new(root) { animation: rdev-page-in var(--transition-time,300ms) ease-out both }
+}
+@keyframes rdev-page-out { to { opacity:0 } }
+@keyframes rdev-page-in { from { opacity:0; translate:0 var(--rdev-page-rise,14px) } }
+
+@media (prefers-reduced-motion:reduce) {
+  :root:has(rdev-transition)::view-transition-group(*), :root:has(rdev-transition)::view-transition-old(*), :root:has(rdev-transition)::view-transition-new(*) { animation:none }
+  :root:has(rdev-transition)::view-transition-old(*) { display:none }
+}

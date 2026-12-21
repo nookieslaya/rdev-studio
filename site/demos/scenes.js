@@ -30,7 +30,16 @@ const account = (action, danger) => `<div class="button-study account">
   </section>
 </div>`
 
+const collection = `<header><img src="/photos/volcano-morning.webp" alt="">
+  <div><strong>Fire line</strong><small>Iceland · 24 frames</small></div></header>`
+
 const scenes = {
+  'dialog': ["Press Details and close with Escape", `<div class="rift">${collection}<rdev-dialog><rdev-press-button><button type="button" commandfor="info" command="show-modal">Details</button></rdev-press-button><dialog id="info" aria-label="Export details" closedby="any"><p>24 photos · 86 MB</p><form method="dialog"><rdev-press-button><button autofocus data-close>Close</button></rdev-press-button></form></dialog></rdev-dialog></div>`],
+  'tooltip': ["Hover or Tab to Queue and dismiss with Escape", `<div class="rift">${collection}<rdev-tooltip><rdev-press-button><button type="button" aria-describedby="hint">Queue</button></rdev-press-button><span id="hint" role="tooltip" hidden>Review the saved settings</span></rdev-tooltip></div>`],
+  'toast': ["Save twice, then hover, focus or swipe a notice", `<div class="rift">${collection}<rdev-toast>${content.toast.join('')}</rdev-toast><rdev-press-button><button type="button">Save settings</button></rdev-press-button></div>`],
+  'switch': ["Click or press Space to toggle", `<div class="rift">${collection}<label>Include GPS <rdev-switch>${content.switch.join('')}</rdev-switch></label></div>`],
+  'progress': ["Cycle through waiting, exporting and finished", `<div class="rift">${collection}<rdev-progress>${content.progress.join('')}</rdev-progress><rdev-press-button><button type="button">Next step</button></rdev-press-button></div>`],
+  'transition': ["Change layout to preview the shared photo and heading", `<div class="rift"><rdev-transition>${content.transition.join('')}</rdev-transition><rdev-press-button><button type="button">Change layout</button></rdev-press-button></div>`],
   'roll': ['Hover or tab to the label', shop('Breakwater', 'Archival pigment print · $85', `<rdev-roll><button type="button">Browse prints</button></rdev-roll>`)],
   'shine': ['Move across the card or focus it', shop('The gift<br>of art', 'Digital gift cards from $25', `<rdev-shine><button type="button">${gift} Gift card</button></rdev-shine>`)],
   'press-button': ['Press and release with a pointer or keyboard', player(`<rdev-press-button><button aria-label="Skip 15 s" type="button"><span aria-hidden="true">↻</span> 15 s</button></rdev-press-button>`)],

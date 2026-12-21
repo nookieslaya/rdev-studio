@@ -1113,3 +1113,62 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 /* Photo backdrops of the Roll and Morph tiles. The stage colour stays plain for the exported projects. */
 .tile[data-slug=roll] .tile-stage{background:linear-gradient(#fff5dc88,#fff5dc88),url(/photos/wave.webp) center/cover !important}
 .tile[data-slug=morph] .tile-stage{background:linear-gradient(#100d2355,#100d2399),url(/photos/jellyfish.webp) center/cover !important}
+
+.rift-note { background:#182021; color:white; padding:8px 12px; border-radius:9px; font-size:14px }
+.scene .rift { margin:auto; width:min(88%,340px); color:#20251f; font:15px/1.45 system-ui }
+.scene .rift button { padding:0 14px; background:#234f42; color:white; border:0; border-radius:30px; font:600 14px system-ui }
+.scene .rift dialog { margin:auto; text-align:left }
+.scene .rift dialog::backdrop { background:var(--dialog-veil) }
+.scene .rift label { display:flex; align-items:center; justify-content:space-between; padding:18px; background:#fffef7; border-radius:16px }
+.rift header { position:static; z-index:auto; background:none; display:flex; text-align:left; align-items:center; gap:16px; border-bottom:1px solid #cbcec5; padding-bottom:16px; margin-bottom:18px }
+.rift header img { width:32%; height:76px; object-fit:cover; border-radius:14px }
+.rift header strong { font:600 26px/1 "Funnel Display",system-ui; letter-spacing:-.05em }
+.rift header small { display:block; font-size:13px; letter-spacing:0; margin-top:5px }
+.rift rdev-switch { display:grid; align-items:center; min-height:36px }
+.rift rdev-progress { margin-bottom:24px }
+.rift rdev-toast { position:absolute; bottom:16px; right:4%; width:min(92%,340px) }
+.scene .rift rdev-toast button { padding:0 9px; color:inherit; background:transparent }
+.scene.toast { position:relative; padding:0 0 126px }
+.rift rdev-transition { display:block; margin-bottom:18px }
+.rift figure { width:100%; margin:0 }
+.rift figure img { display:block; width:100%; height:min(24vh,168px); object-fit:cover; border-radius:18px }
+.rift h2 { margin:12px auto; font-size:20px; color:inherit; text-shadow:none; max-width:100% }
+.rift .compact { display:flex; align-items:center; gap:12px }
+.rift .compact figure { width:32% }
+.rift .compact img { height:100px }
+:root:has(.rift rdev-transition)::view-transition-old(root),
+:root:has(.rift rdev-transition)::view-transition-new(root) { animation:none }
+
+/* Gallery tiles of the interface pack: a small Riftroom card, sized to the tile. */
+.tile-stage:has(.ui-mini) { container-type:inline-size; }
+.tile-stage .tile-form:has(.ui-mini) { width:auto; display:contents; }
+.tile-stage .ui-mini { position:relative; display:grid; place-items:center; gap:3cqw; width:62cqw; color:#20251f; font:500 4.4cqw/1.35 "Funnel Display",system-ui; }
+.tile-stage .ui-mini .button-mini { width:auto; }
+.tile-stage .ui-mini .button-mini button { width:auto; height:13cqw; padding:0 6cqw; font-size:4.8cqw; background:#234f42; color:white; }
+.tile-stage .ui-rows { gap:0; padding:2cqw 4cqw; background:#fffef7; border-radius:4cqw; box-shadow:0 2cqw 6cqw #20251f14; }
+.tile-stage .ui-rows > :is(label, span) { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:12cqw; gap:3cqw; }
+.tile-stage .ui-rows label + label { border-top:1px solid #e3e3da; }
+.tile-stage .ui-rows rdev-switch { display:grid; }
+.tile-stage .tile-form .ui-rows input[type=checkbox] { width:46px; height:24px; }
+.tile-stage .progress-mini { padding:4cqw 5cqw 5cqw; gap:2.5cqw; }
+.tile-stage .progress-mini small { font:600 3.6cqw ui-monospace,monospace; color:#5b6158; }
+.tile-stage .progress-mini rdev-progress { width:100%; --progress-fill:#de5228; --progress-done:#234f42; }
+.tile-stage rdev-tooltip [role=tooltip] { font-size:13px; }
+.tile-stage .toast-mini rdev-toast { position:absolute; inset:auto auto -19cqw 50%; translate:-50% 0; width:84cqw; }
+.tile-stage .toast-mini rdev-toast button { padding:0 8px; font:inherit; font-size:13px; }
+.tile-stage .dialog-mini .ui-sheet, .tile-stage .transition-mini { box-shadow:0 3cqw 8cqw #20251f26; }
+.tile-stage .dialog-mini .ui-sheet {
+  position:absolute; display:grid; gap:1cqw; width:62cqw; padding:5cqw; border-radius:4cqw; background:#fffef7; text-align:left;
+  opacity:0; transform:scale(.3, .2); pointer-events:none;
+}
+.tile-stage .dialog-mini .ui-sheet span { font-size:3.8cqw; color:#5b6158; }
+.tile-stage .dialog-mini .ui-sheet i { justify-self:end; margin-top:2cqw; padding:1.6cqw 4cqw; border-radius:99px; background:#e2e4da; font:600 3.6cqw system-ui; }
+.tile-stage .dialog-mini.open .ui-sheet { opacity:1; transform:none; }
+.tile-stage .transition-mini { display:grid; grid-template-columns:24cqw 1fr; gap:3cqw; width:62cqw; padding:3cqw; border-radius:4cqw; background:#fffef7; text-align:left; }
+.tile-stage .transition-mini img { width:100%; height:18cqw; object-fit:cover; border-radius:3cqw; }
+.tile-stage .transition-mini strong { font-size:5cqw; }
+.tile-stage .transition-mini.open { grid-template-columns:1fr; gap:2cqw; }
+.tile-stage .transition-mini.open img { height:30cqw; }
+@media (prefers-reduced-motion:no-preference) {
+  .tile-stage .dialog-mini .ui-sheet { transition:opacity .2s, transform .32s cubic-bezier(.22,.72,.2,1); }
+}

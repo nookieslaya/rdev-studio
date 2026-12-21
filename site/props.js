@@ -7,6 +7,12 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  'dialog': [["duration", "duration", "0–1200", "310", "Duration in milliseconds."], ["--dialog-veil", null, "color", "#11182788", "Backdrop."]],
+  'tooltip': [["delay", "delay", "0–2000", "360", "Delay in milliseconds."], ["--tooltip-paper", null, "color", "#172223", "Background."], ["--tooltip-ink", null, "color", "#ffffff", "Text."]],
+  'toast': [["duration", "duration", "1500–60000", "6000", "Duration in milliseconds."], ["--toast-paper", null, "color", "#182021", "Background."], ["--toast-ink", null, "color", "#ffffff", "Text."]],
+  'switch': [["duration", "duration", "0–900", "330", "Duration in milliseconds."], ["--switch-on", null, "color", "#006954", "On."], ["--switch-off", null, "color", "#687374", "Off."]],
+  'progress': [["duration", "duration", "0–1500", "320", "Duration in milliseconds."], ["--progress-fill", null, "color", "#2257ca", "Fill."], ["--progress-done", null, "color", "#00835a", "Finished."]],
+  'transition': [["duration", "duration", "0–1000", "300", "Duration in milliseconds."], ["--transition-rise", null, "length", "14px", "Rise."]],
   'roll': [["--roll-focus", null, "color", "Highlight", "Focus color."]],
   'shine': [["--shine", null, "color", "#fff4", "Shine color."]],
   'press-button': [["--ring", null, "color", "currentColor", "Ring color."]],

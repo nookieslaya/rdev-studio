@@ -5,6 +5,12 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  'dialog': ["<button type=\"button\" commandfor=\"info\" command=\"show-modal\">Details</button><dialog id=\"info\" aria-label=\"Export details\" closedby=\"any\"><p>24 photos · 86 MB</p><form method=\"dialog\"><button autofocus data-close>Close</button></form></dialog>"],
+  'tooltip': ["<button type=\"button\" aria-describedby=\"hint\">Queue</button><span id=\"hint\" role=\"tooltip\" hidden>Review the saved settings</span>"],
+  'toast': ["<div role=\"status\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions\"></div>"],
+  'switch': ["<input type=\"checkbox\" role=\"switch\" name=\"gps\" aria-label=\"Include GPS\">"],
+  'progress': ["<progress value=\"35\" max=\"100\" aria-label=\"Export\"></progress>"],
+  'transition': ["<figure><img src=\"/photos/volcano-morning.webp\" alt=\"Volcano at dawn\"></figure><h2>Fire line</h2>"],
   'roll': ["<button type=\"button\">Browse prints</button>"],
   'shine': ["<button type=\"button\">Gift card</button>"],
   'press-button': ["<button type=\"button\">Skip 15 s</button>"],
@@ -106,7 +112,7 @@ export function example(key, technology, values) {
     }).format(values.get('value') || 24860)
     children = [(values.get('prefix') || '') + number + (values.get('suffix') || '')]
   }
-  const inner = children.map(line => react ? line.replace(/stroke-width=/g,'strokeWidth=').replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
+  const inner = children.map(line => react ? line.replace('commandfor=', 'commandFor=').replace(' autofocus ', ' autoFocus ').replace(/stroke-width=/g,'strokeWidth=').replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
   const attributes = [], styles = []
   for (const row of rows) {
     const value = values.get(row[0])
@@ -122,6 +128,6 @@ export function example(key, technology, values) {
   const load = `  import '@rdev-studio/styles/${key}'`
   if (technology === 'Vue') return [['<script setup>'], [load], ['</script>'], [''], ['<template>'], ...indent(element, 2), ['</template>']]
   // Plain HTML loads the built file, so it needs no bundler.
-  if (technology === 'HTML') return [[`<script type="module" src="./lib/${key}.js"></script>`], [''], ...element]
+  if (technology === 'HTML') return [...(key === 'transition' ? [['<style>@view-transition { navigation: auto; }</style>']] : []), [`<script type="module" src="./lib/${key}.js"></script>`], [''], ...element]
   return [['<script>'], [load], ['</script>'], [''], ...element]
 }

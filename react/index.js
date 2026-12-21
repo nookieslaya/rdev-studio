@@ -24,6 +24,12 @@ const register = {
   shine: () => import('@rdev-studio/styles/shine'),
   'press-button': () => import('@rdev-studio/styles/press-button'),
   burst: () => import('@rdev-studio/styles/burst'),
+  dialog: () => import('@rdev-studio/styles/dialog'),
+  tooltip: () => import('@rdev-studio/styles/tooltip'),
+  toast: () => import('@rdev-studio/styles/toast'),
+  switch: () => import('@rdev-studio/styles/switch'),
+  progress: () => import('@rdev-studio/styles/progress'),
+  transition: () => import('@rdev-studio/styles/transition'),
   hold: () => import('@rdev-studio/styles/hold'),
   submit: () => import('@rdev-studio/styles/submit'),
   segment: () => import('@rdev-studio/styles/segment'),
@@ -262,6 +268,12 @@ export const PressButton = effectComponent('press-button')
 
 export const Burst = effectComponent('burst')
 
+export const Dialog = effectComponent('dialog')
+export const Tooltip = effectComponent('tooltip')
+export const Toast = effectComponent('toast')
+export const Switch = effectComponent('switch')
+export const Progress = effectComponent('progress')
+export const Transition = effectComponent('transition')
 const HoldElement = effectComponent('hold')
 
 export const Hold = forwardRef(function Hold({onConfirm, ...props}, ref) {

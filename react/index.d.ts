@@ -6,6 +6,8 @@ type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticCom
   Omit<HTMLAttributes<HTMLElement>, 'style' | (keyof Props & 'onChange')> & {style?: Style} & Props & RefAttributes<Node>
 >
 
+type ToastElement = HTMLElement & {show(message: string, label?: string, action?: () => void): void}
+type DialogElement = HTMLElement & {dismiss(): void}
 type Rotating = HTMLElement & {play(): void, next(): void}
 type SplitChange = (event: CustomEvent<{value: number}>) => void
 type BubbleChange = (event: CustomEvent<{value: string, item: HTMLElement}>) => void
@@ -389,3 +391,21 @@ export const Trace: Effect<{}>
 type HoldChange = (event: CustomEvent<null>) => void
 type SegmentChange = (event: CustomEvent<{value: string}>) => void
 type SubmitElement = HTMLElement & {action?: (signal: AbortSignal) => Promise<unknown>, done(): void, fail(): void}
+
+/** `duration` (310, 0–1200) — Duration in milliseconds. `--dialog-veil` (#11182788, color) — Backdrop. */
+export const Dialog: Effect<{duration?: number}, DialogElement>
+
+/** `delay` (360, 0–2000) — Delay in milliseconds. `--tooltip-paper` (#172223, color) — Background. `--tooltip-ink` (#ffffff, color) — Text. */
+export const Tooltip: Effect<{delay?: number}>
+
+/** `duration` (6000, 1500–60000) — Duration in milliseconds. `--toast-paper` (#182021, color) — Background. `--toast-ink` (#ffffff, color) — Text. */
+export const Toast: Effect<{duration?: number}, ToastElement>
+
+/** `duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off. */
+export const Switch: Effect<{duration?: number}>
+
+/** `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished. */
+export const Progress: Effect<{duration?: number}>
+
+/** `duration` (300, 0–1000) — Duration in milliseconds. `--transition-rise` (14px, length) — Rise. */
+export const Transition: Effect<{duration?: number}>

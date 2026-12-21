@@ -5,11 +5,12 @@ import { mountScene } from './scenes.js'
 import { content, example } from '../example.js'
 import layout from '../../effects/layout.js?raw'
 import gesture from '../../effects/gesture.js?raw'
+import sharedInterface from '../../effects/interface.js?raw'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 import button from '../../effects/button.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{dialog,tooltip,toast,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -26,6 +27,12 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  'dialog': [[["duration", "Duration (ms)", 0, 1200, 10], ["--veil", "Backdrop", "color"]], {"Dialog": [310, "#111827"]}],
+  'tooltip': [[["delay", "Delay (ms)", 0, 2000, 10], ["--paper", "Background", "color"], ["--ink", "Text", "color"]], {"Tooltip": [360, "#172223", "#ffffff"]}],
+  'toast': [[["duration", "Duration (ms)", 1500, 60000, 10], ["--paper", "Background", "color"], ["--ink", "Text", "color"]], {"Toast": [6000, "#182021", "#ffffff"]}],
+  'switch': [[["duration", "Duration (ms)", 0, 900, 10], ["--on", "On", "color"], ["--off", "Off", "color"]], {"Switch": [330, "#234f42", "#687374"]}],
+  'progress': [[["duration", "Duration (ms)", 0, 1500, 10], ["--fill", "Fill", "color"], ["--done", "Finished", "color"]], {"Progress": [320, "#de5228", "#00835a"]}],
+  'transition': [[["duration", "Duration (ms)", 0, 1000, 10], ["--rise", "Rise", 0, 60, 1]], {"Transition": [300, 14]}],
   'roll': [[["--roll-focus", "Focus", "color"]], {"Roll": ["#ffbd66"]}],
   'shine': [[["--shine", "Shine", "color"]], {"Shine": ["#ffeab5"]}],
   'press-button': [[["--ring", "Ring", "color"]], {"Press": ["#8054de"]}],
@@ -355,7 +362,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       }
       const unit =
         key === '--rdev-duration' ? 'ms' :
-        ['--spill-shift','--pile-top','--pile-step'].includes(key) ? 'px' :
+        ['--transition-rise','--spill-shift','--pile-top','--pile-step'].includes(key) ? 'px' :
         key.endsWith('-fade') || key.endsWith('-radius')
           ? '%'
           : key.endsWith('-width') || key.endsWith('-gap')
@@ -363,7 +370,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
             : key === '--dock-bar'
               ? '38'
               : ''
-      const value = input.value + unit
+      const value = input.value + (key === '--dialog-veil' ? '88' : unit)
       values.set(key, value)
       if (output) {
         output.value = input.value
@@ -451,6 +458,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
+  if (['dialog','tooltip','toast','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface
   if (category === 'buttons') files['button.js'] = button
   if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']
   if (files[name + '.js']?.includes('../layout.js')) files['layout.js'] = layout

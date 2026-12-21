@@ -2,7 +2,7 @@ import {componentName, isFlag} from './example.js'
 import {properties} from './props.js'
 
 const names = {
-  class:'className', for:'htmlFor', tabindex:'tabIndex', crossorigin:'crossOrigin',
+  commandfor:'commandFor', autofocus:'autoFocus', class:'className', for:'htmlFor', tabindex:'tabIndex', crossorigin:'crossOrigin',
   srcset:'srcSet', autocomplete:'autoComplete', checked:'defaultChecked'
 }
 const camel = key => key.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
@@ -40,7 +40,7 @@ function jsxAttributes(el) {
         styles.push(property + ': ' + JSON.stringify(val))
       }
     } else if (name === 'selected' || mapped(name, value)) continue
-    else if (['checked','required','disabled','multiple'].includes(name)) result.push(names[name] ?? name)
+    else if (['autofocus','checked','required','disabled','multiple'].includes(name)) result.push(names[name] ?? name)
     else {
       let key = names[name] ?? name
       if (el.matches('input') && name === 'value') key = 'defaultValue'

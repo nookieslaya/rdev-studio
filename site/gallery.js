@@ -217,6 +217,34 @@ function createTile(effect) {
       }
     })
   }
+  if (['dialog','tooltip','toast','switch','progress','transition'].includes(effect.slug)) for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
+    tile.addEventListener(event, () => {
+      const active = tile.matches(':hover,:focus-within')
+      const stage = tile.firstElementChild
+      const trigger = stage.querySelector('rdev-tooltip button')
+      trigger?.dispatchEvent(new PointerEvent(active ? 'pointerenter' : 'pointerleave', {pointerType:'mouse'}))
+      stage.querySelector('.dialog-mini')?.classList.toggle('open', active)
+      const toast = stage.querySelector('rdev-toast')
+      if (active && toast?.show && !toast.querySelector(':scope > div:not([role])')) toast.show('Settings saved', 'Undo', () => {})
+      const second = stage.querySelectorAll('rdev-switch input')[1]
+      if (second && second.checked !== active) second.click()
+      const meter = stage.querySelector('rdev-progress progress')
+      if (meter) {
+        meter.value = active ? 100 : 35
+        stage.querySelector('.progress-mini small').textContent = meter.value + '%'
+      }
+      const card = stage.querySelector('.transition-mini')
+      if (card && card.classList.contains('open') !== active) {
+        // Move the photo and title from their old places, like a shared-element transition.
+        const parts = [...card.children], before = parts.map(part => part.getBoundingClientRect())
+        card.classList.toggle('open', active)
+        if (!reduced.matches) parts.forEach((part, i) => {
+          const a = before[i], b = part.getBoundingClientRect()
+          part.animate([{transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`}, {transformOrigin:'0 0', transform:'none'}], {duration:360, easing:'cubic-bezier(.22,.72,.2,1)'})
+        })
+      }
+    })
+  }
   const star = tile.querySelector('.star')
   star.addEventListener('click', () => {
     toggleFavourite(effect.slug)

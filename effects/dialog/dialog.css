@@ -1,0 +1,4 @@
+@property --dialog-veil { syntax:"<color>"; inherits:true; initial-value:#11182788 }
+rdev-dialog dialog { transform-origin: top left; max-width: 92vw; max-height: 90dvh }
+rdev-dialog dialog::backdrop { background: var(--dialog-veil, #11182788) }
+rdev-dialog dialog { box-sizing:border-box; width:400px; border:none; border-radius:18px; padding:24px; background:#fffef7; color:inherit }

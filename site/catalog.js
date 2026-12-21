@@ -30,6 +30,12 @@ export const dockLinks = url => shortcuts.map(([,path],i) => {
 }).join('')
 
 export const effects = [
+  {slug:'dialog', title:'Dialog', category:'interface', trigger:'click', blurb:'Open a dialog from its button', stage:'#f4f3ec', tile:`<div class="ui-mini dialog-mini"><rdev-press-button class="button-mini"><button tabindex="-1" type="button">Details</button></rdev-press-button><div class="ui-sheet" aria-hidden="true"><strong>Fire line</strong><span>24 photos · 86 MB</span><i>Close</i></div></div>`},
+  {slug:'tooltip', title:'Tooltip', category:'interface', trigger:'hover', blurb:'Reveal a hint on hover or keyboard focus', stage:'#f4f3ec', tile:`<div class="ui-mini"><rdev-tooltip delay="120"><rdev-press-button class="button-mini"><button tabindex="-1" type="button" aria-describedby="tile-tooltip">Queue</button></rdev-press-button><span id="tile-tooltip" role="tooltip" hidden>Review the saved settings</span></rdev-tooltip></div>`},
+  {slug:'toast', title:'Toast', category:'interface', trigger:'click', blurb:'Stack notices with swipe and undo', stage:'#f4f3ec', tile:`<div class="ui-mini toast-mini"><rdev-press-button class="button-mini"><button tabindex="-1" type="button">Save settings</button></rdev-press-button><rdev-toast duration="2600" inert></rdev-toast></div>`},
+  {slug:'switch', title:'Switch', category:'forms', trigger:'click', blurb:'Stretch a switch from dash to check', stage:'#f4f3ec', tile:`<div class="ui-mini ui-rows"><label>Full resolution <rdev-switch><input type="checkbox" role="switch" checked tabindex="-1"></rdev-switch></label><label>Include GPS <rdev-switch><input type="checkbox" role="switch" tabindex="-1"></rdev-switch></label></div>`},
+  {slug:'progress', title:'Progress', category:'forms', trigger:'click', blurb:'Show waiting, progress and completion', stage:'#f4f3ec', tile:`<div class="ui-mini ui-rows progress-mini"><span><b>rift-06.zip</b><small>35%</small></span><rdev-progress><progress value="35" max="100" aria-label="Export"></progress></rdev-progress></div>`},
+  {slug:'transition', title:'Transition', category:'navigation', trigger:'click', blurb:'Carry a photo and heading between pages', stage:'#f4f3ec', tile:`<div class="ui-mini transition-mini" aria-hidden="true"><img src="/photos/volcano-morning.webp" alt=""><strong>Fire line</strong></div>`},
   {slug:'roll', title:'Roll', category:'buttons', trigger:'hover', blurb:'Roll a label one letter at a time', terms:'button Browse prints', stage:'#f7f1e4', tile:`<rdev-roll class="button-mini"><button tabindex="-1" type="button">Browse prints</button></rdev-roll>`},
   {slug:'shine', title:'Shine', category:'buttons', trigger:'hover', blurb:'Follow the pointer with a wash of light', terms:'button Gift card', stage:'linear-gradient(125deg,#dfc39b,#fff8df,#d5ac80)', tile:`<rdev-shine class="button-mini"><button tabindex="-1" type="button">${gift} Gift card</button></rdev-shine>`},
   {slug:'press-button', title:'Press', category:'buttons', trigger:'click', blurb:'Spring back from a press with a ring of ink', terms:'button Skip 15 s', stage:'repeating-radial-gradient(circle,#24183f 0 10cqw,#392655 10cqw 10.5cqw)', tile:`<rdev-press-button class="button-mini"><button tabindex="-1" type="button">↻ 15 s</button></rdev-press-button>`},
@@ -118,7 +124,7 @@ export const effects = [
 export const effectCount = effects.filter(effect => !['hero','preset'].includes(effect.slug)).length
 
 const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-const index = new Map(effects.map(effect => [effect, plain([effect.title, effect.blurb, effect.terms, categories[effect.category], effect.tile.match(/rdev-[\w-]+/)[0]].join(' '))]))
+const index = new Map(effects.map(effect => [effect, plain([effect.title, effect.blurb, effect.terms, categories[effect.category], 'rdev-' + effect.slug, effect.tile.match(/rdev-[\w-]+/)?.[0]].join(' '))]))
 
 // Every typed word has to match, with or without diacritics.
 export const matches = (effect, query) => plain(query).split(/\s+/).every(word => index.get(effect).includes(word))

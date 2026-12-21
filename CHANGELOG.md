@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Added Dialog with `duration`, `--dialog-veil`.
+- Added Tooltip with `delay`, `--tooltip-paper`, `--tooltip-ink`.
+- Added Toast with `duration`, `--toast-paper`, `--toast-ink`.
+- Added Switch with `duration`, `--switch-on`, `--switch-off`.
+- Added Progress with `duration`, `--progress-fill`, `--progress-done`.
+- Added Transition with `duration`, `--transition-rise`.
+
 ## 0.36.0
 
 - Added Roll, Shine, Press (PressButton), Burst, Hold, Submit, Segment, Morph and Trace with color controls, shape, duration and icon settings, React adapters, previews and registry entries.

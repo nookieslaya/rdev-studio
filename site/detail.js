@@ -38,7 +38,7 @@ const current = catalog.find(effect => effect.slug === selected)
 for (const name of variantNames) demos.set(name, () => initVariantDemo(current))
 const files = demos.get(selected)()
 // Save authored children before registration adds slots, copies and motion styles.
-const behavior = {fluid:'dialog', rotor:'dialog', orbit:'confirm', contour:'confirm'}[selected] ?? selected
+const behavior = selected === 'dialog' ? null : {fluid:'dialog', rotor:'dialog', orbit:'confirm', contour:'confirm'}[selected] ?? selected
 const behaviors = import.meta.glob('./demos/behaviors/*.js', {eager:true})
 const path = './demos/behaviors/' + behavior + '.js'
 rememberStage($('.stage'), behaviors[path] && path)
