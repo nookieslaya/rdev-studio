@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.36.0
 
 - Added Roll, Shine, Press (PressButton), Burst, Hold, Submit, Segment, Morph and Trace with color controls, shape, duration and icon settings, React adapters, previews and registry entries.
 - Added Pointer, Tug, Glimpse, Trail, Peek, Wake, Toss and Roam with React components, gallery previews and registry entries.
