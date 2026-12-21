@@ -1,0 +1,32 @@
+rdev-roam {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+rdev-roam[data-live] {
+  display: block;
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  perspective: 1200px;
+}
+rdev-roam[data-free] {
+  touch-action: none;
+}
+rdev-roam[data-live] > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: var(--pose);
+  width: var(--width);
+  height: var(--height);
+}
+rdev-roam > [inert] {
+  pointer-events: none;
+}
+rdev-roam > [hidden] {
+  display: none !important;
+}
+rdev-roam:focus-visible { outline-color: var(--roam-focus, currentColor); }

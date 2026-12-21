@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added Roll, Shine, Press (PressButton), Burst, Hold, Submit, Segment, Morph and Trace with color controls, shape, duration and icon settings, React adapters, previews and registry entries.
+- Added Pointer, Tug, Glimpse, Trail, Peek, Wake, Toss and Roam with React components, gallery previews and registry entries.
+- New Cursor and Buttons categories in the Effects menu.
+- StackBlitz projects load the photos of Chapters again.
+
 ## 0.35.0
 
 - Added Sideways, Sidebar, Bento, Chapters, Expand, Curtain and Squish with React adapters, live examples and registry components.

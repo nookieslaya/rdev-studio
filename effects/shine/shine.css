@@ -1,0 +1,35 @@
+rdev-shine {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-shine > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-shine > :is(button, a) {
+  overflow: hidden;
+  transition: transform 0.18s;
+}
+rdev-shine .shine-light {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  width: 95%;
+  height: 230%;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse, var(--shine, #fff4), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-shine *,
+  rdev-shine *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-shine > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

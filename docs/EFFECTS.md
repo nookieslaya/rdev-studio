@@ -164,6 +164,78 @@ Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (
 
 Import `@rdev-studio/styles/lenticular` and put two photos inside `<rdev-lenticular>` (React: `Lenticular`). The second photo needs `slot="back"`. The CSS property `--lenticular-pitch` sets the distance between the lenses (6 px by default). With `orientation="auto"`, entering from the top or bottom selects the vertical axis, and entering from the sides the horizontal one. On touch screens, the edge closest to the finger decides. By default, horizontal movement changes the balance between the two photos. Set `orientation="vertical"` to move from top to bottom or back.
 
+### Peek
+
+Supply two direct layers, front first. Use presentational layers with a label. Enter and Space toggle the inert layer and aria-pressed. Reduced motion also supports tapping.
+
+```html
+<rdev-peek label="Switch scene"><div>Day</div><div>Night</div></rdev-peek>
+```
+
+`--peek-focus` (white) — Keyboard focus outline color. `label` (empty) — Accessible toggle name. Leave empty for a passive reveal.
+
+### Wake
+
+Give the host a height, tabindex="0" and a same-origin or CORS-enabled image. Enter drops a wave in the middle. Call drop(x, y) on the element or React ref.current with coordinates from 0 to 1 from the top left. Both default to 0.5.
+
+```html
+<rdev-wake tabindex="0"><img src="/photos/wave.webp" alt="Ocean"></rdev-wake>
+```
+
+`strength` (0.65) — Refraction from 0 to 1. `calm` (0.45) — Wave damping from 0 to 1.
+
+### Roam
+
+Use direct photo links without IDs. Give the wall a height and tabindex="0". Tab centers links. Use arrows or a focused wheel. Tap to explore both axes. Escape, an outside tap or a sibling button with data-roam-exit releases scrolling.
+
+```html
+<rdev-roam tabindex="0"><a href="/sea"><img src="/photos/wave.webp" alt="Ocean"></a></rdev-roam>
+```
+
+`--roam-focus` (currentColor) — Keyboard focus outline color.
+
+## Cursor
+
+### Pointer
+
+Wrap a section. Add data-pointer="View" to a link for a badge. Headings h1–h3 invert under the disc. Use data-pointer="Drag" on a horizontal strip with overflowing children. Drag, wheel or focus it and use arrow keys.
+
+```html
+<rdev-pointer><h2>Films</h2><a href="/film" data-pointer="Play">Trailer</a></rdev-pointer>
+```
+
+`--pointer-label-bg` (white) — Fill behind a data-pointer label.
+
+### Tug
+
+Wrap a link or button, optionally inside rdev-spill. Put its contents in a span or SVG. Add data-tug-area to an ancestor to limit tracking.
+
+```html
+<rdev-tug><button><span>Contact</span></button></rdev-tug>
+```
+
+`strength` (0.35) — Pull from 0 to 1. `reach` (90) — Positive distance beyond the control in pixels. `max-pull` (0) — Maximum displacement in pixels. Zero removes the cap. `--tug-fill` (transparent) — Control background color. `--tug-border` (none) — Control border.
+
+### Glimpse
+
+Place one image in each link. Hover or tab through links to preview photos. Touch and reduced motion keep inline thumbnails.
+
+```html
+<rdev-glimpse><a href="/sea">Sea<img src="/photos/wave.webp" alt=""></a></rdev-glimpse>
+```
+
+`--glimpse-focus` (currentColor) — Keyboard focus outline color.
+
+### Trail
+
+Place decorative images before the foreground content as direct children. Give the host a height and tabindex="0". Keyboard focus restores the first five photos.
+
+```html
+<rdev-trail tabindex="0"><img src="/photos/wave.webp" alt=""><img src="/photos/tiger.webp" alt=""><h2>Festival</h2></rdev-trail>
+```
+
+`--trail-focus` (currentColor) — Keyboard focus outline color.
+
 ## Cards
 
 ### Badge
@@ -435,6 +507,16 @@ Put native `<details>` elements inside, each starting with a `<summary>`. One an
 - `multiple` (false): let several answers stay open.
 - `speed` (1): speed of the motion from 0.5 to 2.
 
+### Toss
+
+Size the host and give each direct link or button rounded ends. Add data-fixed to one stationary central child. Drag horizontally on touch. Resizing resets positions.
+
+```html
+<rdev-toss><button>Lemon</button><button>Ginger</button></rdev-toss>
+```
+
+`--toss-focus` (black) — Keyboard focus outline color.
+
 ## Forms
 
 ### Select Motion
@@ -513,3 +595,79 @@ export function Photo({horizontal = false}) {
 | Slats | One photo | orientation, count |
 
 React is an optional dependency. In HTML apps, keep importing `@rdev-studio/styles` or a single effect.
+
+## Buttons
+
+Wrap a native button or link in light DOM. Use buttons for form actions and groups. Settings are read on connection. Keep the accessible name on the control. Press uses `rdev-press-button` and React `PressButton` to coexist with the photo effect.
+
+### Roll
+
+`<rdev-roll><button type="button">Browse prints</button></rdev-roll>`
+
+Use direct text beside an optional decorative SVG. The original label supplies the accessible name.
+
+`--roll-focus` (Highlight) — Focus color.
+
+### Shine
+
+`<rdev-shine><button type="button">Gift card</button></rdev-shine>`
+
+Move the pointer to tilt the surface. Keyboard focus sweeps the highlight.
+
+`--shine` (#fff4) — Shine color.
+
+### Press
+
+`<rdev-press-button><button type="button">Skip 15 s</button></rdev-press-button>`
+
+Press with a pointer, Enter or Space. Release, blur or cancel to spring back.
+
+`--ring` (currentColor) — Ring color.
+
+### Burst
+
+`<rdev-burst><button type="button" aria-pressed="false">Save</button></rdev-burst>`
+
+Include aria-pressed to toggle and fill a decorative SVG. Omit it to burst on every click. Read the updated state on wrapper click.
+
+`shape` (spark) — Choose the shape. spark, star, dot. `--burst` (currentColor) — Burst color. `--spark` (currentColor) — Spark color.
+
+### Hold
+
+`<rdev-hold><button type="button">Hold to delete</button></rdev-hold>`
+
+Bind the action only to the bubbling confirm event (React onConfirm). Early release cancels. Click defaults are prevented. Instructions and confirmation are announced politely.
+
+`duration` (1300) — Hold time in milliseconds. 400–10000. `--fill` (currentColor) — Fill color. `--confirmed` (#155843) — Confirmed color.
+
+### Submit
+
+`<rdev-submit><button type="submit">Subscribe</button></rdev-submit>`
+
+Set action(signal) to return a promise. Removal aborts the signal. Without action call done() or fail() after click via the element or React ref. Submit checks validity and prevents native submission. A polite status announces progress and the button resets 1.6 seconds after feedback.
+
+`--mark` (white) — Mark color. `--error` (#a51e39) — Error color.
+
+### Segment
+
+`<rdev-segment role="group" aria-label="Billing"><button type="button" aria-pressed="true" value="month">Monthly</button><button type="button" value="year" aria-pressed="false">Yearly</button></rdev-segment>`
+
+Label the group. The first enabled pressed button wins, otherwise the first enabled button. Click or use arrows. The bubbling change event (React onChange) exposes detail.value from the button value or trimmed text.
+
+`--track` (#ddd) — Track color. `--pill` (#222) — Pill color. `--selected` (white) — Selected color.
+
+### Morph
+
+`<rdev-morph><button type="button" aria-label="Playback" aria-pressed="false" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z" fill="currentColor"/></svg></button></rdev-morph>`
+
+Supply a direct decorative SVG fallback and a stable aria-label. Menu uses aria-expanded. Play and plus use aria-pressed. If both are present both update on click.
+
+`icon` (menu) — Choose the icon. menu, play, plus. `--morph-focus` (Highlight) — Focus color.
+
+### Trace
+
+`<rdev-trace><button type="button">Share</button></rdev-trace>`
+
+Use a uniform corner radius. Pointer entry sets the origin. Keyboard focus draws the outline.
+
+`--trace` (currentColor) — Trace color.

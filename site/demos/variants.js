@@ -4,10 +4,12 @@ import surface from '../../effects/surface.js?raw'
 import { mountScene } from './scenes.js'
 import { content, example } from '../example.js'
 import layout from '../../effects/layout.js?raw'
+import gesture from '../../effects/gesture.js?raw'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
+import button from '../../effects/button.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -24,6 +26,23 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  'roll': [[["--roll-focus", "Focus", "color"]], {"Roll": ["#ffbd66"]}],
+  'shine': [[["--shine", "Shine", "color"]], {"Shine": ["#ffeab5"]}],
+  'press-button': [[["--ring", "Ring", "color"]], {"Press": ["#8054de"]}],
+  'burst': [[["shape", "Shape", {"spark": "Spark", "star": "Star", "dot": "Dot"}], ["--burst", "Burst", "color"], ["--spark", "Spark", "color"]], {"Burst": ["star", "#e94254", "#f6ad21"]}],
+  'hold': [[["duration", "Duration (ms)", 400, 10000, 100], ["--fill", "Fill", "color"], ["--confirmed", "Confirmed", "color"]], {"Hold": ["1300", "#ffffff", "#155843"]}],
+  'submit': [[["--mark", "Mark", "color"], ["--error", "Error", "color"]], {"Submit": ["#ffffff", "#b42140"]}],
+  'segment': [[["--track", "Track", "color"], ["--pill", "Pill", "color"], ["--selected", "Selected", "color"]], {"Segment": ["#e4e6f4", "#5045cb", "#ffffff"]}],
+  'morph': [[["icon", "Icon", {"menu": "Menu", "play": "Play", "plus": "Plus"}], ["--morph-focus", "Focus", "color"]], {"Morph": ["play", "#c4a8ff"]}],
+  'trace': [[["--trace", "Trace", "color"]], {"Trace": ["#aa70ff"]}],
+  pointer: [[["--label-bg", "Label background", "color"]], {"Pointer": ["#ff6036"]}],
+  tug: [[["strength", "Strength", 0, 1, 0.01], ["reach", "Reach", 1, 300, 1], ["max-pull", "Max pull", 0, 100, 1], ["--fill", "Fill", "text"], ["--border", "Border", "text"]], {"Tug": ["0.35", "90", "7", "transparent", "1px solid"]}],
+  glimpse: [[["--focus", "Focus outline", "color"]], {"Glimpse": ["#943619"]}],
+  trail: [[["--focus", "Focus outline", "color"]], {"Trail": ["#181307"]}],
+  peek: [[["--focus", "Focus outline", "color"], ["label", "Label", "text"]], {"Peek": ["#ffffff", "Switch between day and night"]}],
+  wake: [[["strength", "Strength", 0, 1, 0.01], ["calm", "Calm", 0, 1, 0.01]], {"Wake": ["0.65", "0.45"]}],
+  toss: [[["--focus", "Focus outline", "color"]], {"Toss": ["#000000"]}],
+  roam: [[["--focus", "Focus outline", "color"]], {"Roam": ["#ffffff"]}],
   sideways: [[["breakpoint", "Breakpoint", 480, 1600, 10]], {"Sideways": [800]}],
   sidebar: [[["breakpoint", "Breakpoint", 480, 1600, 10], ["rail", "Rail", "checkbox"], ["duration", "Duration", 0, 2000, 10], ["--width", "Width", 140, 400, 1], ["--rail-width", "Rail width", 48, 140, 1], ["--highlight", "Highlight", "color"], ["open-label", "Open label", "text"], ["close-label", "Close label", "text"], ["collapse-label", "Collapse label", "text"], ["expand-label", "Expand label", "text"]], {"Sidebar": [800, false, 290, 220, 68, "#dbeafe", "Open menu", "Close menu", "Collapse menu", "Expand menu"]}],
   bento: [[["duration", "Duration", 0, 2000, 10], ["open", "Open", -1, 4, 1], ["--span", "Span", 1, 2, 1], ["--open-span", "Open span", 1, 2, 1]], {"Bento": [480, -1, 1, 2]}],
@@ -301,7 +320,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     for (const btn of group.children) btn.setAttribute('aria-pressed', String(btn === selected))
   }
   const controls = fields.map(([key, title, type, max, step]) => {
-    if (!key.startsWith('--rdev-')) key = key.replace('--', '--' + name + '-')
+    if (category !== 'buttons' && !key.startsWith('--rdev-')) key = key.replace('--', '--' + name + '-')
     const select = typeof type === 'object'
     const range = typeof type === 'number'
     const label = add(
@@ -351,7 +370,16 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
         input.style.setProperty('--fill', (100 * (input.value - input.min)) / (input.max - input.min) + '%')
       }
       if (key.startsWith('--')) el.style.setProperty(key, value)
-      else if (el.getAttribute(key) !== input.value) el.setAttribute(key, input.value)
+      else if (el.getAttribute(key) !== input.value) {
+        el.setAttribute(key, input.value)
+        if (category === 'buttons' && el.matches(':defined')) el.replaceWith(el)
+      }
+      if (name === 'tug') {
+        for (const tug of el.closest('.study').querySelectorAll('nav rdev-tug')) {
+          if (key.startsWith('--')) tug.style.setProperty(key, value)
+          else tug.setAttribute(key, value)
+        }
+      }
       if (secondary) {
         if (key.startsWith('--')) secondary.style.setProperty(key, value)
         else secondary.setAttribute(key, key === 'speed' ? -value : value)
@@ -423,9 +451,11 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
+  if (category === 'buttons') files['button.js'] = button
   if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']
   if (files[name + '.js']?.includes('../layout.js')) files['layout.js'] = layout
-  if (!['canopy','drift','spill'].includes(name)) files['motion.js'] = motion
+  if (files[name + '.js']?.includes('../gesture.js')) files['gesture.js'] = gesture
+  if ((category === 'buttons' || files['gesture.js']) ? files[name + '.js'].includes('../motion.js') : !['canopy','drift','spill'].includes(name)) files['motion.js'] = motion
   if (['fluid', 'beams'].includes(name)) files['gl.js'] = gl
   if (['fluid', 'beams', 'contour', 'warp', 'orbit'].includes(name)) files['surface.js'] = surface
   if (category === 'text' && name !== 'ticker') files['letters.js'] = letters

@@ -12,7 +12,7 @@ All photos in this folder come from StockSnap and are released under [CC0 1.0](h
 | `tiger.webp` | Skitter Photo | https://stocksnap.io/photo/tiger-animal-6DAD1FF44B |
 | `fox.webp` | Nathan Anderson | https://stocksnap.io/photo/fox-animal-KKU0W6GZA6 |
 | `balloons.webp` | Snapwire | https://stocksnap.io/photo/hotair-adventure-TBNDUDMYR3 |
-| `volcano.webp` | Sudiono Muji | https://stocksnap.io/photo/volcanoes-smoke-61AE320141 |
+| `volcano.webp`, `volcano-morning.webp` | Sudiono Muji | https://stocksnap.io/photo/volcanoes-smoke-61AE320141 |
 | `ice-cave.webp` | Jonatan Pie | https://stocksnap.io/photo/ice-cave-GR5Y16PNH6 |
 | `eruption.webp` | Yosh Ginsu | https://stocksnap.io/photo/volcano-explosion-JSP8IIUP4L |
 | `sun-parrot.webp` | Travel Photographer | https://stocksnap.io/photo/parrot-bird-YFZGHV9INZ |

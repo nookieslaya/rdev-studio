@@ -1,0 +1,52 @@
+rdev-hold {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-hold > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-hold .rd-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+rdev-hold > :is(button, a) {
+  overflow: hidden;
+}
+rdev-hold .hold-fill {
+  position: absolute;
+  translate: -50% -50%;
+  width: 210%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill, currentColor);
+  opacity: 0.22;
+  scale: 0;
+  transition: scale linear;
+  pointer-events: none;
+}
+rdev-hold .hold-check:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  background: var(--confirmed, #155843);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+rdev-hold .hold-check svg {
+  width: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-hold *,
+  rdev-hold *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-hold > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

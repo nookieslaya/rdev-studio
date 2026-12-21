@@ -13,6 +13,23 @@ const register = {
   canopy: () => import('@rdev-studio/styles/canopy'),
   spill: () => import('@rdev-studio/styles/spill'),
   reveal: () => import('@rdev-studio/styles/reveal'),
+  pointer: () => import('@rdev-studio/styles/pointer'),
+  tug: () => import('@rdev-studio/styles/tug'),
+  glimpse: () => import('@rdev-studio/styles/glimpse'),
+  trail: () => import('@rdev-studio/styles/trail'),
+  peek: () => import('@rdev-studio/styles/peek'),
+  wake: () => import('@rdev-studio/styles/wake'),
+  toss: () => import('@rdev-studio/styles/toss'),
+  roll: () => import('@rdev-studio/styles/roll'),
+  shine: () => import('@rdev-studio/styles/shine'),
+  'press-button': () => import('@rdev-studio/styles/press-button'),
+  burst: () => import('@rdev-studio/styles/burst'),
+  hold: () => import('@rdev-studio/styles/hold'),
+  submit: () => import('@rdev-studio/styles/submit'),
+  segment: () => import('@rdev-studio/styles/segment'),
+  morph: () => import('@rdev-studio/styles/morph'),
+  trace: () => import('@rdev-studio/styles/trace'),
+  roam: () => import('@rdev-studio/styles/roam'),
   sideways: () => import('@rdev-studio/styles/sideways'),
   sidebar: () => import('@rdev-studio/styles/sidebar'),
   bento: () => import('@rdev-studio/styles/bento'),
@@ -220,3 +237,61 @@ export const Expand = effectComponent('expand', attributes.Expand)
 export const Curtain = effectComponent('curtain', attributes.Curtain)
 
 export const Squish = effectComponent('squish', attributes.Squish)
+
+export const Pointer = effectComponent('pointer', attributes.Pointer)
+
+export const Tug = effectComponent('tug', attributes.Tug)
+
+export const Glimpse = effectComponent('glimpse', attributes.Glimpse)
+
+export const Trail = effectComponent('trail', attributes.Trail)
+
+export const Peek = effectComponent('peek', attributes.Peek)
+
+export const Wake = effectComponent('wake', attributes.Wake)
+
+export const Toss = effectComponent('toss', attributes.Toss)
+
+export const Roam = effectComponent('roam', attributes.Roam)
+
+export const Roll = effectComponent('roll')
+
+export const Shine = effectComponent('shine')
+
+export const PressButton = effectComponent('press-button')
+
+export const Burst = effectComponent('burst')
+
+const HoldElement = effectComponent('hold')
+
+export const Hold = forwardRef(function Hold({onConfirm, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onConfirm) return
+    const node = host.current
+    node.addEventListener('confirm', onConfirm)
+    return () => node.removeEventListener('confirm', onConfirm)
+  }, [onConfirm])
+  return createElement(HoldElement, {...props, ref: host})
+})
+
+export const Submit = effectComponent('submit')
+
+const SegmentElement = effectComponent('segment')
+
+export const Segment = forwardRef(function Segment({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(SegmentElement, {...props, ref: host})
+})
+
+export const Morph = effectComponent('morph')
+
+export const Trace = effectComponent('trace')

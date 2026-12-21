@@ -1,5 +1,4 @@
 import {transformWithOxc} from 'vite'
-import {origin} from '../site/routes.js'
 import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
 import {readFileSync} from 'node:fs'
@@ -39,7 +38,7 @@ test('open current HTML and React settings at phone width', async ({page}) => {
     const code = file(react ? 'src/Example.jsx' : 'index.html')
     expect(code).toContain(react ? 'gap={40}' : 'gap="40"')
     expect(code).toContain(react ? 'crossOrigin="anonymous"' : 'crossorigin="anonymous"')
-    expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.31.0/public/photos/cabin.webp')
+    expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.35.0/public/photos/cabin.webp')
     expect(code).toContain('public/photos/cabin-2x.webp')
     expect(file(react ? 'src/style.css' : 'style.css')).toContain('258px')
     if (react) {
@@ -97,7 +96,7 @@ test('registry lists standalone components for every effect', async ({request}) 
   }
 })
 
-const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.31.0/public/'
+const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.35.0/public/'
 const library = `https://cdn.jsdelivr.net/npm/@rdev-studio/styles@${version}/lib/`
 
 async function draw(page, file, size) {
@@ -110,8 +109,6 @@ async function draw(page, file, size) {
   })
   await preview.emulateMedia({reducedMotion:'reduce'})
   const headers = {'access-control-allow-origin':'*'}
-  await preview.route(origin + '/photos/night-*', route =>
-    route.fulfill({path:'public' + new URL(route.request().url()).pathname, headers}))
   await preview.route('https://cdn.jsdelivr.net/**', route => {
     const url = route.request().url()
     const path = url.startsWith(library) ? 'lib/' + url.slice(library.length) : 'public/' + url.slice(assets.length)
@@ -124,7 +121,9 @@ async function draw(page, file, size) {
       '<!doctype html><meta charset="utf-8"><style>' + file('style.css') + '</style>' + file('index.html') +
       '<script type="module" src="/index.js"></script>'})
     if (path === '/favicon.ico') return route.fulfill({status:204})
-    const body = file(path.slice(1)).replace("import './style.css'", '')
+    const source = file(path.slice(1))
+    if (source == null) throw new Error('The project has no file for ' + path)
+    const body = source.replace("import './style.css'", '')
     return route.fulfill({contentType:'text/javascript', body})
   })
   await preview.goto('https://example.test/')
@@ -211,9 +210,9 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       const code = file(i ? 'src/Example.jsx' : 'index.html')
       const css = file(i ? 'src/style.css' : 'style.css')
       expect(code + css).not.toMatch(/data:|#detail|preset-stage|tile-stage|--reach:|--_extra/)
-      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!autoplay|squish-avoid)|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
+      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!(?:autoplay|squish-avoid|pointer|fixed|roam-exit|tug-area)(?=[\s=>]))|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
       expect(css).toContain('100dvh')
-      for (const photo of photos) expect(code).toContain((photo.startsWith('photos/night-') ? origin + '/' : assets) + photo)
+      for (const photo of photos) expect(code).toContain(assets + photo)
       expect(code.match(/crossorigin="anonymous"/gi) ?? []).toHaveLength(photos.length)
       for (const text of texts) expect(code).toContain(text.replaceAll('&','&amp;'))
       for (const tag of tags) expect(code).toContain('<' + (i ? componentName(tag) : 'rdev-' + tag))
@@ -227,7 +226,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
           expect(code).toContain(value)
         } else expect(code).toContain((mapped ? prop : name) + '="' + value + '"')
       }
-      if (['sidebar','badge','bubble','dock','fluid','rotor','warp','orbit','contour','receipt','autoplay'].includes(slug)) {
+      if (['submit','sidebar','badge','bubble','dock','fluid','rotor','warp','orbit','contour','receipt','autoplay'].includes(slug)) {
         const behavior = file(i ? 'src/behavior.js' : 'behavior.js')
         expect(behavior).toContain('export function connect(root)')
         expect(behavior).toBe(posts[0].get('project[files][behavior.js]'))

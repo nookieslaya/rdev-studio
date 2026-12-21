@@ -1,0 +1,48 @@
+rdev-roll {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-roll > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-roll .roll-label {
+  position: relative;
+  white-space: pre;
+  line-height: 1.35;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+  display: inline-block;
+}
+rdev-roll .roll-copy {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  -webkit-text-fill-color: currentColor;
+}
+rdev-roll .roll-copy span {
+  display: inline-block;
+  text-shadow: 0 1.35em currentColor;
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+rdev-roll.preview .roll-copy span,
+rdev-roll :is(button, a):is(:hover, :focus-visible) .roll-copy span {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-roll .roll-copy span {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-roll *,
+  rdev-roll *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-roll > :is(button,a):focus-visible { outline: 2px solid var(--roll-focus, Highlight); outline-offset: 3px; }

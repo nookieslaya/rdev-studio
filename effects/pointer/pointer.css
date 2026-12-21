@@ -1,0 +1,56 @@
+@property --pointer-label-bg { syntax: "<color>"; inherits: true; initial-value: white; }
+rdev-pointer {
+  display: block;
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+rdev-pointer[data-tracking],
+rdev-pointer[data-tracking] * {
+  cursor: none !important;
+}
+.pointer-shape {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none !important;
+  z-index: 9999;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: 600 16px system-ui;
+  color: #111;
+  white-space: nowrap;
+  will-change: transform;
+}
+.pointer-shape[hidden] {
+  display: none;
+}
+@media (any-pointer: coarse), (prefers-reduced-motion: reduce) {
+  rdev-pointer [data-pointer] {
+    position: relative;
+  }
+  rdev-pointer [data-pointer]::after {
+    content: attr(data-pointer);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--pointer-label-bg, white);
+    color: black;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font: 600 14px system-ui;
+    pointer-events: none;
+  }
+}
+rdev-pointer [data-pointer="Drag"] {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+rdev-pointer [data-pointer="Drag"]::-webkit-scrollbar { display: none }
+rdev-pointer [data-pointer="Drag"] > * { flex-shrink: 0 }

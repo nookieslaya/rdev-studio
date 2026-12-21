@@ -1,0 +1,40 @@
+rdev-press-button {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-press-button > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-press-button > :is(button, a) {
+  overflow: hidden;
+}
+rdev-press-button .press-ring {
+  position: absolute;
+  width: 250%;
+  aspect-ratio: 1;
+  border: 3px solid var(--ring, currentColor);
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+  translate: -50% -50%;
+  opacity: 0;
+  scale: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  rdev-press-button .pressed {
+    transform: scale(1.05, 0.86);
+    transition: transform 0.12s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-press-button *,
+  rdev-press-button *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-press-button > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

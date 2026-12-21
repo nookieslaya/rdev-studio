@@ -332,3 +332,60 @@ export const Squish: Effect<{
   mix?: boolean
   still?: boolean
 }, Squishable>
+
+/** Wrap a section. Add data-pointer="View" to a link for a badge. Headings h1–h3 invert under the disc. Use data-pointer="Drag" on a horizontal strip with overflowing children. Drag, wheel or focus it and use arrow keys. --pointer-label-bg */
+export const Pointer: Effect<{}>
+
+/** Wrap a link or button, optionally inside rdev-spill. Put its contents in a span or SVG. Add data-tug-area to an ancestor to limit tracking. --tug-fill --tug-border */
+export const Tug: Effect<{strength?: number, reach?: number, maxPull?: number}>
+
+/** Place one image in each link. Hover or tab through links to preview photos. Touch and reduced motion keep inline thumbnails.  Style --glimpse-focus through style. */
+export const Glimpse: Effect<{}>
+
+/** Place decorative images before the foreground content as direct children. Give the host a height and tabindex="0". Keyboard focus restores the first five photos.  Style --trail-focus through style. */
+export const Trail: Effect<{}>
+
+/** Supply two direct layers, front first. Use presentational layers with a label. Enter and Space toggle the inert layer and aria-pressed. Reduced motion also supports tapping.  Style --peek-focus through style. */
+export const Peek: Effect<{label?: string}>
+
+type WakeElement = HTMLElement & {drop(x?: number, y?: number): void}
+
+/** Give the host a height, tabindex="0" and a same-origin or CORS-enabled image. Enter drops a wave in the middle. Call drop(x, y) on the element or React ref.current with coordinates from 0 to 1 from the top left. Both default to 0.5.  */
+export const Wake: Effect<{strength?: number, calm?: number}, WakeElement>
+
+/** Size the host and give each direct link or button rounded ends. Add data-fixed to one stationary central child. Drag horizontally on touch. Resizing resets positions.  Style --toss-focus through style. */
+export const Toss: Effect<{}>
+
+/** Use direct photo links without IDs. Give the wall a height and tabindex="0". Tab centers links. Use arrows or a focused wheel. Tap to explore both axes. Escape, an outside tap or a sibling button with data-roam-exit releases scrolling.  Style --roam-focus through style. */
+export const Roam: Effect<{}>
+
+/** Use direct button or link text. Style --roll-focus. */
+export const Roll: Effect<{}>
+
+/** Style --shine with a translucent highlight color. */
+export const Shine: Effect<{}>
+
+/** Style --ring. The separate Press component acts on photos. */
+export const PressButton: Effect<{}>
+
+/** Defaults to spark. Include aria-pressed for a toggle. Style --burst and --spark. */
+export const Burst: Effect<{shape?: 'spark' | 'dot' | 'star'}>
+
+/** Hold for 400–10000 ms (default 1300). Bind only onConfirm. Style --fill and --confirmed. */
+export const Hold: Effect<{duration?: number, onConfirm?: HoldChange}>
+
+/** Set ref.current.action to return a promise or call done() or fail() via the ref. Style --mark and --error. */
+export const Submit: Effect<{}, SubmitElement>
+
+/** Group buttons with aria-pressed. Read event.detail.value in onChange. Style --track, --pill and --selected. */
+export const Segment: Effect<{onChange?: SegmentChange}>
+
+/** Defaults to menu. Supply a labeled button with a decorative SVG. Style --morph-focus. */
+export const Morph: Effect<{icon?: 'menu' | 'plus' | 'play'}>
+
+/** Use a uniform corner radius. Style --trace. */
+export const Trace: Effect<{}>
+
+type HoldChange = (event: CustomEvent<null>) => void
+type SegmentChange = (event: CustomEvent<{value: string}>) => void
+type SubmitElement = HTMLElement & {action?: (signal: AbortSignal) => Promise<unknown>, done(): void, fail(): void}

@@ -1,0 +1,17 @@
+@property --tug-fill { syntax: "<color>"; inherits: true; initial-value: transparent; }
+rdev-tug {
+  display: inline-flex;
+}
+rdev-tug > :is(rdev-spill, button, a, [role=button], [role=link]) {
+  transform: var(--tug-body, none);
+}
+rdev-tug :is(a, button, [role=button], [role=link]) {
+  display: grid;
+  place-items: center;
+  background-color: var(--tug-fill, transparent);
+  border: var(--tug-border, none);
+}
+rdev-tug :is(a, button, [role=button], [role=link]) > * {
+  pointer-events: none;
+  transform: var(--tug-inner, none);
+}

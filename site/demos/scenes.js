@@ -1,10 +1,129 @@
+import { gift, heart } from '../button-icons.js'
 import { content } from '../example.js'
 
 const star = `<svg aria-hidden="true" width=".62em" height=".62em" viewBox="0 0 40 40"><path stroke="currentColor" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34L34 6"/></svg>`
 const arrow =
   '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
+const citrus = `<span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="3" />${Array.from({length:8}, (_, i) => `<path d="M32 29 24 11Q32 7 40 11Z" fill="currentColor" transform="rotate(${i * 45} 32 32)" />`).join('')}</svg></span>`
+
+const shop = (title, description, action) => `<div class="button-study shop">
+  <img src="/photos/wave.webp" alt="Ocean wave">
+  <section><small>Foam Editions　 /　 04</small><h2>${title}</h2><p>${description}</p>${action}</section>
+</div>`
+
+const waveform = Array.from({length:72}, (_, i) =>
+  `<i style="height:${Math.round(15 + 82 * Math.abs(Math.sin(i * .21) * Math.cos(i * 2)))}%"></i>`).join('')
+const player = action => `<div class="button-study player">
+  <img src="/photos/jellyfish.webp" alt="">
+  <section><small>Low Tide　 /　 Episode 08</small><h2>Under the<br>surface</h2>
+    <div class="soundwave" aria-hidden="true">${waveform}</div>
+    <div class="transport"><span>12:06</span>${action}<span>34:18</span></div>
+  </section>
+</div>`
+
+const account = (action, danger) => `<div class="button-study account">
+  <aside aria-hidden="true"><strong>Nimbus</strong>Overview<br>Projects<br>Team<b>Settings</b></aside>
+  <section><h2>Account settings</h2>
+    <div class="plan"><strong>Nimbus Pro</strong><p>Save 20% with annual billing.</p>${danger ? '' : action}</div>
+    <div class="danger"><strong>Danger zone</strong><p>Delete your profile and saved projects.</p>${danger ? action : ''}</div>
+  </section>
+</div>`
+
 const scenes = {
+  'roll': ['Hover or tab to the label', shop('Breakwater', 'Archival pigment print · $85', `<rdev-roll><button type="button">Browse prints</button></rdev-roll>`)],
+  'shine': ['Move across the card or focus it', shop('The gift<br>of art', 'Digital gift cards from $25', `<rdev-shine><button type="button">${gift} Gift card</button></rdev-shine>`)],
+  'press-button': ['Press and release with a pointer or keyboard', player(`<rdev-press-button><button aria-label="Skip 15 s" type="button"><span aria-hidden="true">↻</span> 15 s</button></rdev-press-button>`)],
+  'burst': ['Click or press Space to save', shop('Breakwater', 'Limited edition · 30 × 40 cm', `<rdev-burst><button type="button" aria-pressed="false">${heart} Save</button></rdev-burst>`)],
+  'hold': ['Hold with a pointer, Enter or Space', account(`<rdev-hold><button type="button">Hold to delete</button></rdev-hold>`, true)],
+  'submit': ['Subscribe three times to see a failed request', shop('New print<br>alerts', 'Get an email when a new edition drops.', `<rdev-submit><button type="submit">Subscribe</button></rdev-submit>`)],
+  'segment': ['Choose a plan or use the arrow keys', account(`<rdev-segment role="group" aria-label="Billing"><button type="button" aria-pressed="true" value="month">Monthly</button><button type="button" value="year" aria-pressed="false">Yearly</button></rdev-segment>`, false)],
+  'morph': ['Activate the icon to switch states', player(`<rdev-morph icon="play"><button type="button" aria-label="Playback" aria-pressed="false" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z" fill="currentColor"/></svg></button></rdev-morph>`)],
+  'trace': ['Point at the edge or tab to the button', player(`<rdev-trace><button type="button">Share</button></rdev-trace>`)],
+  pointer: ["Move across the titles and drag the strip", `<div class="study">
+<rdev-pointer><div class="mast"><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h8v8H2zM14 3h8v8h-8zM2 15h8v6H2zM14 15h8v6h-8z" /></svg> Film director</strong><span>London, UK</span>
+<rdev-spill>
+<a href="mailto:studio@maravale.example">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a></rdev-spill></div><h2>Mara Vale</h2><section aria-label="Selected film stills">
+<a href="/photos/eruption.webp" data-pointer="View">
+<rdev-drift><img src="/photos/eruption.webp" alt="Volcanic eruption" /></rdev-drift><footer> Where the Earth Opens <small>Documentary, 2025</small></footer></a>
+<a href="/photos/wave.webp" data-pointer="View">
+<rdev-drift><img src="/photos/wave.webp" alt="Ocean wave" /></rdev-drift><footer>Undertow <small>Short film, 2024</small></footer></a>
+<a href="/photos/aurora.webp" data-pointer="Play">
+<rdev-drift><img src="/photos/aurora.webp" alt="Northern lights" /></rdev-drift><footer>After Dark <small>Short film, 2023</small></footer></a><div class="strip" data-pointer="Drag" tabindex="0" role="region" aria-label="Location stills"><img src="/photos/ice-cave.webp" alt="Ice cave" /><img src="/photos/balloons.webp" alt="Hot air balloons" /><img src="/photos/cabin.webp" alt="Cabin" /></div></section></rdev-pointer></div>`],
+  tug: ["Move near a button or tab to it", `<div class="study" data-tug-area><div class="mast"><b>Bayform</b> Architects</div><section><div><h2>Talk to<br />our studio</h2><p>Clerkenwell, London<br />+44 20 7946 0126</p><nav>
+<rdev-tug max-pull="7">
+<rdev-spill>
+<a href="mailto:office@bayform.example" aria-label="Email the office"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 9L22 5" /></svg></a></rdev-spill></rdev-tug>
+<rdev-tug max-pull="7">
+<rdev-spill>
+<a href="tel:+442079460126" aria-label="Call the office"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 3q2 4 6 6l3-3 5 2v5Q5 23 3 3Z" /></svg></a></rdev-spill></rdev-tug>
+<rdev-tug max-pull="7">
+<rdev-spill>
+<a href="https://maps.google.com/?q=Clerkenwell+London" aria-label="Find Clerkenwell"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0" /></svg></a></rdev-spill></rdev-tug></nav></div>
+<rdev-tug strength=".37" max-pull="22" reach="145">
+<rdev-spill>
+<a href="mailto:office@bayform.example?subject=New%20project"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg>Start a project</span></a></rdev-spill></rdev-tug></section></div>`],
+  glimpse: ["Hover or focus a row", `<div class="study"><div class="mast"><h2>Meridian</h2> Expedition archive </div>
+<rdev-glimpse>
+<a href="/photos/ice-cave.webp"><img src="/photos/ice-cave.webp" alt="" /><span>Vatnajökull</span><small>Iceland</small><time>2025</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/milky-way.webp"><img src="/photos/milky-way.webp" alt="" /><span>Atacama</span><small>Chile</small><time>2024</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/balloons.webp"><img src="/photos/balloons.webp" alt="" /><span>Cappadocia</span><small>Türkiye</small><time>2023</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/aurora.webp"><img src="/photos/aurora.webp" alt="" /><span>Lofoten</span><small>Norway</small><time>2022</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/volcano.webp"><img src="/photos/volcano.webp" alt="" /><span>Haleakalā</span><small>USA</small><time>2021</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/wave.webp"><img src="/photos/wave.webp" alt="" /><span>Nazaré</span><small>Portugal</small><time>2020</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/eruption.webp"><img src="/photos/eruption.webp" alt="" /><span>Reykjanes</span><small>Iceland</small><time>2019</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
+<a href="/photos/cabin.webp"><img src="/photos/cabin.webp" alt="" /><span>Lapland</span><small>Finland</small><time>2018</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a></rdev-glimpse></div>`],
+  trail: ["Move or swipe across the poster", `<div class="study">
+<rdev-trail tabindex="0" aria-label="Festival photographs"><img src="/photos/fox.webp" alt="" /><img src="/photos/tiger.webp" alt="" /><img src="/photos/lorikeet.webp" alt="" /><img src="/photos/jellyfish.webp" alt="" /><img src="/photos/sun-parrot.webp" alt="" /><div class="mast">Wildlife photography festival</div><h2>Wild eyes</h2><footer> 12–15 June 2027 · Bristol<rdev-spill>
+<a href="mailto:entries@wildeyes.example">Submit a photo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a></rdev-spill></footer></rdev-trail></div>`],
+  peek: ["Drag to reveal night or press Enter", `<div class="study">
+<rdev-peek label="Switch between day and night"><div><img src="/photos/volcano-morning.webp" alt="Mountain landscape" /><h2>Wake up<br /><i>slow.</i></h2></div><div><img src="/photos/cabin-2x.webp" alt="Mountain cabin under the aurora" /><div class="night">Stay up<br /><i>late.</i></div></div></rdev-peek><div class="mast"><strong><svg viewBox="0 0 50 30" aria-hidden="true"><path d="M1 28 17 3 33 28H1M16 28 32 3 48 28H16" fill="none" stroke="currentColor" stroke-width="2" /></svg> Ember Lodge</strong>
+<rdev-spill>
+<a href="mailto:stay@ember.example">Ask about dates</a></rdev-spill></div><footer> Private lodge for two · Iceland<span>Drag to see night or press Enter</span></footer></div>`],
+  wake: ["Drag across the water or press Enter", `<div class="study"><div class="mast"><b>Saltline®</b><span>Brighton, UK</span></div><section><h2>Sea swimming<br />for beginners</h2><p>Saturdays at 8 am<br />Meet at West Pier</p>
+<rdev-spill>
+<a href="mailto:swim@saltline.example">Join a swim <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg></a></rdev-spill></section>
+<rdev-wake tabindex="0" role="group" aria-label="Press Enter to make a ripple"><img alt="A breaking ocean wave" src="/photos/wave.webp" /></rdev-wake></div>`],
+  toss: ["Drag a shape and let go", `<div class="study"><div class="mast"><h2>Small batch soda</h2><span>Made in Bristol</span></div>
+<rdev-toss><strong data-fixed>Pulp!</strong>
+<a href="mailto:hello@pulp.example?subject=Lemon">Lemon</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Ginger">Ginger</a>
+<a href="mailto:hello@pulp.example?subject=Sea%20salt">Sea salt</a>
+<a href="mailto:hello@pulp.example?subject=Lime">Lime</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Pink%20grapefruit">Pink grapefruit</a>
+<a href="mailto:hello@pulp.example?subject=Mint">Mint</a>
+<a href="mailto:hello@pulp.example?subject=Yuzu">Yuzu</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Blood%20orange">Blood orange</a>
+<a href="mailto:hello@pulp.example?subject=Basil">Basil</a>
+<a href="mailto:hello@pulp.example?subject=Passion%20fruit">Passion fruit</a>
+<a href="mailto:hello@pulp.example?subject=Sour%20cherry">Sour cherry</a>
+<a href="mailto:hello@pulp.example?subject=Peach">Peach</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Honey">Honey</a>
+<a href="mailto:hello@pulp.example?subject=Coconut">Coconut</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Kiwi">Kiwi</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Fig">Fig</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Melon">Melon</a>${citrus}
+<a href="mailto:hello@pulp.example?subject=Pear">Pear</a></rdev-toss><footer> Throw the ingredients around or tap one to ask about a flavour. </footer></div>`],
+  roam: ["Drag or use the arrow keys", `<div class="study"><div class="mast"><h2>Field Notes</h2> Photo archive </div>
+<rdev-roam tabindex="0" role="region" aria-label="Photo archive. Drag or use arrow keys.">
+<a href="/photos/fox.webp"><img src="/photos/fox.webp" alt="" />Fox</a>
+<a href="/photos/wave.webp"><img src="/photos/wave.webp" alt="" />Wave</a>
+<a href="/photos/ice-cave.webp"><img src="/photos/ice-cave.webp" alt="" />Ice cave</a>
+<a href="/photos/lorikeet.webp"><img src="/photos/lorikeet.webp" alt="" />Lorikeet</a>
+<a href="/photos/milky-way.webp"><img src="/photos/milky-way.webp" alt="" />Milky Way</a>
+<a href="/photos/volcano.webp"><img src="/photos/volcano.webp" alt="" />Volcano</a>
+<a href="/photos/night-seat.webp"><img src="/photos/night-seat.webp" alt="" />Night seat</a>
+<a href="/photos/jellyfish.webp"><img src="/photos/jellyfish.webp" alt="" />Jellyfish</a>
+<a href="/photos/sun-parrot.webp"><img src="/photos/sun-parrot.webp" alt="" />Sun parrot</a>
+<a href="/photos/eruption.webp"><img src="/photos/eruption.webp" alt="" />Eruption</a>
+<a href="/photos/balloons.webp"><img src="/photos/balloons.webp" alt="" />Balloons</a>
+<a href="/photos/cabin.webp"><img src="/photos/cabin.webp" alt="" />Cabin</a>
+<a href="/photos/night-bunk.webp"><img src="/photos/night-bunk.webp" alt="" />Night bunk</a>
+<a href="/photos/aurora.webp"><img src="/photos/aurora.webp" alt="" />Aurora</a>
+<a href="/photos/tiger.webp"><img src="/photos/tiger.webp" alt="" />Tiger</a>
+<a href="/photos/night-cabin.webp"><img src="/photos/night-cabin.webp" alt="" />Night cabin</a>
+<a href="/photos/cabin-2x.webp"><img src="/photos/cabin-2x.webp" alt="" />Cabin in the mountains</a></rdev-roam><aside>Tap to explore · Drag or use arrow keys</aside>
+<rdev-spill><button data-roam-exit> Exit explore mode </button></rdev-spill></div>`],
   sideways: ["Scroll to move sideways ↓", `<div class="layout-scroll norda-scroll"><rdev-sideways><figure><img src="/photos/volcano.webp" alt="The crater"><figcaption><em>The crater</em><br>Iceland<br><a href="/photos/volcano.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/eruption.webp" alt="New rock"><figcaption><em>New rock</em><br>Iceland<br><a href="/photos/eruption.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/ice-cave.webp" alt="Blue vault"><figcaption><em>Blue vault</em><br>Iceland<br><a href="/photos/ice-cave.webp">View print</a></figcaption></figure>

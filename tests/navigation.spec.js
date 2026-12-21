@@ -271,7 +271,7 @@ for (const width of [360, 820, 1440]) {
     await go(page)
     const cards = page.locator('.group-card')
     const ids = Object.keys(categories).filter(id => id !== 'templates')
-    expect(ids).toHaveLength(8)
+    expect(ids).toHaveLength(10)
     await expect(cards).toHaveCount(ids.length)
     expect(await cards.evaluateAll(nodes => nodes.map(n => n.dataset.group).sort())).toEqual(ids.sort())
     await expect(cards.locator('rdev-stack')).toBeVisible()

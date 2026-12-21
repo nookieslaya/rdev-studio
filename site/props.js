@@ -7,6 +7,23 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  'roll': [["--roll-focus", null, "color", "Highlight", "Focus color."]],
+  'shine': [["--shine", null, "color", "#fff4", "Shine color."]],
+  'press-button': [["--ring", null, "color", "currentColor", "Ring color."]],
+  'burst': [["shape", "shape", "spark, star, dot", "spark", "Choose the shape."], ["--burst", null, "color", "currentColor", "Burst color."], ["--spark", null, "color", "currentColor", "Spark color."]],
+  'hold': [["duration", "duration", "400–10000", "1300", "Hold time in milliseconds."], ["--fill", null, "color", "currentColor", "Fill color."], ["--confirmed", null, "color", "#155843", "Confirmed color. Bind the action only to the bubbling confirm event (React onConfirm). Early release cancels. Click defaults are prevented. Instructions and confirmation are announced politely."]],
+  'submit': [["--mark", null, "color", "white", "Mark color."], ["--error", null, "color", "#a51e39", "Error color. Set action(signal) to return a promise. Removal aborts the signal. Without action call done() or fail() after click via the element or React ref. Submit checks validity and prevents native submission. A polite status announces progress and the button resets 1.6 seconds after feedback."]],
+  'segment': [["--track", null, "color", "#ddd", "Track color."], ["--pill", null, "color", "#222", "Pill color."], ["--selected", null, "color", "white", "Selected color. Label the group. The first enabled pressed button wins, otherwise the first enabled button. Click or use arrows. The bubbling change event (React onChange) exposes detail.value from the button value or trimmed text."]],
+  'morph': [["icon", "icon", "menu, play, plus", "menu", "Choose the icon."], ["--morph-focus", null, "color", "Highlight", "Focus color."]],
+  'trace': [["--trace", null, "color", "currentColor", "Trace color."]],
+  pointer: [["--pointer-label-bg", null, "color", "white", "Fill behind a data-pointer label."]],
+  tug: [["strength", "strength", "number", "0.35", "Pull from 0 to 1."], ["reach", "reach", "number", "90", "Positive distance beyond the control in pixels."], ["max-pull", "maxPull", "number", "0", "Maximum displacement in pixels. Zero removes the cap."], ["--tug-fill", null, "text", "transparent", "Control background color."], ["--tug-border", null, "text", "none", "Control border."]],
+  glimpse: [["--glimpse-focus", null, "color", "currentColor", "Keyboard focus outline color."]],
+  trail: [["--trail-focus", null, "color", "currentColor", "Keyboard focus outline color."]],
+  peek: [["--peek-focus", null, "color", "white", "Keyboard focus outline color."], ["label", "label", "text", "", "Accessible toggle name. Leave empty for a passive reveal."]],
+  wake: [["strength", "strength", "number", "0.65", "Refraction from 0 to 1."], ["calm", "calm", "number", "0.45", "Wave damping from 0 to 1."]],
+  toss: [["--toss-focus", null, "color", "black", "Keyboard focus outline color."]],
+  roam: [["--roam-focus", null, "color", "currentColor", "Keyboard focus outline color."]],
   sideways: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."]],
   sidebar: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."], ["rail", "rail", "attribute present", "false", "Start folded."], ["duration", "duration", "number", "290", "Menu motion in milliseconds. Range 0–2000."], ["--sidebar-width", null, "length", "220px", "Menu width. Range 140–400."], ["--sidebar-rail-width", null, "length", "68px", "Folded width. Range 48–140."], ["--sidebar-highlight", null, "color", "#dbeafe", "Active row color."], ["open-label", "openLabel", "text", "Open menu", "Accessible name for the open button."], ["close-label", "closeLabel", "text", "Close menu", "Accessible name for the close button."], ["collapse-label", "collapseLabel", "text", "Collapse menu", "Accessible name for the collapse button."], ["expand-label", "expandLabel", "text", "Expand menu", "Accessible name for the expand button."]],
   bento: [["duration", "duration", "number", "480", "Tile motion in milliseconds. Range 0–2000."], ["open", "open", "number", "-1", "Zero-based tile index. Use -1 to close."], ["--bento-span", null, "number", "1", "Columns per closed tile. Range 1–2."], ["--bento-open-span", null, "number", "2", "Columns per expanded tile. Range 1–2."]],

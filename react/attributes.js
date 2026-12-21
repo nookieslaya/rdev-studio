@@ -215,3 +215,19 @@ export const Expand = props => props
 export const Curtain = props => props
 
 export const Squish = ({mix, still, ...props}) => ({...props, mix: mix ? '' : undefined, still: still ? '' : undefined})
+
+export const Pointer = props => props
+
+export const Tug = ({maxPull, ...props}) => ({...props, 'max-pull': maxPull})
+
+export const Glimpse = props => props
+
+export const Trail = props => props
+
+export const Peek = props => props
+
+export const Wake = props => props
+
+export const Toss = props => props
+
+export const Roam = props => props

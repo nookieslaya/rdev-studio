@@ -1,0 +1,71 @@
+rdev-morph {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-morph > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-morph:defined > :is(button, a) > svg {
+  display: none;
+}
+rdev-morph span {
+  display: flex;
+}
+rdev-morph span svg {
+  width: 24px;
+  height: 24px;
+}
+rdev-morph span path {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.32s,
+    opacity 0.22s;
+}
+rdev-morph .morph-menu path:first-child {
+  transform: translateY(-6px);
+}
+rdev-morph .morph-menu path:last-child {
+  transform: translateY(6px);
+}
+rdev-morph .morph-menu.active path:first-child {
+  transform: rotate(45deg);
+}
+rdev-morph .morph-menu.active path:last-child {
+  transform: rotate(-45deg);
+}
+rdev-morph .morph-menu.active path:nth-child(2),
+rdev-morph .morph-plus path:last-child,
+rdev-morph .morph-plus.active path:first-child,
+rdev-morph .morph-play.active path:last-child {
+  opacity: 0;
+}
+rdev-morph .morph-plus:not(.active) path:first-child {
+  transform: rotate(90deg);
+}
+rdev-morph .morph-play path:first-child {
+  transform: translate(-6px) rotate(90deg);
+}
+rdev-morph .morph-play path:nth-child(2) {
+  transform: translate(1px, -4.5px) rotate(33deg) scaleX(0.93);
+}
+rdev-morph .morph-play path:last-child {
+  transform: translate(1px, 4.5px) rotate(-33deg) scaleX(0.93);
+}
+rdev-morph .morph-play.active path:first-child {
+  transform: translate(-4px) rotate(90deg) scaleY(2);
+}
+rdev-morph .morph-play.active path:nth-child(2) {
+  transform: translate(4px) rotate(90deg) scaleY(2);
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-morph *,
+  rdev-morph *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-morph > :is(button,a):focus-visible { outline: 2px solid var(--morph-focus, Highlight); outline-offset: 3px; }

@@ -1,0 +1,63 @@
+rdev-submit {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-submit > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-submit .rd-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+rdev-submit button {
+  transition: clip-path 0.32s;
+  clip-path: inset(-10px);
+}
+rdev-submit[data-state] > button:disabled {
+  clip-path: inset(0 calc(50% - 24px) round 50%);
+  color: transparent;
+  opacity: 1;
+}
+rdev-submit[data-state='error'] > button:disabled {
+  background: var(--error, #a51e39);
+}
+rdev-submit .submit-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mark, white);
+}
+rdev-submit[data-state='busy'] .submit-mark:before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 2px solid;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rd-spin 0.7s linear infinite;
+  animation-play-state: inherit;
+}
+@keyframes rd-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+rdev-submit .submit-mark svg {
+  width: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-submit *,
+  rdev-submit *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-submit > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

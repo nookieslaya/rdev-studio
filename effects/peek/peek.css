@@ -1,0 +1,36 @@
+rdev-peek {
+  display: grid;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+rdev-peek > * {
+  grid-area: 1/1;
+}
+rdev-peek[data-peek]:not([data-open]) > :nth-child(2) {
+  pointer-events: none;
+  clip-path: var(--peek-field, inset(100%));
+}
+rdev-peek[data-open] > :first-child {
+  visibility: hidden;
+}
+rdev-peek:focus-visible {
+  outline: 4px solid var(--peek-focus, white);
+  outline-offset: -8px;
+}
+rdev-peek:not([data-peek]) > * {
+  grid-area: auto;
+}
+
+rdev-peek {
+  position: relative;
+}
+rdev-peek canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+rdev-peek[data-open] canvas {
+  display: none;
+}

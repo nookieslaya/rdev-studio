@@ -1,10 +1,9 @@
-import {origin} from './routes.js'
 import {properties} from './props.js'
 
-const photoTag = 'v0.31.0'
+const photoTag = 'v0.35.0'
 const assets = `https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@${photoTag}/public`
-// The train series was added after the pinned photo release.
-export const assetUrls = text => text.replace(/(?:https?:\/\/[^/\s"']+)?\/(photos|fonts)\//g, assets + '/$1/').replaceAll(assets + '/photos/night-', origin + '/photos/night-')
+// StackBlitz blocks photos from our own host. After adding a photo, point the tag at a release that has it.
+export const assetUrls = text => text.replace(/(?:https?:\/\/[^/\s"']+)?\/(photos|fonts)\//g, assets + '/$1/')
 
 function copyStyle(node, live, key) {
   node.style.setProperty(key, live.style.getPropertyValue(key))

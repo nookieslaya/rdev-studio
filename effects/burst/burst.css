@@ -1,0 +1,43 @@
+rdev-burst {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-burst > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-burst .burst-bit {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--burst, currentColor);
+  z-index: 3;
+}
+rdev-burst .burst-bit:nth-child(odd) {
+  color: var(--spark, currentColor);
+}
+rdev-burst .burst-bit svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: none;
+}
+rdev-burst [aria-pressed='true'] svg {
+  fill: currentColor;
+  color: var(--burst, currentColor);
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-burst *,
+  rdev-burst *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-burst > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

@@ -98,6 +98,8 @@ const groups = {
   text:['Split letters, rotate words and count up numbers.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
   backgrounds:['Stir ink, steer light beams or explore terrain.', '<rdev-aurora>After dark.</rdev-aurora>'],
   navigation:['Magnify shortcuts or slide a highlight between links.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
+  cursor:['Follow the pointer with photographs and labels.', '<rdev-trail class="cursor-sample"><img src="/photos/tiger.webp" alt=""><img src="/photos/wave.webp" alt=""><img src="/photos/fox.webp" alt=""><img src="/photos/eruption.webp" alt=""></rdev-trail>'],
+  buttons:['Roll a label, confirm a hold or trace an outline.', '<rdev-roll class="norda-action"><button type="button">Browse prints</button></rdev-roll>'],
   interface:['Scroll through chapters, expand tiles and stack cards.', '<rdev-fold class="interface-sample"><details open><summary>Can I come alone?</summary><p>Yes, about half of our guests do.</p></details></rdev-fold><rdev-spill class="norda-action"><button type="button">Save a place</button></rdev-spill>'],
   forms:['Trace a checkmark or slide through a scale.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
     <fieldset><legend>Format</legend><rdev-magnet><label><input type="radio" name="format" checked> WebP</label><label><input type="radio" name="format"> AVIF</label><label><input type="radio" name="format"> PNG</label></rdev-magnet></fieldset>

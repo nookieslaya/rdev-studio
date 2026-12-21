@@ -102,6 +102,77 @@ function createTile(effect) {
   const replay = () => tile.querySelector('rdev-reveal, rdev-rotor, rdev-swell, rdev-assemble, rdev-cipher, rdev-counter')?.play()
   tile.addEventListener('pointerenter', replay)
   tile.querySelector('.tile-info a').addEventListener('focus', replay)
+  if (effect.category === 'buttons') {
+    const preview = event => {
+      const host = tile.querySelector('.button-mini')
+      if (!host) return
+      const active = ['pointerenter','focusin'].includes(event.type)
+      const button = host.querySelector('button')
+      const box = button.getBoundingClientRect()
+      const send = type => button.dispatchEvent(new PointerEvent(type, {
+        pointerId: 1, clientX:box.left + box.width * .35, clientY:box.top + box.height / 2
+      }))
+      switch (effect.slug) {
+        case 'roll': host.classList.toggle('preview', active); break
+        case 'shine': host.classList.toggle('sweep', active); break
+        case 'trace': send(active ? 'pointerenter' : 'pointerleave'); break
+        case 'press-button':
+        case 'hold': send(active ? 'pointerdown' : 'pointercancel'); break
+        case 'segment': host.querySelectorAll('button')[Number(active)].click(); break
+        case 'submit':
+          if (active && host.done && !button.disabled) {
+            host.action = signal => new Promise(resolve => {
+              const timer = setTimeout(finish, 550)
+              function finish() {
+                clearTimeout(timer)
+                signal.removeEventListener('abort', finish)
+                resolve()
+              }
+              signal.addEventListener('abort', finish, {once:true})
+            })
+            button.click()
+          }
+          break
+        default:
+          if (button.getAttribute('aria-pressed') !== String(active)) button.click()
+      }
+    }
+    for (const type of ['pointerenter','pointerleave','focusin','focusout'])
+      tile.addEventListener(type, preview)
+  }
+  if (effect.slug === 'glimpse') {
+    const preview = event => {
+      const host = tile.querySelector('rdev-glimpse')
+      if (!host?.active || event.pointerType === 'touch') return
+      if (event.type === 'focusout' || event.type === 'pointerleave') {
+        host.stop()
+        host.reset()
+        return
+      }
+      const {top, left, height, width} = host.getBoundingClientRect()
+      const y = event.clientY ?? top + height / 2
+      const index = Math.max(0, Math.min(2, Math.floor(3 * (y - top) / height)))
+      if (host.layer.hidden) host.values.y = {x:index === 0 ? height / 2 : 0, v:0}
+      if (event.type === 'focusin') host.show(host.rows[index])
+      else host.show(host.rows[index], left + width * .32, y)
+    }
+    for (const type of ['pointerenter','pointermove','pointerleave','focusin','focusout'])
+      tile.addEventListener(type, preview)
+  }
+  if (['toss','roam'].includes(effect.slug)) {
+    const nudge = () => {
+      const host = tile.querySelector('.gesture-mini')
+      if (!host?.active) return
+      if (effect.slug === 'roam') host.v = -850
+      else {
+        for (const body of host.items) body.w = -390
+        host.quiet = 0
+      }
+      host.run()
+    }
+    tile.addEventListener('pointerenter', nudge)
+    tile.addEventListener('focusin', nudge)
+  }
   if (effect.slug === 'ticker') {
     for (const event of ['pointerenter', 'focusin', 'pointerleave', 'focusout'])
       tile.addEventListener(event, () => tile.querySelector('rdev-ticker')?.setAttribute('speed', tile.matches(':hover,:focus-within') ? '130' : '40'))

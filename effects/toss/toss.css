@@ -1,0 +1,31 @@
+rdev-toss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: center;
+  justify-content: center;
+  position: relative;
+}
+rdev-toss[data-live] {
+  display: block;
+  overflow: clip;
+  user-select: none;
+}
+rdev-toss[data-live] > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  transform: translate(var(--x), var(--y)) rotate(var(--angle))
+    scale(calc(1 + var(--squash)), calc(1 - var(--squash)));
+}
+rdev-toss[data-live] > :is(:focus-visible,:has(:focus-visible)) {
+  translate: 0 -4px;
+  z-index: 3;
+  outline: 3px solid var(--toss-focus, black);
+  outline-offset: -4px;
+}
+rdev-toss[data-live] > [data-fixed] {
+  cursor: default;
+}

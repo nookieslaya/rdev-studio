@@ -1,0 +1,70 @@
+rdev-trail {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+rdev-trail > img,
+.trail-field {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+rdev-trail > img,
+.trail-field img {
+  width: clamp(110px, 18vw, 440px);
+  aspect-ratio: 1.16;
+  object-fit: cover;
+}
+rdev-trail > img:nth-of-type(1) {
+  left: 4%;
+  top: 12%;
+  rotate: -13deg;
+}
+rdev-trail > img:nth-of-type(2) {
+  right: 5%;
+  top: 10%;
+  rotate: 12deg;
+}
+rdev-trail > img:nth-of-type(3) {
+  left: 14%;
+  bottom: 10%;
+  rotate: 8deg;
+}
+rdev-trail > img:nth-of-type(4) {
+  right: 12%;
+  bottom: 9%;
+  rotate: -9deg;
+}
+rdev-trail > img:nth-of-type(5) {
+  left: 40%;
+  top: 5%;
+  rotate: 6deg;
+}
+rdev-trail > img:nth-of-type(n + 6),
+rdev-trail[data-drawing] > img {
+  display: none;
+}
+.trail-field {
+  inset: 0;
+  overflow: hidden;
+}
+.trail-field img {
+  position: absolute;
+  translate: -50% -50%;
+}
+@media (max-width: 640px) {
+  rdev-trail > img:nth-of-type(-n + 2) {
+    top: 16%;
+  }
+  rdev-trail > img:nth-of-type(3),
+  rdev-trail > img:nth-of-type(4) {
+    bottom: 34%;
+  }
+  rdev-trail > img:nth-of-type(5) {
+    top: 24%;
+    left: 30%;
+  }
+}
+rdev-trail:focus-visible { outline-color: var(--trail-focus, currentColor); }

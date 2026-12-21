@@ -1,0 +1,45 @@
+rdev-segment {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-segment > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-segment {
+  isolation: isolate;
+  border-radius: 40px;
+  padding: 4px;
+  background: var(--track, #ddd);
+}
+rdev-segment > button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+rdev-segment > button[aria-pressed='true'] {
+  color: var(--selected, white);
+  background: var(--pill, #222);
+}
+rdev-segment:defined > button[aria-pressed='true'] {
+  background: transparent;
+}
+rdev-segment .segment-pill {
+  position: absolute;
+  border-radius: inherit;
+  background: var(--pill, #222);
+  z-index: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-segment *,
+  rdev-segment *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-segment > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

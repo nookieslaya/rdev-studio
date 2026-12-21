@@ -5,6 +5,23 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  'roll': ["<button type=\"button\">Browse prints</button>"],
+  'shine': ["<button type=\"button\">Gift card</button>"],
+  'press-button': ["<button type=\"button\">Skip 15 s</button>"],
+  'burst': ["<button type=\"button\" aria-pressed=\"false\">Save</button>"],
+  'hold': ["<button type=\"button\">Hold to delete</button>"],
+  'submit': ["<button type=\"submit\">Subscribe</button>"],
+  'segment': ["<button type=\"button\" aria-pressed=\"true\" value=\"month\">Monthly</button><button type=\"button\" value=\"year\" aria-pressed=\"false\">Yearly</button>"],
+  'morph': ["<button type=\"button\" aria-label=\"Playback\" aria-pressed=\"false\" aria-expanded=\"false\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M5 3L21 12L5 21Z\" fill=\"currentColor\"/></svg></button>"],
+  'trace': ["<button type=\"button\">Share</button>"],
+  pointer: ["<h2>Films</h2><a href=\"/film\" data-pointer=\"Play\">Trailer</a>"],
+  tug: ["<button><span>Contact</span></button>"],
+  glimpse: ["<a href=\"/sea\">Sea<img src=\"/photos/wave.webp\" alt=\"\"></a>"],
+  trail: ["<img src=\"/photos/wave.webp\" alt=\"\"><img src=\"/photos/tiger.webp\" alt=\"\"><h2>Festival</h2>"],
+  peek: ["<div>Day</div><div>Night</div>"],
+  wake: ["<img src=\"/photos/wave.webp\" alt=\"Ocean\">"],
+  toss: ["<button>Lemon</button><button>Ginger</button>"],
+  roam: ["<a href=\"/sea\"><img src=\"/photos/wave.webp\" alt=\"Ocean\"></a>"],
   sideways: ["<img width=\"560\" src=\"/photos/volcano.webp\" alt=\"The crater\"><img width=\"560\" src=\"/photos/wave.webp\" alt=\"Breakwater\">"],
   sidebar: ["<nav><a href=\"/shop\" aria-current=\"page\">Shop</a></nav><main>Orders</main>"],
   bento: ["<article><button>Ravi</button><p>Bengal tiger</p></article>"],

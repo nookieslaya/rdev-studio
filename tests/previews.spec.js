@@ -16,6 +16,12 @@ function clipped(stages) {
     if (!box.width) continue
     for (const el of stage.querySelectorAll('*')) {
       if (el.closest('.frame,[hidden]') || el.matches('option,source,style,path,circle,rect')) continue
+      // Pointer's strip clips horizontally. Reduced-motion lists can scroll vertically.
+      if (el.parentElement.closest('rdev-pointer [data-pointer="Drag"]')) continue
+      const list = el.parentElement.closest('.scene.roam, .scene.toss, .scene.glimpse')
+      const scrolls = list && getComputedStyle(list).overflowY === 'auto' && list.scrollHeight > list.clientHeight
+      // The light of Shine is clipped by its own button.
+      if (el.matches('.shine-light')) continue
       // Ticker and Arc clip their own continuous tracks.
       if (el.parentElement.closest('rdev-ticker,rdev-arc')) continue
       // Scenes that show scrolling have their own scroll box, and closed answers are not drawn.
@@ -27,7 +33,7 @@ function clipped(stages) {
       // On a low stage the strap of Badge starts above it. The card itself is checked.
       const strap = el.matches('.lanyard, rdev-badge')
       const overflow = Math.round(
-        Math.max(strap ? 0 : box.top - r.top, box.left - r.left, r.right - box.right, sink ? 0 : r.bottom - box.bottom),
+        Math.max(strap ? 0 : box.top - r.top, box.left - r.left, r.right - box.right, sink || scrolls ? 0 : r.bottom - box.bottom),
       )
       if (overflow > 2)
         failures.push([stage.closest('.tile')?.dataset.slug, el.localName, el.className, overflow])

@@ -36,6 +36,10 @@ function matches(root, selector) {
   if (['body','html',':root'].includes(selector)) return true
   if (selector === ':focus-visible') return !!root.querySelector('input,button,select,[tabindex]')
   // These states only exist after the exported elements are connected.
+  if (/\[data-(live|peek|free)\]/.test(selector)) {
+    const scene = selector.match(/^\.scene\.(peek|roam|toss)\b/)
+    if (scene && root.querySelector(scene[0])) return true
+  }
   if (/\[(grown|data-expand|pinned)\]/.test(selector) && root.querySelector('.layout-scroll')) {
     const scene = selector.match(/^\.scene\.[a-z-]+/)
     if (scene && root.querySelector(scene[0])) return true

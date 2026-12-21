@@ -1,0 +1,32 @@
+rdev-trace {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+rdev-trace > :is(button, a) {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+}
+rdev-trace .trace-line,
+rdev-trace .trace-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--trace, currentColor);
+}
+rdev-trace .trace-line rect {
+  stroke-dasharray: 0 1;
+  transition: stroke-dasharray 0.52s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-trace *,
+  rdev-trace *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+rdev-trace > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }

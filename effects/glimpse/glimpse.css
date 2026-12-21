@@ -1,0 +1,24 @@
+rdev-glimpse {
+  display: block;
+  position: relative;
+  overflow: clip;
+}
+rdev-glimpse :is(a,[role=link]) img {
+  width: 3.4rem;
+  height: 2.6rem;
+  object-fit: cover;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  rdev-glimpse:defined:not([data-touch]) :is(a,[role=link]) img {
+    display: none;
+  }
+}
+.glimpse-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 14px #20140330);
+}
+rdev-glimpse a:focus-visible { outline-color: var(--glimpse-focus, currentColor); }
