@@ -1,3 +1,11 @@
+import projects from './riftroom-projects.json'
+import './header.css'
+import {connectHeader} from './header.js'
+import {drawIcons} from './icons.js'
+import '../elements/tabs.js'
+import '../elements/menu.js'
+import '../elements/drawer.js'
+import '../elements/canopy.js'
 import '../elements/press-button.js'
 import '../elements/roll.js'
 import '../elements/shine.js'
@@ -15,42 +23,47 @@ import '../elements/select-motion.js'
 import '../elements/check-trace.js'
 
 import {connectCopy} from './copy.js'
-import {installCommand} from './command.js'
+import {files} from './riftroom-files.js'
 import {highlight, languageOf} from './highlight.js'
 
-// The code dialog: one file at a time, highlighted, with a copy button.
-const sheet = document.querySelector('.columns')
-const part = (name, note) => '<!-- ' + note + ' -->\n' + sheet.querySelector(name).outerHTML.replace(/ data-demo=""| data-size="md"/g, '')
-const files = {
-  Terminal: installCommand,
-  'main.js': "import '@rdev-studio/styles/themes/riftroom.css'\n// Motion elements, only the ones you use.\nimport '@rdev-studio/styles/switch'\nimport '@rdev-studio/styles/segment'",
-  'index.html': ['<section data-rdev-theme="riftroom" data-rdev-mode="light" data-accent="Pine">',
-    '<!-- Button: data-kind primary, secondary, ghost or danger; data-size sm -->\n<button type="button" class="rdev-button" data-kind="primary">Save</button>',
-    part('.rdev-field', 'Field with hint'),
-    part('.rdev-badge', 'Badge: data-tone neutral, success, warning or danger'),
-    part('.rdev-alert', 'Alert'),
-    '<!-- Card -->\n<article class="rdev-card">…</article>',
-    '</section>'].join('\n\n')
+const header = document.querySelector('header')
+const toolbar = document.querySelector('.theme-toolbar')
+const bars = new ResizeObserver(() => {
+  const style = document.documentElement.style
+  style.setProperty('--header-height', header.offsetHeight + 'px')
+  style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px')
+})
+bars.observe(header)
+bars.observe(toolbar)
+drawIcons(header)
+drawIcons(document.querySelector('.palette'))
+connectHeader('themes')
+for (const control of header.querySelectorAll('button, .download')) {
+  const press = document.createElement('rdev-press-button')
+  control.replaceWith(press)
+  press.append(control)
 }
+
+// The code dialog: one file at a time, highlighted, with a copy button.
 const editor = document.querySelector('#codebox .editor')
 const code = editor.querySelector('code')
 const tabs = editor.querySelector('rdev-segment')
 const show = () => {
   const name = tabs.querySelector('[aria-pressed=true]').value
-  highlight(code, files[name], languageOf(name))
+  highlight(code, files[name], name === 'Terminal' ? 'command' : languageOf(name))
 }
 tabs.addEventListener('change', show)
 show()
 connectCopy(editor.querySelector('[data-copy]'), code)
 
-const root = document.documentElement
+const root = document.querySelector('.riftroom')
 const accent = document.querySelector('#accent')
-const mode = document.querySelector('header rdev-segment')
+const mode = toolbar.querySelector('rdev-segment')
 const key = 'riftroom.preview.'
 function remember() {
   root.dataset.accent = accent.value
   root.dataset.rdevMode = mode.querySelector('[aria-pressed=true]').value.toLowerCase()
-  document.querySelectorAll('.panel').forEach((panel, index) => {
+  root.querySelectorAll('.panel').forEach((panel, index) => {
     const dark = (root.dataset.rdevMode === 'dark') !== Boolean(index)
     panel.dataset.rdevMode = dark ? 'dark' : 'light'
     panel.querySelector('h2').textContent = dark ? 'Dark' : 'Light'
@@ -71,7 +84,7 @@ accent.addEventListener('change', remember)
 for (const button of document.querySelectorAll('[data-help]')) {
   button.onclick = () => button.closest('.rdev-card').querySelector('summary').click()
 }
-for (const panel of document.querySelectorAll('.panel')) {
+for (const panel of root.querySelectorAll('.panel')) {
   const email = panel.querySelector('[type=email]')
   email.oninput = () => {
     email.setAttribute('aria-invalid', String(!email.validity.valid))
@@ -122,3 +135,50 @@ if (form) {
     toast.show('Demo settings cleared')
   })
 }
+
+const find = selector => root.querySelector(selector)
+for (const button of root.querySelectorAll('[data-mode]')) {
+  button.onclick = () => mode.querySelector('[aria-pressed=false]').click()
+}
+const rows = [...root.querySelectorAll('.app .project')]
+function filter() {
+  if (!rows.length) return
+  const status = find('[name=app]:checked').value
+  for (const row of rows) {
+    row.hidden = (status !== 'All' && status !== projects[row.dataset.id][3]) ||
+      (find('.fav').checked && !row.hasAttribute('data-favorite')) ||
+      (!find('.archived').checked && row.hasAttribute('data-archived'))
+  }
+  const total = rows.filter(r => !r.hidden).length
+  find('#count').textContent = total ? total+' of '+rows.length : 'No matches'
+}
+if (rows.length) {
+  rows[0].toggleAttribute('data-favorite',true)
+  find('.filters').onchange = filter
+  filter()
+}
+root.querySelectorAll('rdev-drawer[data-id], .project').forEach(row => {
+  const [title,client,photo,status] = projects[row.dataset.id]
+  const drawer = row.closest('rdev-drawer')
+  const trigger = row.querySelector('[data-open-drawer]')
+  const sample = row.querySelector('[data-archive]')
+  if (sample) sample.onclick = () => row.querySelector('[data-danger]').click()
+  trigger.onclick = () => {
+    drawer.querySelector('article').innerHTML = '<img alt="" src="/photos/'+photo+'.webp"><h2>'+title+'</h2><p>'+client+' · '+status+'</p><p>'+(42+6*Number(row.dataset.id))+' frames · Digital delivery</p>'
+  }
+  row.querySelector('[data-details]').onclick = () => trigger.click()
+  for (const [action,attr,yes,no] of [['star','favorite','Added to favorites','Removed from favorites'],['danger','archived','Archived','Restored']]) {
+    const button = row.querySelector('[data-'+action+']')
+    button.onclick = () => {
+      const active = row.toggleAttribute('data-'+attr)
+      if (action === 'danger') {
+        button.querySelector('span').textContent = active ? 'Restore' : 'Archive'
+        if (sample) sample.firstChild.data = active ? 'Restore' : 'Archive'
+      }
+      filter()
+      if (row.hidden) find('[name=app]:checked').focus()
+      const toast = (row.closest('.panel') || find('main')).querySelector(':scope > rdev-toast')
+      toast.show(title+' · '+(active ? yes : no))
+    }
+  }
+})

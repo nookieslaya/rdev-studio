@@ -108,3 +108,20 @@
   & summary{cursor:pointer;min-height:32px;font-weight:600}
 }
 }
+
+/* 0.39 */
+@layer riftroom {
+[data-rdev-theme="riftroom"] {
+  --tabs-edge:var(--rr-border); --tabs-color:var(--rr-accent);
+  --menu-paper:var(--rr-surface); --menu-ink:var(--rr-ink);
+  --menu-danger:var(--rr-danger); --menu-edge:var(--rr-border);
+  --drawer-paper:var(--rr-surface); --drawer-ink:var(--rr-ink); --drawer-veil:var(--dialog-veil);
+  --canopy-background:var(--rr-surface); --canopy-ink:var(--rr-ink); --canopy-top-ink:var(--rr-ink);
+  & rdev-fold details{border-top:1px solid var(--rr-border);padding-block:8px}
+  & rdev-fold summary:is(:hover,:focus-visible)::after{color:var(--rr-accent)}
+  & rdev-fold p{color:var(--rr-muted);margin:6px 0}
+  & .rdev-choice:hover:enabled{outline:3px solid var(--soft);outline-offset:1px}
+  --fold-shadow:var(--rr-ink);
+  & rdev-check-trace input:checked {--check-trace-fill:var(--rr-accent);--rdev-accent:var(--rr-accent-ink)}
+}
+}

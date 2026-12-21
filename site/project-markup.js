@@ -39,7 +39,7 @@ function jsxAttributes(el) {
         const property = key.startsWith('--') ? JSON.stringify(key) : camel(key)
         styles.push(property + ': ' + JSON.stringify(val))
       }
-    } else if (name === 'selected' || mapped(name, value)) continue
+    } else if (mapped(name, value) || (name === 'selected' && el.matches('option'))) continue
     else if (['autofocus','checked','required','disabled','multiple'].includes(name)) result.push(names[name] ?? name)
     else {
       let key = names[name] ?? name

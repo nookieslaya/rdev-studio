@@ -5,6 +5,8 @@ Check Trace uses `--check-trace-size` and Toast uses `--toast-hover`.
 Roll, Shine, Press Button, Hold, Submit, Segment and Trace accept
 `--rdev-button-height` and `--rdev-button-width` for minimum sizes. See [theme defaults](THEMES.md#hooks).
 
+Check Trace uses `--check-trace-fill` (transparent) for the checked background and `--rdev-accent` for the mark. Fold uses `--fold-shadow` (#041614) for the gradient.
+
 How to add and tune every effect. The [gallery](https://effects.rdev.website/gallery/) has a live preview, code and a settings table for each one.
 
 [Photos](#photos) · [Cards](#cards) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
@@ -432,6 +434,47 @@ Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for o
 Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
 
 ## Interface
+
+Tabs, Menu and Drawer use `--rdev-duration` (240ms, 180ms and 280ms respectively) and `--rdev-ease` (ease). All three honor reduced motion. Provide children before connecting each element. Reconnect after replacing the set of items.
+
+### Drawer
+
+`rdev-drawer` wraps one or more data-open-drawer buttons and a direct, labelled dialog with a data-close button. Native showModal handles focus containment and Escape. Backdrop dismissal requires a press and click outside. Closing returns focus to the opener. `side` accepts left, bottom or right (default and fallback). At 560px or narrower all sides become bottom sheets. CSS defaults are `--drawer-width: 420px`, `--drawer-paper: Canvas`, `--drawer-ink: CanvasText`, `--drawer-veil: #09151188`.
+
+```html
+<rdev-drawer>
+  <button type="button" data-open-drawer>Details</button>
+  <dialog aria-label="Project"><p>Fire line</p><button type="button" data-close>Close</button>
+  </dialog>
+</rdev-drawer>
+```
+
+### Menu
+
+`rdev-menu` takes a trigger button and a final hidden container of actions or links. Use hr for separators, kbd for hints and data-danger for destructive items. `align="start"` aligns left, otherwise end (right). Uses manual Popover with CSS anchors and flip fallbacks where available, fixed coordinates otherwise. Up/Down open or move, Home/End jump, Escape restores trigger focus, Tab exits and outside presses dismiss. CSS defaults are `--menu-paper: Canvas`, `--menu-ink: CanvasText`, `--menu-edge: #8885`, `--menu-danger: #c43c27`.
+
+```html
+<rdev-menu>
+  <button type="button">Actions</button>
+  <div hidden><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>View details</button>
+  <button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 4 2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1z"/></svg>Favorite</button>
+  <hr><button type="button" data-danger><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/></svg>Archive</button>
+  </div>
+</rdev-menu>
+```
+
+### Tabs
+
+`rdev-tabs` emits `change` with `detail.selected` (React `onChange`) when selection changes. It takes a named first child with buttons followed by one sibling per panel. Leave panels visible in HTML. The zero-based `selected` attribute sets the initial tab, falling back to the first enabled button. Focus selects automatically. Left/Right wrap, Home/End jump, disabled buttons are skipped. The line follows size changes. CSS defaults are `--tabs-gap: 20px`, `--tabs-edge: #8885` and `--tabs-color: var(--rdev-accent,currentColor)`.
+
+```html
+<rdev-tabs>
+  <div aria-label="Studio"><button type="button">Projects</button>
+  <button type="button">Clients</button>
+  <button type="button">Team</button>
+  </div><p>Fire line</p><p>Atlas Journal</p><p>Jane Doe</p>
+</rdev-tabs>
+```
 
 ### Toast
 

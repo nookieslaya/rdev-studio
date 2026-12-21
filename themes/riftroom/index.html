@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-rdev-theme="riftroom" data-rdev-mode="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,37 @@
 <script type="module" src="/site/riftroom.js"></script>
 </head>
 <body>
-<header class="bar">
-<div class="brand"><rdev-roll><a class="logo" href="/" aria-label="rdev/studio home"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a></rdev-roll><span aria-hidden="true">/</span><strong>Riftroom</strong><span class="rdev-badge" data-tone="neutral">Theme</span></div>
-<nav class="links" aria-label="Page"><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#components">Components</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#settings">Settings</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="https://github.com/nookieslaya/rdev-studio/blob/main/docs/THEMES.md">Docs</a></rdev-roll></nav>
+  <!-- riftroom icons -->
+<!-- site header -->
+<div class="riftroom" data-rdev-theme="riftroom" data-rdev-mode="light">
+<div class="theme-toolbar">
+<div class="theme-title"><strong>Riftroom</strong><span class="rdev-badge" data-tone="neutral">Theme</span></div>
+<nav class="links" aria-label="Page"><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#components">Components</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#settings">Settings</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#studio">Studio app</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="https://github.com/nookieslaya/rdev-studio/blob/main/docs/THEMES.md">Docs</a></rdev-roll></nav>
 <div class="tools"><rdev-select-motion class="accent"><select id="accent" class="rdev-control" aria-label="Accent"><option>Pine</option><option>Indigo</option><option>Clay</option></select></rdev-select-motion>
 <rdev-segment role="group" aria-label="Page theme"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Light">Light</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Dark">Dark</button></rdev-segment>
 <rdev-dialog id="code"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="sm" commandfor="codebox" command="show-modal">Get code</button></rdev-shine>
-<dialog id="codebox" closedby="any" aria-labelledby="codetitle"><div class="line"><h2 id="codetitle">Get the theme</h2><rdev-press-button><button type="button" class="rdev-button" data-icon data-size="sm" aria-label="Close" commandfor="codebox" command="close">×</button></rdev-press-button></div>
-<p class="rdev-hint">Load the stylesheet, set the attribute on any container and use the classes.</p>
-<div class="editor"><div class="tabs"><rdev-segment role="group" aria-label="File"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Terminal">Terminal</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="main.js">main.js</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="index.html">index.html</button></rdev-segment><rdev-press-button><button type="button" class="rdev-button" data-size="sm" data-copy><span>Copy</span></button></rdev-press-button></div><pre tabindex="0"><code></code></pre></div>
-</dialog></rdev-dialog></div></header>
+<dialog id="codebox" closedby="any" aria-labelledby="codetitle"><div class="line"><h2 id="codetitle">Get the theme</h2><rdev-press-button><button type="button" class="rdev-button" data-icon data-size="sm" aria-label="Close" commandfor="codebox" command="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></rdev-press-button></div>
+<p class="rdev-hint">Save HTML (CDN) as a standalone page, or install the package and use main.js with index.html in Vite.</p>
+<div class="editor"><div class="tabs"><div class="files">
+<rdev-segment role="group" aria-label="File">
+<button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Terminal">Terminal</button>
+<button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="HTML (CDN)">HTML (CDN)</button>
+<button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="main.js">main.js</button>
+<button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="index.html">index.html</button>
+<button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="React">React</button>
+</rdev-segment>
+</div><rdev-press-button><button type="button" class="rdev-button" data-size="sm" data-copy><span>Copy</span></button></rdev-press-button></div><pre tabindex="0"><code></code></pre></div>
+</dialog></rdev-dialog></div></div>
 <main><small>Themes / Riftroom</small>
 <h1 id="components">Components</h1>
 <div class="row intro"><p>Quiet, warm parts for app screens: buttons, fields, cards and status, plus the motion elements of the library, in light and dark.</p>
-<rdev-roll><a class="rdev-button" data-kind="secondary" href="#settings">See it in use ↓</a></rdev-roll></div>
+<rdev-roll><a class="rdev-button" data-kind="secondary" href="#studio">See it in use <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></rdev-roll></div>
 <div class="columns"><section class="panel stack" data-rdev-theme="riftroom" data-rdev-mode="light">
 <div class="line"><h2>Light</h2><span class="chips" aria-hidden="true"></span></div>
 <div class="rdev-card stack"><small>01 / Buttons</small>
 <div class="row"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="md" data-demo>Primary</button></rdev-shine><rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="md" data-demo>Secondary</button></rdev-spill><rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="md" data-demo>Ghost</button></rdev-roll><rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="md" data-demo>Danger</button></rdev-press-button></div>
 <div class="row"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="sm" data-demo>Primary</button></rdev-shine><rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="sm" data-demo>Secondary</button></rdev-spill><rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="sm" data-demo>Ghost</button></rdev-roll><rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="sm" data-demo>Danger</button></rdev-press-button></div>
-<div class="row"><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" disabled>Unavailable</button></rdev-press-button><rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-icon data-demo aria-label="Add gallery">+</button></rdev-press-button></div></div>
+<div class="row"><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" disabled>Unavailable</button></rdev-press-button><rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-icon data-demo aria-label="Add gallery"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg></button></rdev-press-button></div></div>
 <div class="rdev-card stack"><small>02 / Fields</small>
 <label class="rdev-field">Gallery name<input class="rdev-control" value="Fire line"><span class="rdev-hint">Shown on the cover.</span></label>
 <label class="rdev-field">Client email<input class="rdev-control" type="email" value="mira@" required aria-invalid="true" aria-describedby="errlight"><span id="errlight" class="rdev-error">Enter a complete email address.</span></label>
@@ -46,7 +57,7 @@
 <label class="line">Watermark previews<rdev-switch><input type="checkbox" role="switch" name="mark" checked></rdev-switch></label>
 <label><rdev-check-trace><input type="checkbox" checked></rdev-check-trace> Include metadata</label>
 <label class="rdev-field">Format<rdev-select-motion><select class="rdev-control" name="format"><option>JPEG</option><option>TIFF</option><option>PNG</option></select></rdev-select-motion></label>
-<div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hintlight" data-help>?</button></rdev-press-button><span hidden role="tooltip" id="hintlight">What counts toward storage?</span></rdev-tooltip></div>
+<div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hintlight" data-help><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></rdev-press-button><span hidden role="tooltip" id="hintlight">What counts toward storage?</span></rdev-tooltip></div>
 <rdev-progress><progress value="64" max="100" aria-label="Storage used"></progress></rdev-progress>
 <rdev-fold><details><summary>What counts toward storage?</summary>Originals and exports count. Gallery previews are free.</details></rdev-fold>
 <div class="row"><rdev-dialog>
@@ -55,13 +66,14 @@
 <p>Only invited clients can view Fire line.</p>
 <form method="dialog" class="row"><rdev-press-button><button class="rdev-button" data-kind="secondary" autofocus data-close>Close</button></rdev-press-button>
 </form></dialog></rdev-dialog><rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-demo>Show toast</button></rdev-press-button></div></div>
+<!-- navigation samples -->
 <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast></section><!-- dark panel --></div>
 <small>In use / Account</small>
 <h2 id="settings">Settings</h2>
 <div class="layout"><aside class="stack">
 <figure><img src="/photos/volcano-morning.webp" alt=""><figcaption><small>Studio / 06</small><h2>Fire line</h2>Iceland · 24 frames</figcaption></figure>
 <nav class="row" aria-label="Settings"><rdev-roll><a class="rdev-button" data-size="sm" href="#profile" >Profile</a></rdev-roll><rdev-roll><a class="rdev-button" data-size="sm" href="#delivery" >Delivery</a></rdev-roll><rdev-roll><a class="rdev-button" data-size="sm" href="#account" >Account</a></rdev-roll></nav>
-<div class="rdev-card stack"><div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hints" data-help>?</button></rdev-press-button><span hidden role="tooltip" id="hints">What counts toward storage?</span></rdev-tooltip></div>
+<div class="rdev-card stack"><div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hints" data-help><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button></rdev-press-button><span hidden role="tooltip" id="hints">What counts toward storage?</span></rdev-tooltip></div>
 <rdev-progress><progress value="64" max="100" aria-label="Storage used"></progress></rdev-progress>
 <rdev-fold><details><summary>What counts toward storage?</summary>Originals and exports count. Gallery previews are free.</details></rdev-fold></div></aside>
 <div class="stack"><form id="preferences" class="stack">
@@ -82,4 +94,131 @@
 <p>This preview clears only the settings saved in this tab. Hold with a pointer, Space or Enter to confirm.</p>
 <form method="dialog" class="row"><rdev-press-button><button class="rdev-button" data-kind="secondary" autofocus data-close>Cancel</button></rdev-press-button>
 <rdev-hold><button type="button" class="rdev-button" data-kind="danger" >Hold to delete</button></rdev-hold></form></dialog></rdev-dialog></div></section></div></div><rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
-</main></body></html>
+<section class="app" id="studio"><small>In use</small><h2>Studio app</h2>
+<rdev-canopy still>
+<header><strong><svg class="icon" aria-hidden="true"><use href="#i-aperture"/></svg>Fieldwork</strong>
+<nav>
+<rdev-press-button><a class="rdev-button" data-size="sm" data-kind="ghost" href="#studio">Projects</a></rdev-press-button>
+<rdev-press-button><a class="rdev-button" data-size="sm" data-kind="ghost" href="#help">Help</a></rdev-press-button></nav><span hidden></span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button account" data-size="sm" data-kind="secondary" aria-label="Account menu"><span class="rdev-avatar">JD</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></rdev-press-button>
+<div hidden>
+<p class="menu-head"><strong>Jane Doe</strong><span>jane@fieldwork.studio</span></p><hr>
+<rdev-press-button><a href="#studio"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Studio projects</a></rdev-press-button>
+<rdev-press-button><a href="#components"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Components</a></rdev-press-button>
+<rdev-press-button><button data-mode><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>Switch theme</button></rdev-press-button></div></rdev-menu></header></rdev-canopy><h1>Projects</h1>
+<rdev-tabs>
+<div aria-label="Studio views">
+<rdev-press-button><button>Overview</button></rdev-press-button>
+<rdev-press-button><button>Galleries</button></rdev-press-button>
+<rdev-press-button><button>Clients</button></rdev-press-button></div>
+
+<section>
+<div class="layout">
+<aside class="rdev-card">
+<div class="filters">
+<fieldset><legend>Status</legend>
+<label><input class="rdev-choice" type="radio" name="app" value="All" checked> All</label>
+<label><input class="rdev-choice" type="radio" name="app" value="In review" > In review</label>
+<label><input class="rdev-choice" type="radio" name="app" value="Delivered" > Delivered</label>
+<label><input class="rdev-choice" type="radio" name="app" value="Draft" > Draft</label></fieldset>
+<fieldset><legend>Show</legend>
+<label><rdev-check-trace><input type="checkbox" class="fav" ></rdev-check-trace> Favorites only</label>
+<label><input class="rdev-choice archived" type="checkbox"> Include archived</label></fieldset></div></aside>
+<rdev-drawer class="rdev-card">
+<div class="line"><h3>Studio projects</h3><small aria-live="polite" id="count"></small></div>
+<div class="project" data-id="0"><img src="/photos/aurora.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>Aurora drift</button></rdev-press-button><span>Northline</span><span class="rdev-badge" data-tone="success">Delivered</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for Aurora drift"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="1"><img src="/photos/volcano-morning.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>Fire line</button></rdev-press-button><span>Atlas Journal</span><span class="rdev-badge" data-tone="warning">In review</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for Fire line"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="2"><img src="/photos/ice-cave.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>Blue hour</button></rdev-press-button><span>Stillwater</span><span class="rdev-badge" data-tone="neutral">Draft</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for Blue hour"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="3"><img src="/photos/wave.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>Coastal studies</button></rdev-press-button><span>Tidal</span><span class="rdev-badge" data-tone="success">Delivered</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for Coastal studies"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="4"><img src="/photos/balloons.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>Above the valley</button></rdev-press-button><span>Nomad</span><span class="rdev-badge" data-tone="warning">In review</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for Above the valley"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="5"><img src="/photos/milky-way.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>After dark</button></rdev-press-button><span>Orbit</span><span class="rdev-badge" data-tone="neutral">Draft</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for After dark"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+
+<div class="project" data-id="6"><img src="/photos/cabin.webp" alt="">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-open-drawer><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>The retreat</button></rdev-press-button><span>Forma</span><span class="rdev-badge" data-tone="success">Delivered</span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="ghost" data-icon aria-label="Actions for The retreat"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu></div>
+<dialog aria-label="Project details">
+<div class="line"><small>Project details</small>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="secondary" data-close data-icon aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></rdev-press-button></div>
+<article></article>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="primary" data-close>Done</button></rdev-press-button></dialog></rdev-drawer></div></section>
+
+<section>
+<div class="grid">
+<article><img src="/photos/aurora.webp" alt=""><h3>Aurora drift</h3>Northline</article>
+<article><img src="/photos/volcano-morning.webp" alt=""><h3>Fire line</h3>Atlas Journal</article>
+<article><img src="/photos/ice-cave.webp" alt=""><h3>Blue hour</h3>Stillwater</article>
+<article><img src="/photos/wave.webp" alt=""><h3>Coastal studies</h3>Tidal</article>
+<article><img src="/photos/balloons.webp" alt=""><h3>Above the valley</h3>Nomad</article>
+<article><img src="/photos/milky-way.webp" alt=""><h3>After dark</h3>Orbit</article>
+<article><img src="/photos/cabin.webp" alt=""><h3>The retreat</h3>Forma</article></div></section>
+
+<section><p class="line">Northline<strong>Aurora drift</strong></p><p class="line">Atlas Journal<strong>Fire line</strong></p><p class="line">Stillwater<strong>Blue hour</strong></p><p class="line">Tidal<strong>Coastal studies</strong></p><p class="line">Nomad<strong>Above the valley</strong></p><p class="line">Orbit<strong>After dark</strong></p><p class="line">Forma<strong>The retreat</strong></p></section></rdev-tabs>
+<section id="help"><h2>Studio help</h2>
+<rdev-fold>
+<details><summary>How do I review a project?</summary>
+<div>
+<div><p>Open the project to see its client, delivery status and frame count.</p></div></div></details>
+<details><summary>Where are my favorites?</summary>
+<div>
+<div><p>Choose Toggle favorite in a project menu, then select Favorites only.</p></div></div></details></rdev-fold></section></section>
+</main></div></body></html>

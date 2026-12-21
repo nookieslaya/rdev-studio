@@ -217,13 +217,13 @@ function createTile(effect) {
       }
     })
   }
-  if (['dialog','tooltip','toast','switch','progress','transition'].includes(effect.slug)) for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
+  if (['tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'].includes(effect.slug)) for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
     tile.addEventListener(event, () => {
       const active = tile.matches(':hover,:focus-within')
       const stage = tile.firstElementChild
       const trigger = stage.querySelector('rdev-tooltip button')
       trigger?.dispatchEvent(new PointerEvent(active ? 'pointerenter' : 'pointerleave', {pointerType:'mouse'}))
-      stage.querySelector('.dialog-mini')?.classList.toggle('open', active)
+      stage.querySelector('.dialog-mini,.tabs-mini,.menu-mini,.drawer-mini')?.classList.toggle('open', active)
       const toast = stage.querySelector('rdev-toast')
       if (active && toast?.show && !toast.querySelector(':scope > div:not([role])')) toast.show('Settings saved', 'Undo', () => {})
       const second = stage.querySelectorAll('rdev-switch input')[1]

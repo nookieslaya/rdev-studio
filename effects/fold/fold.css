@@ -4,6 +4,6 @@ rdev-fold summary::-webkit-details-marker { display: none; }
 rdev-fold summary::after { content: ''; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat, linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat; transition: rotate .5s cubic-bezier(.3,1.3,.3,1); }
 rdev-fold details[data-open] > summary::after { rotate: 135deg; }
 rdev-fold > details > summary + * > * { position: relative; transform-origin: 50% 0; backface-visibility: hidden; }
-rdev-fold > details > summary + * > *::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent, #041614); opacity: calc(var(--fold-shade, 0) * .5); pointer-events: none; }
+rdev-fold > details > summary + * > *::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent, var(--fold-shadow,#041614)); opacity: calc(var(--fold-shade, 0) * .5); pointer-events: none; }
 rdev-fold > details > summary + div > div { display:flow-root; }
 @media (prefers-reduced-motion: reduce) { rdev-fold, rdev-fold *, rdev-fold *::before, rdev-fold *::after { transition-duration:0s !important; transition-delay:0s !important; } }

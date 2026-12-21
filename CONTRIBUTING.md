@@ -41,6 +41,8 @@ Settings and parts are a stable promise. Add names without renaming existing one
 Run `npx playwright install` once, then `npm test` to run the browser tests.
 Run `npm run compare` to check that existing effects still look like the published version, or `npm run check` for both.
 
+Before a release also run `npm run test:react`. It installs the packed library with React, TypeScript and Vite in a temporary folder, builds the React code every effect page offers (plain and with every setting) plus the Riftroom example, type-checks it and opens it in Chromium, WebKit and Firefox.
+
 Run `npm run og -- <base url>` to make social cards from a running site.
 
 ## Report a bug

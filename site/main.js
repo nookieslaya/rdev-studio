@@ -1,3 +1,4 @@
+import './header.css'
 import './fonts.css'
 import './style.css'
 import './gallery.css'
@@ -7,8 +8,7 @@ import './holo-card.css'
 import {legacyUrl, readRoute} from './routes.js'
 import {drawIcons} from './icons.js'
 import {connectInstall} from './install.js'
-import {connectMenu} from './menu.js'
-import {connectPalette} from './palette.js'
+import {connectHeader} from './header.js'
 
 const redirect = legacyUrl(location.href)
 if (redirect) location.replace(redirect)
@@ -26,12 +26,9 @@ async function showPage() {
   if (page !== 'detail') await import('../elements/index.js')
   drawIcons()
   connectInstall()
-  connectMenu()
-  const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'
-  for (const key of document.querySelectorAll('kbd')) key.textContent = shortcut
+  connectHeader(page)
   if (page === 'gallery') (await import('./gallery.js')).connectGallery()
   else {
-    connectPalette()
     if (page === 'home') (await import('./home.js')).connectHome()
     else if (page === 'detail') await import('./detail.js')
   }

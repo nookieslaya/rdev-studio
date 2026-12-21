@@ -5,6 +5,9 @@ import {properties} from './props.js'
 const image = ['<img src="/photo.webp" alt="What it shows">']
 const pair = [...image, '<img slot="back" src="/second.webp" alt="What the other side shows">']
 export const content = {
+  tabs: ["<div aria-label=\"Studio\"><button type=\"button\">Projects</button><button type=\"button\">Clients</button><button type=\"button\">Team</button></div><p>Fire line</p><p>Atlas Journal</p><p>Jane Doe</p>"],
+  menu: [`<button type="button">Actions</button><div hidden><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>View details</button><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 4 2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1z"/></svg>Favorite</button><hr><button type="button" data-danger><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/></svg>Archive</button></div>`],
+  drawer: ["<button type=\"button\" data-open-drawer>Details</button><dialog aria-labelledby=\"drawer-title\"><img src=\"/photos/volcano-morning.webp\" alt=\"Volcano at dawn\"><h2 id=\"drawer-title\">Fire line</h2><p>Atlas Journal · 48 frames</p><button type=\"button\" data-close>Close</button></dialog>"],
   'dialog': ["<button type=\"button\" commandfor=\"info\" command=\"show-modal\">Details</button><dialog id=\"info\" aria-label=\"Export details\" closedby=\"any\"><p>24 photos · 86 MB</p><form method=\"dialog\"><button autofocus data-close>Close</button></form></dialog>"],
   'tooltip': ["<button type=\"button\" aria-describedby=\"hint\">Queue</button><span id=\"hint\" role=\"tooltip\" hidden>Review the saved settings</span>"],
   'toast': ["<div role=\"status\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions\"></div>"],
@@ -112,7 +115,7 @@ export function example(key, technology, values) {
     }).format(values.get('value') || 24860)
     children = [(values.get('prefix') || '') + number + (values.get('suffix') || '')]
   }
-  const inner = children.map(line => react ? line.replace('commandfor=', 'commandFor=').replace(' autofocus ', ' autoFocus ').replace(/stroke-width=/g,'strokeWidth=').replace(/<(input|img)([^>]*)>/g, '<$1$2 />') : line)
+  const inner = children.map(line => react ? line.replace('commandfor=', 'commandFor=').replace(' autofocus ', ' autoFocus ').replace(/stroke-width=/g,'strokeWidth=').replace(/<(input|img|hr)([^>]*)>/g, '<$1$2 />') : line)
   const attributes = [], styles = []
   for (const row of rows) {
     const value = values.get(row[0])

@@ -34,6 +34,9 @@ const collection = `<header><img src="/photos/volcano-morning.webp" alt="">
   <div><strong>Fire line</strong><small>Iceland · 24 frames</small></div></header>`
 
 const scenes = {
+  tabs: ["Switch panels with Left and Right", `<div class="ui-demo"><rdev-tabs>${content.tabs.join("")}</rdev-tabs></div>`],
+  menu: ["Open Actions with Down and dismiss with Escape", `<div class="ui-demo"><rdev-menu>${content.menu.join("")}</rdev-menu></div>`],
+  drawer: ["Open Details and press Escape to return", `<div class="ui-demo"><rdev-drawer>${content.drawer.join("")}</rdev-drawer></div>`],
   'dialog': ["Press Details and close with Escape", `<div class="rift">${collection}<rdev-dialog><rdev-press-button><button type="button" commandfor="info" command="show-modal">Details</button></rdev-press-button><dialog id="info" aria-label="Export details" closedby="any"><p>24 photos · 86 MB</p><form method="dialog"><rdev-press-button><button autofocus data-close>Close</button></rdev-press-button></form></dialog></rdev-dialog></div>`],
   'tooltip': ["Hover or Tab to Queue and dismiss with Escape", `<div class="rift">${collection}<rdev-tooltip><rdev-press-button><button type="button" aria-describedby="hint">Queue</button></rdev-press-button><span id="hint" role="tooltip" hidden>Review the saved settings</span></rdev-tooltip></div>`],
   'toast': ["Save twice, then hover, focus or swipe a notice", `<div class="rift">${collection}<rdev-toast>${content.toast.join('')}</rdev-toast><rdev-press-button><button type="button">Save settings</button></rdev-press-button></div>`],
@@ -271,7 +274,7 @@ export function mountScene(name, el) {
   const scene = scenes[name]
   if (!scene) return
   const wrapper = document.createElement('div')
-  wrapper.className = 'scene ' + name
+  wrapper.className = 'scene ' + (name === 'tabs' ? 'studio-tabs' : name)
   wrapper.innerHTML = scene[1]
   document.querySelector('.hint span').textContent = scene[0]
   // Scenes with a slot get the element there; another one may already be part of the scene.

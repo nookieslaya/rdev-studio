@@ -1,0 +1,54 @@
+<!-- Tabs: selected is a zero-based index. Disabled tabs are skipped. -->
+<div class="rdev-card"><small>Tabs</small>
+<rdev-tabs>
+<div aria-label="Studio views">
+<rdev-press-button><button>Overview</button></rdev-press-button>
+<rdev-press-button><button>Galleries</button></rdev-press-button>
+<rdev-press-button><button>Clients</button></rdev-press-button>
+<rdev-press-button><button disabled>Team</button></rdev-press-button></div>
+
+<section>
+<div class="feature"><img src="/photos/volcano-morning.webp" alt="">
+<div><h3>Fire line</h3>Atlas Journal · 48 frames</div><span class="rdev-badge" data-tone="warning">In review</span></div></section>
+
+<section>
+<div class="strip"><img src="/photos/aurora.webp" alt="Aurora drift"><img src="/photos/volcano-morning.webp" alt="Fire line"><img src="/photos/ice-cave.webp" alt="Blue hour"></div></section>
+
+<section><p>Northline · Atlas Journal · Stillwater</p></section>
+
+<section>Team</section></rdev-tabs></div>
+
+<!-- Menu: align=start or end. Drawer: side=left, right or bottom. -->
+<div class="rdev-card"><small>Menu and Drawer</small>
+<rdev-drawer data-id="1">
+<div class="row">
+<rdev-menu align="start">
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="secondary" >Actions<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></rdev-press-button>
+<div hidden>
+<rdev-press-button><button data-details><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>View details<kbd>Enter</kbd></button></rdev-press-button>
+<rdev-press-button><button data-star><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Toggle favorite</button></rdev-press-button>
+<rdev-press-button><button disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export RAW</button></rdev-press-button><hr>
+<rdev-press-button><button data-danger><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></button></rdev-press-button></div></rdev-menu>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="primary" data-open-drawer>Open drawer<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></rdev-press-button>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="secondary" disabled>Export</button></rdev-press-button>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="danger" data-archive>Archive</button></rdev-press-button></div>
+<dialog aria-label="Project details">
+<div class="line"><small>Project details</small>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="secondary" data-close data-icon aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></rdev-press-button></div>
+<article><img src="/photos/volcano-morning.webp" alt=""><h2>Fire line</h2><p>Atlas Journal · In review</p><p>48 frames · Digital delivery</p></article>
+<rdev-press-button><button class="rdev-button" data-size="sm" data-kind="primary" data-close>Done</button></rdev-press-button></dialog></rdev-drawer></div>
+<!-- Canopy: still keeps the header visible. Set scroller to the scrolling ancestor. -->
+<div class="rdev-card"><small>Canopy</small>
+<div class="preview">
+<rdev-canopy still scroller=".preview">
+<header><strong><svg class="icon" aria-hidden="true"><use href="#i-aperture"/></svg>Fieldwork</strong>
+<nav>
+<rdev-press-button><a class="rdev-button" data-size="sm" data-kind="ghost" href="#studio">Projects</a></rdev-press-button>
+<rdev-press-button><a class="rdev-button" data-size="sm" data-kind="ghost" href="#help">Help</a></rdev-press-button></nav><span hidden></span>
+<rdev-menu>
+<rdev-press-button><button class="rdev-button account" data-size="sm" data-kind="secondary" aria-label="Account menu"><span class="rdev-avatar">JD</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></rdev-press-button>
+<div hidden>
+<p class="menu-head"><strong>Jane Doe</strong><span>jane@fieldwork.studio</span></p><hr>
+<rdev-press-button><a href="#studio"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Studio projects</a></rdev-press-button>
+<rdev-press-button><a href="#components"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Components</a></rdev-press-button>
+<rdev-press-button><button data-mode><svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>Switch theme</button></rdev-press-button></div></rdev-menu></header></rdev-canopy><img src="/photos/wave.webp" alt=""></div></div>

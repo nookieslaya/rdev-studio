@@ -24,6 +24,9 @@ const register = {
   shine: () => import('@rdev-studio/styles/shine'),
   'press-button': () => import('@rdev-studio/styles/press-button'),
   burst: () => import('@rdev-studio/styles/burst'),
+  tabs: () => import('@rdev-studio/styles/tabs'),
+  menu: () => import('@rdev-studio/styles/menu'),
+  drawer: () => import('@rdev-studio/styles/drawer'),
   dialog: () => import('@rdev-studio/styles/dialog'),
   tooltip: () => import('@rdev-studio/styles/tooltip'),
   toast: () => import('@rdev-studio/styles/toast'),
@@ -268,6 +271,22 @@ export const PressButton = effectComponent('press-button')
 
 export const Burst = effectComponent('burst')
 
+const TabsElement = effectComponent('tabs')
+
+export const Tabs = forwardRef(function Tabs({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    const change = event => { if (event.target === node) onChange(event) }
+    node.addEventListener('change', change)
+    return () => node.removeEventListener('change', change)
+  }, [onChange])
+  return createElement(TabsElement, {...props, ref: host})
+})
+export const Menu = effectComponent('menu')
+export const Drawer = effectComponent('drawer')
 export const Dialog = effectComponent('dialog')
 export const Tooltip = effectComponent('tooltip')
 export const Toast = effectComponent('toast')

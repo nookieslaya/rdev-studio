@@ -9,6 +9,7 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m3 12 6 6L21 5' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
   clip-path: inset(0 100% 0 0);
 }
+:where(rdev-check-trace > input:checked) { background-color: var(--check-trace-fill, transparent); }
 :where(rdev-check-trace > input:checked)::before { clip-path: inset(0); }
 :where(rdev-check-trace > input:indeterminate)::before { mask: none; block-size: 2px; clip-path: inset(0); }
 :where(rdev-check-trace > input:disabled) { opacity: .6; }

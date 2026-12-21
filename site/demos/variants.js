@@ -10,7 +10,7 @@ import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 import button from '../../effects/button.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{dialog,tooltip,toast,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{tabs,menu,drawer,dialog,tooltip,toast,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -27,6 +27,9 @@ const palette = [
 const accent = ['--accent', 'Accent', 'color']
 const color = ['--color', 'Color', 'color']
 const demos = {
+  tabs: [[["selected", "Selected", 0, 2, 1], ["--gap", "Gap", 0, 60, 1], ["--edge", "Edge", "color"], ["--color", "Color", "color"]], {"Tabs": [0, 20, "#888888", "#234f42"]}],
+  menu: [[["align", "Align", {"start": "Start", "end": "End"}], ["--paper", "Paper", "color"], ["--ink", "Ink", "color"], ["--edge", "Edge", "color"], ["--danger", "Danger", "color"]], {"Menu": ["end", "#ffffff", "#000000", "#888888", "#c43c27"]}],
+  drawer: [[["side", "Side", {"left": "Left", "right": "Right", "bottom": "Bottom"}], ["--width", "Width", 200, 800, 10], ["--paper", "Paper", "color"], ["--ink", "Ink", "color"], ["--veil", "Veil", "color"]], {"Drawer": ["right", 420, "#ffffff", "#000000", "#091511"]}],
   'dialog': [[["duration", "Duration (ms)", 0, 1200, 10], ["--veil", "Backdrop", "color"]], {"Dialog": [310, "#111827"]}],
   'tooltip': [[["delay", "Delay (ms)", 0, 2000, 10], ["--paper", "Background", "color"], ["--ink", "Text", "color"]], {"Tooltip": [360, "#172223", "#ffffff"]}],
   'toast': [[["duration", "Duration (ms)", 1500, 60000, 10], ["--paper", "Background", "color"], ["--ink", "Text", "color"]], {"Toast": [6000, "#182021", "#ffffff"]}],
@@ -370,7 +373,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
             : key === '--dock-bar'
               ? '38'
               : ''
-      const value = input.value + (key === '--dialog-veil' ? '88' : unit)
+      const value = input.value + (['--dialog-veil','--drawer-veil'].includes(key) ? '88' : ['--tabs-edge','--menu-edge'].includes(key) ? '55' : unit)
       values.set(key, value)
       if (output) {
         output.value = input.value
@@ -379,7 +382,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       if (key.startsWith('--')) el.style.setProperty(key, value)
       else if (el.getAttribute(key) !== input.value) {
         el.setAttribute(key, input.value)
-        if (category === 'buttons' && el.matches(':defined')) el.replaceWith(el)
+        if ((category === 'buttons' || name === 'tabs') && el.matches(':defined')) el.replaceWith(el)
       }
       if (name === 'tug') {
         for (const tug of el.closest('.study').querySelectorAll('nav rdev-tug')) {
@@ -458,7 +461,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   for (const ext of ['js', 'css'])
     files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
-  if (['dialog','tooltip','toast','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface
+  if (['tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface
   if (category === 'buttons') files['button.js'] = button
   if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']
   if (files[name + '.js']?.includes('../layout.js')) files['layout.js'] = layout

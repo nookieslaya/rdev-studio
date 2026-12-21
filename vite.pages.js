@@ -124,14 +124,25 @@ function servePages(server, dev) {
 export function pages() {
   return {
     name:'site-pages',
+    enforce:'pre',
+    transform(css, id) {
+      if (id.endsWith('.css?menu-preview')) return '@scope (.menu-preview) {\n' + css + '\n}'
+    },
     configureServer(server) { servePages(server, true) },
     configurePreviewServer(server) { servePages(server, false) },
     transformIndexHtml:{
       order:'pre',
       handler(html) {
-        if (html.includes('<!-- dark panel -->')) {
+        const theme = html.includes('<!-- dark panel -->')
+        const header = readFileSync(new URL('./site/header.html', import.meta.url), 'utf8')
+        html = html.replace('<!-- site header -->', header.trim())
+          .replaceAll('{{install}}', theme ? homeUrl() + '#install' : '#install')
+        if (theme) {
+          const icons = readFileSync(new URL('./site/riftroom-icons.html', import.meta.url), 'utf8')
+          const samples = readFileSync(new URL('./site/riftroom-navigation.html', import.meta.url), 'utf8')
+          html = html.replace('<!-- riftroom icons -->', icons)
           const panel = html.match(/<section class="panel[^]*?<\/section>/)[0]
-          return html.replace('<!-- dark panel -->', panel.replaceAll('light', 'dark').replace('Light', 'Dark'))
+          html = html.replace('<!-- dark panel -->', panel.replaceAll('light', 'dark').replace('Light', 'Dark')).replaceAll('<!-- navigation samples -->', samples)
         }
         return html.replace(/{{(\w+)}}/g, (_, key) => links[key])
           .replace('<!-- page metadata -->', metadata(home))

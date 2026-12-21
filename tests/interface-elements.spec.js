@@ -163,7 +163,7 @@ test('transition native links and history on opted-in documents', async ({page})
   await expect(page.locator('h2')).toHaveCSS('view-transition-name','rdev-title')
 })
 
-for (const name of ['dialog','tooltip','toast','switch','progress','transition']) {
+for (const name of ['tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition']) {
   test(name + ' disconnects and reconnects', async ({page}) => {
     const host = await open(page,name)
     expect(await host.evaluate(el => {
@@ -171,7 +171,7 @@ for (const name of ['dialog','tooltip','toast','switch','progress','transition']
       el.querySelector('button,input')?.click()
       const parent = el.parentNode
       el.remove()
-      const clean = !el.show && !el.dismiss && !el.querySelector('dialog[open],.finished') &&
+      const clean = !el.show && !el.dismiss && !el.querySelector('dialog[open],.finished,.tabs-line,[role=menuitem]') &&
         !el.getAnimations({subtree:true}).length
       parent.prepend(el)
       return clean
@@ -183,3 +183,64 @@ for (const name of ['dialog','tooltip','toast','switch','progress','transition']
     if (name === 'progress') await expect(host.locator('span')).toHaveCount(1)
   })
 }
+
+test('tabs select on focus, wrap and reject invalid selection', async ({page}) => {
+  const host = await open(page,'tabs')
+  await host.evaluate(el => {
+    el.setAttribute('selected','1.5')
+    el.replaceWith(el)
+  })
+  const tabs = host.getByRole('tab')
+  await expect(host.getByRole('tablist')).toHaveAccessibleName('Studio')
+  await expect(tabs.first()).toHaveAttribute('aria-selected','true')
+  await tabs.first().focus()
+  for (const [key,index] of [['ArrowLeft',2],['Home',0],['ArrowRight',1],['End',2]]) {
+    await page.keyboard.press(key)
+    await expect(tabs.nth(index)).toBeFocused()
+    await expect(tabs.nth(index)).toHaveAttribute('aria-selected','true')
+  }
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect.poll(() => host.evaluate(animations)).toBe(0)
+  await expect(host.getByRole('tabpanel')).toHaveText('Jane Doe')
+})
+
+test('menu arrows, Escape, Tab and outside dismissal', async ({page}) => {
+  const host = await open(page,'menu')
+  const trigger = host.locator('[aria-haspopup=menu]')
+  await host.evaluate(el => el.setAttribute('align','invalid'))
+  await trigger.press('ArrowUp')
+  await expect(host.getByRole('menuitem').last()).toBeFocused()
+  await expect(trigger).toHaveAttribute('aria-expanded','true')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect.poll(() => host.evaluate(animations)).toBe(0)
+  const right = el => el.getBoundingClientRect().right
+  expect(await host.getByRole('menu').evaluate(right)).toBeCloseTo(await trigger.evaluate(right), 0)
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await trigger.press('ArrowDown')
+  await expect(host.getByRole('menuitem').first()).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(trigger).not.toBeFocused()
+  await expect(host.getByRole('menu')).toBeHidden()
+  await trigger.click()
+  await page.mouse.click(2,2)
+  await expect(trigger).toHaveAttribute('aria-expanded','false')
+})
+
+test('drawer defaults to right and returns focus on Escape and backdrop', async ({page}) => {
+  const host = await open(page,'drawer')
+  const trigger = host.locator('[data-open-drawer]')
+  const dialog = host.getByRole('dialog')
+  await host.evaluate(el => el.setAttribute('side','invalid'))
+  await trigger.click()
+  await expect(dialog).toHaveAccessibleName('Fire line')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect.poll(() => host.evaluate(animations)).toBe(0)
+  expect(await dialog.evaluate(el => el.getBoundingClientRect().right)).toBe(page.viewportSize().width)
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await page.mouse.click(2,2)
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+})

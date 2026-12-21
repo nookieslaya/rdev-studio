@@ -1,0 +1,12 @@
+rdev-drawer>dialog{--slide:100% 0;box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,var(--drawer-width,420px));max-width:none;height:100dvh;max-height:100dvh;overscroll-behavior:contain;border:0;padding:26px;background:var(--drawer-paper,Canvas);color:var(--drawer-ink,CanvasText)}
+rdev-drawer[side=left]>dialog{inset:0 auto 0 0;--slide:-100% 0}
+rdev-drawer[side=bottom]>dialog{inset:auto 0 0;--slide:0 100%;width:100%;height:auto;max-height:90dvh;border-radius:22px 22px 0 0}
+@media(max-width:560px){
+ rdev-drawer:is([side],:not([side]))>dialog{inset:auto 0 0;--slide:0 100%;width:100%;height:auto;max-height:90dvh;border-radius:22px 22px 0 0}
+}
+rdev-drawer>dialog::backdrop{background:var(--drawer-veil,#09151188)}
+html:has(rdev-drawer>dialog:modal){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ rdev-drawer>dialog[open]{animation:drawer-in var(--rdev-duration,280ms) var(--rdev-ease,ease)}
+}
+@keyframes drawer-in{from{translate:var(--slide)}}

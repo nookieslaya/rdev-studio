@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- React types accept `commandFor` and `command` on buttons, so the Dialog example type-checks.
+- Contour reads its sample pixel without a Chrome performance warning.
+- New `npm run test:react` checks the copied React code of every effect in a blank React project.
+- Added Tabs (`selected`), Menu (`align`) and Drawer (`side`) with React adapters, gallery demos and Riftroom studio examples.
+- Check Trace uses `--check-trace-fill` (transparent) for the checked background and `--rdev-accent` for the mark. Fold uses `--fold-shadow` (#041614) for the gradient.
+- Riftroom’s Get code dialog includes the full sheet for npm and CDN use, plus a React example.
+- The Riftroom page uses the same site header as the gallery, with a theme toolbar below it.
+
 ## 0.38.0
 
 - Centered Select Motion labels and chevrons, matched the arrow to the text color and styled Riftroom menu spacing, hover and selection in both modes.

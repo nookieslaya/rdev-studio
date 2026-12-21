@@ -1,10 +1,16 @@
 import type {CSSProperties, ForwardRefExoticComponent, HTMLAttributes, RefAttributes} from 'react'
 
+/** Check Trace uses `--check-trace-fill` (transparent) for the checked background and `--rdev-accent` for the mark. Fold uses `--fold-shadow` (#041614) for the gradient. */
 // React's own style type rejects CSS variables such as --rdev-accent.
 /** Dialog uses `--dialog-paper` and `--dialog-ink`, Switch uses `--switch-thumb`,
 Check Trace uses `--check-trace-size` and Toast uses `--toast-hover`.
 Roll, Shine, Press Button, Hold, Submit, Segment and Trace accept
 `--rdev-button-height` and `--rdev-button-width` for minimum sizes. */
+// React supports the invoker command attributes that open Dialog, but its types may lag behind.
+declare module 'react' {
+  interface ButtonHTMLAttributes<T> {commandFor?: string, command?: string}
+}
+
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}
 type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticComponent<
   Omit<HTMLAttributes<HTMLElement>, 'style' | (keyof Props & 'onChange')> & {style?: Style} & Props & RefAttributes<Node>
@@ -413,3 +419,13 @@ export const Progress: Effect<{duration?: number}>
 
 /** `duration` (300, 0–1000) — Duration in milliseconds. `--transition-rise` (14px, length) — Rise. */
 export const Transition: Effect<{duration?: number}>
+
+/** Use a named first child with buttons followed by one sibling per panel. Leave panels visible in HTML. The zero-based `selected` attribute sets the initial tab, falling back to the first enabled button. Focus selects automatically. Left/Right wrap, Home/End jump, disabled buttons are skipped. The line follows size changes. CSS defaults are `--tabs-gap: 20px`, `--tabs-edge: #8885` and `--tabs-color: var(--rdev-accent,currentColor)`. */
+export const Tabs: Effect<{selected?: number, onChange?: TabsChange}>
+type TabsChange = (event: CustomEvent<{selected: number}>) => void
+
+/** Use a trigger button and a final hidden container of actions or links. Use hr for separators, kbd for hints and data-danger for destructive items. `align="start"` aligns left, otherwise end (right). Uses manual Popover with CSS anchors and flip fallbacks where available, fixed coordinates otherwise. Up/Down open or move, Home/End jump, Escape restores trigger focus, Tab exits and outside presses dismiss. CSS defaults are `--menu-paper: Canvas`, `--menu-ink: CanvasText`, `--menu-edge: #8885`, `--menu-danger: #c43c27`. */
+export const Menu: Effect<{align?: 'start' | 'end'}>
+
+/** Wrap one or more data-open-drawer buttons and a direct, labelled dialog with a data-close button. Native showModal handles focus containment and Escape. Backdrop dismissal requires a press and click outside. Closing returns focus to the opener. `side` accepts left, bottom or right (default and fallback). At 560px or narrower all sides become bottom sheets. CSS defaults are `--drawer-width: 420px`, `--drawer-paper: Canvas`, `--drawer-ink: CanvasText`, `--drawer-veil: #09151188`. */
+export const Drawer: Effect<{side?: 'left' | 'right' | 'bottom'}>

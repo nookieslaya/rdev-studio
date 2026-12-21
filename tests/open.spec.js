@@ -214,7 +214,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       const code = file(i ? 'src/Example.jsx' : 'index.html')
       const css = file(i ? 'src/style.css' : 'style.css')
       expect(code + css).not.toMatch(/data:|#detail|preset-stage|tile-stage|--reach:|--_extra/)
-      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!(?:autoplay|squish-avoid|pointer|fixed|roam-exit|tug-area|close)(?=[\s=>]))|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
+      expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!(?:autoplay|squish-avoid|pointer|fixed|roam-exit|tug-area|close|danger|open-drawer)(?=[\s=>]))|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
       expect(css).toContain('100dvh')
       for (const photo of photos) expect(code).toContain(assets + photo)
       expect(code.match(/crossorigin="anonymous"/gi) ?? []).toHaveLength(photos.length)

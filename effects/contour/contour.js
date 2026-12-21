@@ -67,7 +67,7 @@ export function connectContour(host) {
   const gl = canvas.getContext('webgl')
   let program = terrain(gl)
   canvas.classList.toggle('still', !program)
-  const pixel = document.createElement('canvas').getContext('2d')
+  const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   return motion(
     host,
     { attributeFilter: ['speed', 'density', 'strength', 'style', 'class'] },

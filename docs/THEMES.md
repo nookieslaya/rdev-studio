@@ -62,7 +62,15 @@ ring and use a soft background. Segment and Toast buttons opt in automatically.
 
 Light and Pine are the defaults. Set `data-rdev-mode="dark"` on the theme root.
 Set `data-accent` there to `Pine`, `Indigo` (#404e95 / #b6c3ff) or
-`Clay` (#923e27 / #ffb194). Funnel Sans is optional and supplied by the site.
+`Clay` (#923e27 / #ffb194). Riftroom is designed with Funnel Sans, which the package does not include. Load it from Google Fonts or self-host it; without it the theme falls back to the system font:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&family=JetBrains+Mono:wght@400&display=swap">
+```
+
+The "Get code" dialog on the Riftroom page has a complete page for CDN use, imports for bundlers and a React example.
 
 | Token | Purpose | Light | Dark |
 | --- | --- | --- | --- |
@@ -118,3 +126,11 @@ Declare your layer after Riftroom, or establish the order before importing.
   [data-rdev-theme="riftroom"][data-rdev-mode="dark"] { --rr-accent: #ccbaff; }
 }
 ```
+
+## Riftroom navigation and choices
+
+Tabs uses `--tabs-color` (accent), `--tabs-edge` (border) and `--tabs-gap` (20px). Menu maps `--menu-paper`, `--menu-ink`, `--menu-edge` and `--menu-danger` to surface, ink, border and danger. Drawer uses `--drawer-paper` (surface), `--drawer-ink` (ink), `--drawer-veil` (dialog veil) and `--drawer-width` (420px). All three inherit `--rdev-duration` and `--rdev-ease`.
+
+Canopy uses `--canopy-background` (surface), `--canopy-ink` and `--canopy-top-ink` (ink). Fold uses border, accent, muted and ink. Choices use the soft hover outline. Checked marks use accent ink over accent.
+
+Check Trace uses `--check-trace-fill` (transparent) for the checked background and `--rdev-accent` for the mark. Fold uses `--fold-shadow` (#041614) for the gradient.

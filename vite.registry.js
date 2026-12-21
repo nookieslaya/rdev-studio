@@ -26,7 +26,7 @@ items.push(theme)
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
-  const bubble = ['bubble','split','sidebar','bento','hold','segment'].includes(name)
+  const bubble = ['bubble','split','sidebar','bento','hold','segment','tabs'].includes(name)
   const rotating = declaration.endsWith(', Rotating')
   const playable = /,\s*Playable$/.test(declaration)
   const squish = name === 'squish'
@@ -52,7 +52,7 @@ ${bubble ? `    const host = useRef<HTMLElement>(null)
     useEffect(() => {
       if (!onChange) return
       const node = host.current!
-      const listener = onChange as EventListener
+      const listener = ${name === 'tabs' ? '(event: Event) => { if (event.target === node) onChange(event as CustomEvent<{selected: number}>) }' : 'onChange as EventListener'}
       node.addEventListener('change', listener)
       return () => node.removeEventListener('change', listener)
     }, [onChange])

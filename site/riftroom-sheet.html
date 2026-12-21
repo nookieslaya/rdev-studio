@@ -1,0 +1,169 @@
+<!-- data-rdev-mode = light | dark, data-accent = Pine | Indigo | Clay -->
+<section id="components" data-rdev-theme="riftroom" data-rdev-mode="light" data-accent="Pine">
+  <div class="panel stack">
+    <div class="line"><h2>Light</h2><span class="chips" aria-hidden="true"></span></div>
+
+    <!-- Card groups related controls. Use stack for vertical spacing. -->
+    <div id="buttons" class="rdev-card stack">
+      <small>01 / Buttons</small>
+      <!-- data-kind = primary | secondary | ghost | danger, data-size = md | sm -->
+      <div class="row">
+        <rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="md">Primary</button></rdev-shine>
+        <rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="md">Secondary</button></rdev-spill>
+        <rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="md">Ghost</button></rdev-roll>
+        <rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="md">Danger</button></rdev-press-button>
+      </div>
+      <div class="row">
+        <rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="sm">Primary</button></rdev-shine>
+        <rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="sm">Secondary</button></rdev-spill>
+        <rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="sm">Ghost</button></rdev-roll>
+        <rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="sm">Danger</button></rdev-press-button>
+      </div>
+      <!-- disabled prevents activation. Pair data-icon with an accessible name. -->
+      <div class="row">
+        <rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" disabled>Unavailable</button></rdev-press-button>
+        <rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-icon aria-label="Add gallery"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg></button></rdev-press-button>
+      </div>
+    </div>
+
+    <div class="rdev-card stack">
+      <small>02 / Fields</small>
+      <!-- Field with optional hint -->
+      <label class="rdev-field">Gallery name
+        <input class="rdev-control" value="Fire line">
+        <span class="rdev-hint">Shown on the cover.</span>
+      </label>
+      <!-- Set aria-invalid to true and link the error by ID. -->
+      <label class="rdev-field">Client email
+        <input class="rdev-control" type="email" value="mira@" required
+               aria-invalid="true" aria-describedby="error">
+        <span id="error" class="rdev-error">Enter a complete email address.</span>
+      </label>
+      <!-- Use textarea for multiple lines. -->
+      <label class="rdev-field">Welcome note
+        <textarea class="rdev-control">Choose your favorite frames.</textarea>
+      </label>
+      <!-- checked sets the initial choice. Radios share a name. -->
+      <div class="row">
+        <label><input class="rdev-choice" type="checkbox" checked> Downloads</label>
+        <label><input class="rdev-choice" type="radio" name="access" checked> Public</label>
+        <label><input class="rdev-choice" type="radio" name="access"> Private</label>
+      </div>
+    </div>
+
+    <div class="rdev-card stack">
+      <small>03 / Status</small>
+      <div class="row">
+        <!-- Avatar initials -->
+        <span class="rdev-avatar">MK</span>
+        <!-- Badge data-tone = neutral | success | warning | danger | info -->
+        <span class="rdev-badge" data-tone="neutral">Draft</span>
+        <span class="rdev-badge" data-tone="success">Live</span>
+        <span class="rdev-badge" data-tone="warning">Expiring</span>
+        <span class="rdev-badge" data-tone="danger">Failed</span>
+      </div>
+      <!-- Horizontal separator -->
+      <hr class="rdev-separator">
+      <!-- Alert data-tone = info | success | danger | warning | neutral -->
+      <div class="rdev-alert" data-tone="info">Invitations expire in 7 days.</div>
+      <div class="rdev-alert" data-tone="success">Gallery published.</div>
+      <div class="rdev-alert" data-tone="danger">Upload failed. Try again.</div>
+      <!-- Replace skeletons and clear aria-busy when ready. -->
+      <div aria-busy="true">
+        <span class="rdev-skeleton"></span>
+        <span class="rdev-skeleton"></span>
+      </div>
+    </div>
+
+    <div class="rdev-card stack">
+      <small>04 / Motion</small>
+      <!-- Segment starts with one pressed button. -->
+      <rdev-segment role="group" aria-label="Resolution">
+        <button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Original">Original</button>
+        <button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Web">Web</button>
+        <button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Print">Print</button>
+      </rdev-segment>
+      <!-- Remove checked to start the switch or traced checkbox off. -->
+      <label class="line">Watermark previews
+        <rdev-switch><input type="checkbox" role="switch" name="mark" checked></rdev-switch>
+      </label>
+      <label><rdev-check-trace><input type="checkbox" checked></rdev-check-trace> Include metadata</label>
+      <!-- Add selected to choose a different default format. -->
+      <label class="rdev-field">Format
+        <rdev-select-motion>
+          <select class="rdev-control" name="format">
+            <option>JPEG</option>
+            <option>TIFF</option>
+            <option>PNG</option>
+          </select>
+        </rdev-select-motion>
+      </label>
+      <!-- Link the tooltip by ID. -->
+      <div class="line">
+        <strong>Storage · 64 of 100 GB</strong>
+        <rdev-tooltip>
+          <rdev-press-button>
+            <button type="button" class="rdev-button" data-kind="secondary" data-icon
+                    aria-label="Storage help" aria-describedby="hint"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+          </rdev-press-button>
+          <span hidden role="tooltip" id="hint">What counts toward storage?</span>
+        </rdev-tooltip>
+      </div>
+      <!-- Progress value out of max -->
+      <rdev-progress><progress value="64" max="100" aria-label="Storage used"></progress></rdev-progress>
+      <!-- Add open to details to start expanded. -->
+      <rdev-fold>
+        <details>
+          <summary>What counts toward storage?</summary>
+          Originals and exports count. Gallery previews are free.
+        </details>
+      </rdev-fold>
+      <div class="row">
+        <!-- Match commandfor to the dialog ID. -->
+        <rdev-dialog>
+          <rdev-spill>
+            <button type="button" class="rdev-button" data-kind="secondary"
+                    commandfor="gallery" command="show-modal">Open dialog</button>
+          </rdev-spill>
+          <dialog id="gallery" closedby="any" aria-labelledby="title">
+            <h2 id="title">Gallery access</h2>
+            <p>Only invited clients can view Fire line.</p>
+            <form method="dialog" class="row">
+              <rdev-press-button><button class="rdev-button" data-kind="secondary" autofocus data-close>Close</button></rdev-press-button>
+            </form>
+          </dialog>
+        </rdev-dialog>
+        <rdev-press-button><button type="button" class="rdev-button" data-kind="primary" id="notify">Show toast</button></rdev-press-button>
+      </div>
+    </div>
+    <!-- navigation samples -->
+    <!-- Call show(message) to announce a toast. -->
+    <rdev-toast>
+      <div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div>
+    </rdev-toast>
+  </div>
+</section>
+<script type="module">
+  const drawer = document.querySelector('rdev-drawer')
+  drawer.querySelector('[data-details]').onclick = () => drawer.querySelector('[data-open-drawer]').click()
+  drawer.querySelector('[data-archive]').onclick = () => drawer.querySelector('[data-danger]').click()
+  for (const button of drawer.querySelectorAll('[data-star],[data-danger]')) {
+    button.onclick = () => toast.show(button.textContent + ' · Preview')
+  }
+  document.querySelector('[data-mode]').onclick = () => {
+    const theme = document.querySelector('#components')
+    const dark = theme.dataset.rdevMode !== 'dark'
+    theme.dataset.rdevMode = dark ? 'dark' : 'light'
+    theme.querySelector('h2').textContent = dark ? 'Dark' : 'Light'
+  }
+  const email = document.querySelector('[type=email]')
+  email.oninput = () => {
+    email.setAttribute('aria-invalid', String(!email.validity.valid))
+    document.querySelector('#error').hidden = email.validity.valid
+  }
+  document.querySelector('rdev-tooltip button').onclick = () => document.querySelector('summary').click()
+  const toast = document.querySelector('rdev-toast')
+  for (const button of document.querySelectorAll('#buttons button, #notify')) {
+    button.onclick = () => toast.show(button.ariaLabel ? button.ariaLabel + ' · Preview' : 'Component preview')
+  }
+</script>

@@ -1,0 +1,12 @@
+rdev-tabs{display:block;min-width:0}
+rdev-tabs> :first-child{display:flex;position:relative;gap:var(--tabs-gap,20px);border-bottom:1px solid var(--tabs-edge,#8885);overflow:auto;padding:6px}
+rdev-tabs [role=tab]{white-space:nowrap;cursor:pointer;background:none;color:inherit;border:0;font:inherit;min-height:34px;padding:0 2px}
+rdev-tabs [role=tab][aria-selected=true]{color:var(--tabs-color,var(--rdev-accent,currentColor))}
+rdev-tabs .tabs-line{position:absolute;bottom:0;height:3px;background:var(--tabs-color,var(--rdev-accent,currentColor));border-radius:3px}
+rdev-tabs>[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ rdev-tabs .tabs-line{transition:all var(--rdev-duration,240ms) var(--rdev-ease,ease)}
+ rdev-tabs>[role=tabpanel]:not([hidden]){animation:tabs-in var(--rdev-duration,240ms) var(--rdev-ease,ease)}
+}
+@keyframes tabs-in{from{opacity:.3;translate:0 5px}}
+rdev-tabs>[role=tablist]>rdev-press-button{position:static;--rdev-button-height:34px}

@@ -7,6 +7,9 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
+  tabs: [["selected", "selected", "zero-based index", "0", "Initial tab."], ["--tabs-gap", null, "length", "20px", "Gap."], ["--tabs-edge", null, "color", "#8885", "Edge."], ["--tabs-color", null, "color", "var(--rdev-accent,currentColor)", "Color."]],
+  menu: [["align", "align", "start | end", "end", "Trigger edge."], ["--menu-paper", null, "color", "Canvas", "Paper."], ["--menu-ink", null, "color", "CanvasText", "Ink."], ["--menu-edge", null, "color", "#8885", "Edge."], ["--menu-danger", null, "color", "#c43c27", "Danger."]],
+  drawer: [["side", "side", "left | right | bottom", "right", "Opening edge."], ["--drawer-width", null, "length", "420px", "Width."], ["--drawer-paper", null, "color", "Canvas", "Paper."], ["--drawer-ink", null, "color", "CanvasText", "Ink."], ["--drawer-veil", null, "color", "#09151188", "Veil."]],
   'dialog': [
     ["--dialog-paper", null, "color", "#fffef7", "Panel background."],
     ["--dialog-ink", null, "color", "inherit", "Panel text."],

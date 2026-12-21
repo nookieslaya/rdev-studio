@@ -7,7 +7,7 @@
     </picture>
   </a>
   <h3>Effects you want to touch.</h3>
-  <p>83 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
+  <p>86 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
   <p>
     <a href="https://www.npmjs.com/package/@rdev-studio/styles"><img alt="npm version" src="https://img.shields.io/npm/v/%40rdev-studio%2Fstyles?style=flat&label=npm&color=27272a&labelColor=18181b"></a>
     <a href="https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-27272a?style=flat&labelColor=18181b"></a>
@@ -39,7 +39,7 @@ Every effect has a live preview with controls, ready code and a guide. Open any 
 | [Navigation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#navigation) | 5 | Transition, Sidebar, Canopy, Dock and Bubble |
 | [Cursor](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#cursor) | 4 | Pointer, Tug, Glimpse and Trail |
 | [Buttons](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#buttons) | 9 | Roll, Shine, Press, Burst, Hold, Submit, Segment, Morph and Trace |
-| [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 12 | Dialog, Tooltip, Toast, Toss, Sideways, Bento, Chapters, Curtain, Spill, Reveal, Pile and Fold |
+| [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 15 | Tabs, Menu, Drawer, Dialog, Tooltip, Toast, Toss, Sideways, Bento, Chapters, Curtain, Spill, Reveal, Pile and Fold |
 
 - **No runtime dependencies.** Import one effect or all of them.
 - **Made for every visitor.** Mouse, touch and keyboard work, and reduced motion is respected.

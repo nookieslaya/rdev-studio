@@ -3,7 +3,7 @@ import {effects, categories} from './catalog.js'
 import {mountEffect} from './mount.js'
 import {play} from './play.js'
 
-export function connectMenu() {
+export function connectMenu(loadPreview) {
   const header = document.querySelector('header')
   const button = header.querySelector('.menu-button')
   const panel = header.querySelector('.menu-panel')
@@ -103,13 +103,14 @@ export function connectMenu() {
     if (effect === current || !wide.matches) return
     current = effect
     stopDemo()
+    const ready = loadPreview?.()
     mountEffect(stage, effect)
     preview.querySelector(':scope > strong').textContent = effect.title
     preview.querySelector(':scope > p').textContent = effect.blurb
     for (const link of panel.querySelectorAll('[data-slug]')) link.toggleAttribute('data-shown', link.dataset.slug === effect.slug)
     const element = effect.category === 'forms' ? null : stage.firstElementChild
     const images = [...stage.querySelectorAll('img')].map(image => image.decode().catch(() => {}))
-    Promise.all(images).then(() => { if (current === effect && element) stopDemo = play(element) })
+    Promise.all([ready, ...images]).then(() => { if (current === effect && element) stopDemo = play(element) })
   }
   function toggle(expanded) {
     clearTimeout(timer)
