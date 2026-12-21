@@ -46,7 +46,9 @@ for (const { slug } of [...effects, { slug: 'gallery' }]) {
     test.setTimeout(60000)
     const gallery = slug === 'gallery'
     const stages = page.locator(gallery ? '.tile .tile-stage' : '.stage')
-    for (const [width, height] of sizes) {
+    // Chromium checks every size. The other engines check one wide and one narrow window.
+    const chosen = test.info().project.name === 'chromium' ? sizes : sizes.filter(([width, height]) => height === 900 || width === 390)
+    for (const [width, height] of chosen) {
       await test.step(width + 'x' + height, async () => {
         await page.setViewportSize({ width, height })
         await go(page, gallery ? '/gallery/' : '/effects/' + slug + '/')

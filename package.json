@@ -12,6 +12,7 @@
     "prebuild": "npm run pack:demo",
     "build": "vite build",
     "test": "playwright test",
+    "test:quick": "node scripts/test-quick.mjs",
     "compare": "node scripts/compare.mjs",
     "check": "npm run compare && npm test",
     "og": "node scripts/og.mjs",

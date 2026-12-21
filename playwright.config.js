@@ -1,10 +1,12 @@
 import { defineConfig } from '@playwright/test'
 const { CI, BASE_URL, WEBKIT_PATH } = process.env
 const heavy = /\/(pages|access)\.spec\.js$/
+// The StackBlitz export and the package test our own code, not the browser, so Chromium alone runs them.
+const sameInEvery = /\/(open|package)\.spec\.js$/
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  workers: CI ? 2 : 3,
+  workers: CI ? 2 : 5,
   retries: CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
@@ -16,10 +18,10 @@ export default defineConfig({
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
       name: 'webkit',
-      testIgnore: heavy,
+      testIgnore: [heavy, sameInEvery],
       use: { browserName: 'webkit', launchOptions: WEBKIT_PATH ? { executablePath: WEBKIT_PATH } : {} },
     },
-    { name: 'firefox', testIgnore: heavy, use: { browserName: 'firefox' } },
+    { name: 'firefox', testIgnore: [heavy, sameInEvery], use: { browserName: 'firefox' } },
   ],
   webServer: BASE_URL
     ? undefined

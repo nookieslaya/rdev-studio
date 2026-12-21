@@ -2,7 +2,10 @@ name: Browser tests
 on:
   push:
     branches: ['**']
+    # Text-only changes do not need the browsers.
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
 permissions:
   contents: read
 jobs:

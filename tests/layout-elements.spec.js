@@ -158,11 +158,15 @@ for (const name of ['sideways', 'chapters', 'expand', 'curtain'])
         })
       await expect.poll(state).toBeTruthy()
       const before = await state()
-      await host.evaluate(
-        (el, box) => (box ? el.parentNode : window).scrollTo({ top: el.offsetHeight, behavior: 'instant' }),
-        box,
-      )
-      await expect.poll(state).not.toBe(before)
+      // Scroll again on every try: under load the first scroll can come before the element listens.
+      const scrolled = async () => {
+        await host.evaluate(
+          (el, box) => (box ? el.parentNode : window).scrollTo({ top: el.offsetHeight, behavior: 'instant' }),
+          box,
+        )
+        return state()
+      }
+      await expect.poll(scrolled).not.toBe(before)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       if (name === 'expand') await expect(host.locator('article')).not.toHaveAttribute('inert', '')
       if (name === 'chapters') await expect(host.locator('article img').first()).toBeVisible()
