@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os'
 import {extname, join, normalize} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import * as playwright from '@playwright/test'
+import {firefoxOptions} from './firefox-home.mjs'
 
 const [base = 'origin/main', ...chosen] = process.argv.slice(2)
 const browsers = chosen.length ? chosen : ['chromium', 'webkit', 'firefox']
@@ -47,7 +48,7 @@ try {
   const different = []
   await Promise.all(browsers.map(async name => {
     const executablePath = name === 'webkit' ? process.env.WEBKIT_PATH : undefined
-    const browser = await playwright[name].launch(executablePath ? {executablePath} : {})
+    const browser = await playwright[name].launch(executablePath ? {executablePath} : name === 'firefox' ? firefoxOptions() : {})
     try {
       // Reduced motion gives every effect one still state.
       const page = await browser.newPage({viewport: {width: 520, height: 620}, reducedMotion: 'reduce'})
