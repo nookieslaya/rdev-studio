@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.39.0
 
 - React types accept `commandFor` and `command` on buttons, so the Dialog example type-checks.
 - Contour reads its sample pixel without a Chrome performance warning.
