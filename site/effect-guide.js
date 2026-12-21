@@ -19,10 +19,10 @@ function command(text) {
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
-  'dialog': ["Use a unique dialog id and matching commandfor. Escape, the backdrop, data-close and dismiss() return focus. In React, await customElements.whenDefined(\"rdev-dialog\") before calling dismiss() from a mount effect. Native commandfor and closedby support determine script-free behavior.", "`duration` (310, 0–1200) — Duration in milliseconds. `--dialog-veil` (#11182788, color) — Backdrop."],
+  'dialog': ["Use a unique dialog id and matching commandfor. Escape, the backdrop, data-close and dismiss() return focus. In React, await customElements.whenDefined(\"rdev-dialog\") before calling dismiss() from a mount effect. Native commandfor and closedby support determine script-free behavior.", "`duration` (310, 0–1200) — Duration in milliseconds. `--dialog-veil` (#11182788, color) — Backdrop. Panel background uses `--dialog-paper` (#fffef7). Panel text uses `--dialog-ink` (inherit)."],
   'tooltip': ["Give the hidden tooltip a unique id and reference it with aria-describedby. Touch skips hover. The pointer can move onto the tooltip without closing it. Keep essential information visible. The tooltip is fixed to the viewport, so keep it outside ancestors with transform, filter or contain, which would move or clip it.", "`delay` (360, 0–2000) — Delay in milliseconds. `--tooltip-paper` (#172223, color) — Background. `--tooltip-ink` (#ffffff, color) — Text."],
-  'toast': ["Call toast.show(\"Saved\") or toast.show(\"Saved\", \"Undo\", restore). Press wraps both controls. One polite status region announces additions. Hover, focus and hidden tabs pause dismissal. Swipe over 60px or choose Close. In React, show() exists once the element is defined: await customElements.whenDefined(\"rdev-toast\") before calling it from a mount effect.", "`duration` (6000, 1500–60000) — Duration in milliseconds. `--toast-paper` (#182021, color) — Background. `--toast-ink` (#ffffff, color) — Text."],
-  'switch': ["Label the native checkbox. Use checked for its initial state and listen for change. Duration controls the pulse.", "`duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off."],
+  'toast': ["Call toast.show(\"Saved\") or toast.show(\"Saved\", \"Undo\", restore). Press wraps both controls. One polite status region announces additions. Hover, focus and hidden tabs pause dismissal. Swipe over 60px or choose Close. In React, show() exists once the element is defined: await customElements.whenDefined(\"rdev-toast\") before calling it from a mount effect.", "`duration` (6000, 1500–60000) — Duration in milliseconds. `--toast-paper` (#182021, color) — Background. `--toast-ink` (#ffffff, color) — Text. Button hover background uses `--toast-hover` (color-mix(in srgb, currentColor 14%, transparent))."],
+  'switch': ["Label the native checkbox. Use checked for its initial state and listen for change. Duration controls the pulse.", "`duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off. Checked thumb uses `--switch-thumb` (white)."],
   'progress': ["Set progress.value from 0 to 100, or set max and use your own scale. Remove value for stripes. At 100 the fill changes color and shines once. Duration controls fill travel.", "`duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished."],
   'transition': ["Put `<style>@view-transition { navigation: auto; }</style>` early in both same-origin document heads and load the module on both pages. Wrap one figure and one h2 per page; only the first rdev-transition on a page is active. Links and history stay native. Unsupported browsers navigate normally. The preview uses startViewTransition within this page.", "`duration` (300, 0–1000) — Duration in milliseconds. `--transition-rise` (14px, length) — Rise."],
   'roll': ["Use direct text beside an optional decorative SVG. The original label supplies the accessible name.", "`--roll-focus` (Highlight) — Focus color."],
@@ -202,7 +202,7 @@ const guides = {
   ],
   'check-trace': [
     'Put an `<input type="checkbox">` directly inside `<rdev-check-trace>`. Wrap both in a label, or connect the label to the field with for and id.',
-    'Style the shape and background of the checkbox itself. Set the color of the mark with `--rdev-accent` and the timing with `--rdev-duration`.'
+    'Style the shape and background of the checkbox itself. Set the color of the mark with `--rdev-accent` and the timing with `--rdev-duration`. Checkbox size uses `--check-trace-size` (1.15em).'
   ],
   scale: [
     'Wrap a horizontal `<input type="range">` in `<rdev-scale>`. Set min, max and step on the field itself.',
@@ -251,6 +251,10 @@ const guides = {
     'Copy the complete form from the Code tab. Enter a name, choose the intensity and attach a thumbnail if you like. Saving keeps the data in IndexedDB in this browser.',
     'Set `--rdev-accent` on the form to change the color of every field. You can pass your own save function to connectPreset as the second argument.'
   ]
+}
+
+for (const name of ['roll','shine','press-button','hold','submit','segment','trace']) {
+  guides[name][1] += ' Set minimum sizes with `--rdev-button-height` and `--rdev-button-width`.'
 }
 
 export function renderGuide(panel, key, hint) {

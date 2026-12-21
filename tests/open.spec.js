@@ -72,6 +72,10 @@ test('templates omit StackBlitz and shadcn', async ({page}) => {
 test('registry lists standalone components for every effect', async ({request}) => {
   const {items} = await (await request.get('/r/registry.json')).json()
   const names = effects.map(effect => effect.slug).filter(name => !['hero', 'preset'].includes(name))
+  const theme = items.pop()
+  expect(theme).toMatchObject({name:'riftroom', type:'registry:file'})
+  const result = await (await request.get('/r/riftroom.json')).json()
+  expect(result.files[0].content).toContain('@layer riftroom')
   expect(items.map(item => item.name)).toEqual(names)
   for (const entry of items) {
     const {name} = entry

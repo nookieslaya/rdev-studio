@@ -17,6 +17,12 @@ const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
     })
   }))
 
+const theme = {
+  name:'riftroom', title:'Riftroom', type:'registry:file',
+  files:[{path:'themes/riftroom.css', type:'registry:file', target:'themes/riftroom.css'}]
+}
+items.push(theme)
+
 function adapter(name) {
   const component = componentName(name)
   const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
@@ -63,6 +69,10 @@ ${bubble ? `    const host = useRef<HTMLElement>(null)
 
 async function source(item) {
   const {name, files} = item
+  if (item === theme) return JSON.stringify({
+    $schema:'https://ui.shadcn.com/schema/registry-item.json', ...theme,
+    files:[{...files[0], content:readFileSync(files[0].path, 'utf8')}]
+  }, null, 2)
   const result = await build({
     configFile:false, publicDir:false, logLevel:'silent',
     build:{write:false, minify:false, lib:{entry:`elements/${name}.js`, formats:['es']}}

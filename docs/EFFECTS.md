@@ -1,5 +1,10 @@
 # Effects
 
+Dialog uses `--dialog-paper` and `--dialog-ink`, Switch uses `--switch-thumb`,
+Check Trace uses `--check-trace-size` and Toast uses `--toast-hover`.
+Roll, Shine, Press Button, Hold, Submit, Segment and Trace accept
+`--rdev-button-height` and `--rdev-button-width` for minimum sizes. See [theme defaults](THEMES.md#hooks).
+
 How to add and tune every effect. The [gallery](https://effects.rdev.website/gallery/) has a live preview, code and a settings table for each one.
 
 [Photos](#photos) · [Cards](#cards) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
@@ -586,6 +591,8 @@ Label the native checkbox. Use checked for its initial state and listen for chan
 ### Select Motion
 
 Import `@rdev-studio/styles/select-motion` and put your single `<select>` directly inside `<rdev-select-motion>`. In React, use `<SelectMotion>` and pass `value`, `onChange`, `name` and other properties directly to the field. The form and the label stay plain HTML.
+
+The customizable select centers the selected text or `selectedcontent` and a `0.75em` chevron in one row. The chevron inherits the text color and rotates on open when motion is enabled. Override `gap` on the select (default `0.625em`) or style `select::picker-icon` directly.
 
 Style the field, the options and `select::picker(select)` in your own CSS. The effect sets the animation and `appearance: base-select` in browsers that support it. Set the time and the offset with `--select-duration` and `--select-offset`. Older browsers show the system list. With reduced motion, the transition is immediate.
 

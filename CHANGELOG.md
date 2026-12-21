@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Centered Select Motion labels and chevrons, matched the arrow to the text color and styled Riftroom menu spacing, hover and selection in both modes.
+- Added the optional Riftroom theme with light and dark palettes, three accents and CSS primitives for buttons, fields, status and layout.
+- New Riftroom page with the component sheet, a settings example and a code dialog, linked as Themes in the site header and footer.
+- Added `--dialog-paper`, `--dialog-ink`, `--switch-thumb`, `--check-trace-size`, `--toast-hover`, `--rdev-button-height` and `--rdev-button-width` for theming.
+- Toast buttons are no longer underlined and show a soft background on hover.
+
 ## 0.37.0
 
 - Added Dialog with `duration`, `--dialog-veil`.

@@ -5,8 +5,8 @@ rdev-submit {
 }
 rdev-submit > :is(button, a) {
   position: relative;
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--rdev-button-height, 44px);
+  min-width: var(--rdev-button-width, 44px);
   box-sizing: border-box;
 }
 rdev-submit .rd-status {

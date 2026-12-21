@@ -15,6 +15,7 @@ rdev-switch input::after {
   clip-path:polygon(27% 44%,44% 44%,52% 44%,73% 44%,73% 56%,27% 56%);
 }
 rdev-switch input:checked::before, rdev-switch input:checked::after { left:25px; right:3px }
+rdev-switch input:checked::before { background:var(--switch-thumb,white) }
 rdev-switch input:checked::after {
   background:var(--switch-on,#006954);
   clip-path:polygon(20% 50%,29% 41%,43% 55%,71% 25%,80% 34%,43% 74%);

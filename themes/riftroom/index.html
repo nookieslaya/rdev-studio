@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-rdev-theme="riftroom" data-rdev-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components — Riftroom</title>
+<link rel="stylesheet" href="../riftroom.css">
+<link rel="stylesheet" href="/site/riftroom.css">
+<script type="module" src="/site/riftroom.js"></script>
+</head>
+<body>
+<header class="bar">
+<div class="brand"><rdev-roll><a class="logo" href="/" aria-label="rdev/studio home"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a></rdev-roll><span aria-hidden="true">/</span><strong>Riftroom</strong><span class="rdev-badge" data-tone="neutral">Theme</span></div>
+<nav class="links" aria-label="Page"><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#components">Components</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="#settings">Settings</a></rdev-roll><rdev-roll><a class="rdev-button" data-kind="ghost" data-size="sm" href="https://github.com/nookieslaya/rdev-studio/blob/main/docs/THEMES.md">Docs</a></rdev-roll></nav>
+<div class="tools"><rdev-select-motion class="accent"><select id="accent" class="rdev-control" aria-label="Accent"><option>Pine</option><option>Indigo</option><option>Clay</option></select></rdev-select-motion>
+<rdev-segment role="group" aria-label="Page theme"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Light">Light</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Dark">Dark</button></rdev-segment>
+<rdev-dialog id="code"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="sm" commandfor="codebox" command="show-modal">Get code</button></rdev-shine>
+<dialog id="codebox" closedby="any" aria-labelledby="codetitle"><div class="line"><h2 id="codetitle">Get the theme</h2><rdev-press-button><button type="button" class="rdev-button" data-icon data-size="sm" aria-label="Close" commandfor="codebox" command="close">×</button></rdev-press-button></div>
+<p class="rdev-hint">Load the stylesheet, set the attribute on any container and use the classes.</p>
+<div class="editor"><div class="tabs"><rdev-segment role="group" aria-label="File"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Terminal">Terminal</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="main.js">main.js</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="index.html">index.html</button></rdev-segment><rdev-press-button><button type="button" class="rdev-button" data-size="sm" data-copy><span>Copy</span></button></rdev-press-button></div><pre tabindex="0"><code></code></pre></div>
+</dialog></rdev-dialog></div></header>
+<main><small>Themes / Riftroom</small>
+<h1 id="components">Components</h1>
+<div class="row intro"><p>Quiet, warm parts for app screens: buttons, fields, cards and status, plus the motion elements of the library, in light and dark.</p>
+<rdev-roll><a class="rdev-button" data-kind="secondary" href="#settings">See it in use ↓</a></rdev-roll></div>
+<div class="columns"><section class="panel stack" data-rdev-theme="riftroom" data-rdev-mode="light">
+<div class="line"><h2>Light</h2><span class="chips" aria-hidden="true"></span></div>
+<div class="rdev-card stack"><small>01 / Buttons</small>
+<div class="row"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="md" data-demo>Primary</button></rdev-shine><rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="md" data-demo>Secondary</button></rdev-spill><rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="md" data-demo>Ghost</button></rdev-roll><rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="md" data-demo>Danger</button></rdev-press-button></div>
+<div class="row"><rdev-shine><button type="button" class="rdev-button" data-kind="primary" data-size="sm" data-demo>Primary</button></rdev-shine><rdev-spill><button type="button" class="rdev-button" data-kind="secondary" data-size="sm" data-demo>Secondary</button></rdev-spill><rdev-roll><button type="button" class="rdev-button" data-kind="ghost" data-size="sm" data-demo>Ghost</button></rdev-roll><rdev-press-button><button type="button" class="rdev-button" data-kind="danger" data-size="sm" data-demo>Danger</button></rdev-press-button></div>
+<div class="row"><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" disabled>Unavailable</button></rdev-press-button><rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-icon data-demo aria-label="Add gallery">+</button></rdev-press-button></div></div>
+<div class="rdev-card stack"><small>02 / Fields</small>
+<label class="rdev-field">Gallery name<input class="rdev-control" value="Fire line"><span class="rdev-hint">Shown on the cover.</span></label>
+<label class="rdev-field">Client email<input class="rdev-control" type="email" value="mira@" required aria-invalid="true" aria-describedby="errlight"><span id="errlight" class="rdev-error">Enter a complete email address.</span></label>
+<label class="rdev-field">Welcome note<textarea class="rdev-control">Choose your favorite frames.</textarea></label>
+<div class="row"><label><input class="rdev-choice" type="checkbox" checked> Downloads</label>
+<label><input class="rdev-choice" type="radio" name="light" checked> Public</label>
+<label><input class="rdev-choice" type="radio" name="light"> Private</label></div></div>
+<div class="rdev-card stack"><small>03 / Status</small>
+<div class="row"><span class="rdev-avatar">MK</span><span class="rdev-badge" data-tone="neutral">Draft</span><span class="rdev-badge" data-tone="success">Live</span><span class="rdev-badge" data-tone="warning">Expiring</span><span class="rdev-badge" data-tone="danger">Failed</span></div>
+<hr class="rdev-separator">
+<div class="rdev-alert" data-tone="info">Invitations expire in 7 days.</div><div class="rdev-alert" data-tone="success">Gallery published.</div><div class="rdev-alert" data-tone="danger">Upload failed. Try again.</div>
+<div aria-busy="true"><span class="rdev-skeleton"></span><span class="rdev-skeleton"></span></div></div>
+<div class="rdev-card stack"><small>04 / Motion</small>
+<rdev-segment role="group" aria-label="Resolution"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Original">Original</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Web">Web</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Print">Print</button></rdev-segment>
+<label class="line">Watermark previews<rdev-switch><input type="checkbox" role="switch" name="mark" checked></rdev-switch></label>
+<label><rdev-check-trace><input type="checkbox" checked></rdev-check-trace> Include metadata</label>
+<label class="rdev-field">Format<rdev-select-motion><select class="rdev-control" name="format"><option>JPEG</option><option>TIFF</option><option>PNG</option></select></rdev-select-motion></label>
+<div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hintlight" data-help>?</button></rdev-press-button><span hidden role="tooltip" id="hintlight">What counts toward storage?</span></rdev-tooltip></div>
+<rdev-progress><progress value="64" max="100" aria-label="Storage used"></progress></rdev-progress>
+<rdev-fold><details><summary>What counts toward storage?</summary>Originals and exports count. Gallery previews are free.</details></rdev-fold>
+<div class="row"><rdev-dialog>
+<rdev-spill><button type="button" class="rdev-button" data-kind="secondary" commandfor="dlight" command="show-modal">Open dialog</button></rdev-spill>
+<dialog id="dlight" closedby="any" aria-labelledby="titlelight"><h2 id="titlelight">Gallery access</h2>
+<p>Only invited clients can view Fire line.</p>
+<form method="dialog" class="row"><rdev-press-button><button class="rdev-button" data-kind="secondary" autofocus data-close>Close</button></rdev-press-button>
+</form></dialog></rdev-dialog><rdev-press-button><button type="button" class="rdev-button" data-kind="primary" data-demo>Show toast</button></rdev-press-button></div></div>
+<rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast></section><!-- dark panel --></div>
+<small>In use / Account</small>
+<h2 id="settings">Settings</h2>
+<div class="layout"><aside class="stack">
+<figure><img src="/photos/volcano-morning.webp" alt=""><figcaption><small>Studio / 06</small><h2>Fire line</h2>Iceland · 24 frames</figcaption></figure>
+<nav class="row" aria-label="Settings"><rdev-roll><a class="rdev-button" data-size="sm" href="#profile" >Profile</a></rdev-roll><rdev-roll><a class="rdev-button" data-size="sm" href="#delivery" >Delivery</a></rdev-roll><rdev-roll><a class="rdev-button" data-size="sm" href="#account" >Account</a></rdev-roll></nav>
+<div class="rdev-card stack"><div class="line"><strong>Storage · 64 of 100 GB</strong><rdev-tooltip><rdev-press-button><button type="button" class="rdev-button" data-kind="secondary" data-icon aria-label="Storage help" aria-describedby="hints" data-help>?</button></rdev-press-button><span hidden role="tooltip" id="hints">What counts toward storage?</span></rdev-tooltip></div>
+<rdev-progress><progress value="64" max="100" aria-label="Storage used"></progress></rdev-progress>
+<rdev-fold><details><summary>What counts toward storage?</summary>Originals and exports count. Gallery previews are free.</details></rdev-fold></div></aside>
+<div class="stack"><form id="preferences" class="stack">
+<section id="profile" class="rdev-card stack">
+<div class="row"><span class="rdev-avatar">MK</span><h2>Studio profile</h2><span class="rdev-badge" data-tone="success">Pro</span></div>
+<label class="rdev-field">Display name<input required class="rdev-control" name="studio" autocomplete="name" value="Mira Keller"></label>
+<label class="rdev-field">Contact email<input required class="rdev-control" type="email" name="email" autocomplete="email" value="mira@example.com"></label>
+<label class="rdev-field">Gallery introduction<textarea class="rdev-control" name="intro">Mark your favorites for the final edit.</textarea></label></section>
+<section id="delivery" class="rdev-card stack"><h2>Client delivery</h2>
+<div class="rdev-alert" data-tone="info">Changes apply to new galleries only.</div>
+<label class="rdev-field">Download format<rdev-select-motion><select class="rdev-control" name="format"><option>JPEG</option><option>TIFF</option><option>PNG</option></select></rdev-select-motion></label>
+<strong>Default resolution</strong><rdev-segment role="group" aria-label="Default resolution"><button type="button" class="rdev-button" data-size="sm" aria-pressed="true" value="Original">Original</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Web">Web</button><button type="button" class="rdev-button" data-size="sm" aria-pressed="false" value="Print">Print</button></rdev-segment>
+<hr class="rdev-separator"><label class="line">Watermark previews<rdev-switch><input type="checkbox" role="switch" name="watermark" checked></rdev-switch></label><label class="line">Include GPS coordinates<rdev-switch><input type="checkbox" role="switch" name="gps" ></rdev-switch></label>
+<div class="row"><rdev-submit><button type="submit" class="rdev-button" data-kind="primary" >Save settings</button></rdev-submit><span class="rdev-hint">Saved in this tab only</span></div></section></form>
+<section id="account" class="rdev-card stack"><h2>Account</h2><div class="line">Remove this studio <rdev-dialog>
+<rdev-press-button><button type="button" class="rdev-button" data-kind="danger" commandfor="ds" command="show-modal">Delete account</button></rdev-press-button>
+<dialog id="ds" closedby="any" aria-labelledby="titles"><h2 id="titles">Delete account?</h2>
+<p>This preview clears only the settings saved in this tab. Hold with a pointer, Space or Enter to confirm.</p>
+<form method="dialog" class="row"><rdev-press-button><button class="rdev-button" data-kind="secondary" autofocus data-close>Cancel</button></rdev-press-button>
+<rdev-hold><button type="button" class="rdev-button" data-kind="danger" >Hold to delete</button></rdev-hold></form></dialog></rdev-dialog></div></section></div></div><rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+</main></body></html>

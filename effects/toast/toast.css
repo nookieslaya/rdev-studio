@@ -14,7 +14,8 @@ rdev-toast > div:not([role]) {
   border-radius:12px; touch-action:pan-y pinch-zoom;
 }
 rdev-toast rdev-press-button:first-of-type { margin-left:auto }
-rdev-toast button { white-space:nowrap; overflow-wrap:normal; border:0; cursor:pointer; font:inherit; border-radius:30px; padding:0 9px; background:transparent; color:inherit; text-decoration:underline }
+rdev-toast button { white-space:nowrap; overflow-wrap:normal; border:0; cursor:pointer; font:inherit; border-radius:30px; padding:0 9px; background:transparent; color:inherit }
+rdev-toast button:hover { background:var(--toast-hover,color-mix(in srgb, currentColor 14%, transparent)) }
 
 /* A stack of two or more spreads out on hover or focus; the cards keep their size. */
 rdev-toast[data-stack]:is(:hover,:focus-within) { display:flex; flex-direction:column-reverse; align-items:stretch; gap:8px }

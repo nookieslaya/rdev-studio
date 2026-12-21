@@ -1,6 +1,14 @@
+import {readFileSync} from 'node:fs'
 import {defineConfig} from 'vite'
 
 export default defineConfig({
+  plugins:[{
+    name:'riftroom',
+    generateBundle() {
+      const fileName = 'themes/riftroom.css'
+      this.emitFile({type:'asset', fileName, source:readFileSync(fileName)})
+    }
+  }],
   publicDir: false,
   build: {
     outDir: 'lib',

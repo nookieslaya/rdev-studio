@@ -47,6 +47,7 @@
     "react"
   ],
   "exports": {
+    "./themes/riftroom.css": "./lib/themes/riftroom.css",
     ".": "./lib/index.js",
     "./fragment": "./lib/fragment.js",
     "./spotlight": "./lib/spotlight.js",

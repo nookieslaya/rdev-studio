@@ -4,6 +4,6 @@ import {registry} from './vite.registry.js'
 
 export default defineConfig({
   base:'/',
-  build:{copyPublicDir:false},
+  build:{copyPublicDir:false, rolldownOptions:{input:['index.html','themes/riftroom/index.html']}},
   plugins:[pages(), registry()]
 })

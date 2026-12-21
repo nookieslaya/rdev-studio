@@ -7,10 +7,17 @@ const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', '
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
 export const properties = {
-  'dialog': [["duration", "duration", "0–1200", "310", "Duration in milliseconds."], ["--dialog-veil", null, "color", "#11182788", "Backdrop."]],
+  'dialog': [
+    ["--dialog-paper", null, "color", "#fffef7", "Panel background."],
+    ["--dialog-ink", null, "color", "inherit", "Panel text."],
+    ["duration", "duration", "0–1200", "310", "Duration in milliseconds."], ["--dialog-veil", null, "color", "#11182788", "Backdrop."]],
   'tooltip': [["delay", "delay", "0–2000", "360", "Delay in milliseconds."], ["--tooltip-paper", null, "color", "#172223", "Background."], ["--tooltip-ink", null, "color", "#ffffff", "Text."]],
-  'toast': [["duration", "duration", "1500–60000", "6000", "Duration in milliseconds."], ["--toast-paper", null, "color", "#182021", "Background."], ["--toast-ink", null, "color", "#ffffff", "Text."]],
-  'switch': [["duration", "duration", "0–900", "330", "Duration in milliseconds."], ["--switch-on", null, "color", "#006954", "On."], ["--switch-off", null, "color", "#687374", "Off."]],
+  'toast': [
+    ["--toast-hover", null, "color", "color-mix(in srgb, currentColor 14%, transparent)", "Button hover background."],
+    ["duration", "duration", "1500–60000", "6000", "Duration in milliseconds."], ["--toast-paper", null, "color", "#182021", "Background."], ["--toast-ink", null, "color", "#ffffff", "Text."]],
+  'switch': [
+    ["--switch-thumb", null, "color", "white", "Checked thumb."],
+    ["duration", "duration", "0–900", "330", "Duration in milliseconds."], ["--switch-on", null, "color", "#006954", "On."], ["--switch-off", null, "color", "#687374", "Off."]],
   'progress': [["duration", "duration", "0–1500", "320", "Duration in milliseconds."], ["--progress-fill", null, "color", "#2257ca", "Fill."], ["--progress-done", null, "color", "#00835a", "Finished."]],
   'transition': [["duration", "duration", "0–1000", "300", "Duration in milliseconds."], ["--transition-rise", null, "length", "14px", "Rise."]],
   'roll': [["--roll-focus", null, "color", "Highlight", "Focus color."]],
@@ -283,7 +290,9 @@ export const properties = {
     ['--signature-inset', null, 'length', '.85em', 'Distance from the line to the sides of the field.'],
     accent('Color of the line.'), duration('Time the line takes to unroll.'), ease
   ],
-  'check-trace': [accent('Color of the check mark.'), duration('Time the stroke takes to draw.'), ease],
+  'check-trace': [
+    ["--check-trace-size", null, "length", "1.15em", "Checkbox size."],
+    accent('Color of the check mark.'), duration('Time the stroke takes to draw.'), ease],
   magnet: [
     accent('Color of the highlight.'), duration('Time the highlight takes to slide.'), ease,
     ['--magnet-strength', 'strength', '0–1', '0.2', 'Opacity of the highlight.']

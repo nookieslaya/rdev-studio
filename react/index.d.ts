@@ -1,6 +1,10 @@
 import type {CSSProperties, ForwardRefExoticComponent, HTMLAttributes, RefAttributes} from 'react'
 
 // React's own style type rejects CSS variables such as --rdev-accent.
+/** Dialog uses `--dialog-paper` and `--dialog-ink`, Switch uses `--switch-thumb`,
+Check Trace uses `--check-trace-size` and Toast uses `--toast-hover`.
+Roll, Shine, Press Button, Hold, Submit, Segment and Trace accept
+`--rdev-button-height` and `--rdev-button-width` for minimum sizes. */
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}
 type Effect<Props, Node extends HTMLElement = HTMLElement> = ForwardRefExoticComponent<
   Omit<HTMLAttributes<HTMLElement>, 'style' | (keyof Props & 'onChange')> & {style?: Style} & Props & RefAttributes<Node>

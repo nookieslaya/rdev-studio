@@ -188,7 +188,7 @@ header { position: sticky; top: 0; z-index: 20; background: #0b1220f2; }
 .menu-preview rdev-seam { width: 88%; gap: 14px; }
 .menu-preview rdev-seam img { height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
 .menu-preview :is(.ripple-sample, .echo-sample, .spotlight-sample) { font-size: 3rem; }
-.menu-links { display: flex; gap: 6px; padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+.menu-links { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 14px; border-top: 1px solid var(--line); }
 .menu-links a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; font-size: var(--text-14); font-weight: 600; }
 .menu-links a:hover { background: #22304e; }
 

@@ -83,6 +83,11 @@ function metadata(page) {
 function servePages(server, dev) {
   server.middlewares.use(async (req, res, next) => {
     const {pathname, search} = new URL(req.url, origin)
+    if (pathname === '/themes/riftroom') {
+      res.writeHead(308, {Location:pathname + '/' + search})
+      return res.end()
+    }
+    if (pathname === '/themes/riftroom/') return next()
     if (files.has(pathname)) {
       const type = pathname.endsWith('.xml') ? 'application/xml' : 'text/plain'
       res.setHeader('Content-Type', type + '; charset=utf-8')
@@ -124,6 +129,10 @@ export function pages() {
     transformIndexHtml:{
       order:'pre',
       handler(html) {
+        if (html.includes('<!-- dark panel -->')) {
+          const panel = html.match(/<section class="panel[^]*?<\/section>/)[0]
+          return html.replace('<!-- dark panel -->', panel.replaceAll('light', 'dark').replace('Light', 'Dark'))
+        }
         return html.replace(/{{(\w+)}}/g, (_, key) => links[key])
           .replace('<!-- page metadata -->', metadata(home))
       }

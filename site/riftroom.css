@@ -1,0 +1,66 @@
+@import './fonts.css';
+.columns{margin-bottom:64px}
+html{scroll-padding-block:80px 90px}
+body{margin:auto;width:min(92%,1160px);padding-bottom:100px}
+.row,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.line{justify-content:space-between}
+small{font:13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--rr-muted)}
+h1,h2{letter-spacing:-.055em;line-height:1;font-weight:550;margin:0}
+h1,#settings{font-size:clamp(42px,7vw,84px);margin:10px 0 32px}
+h2{font-size:30px}
+.stack,.layout,.columns{display:grid;align-content:start;gap:16px;min-width:0}
+.stack{grid-template-columns:minmax(0,1fr)}
+.layout{grid-template-columns: .85fr 1.15fr;gap:5%}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.panel{padding:clamp(12px,2vw,24px);border:1px solid var(--rr-border);border-radius:30px}
+.chips{width:24px;height:24px;border-radius:50%;background:var(--rr-highlight);box-shadow:-19px 0 var(--rr-accent),-38px 0 var(--rr-ink)}
+.rdev-skeleton+.rdev-skeleton{width:60%;margin-top:8px}
+rdev-segment{justify-self:start}
+rdev-switch{display:grid;align-items:center;min-height:36px}
+figure{margin:0;position:relative;overflow:hidden;border-radius:var(--rr-large)}
+figure img{display:block;width:100%;height:clamp(240px,44vh,480px);object-fit:cover}
+figcaption{position:absolute;inset:auto 0 0;padding:64px 8% 8%;background:linear-gradient(transparent,#000b 45%);color:white}
+figcaption small{color:white}
+figcaption h2{margin:8px 0;font-size:48px}
+@media(max-width:850px){.layout,.columns{grid-template-columns:100%;gap:20px}figure img{height:240px}}
+@media(max-width:480px){.stack.rdev-card{padding:16px}body .rdev-button[data-size=sm]{padding-inline:8px}}
+
+/* Sticky page bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 calc(50% - 50vw) 4vw;padding:10px max(4vw,calc(50vw - 580px));
+  background:color-mix(in srgb,var(--rr-bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--rr-border)}
+.brand,.links,.tools{display:flex;align-items:center;gap:6px}
+.brand{font-size:15px;color:var(--rr-muted)}
+.brand strong{color:var(--rr-ink);font-size:17px;letter-spacing:-.03em}
+/* Same logo as the rest of the site. */
+.logo{display:flex;align-items:center;min-height:40px;padding-right:6px;color:var(--rr-ink);text-decoration:none;font:430 20px/1 "Funnel Display",system-ui,sans-serif;letter-spacing:-.07em}
+.logo strong{font-weight:740}
+.logo em{font-size:.94em;font-weight:300;font-style:normal;color:#7185a8;margin-inline:2px}
+.mark{display:block;width:27px;height:25px;margin-right:8px;background:#ff7a4d;clip-path:polygon(0 83%,35% 16%,54% 16%,19% 83%,29% 83%,64% 16%,83% 16%,48% 83%,58% 83%,86% 30%,100% 44%,79% 83%)}
+.links{margin-inline:auto}
+.links .rdev-button{color:var(--rr-muted)}
+.links .rdev-button:hover{color:var(--rr-ink)}
+.tools{gap:10px}
+.accent{position:relative}
+.accent::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--rr-accent);pointer-events:none;z-index:1}
+#accent{width:auto;min-height:32px;padding-block:4px;padding-left:30px;border-radius:var(--rr-pill);font-size:14px}
+.intro{justify-content:space-between;margin-bottom:28px}
+.intro p{max-width:52ch;margin:0;color:var(--rr-muted);font-size:17px}
+@media(max-width:980px){.links{display:none}.tools{margin-left:auto}}
+@media(max-width:640px){.bar{flex-wrap:wrap}.brand .rdev-badge{display:none}.tools{width:100%;justify-content:space-between}}
+
+/* Code dialog in an editor look */
+#codebox{width:min(720px,94vw);display:grid;gap:12px}
+#codebox:not([open]){display:none}
+#codebox h2{font-size:26px}
+#codebox p{margin:0}
+.editor{overflow:hidden;border-radius:14px;background:#141a17;color:#e4e8de;border:1px solid #ffffff14}
+.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 8px;border-bottom:1px solid #ffffff14;
+  --track:transparent;--pill:#ffffff1c;--selected:#fff}
+.tabs .rdev-button{color:#c7cfc5;font:500 13px "JetBrains Mono",monospace}
+.tabs [data-copy]{background:#ffffff14;color:#fff}
+.editor pre{margin:0;padding:16px 0;max-height:min(52dvh,440px);overflow:auto;font:13px/1.8 "JetBrains Mono",monospace;tab-size:2;scrollbar-width:thin}
+.editor code{display:block;width:max-content;min-width:100%}
+.editor .code-line{display:block;padding-inline:18px}
+.code-word{color:#d6b8ff}.code-tag{color:#9bdfbe}.code-name{color:#b6c3ff}.code-key{color:#c7cfc5}
+.code-value{color:#ffb194}.code-number{color:#ffcf70}.code-mark,.code-note{color:#7f8a80}

@@ -98,6 +98,8 @@ Use attributes for behavior, CSS variables for looks and `::part()` for the laye
 .my-card::part(glare) { opacity: .3; }
 ```
 
+[Themes and CSS primitives](docs/THEMES.md) · [Try Riftroom](https://effects.rdev.website/themes/riftroom/)
+
 All settings are in the [documentation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md) and on the page of each effect.
 
 ## Contributing
