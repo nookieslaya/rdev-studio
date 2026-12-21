@@ -47,7 +47,7 @@ test('Stack springs back, throws and drains the keyboard queue in order', async 
 
 test('Counter shows the same digits it announces', async ({ page }) => {
   const el = await open(page, 'counter')
-  await page.getByRole('button', { name: 'Percent', exact: true }).click()
+  await page.getByRole('radio', { name: 'Percent', exact: true }).click()
   await expect(el.locator('#read')).toHaveText('87.5%')
   await expect(el.locator('[part=text]')).toHaveAttribute('aria-hidden', 'true')
   await expect
@@ -131,7 +131,7 @@ for (const [name, variant, key, value] of [
 ])
   test(name + ' variants update controls and examples', async ({ page }) => {
     const el = await open(page, name)
-    const buttons = page.locator('.variants button')
+    const buttons = page.locator('.presets button')
     const control = page.locator('.settings [name="' + key + '"]')
     const initial = await control.inputValue()
     await buttons.filter({ hasText: variant }).click()
@@ -145,8 +145,8 @@ for (const [name, variant, key, value] of [
       input.value = value
       input.dispatchEvent(new Event('input', { bubbles: true }))
     }, initial)
-    await expect(page.locator('.variants [aria-pressed=true]')).toHaveCount(0)
-    await page.locator('#reset').click()
-    await expect(buttons.first()).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.presets [aria-checked=true]')).toHaveCount(0)
+    await page.locator('[data-action=reset]').click()
+    await expect(buttons.first()).toHaveAttribute('aria-checked', 'true')
     await expect(control).toHaveValue(initial)
   })

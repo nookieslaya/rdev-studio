@@ -1,0 +1,414 @@
+import './customize.css'
+import { panels, settingsFor } from './demos/panels.js'
+
+function ink(hex) {
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)
+    .map((pair) => {
+      const c = parseInt(pair, 16) / 255
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? 'black' : 'white'
+}
+const paths = {
+  Undo: 'M9 4 3 10l6 6M3 10h11q7 0 7 9',
+  Redo: 'M15 4l6 6-6 6M21 10H10q-7 0-7 9',
+  Lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
+  Content: 'M4 5h16M12 5v14M8 19h8',
+  Motion: 'M2 12h5l3-9 4 18 3-9h5',
+  Shape: 'M3 5h18v14H3z M7 9h10v6H7z',
+  Color: 'M12 2Q5 10 5 14a7 7 0 0 0 14 0Q19 10 12 2Z M9 15q0 2 3 3',
+  Behavior: 'M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4',
+  Reset: 'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+  Replay: 'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+  Shuffle: 'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18q4 0 6-3m6-7q1-2 6-2l-3-3m3 3-3 3',
+  Copy: 'M8 8h12v13H8zM15 5V3H4v13h1',
+  Full: 'M2 4h20v13H2zM12 17v4m-5 0h10',
+  Mobile: 'M6 2h12v20H6zM11 18h2',
+  Share: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+  Preview: 'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+}
+const icon = (key) => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`
+const button = (action, label, body, tip = false) =>
+  `<rdev-press-button><button data-action="${action}"${tip ? '' : ' title="' + label + '"'} aria-label="${label}">${body}</button></rdev-press-button>`
+const actionTip = (action, label, key) =>
+  `<rdev-tooltip>${button(action, label, icon(key), true)}<span hidden role="tooltip" id="action-${action}">${label}</span></rdev-tooltip>`
+const segment = (id, items) =>
+  `<rdev-segment role="group" aria-label="${id}" id="${id}">${items.map((v, i) => `<button value="${v}" title="${v}" aria-label="${v}" aria-pressed="${!i}">${paths[v] ? icon(v) : `<i class="${v}"></i>`}</button>`).join('')}</rdev-segment>`
+
+export function customize(id, values, apply, play) {
+  const $ = (selector) => document.querySelector(selector)
+  const { presets, replay } = panels[id]
+  const settings = settingsFor(id)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const stage = $('.stage')
+  $('.workspace').classList.add('customize')
+  const defaults = Object.fromEntries(settings.map((s) => [s.name, s.default]))
+  let state = { ...defaults }
+  const undo = [],
+    redo = [],
+    locks = new Set()
+  let origin = 0,
+    baseline = defaults,
+    dragging = null,
+    grouped = false,
+    changesOnly = false
+  const snapshot = () => ({ state, origin, baseline })
+  function restore(from, to) {
+    if (!from.length) return
+    to.push(snapshot())
+    const previous = from.pop()
+    origin = previous.origin
+    baseline = previous.baseline
+    update(previous.state, null, false)
+  }
+  const replayButton = replay ? button('play', 'Replay', icon('Replay') + '<span>Replay</span>') : ''
+  const colors = [...new Set(presets.flatMap((p) => p.tint))].join(',')
+  function row(s) {
+    const { name, label, type, min, max, step, unit, options } = s
+    const attrs = `aria-label="${label}" name="${name}"`
+    const field =
+      type === 'range'
+        ? `<rdev-range chip unit="${unit}" ${s.default == null ? '' : `default="${s.default}"`}><input type="range" ${attrs} min="${min}" max="${max}" step="${step}" ></rdev-range>`
+        : type === 'color'
+          ? `<rdev-color swatches="${colors}"><input type="color" ${attrs} ></rdev-color>`
+          : type === 'choice'
+            ? `<rdev-select-motion><select ${attrs}>${Object.entries(options)
+                .map(([v, o]) => `<option value="${v}">${o}</option>`)
+                .join('')}</select></rdev-select-motion>`
+            : type === 'toggle'
+              ? `<rdev-switch><input type="checkbox" role="switch" ${attrs}></rdev-switch>`
+              : `<input maxlength="${s.max || 48}" type="text" ${attrs}>`
+    return `<div id="set-${name}" class="row kind-${type}${s.max > 48 ? ' wide' : ''}"><rdev-tooltip><rdev-press-button><button>${label}</button></rdev-press-button><span hidden role="tooltip" id="tip-${name}">${type === 'range' ? min + ' to ' + max + unit + ' · ' : ''}Default ${s.raw || 'empty'}</span></rdev-tooltip>${button('lock-' + name, 'Lock ' + label + ' for Shuffle', icon('Lock'))}${button('reset-' + name, 'Reset ' + label, icon('Reset'))}${field}</div>`
+  }
+  // Focus colors and labels for assistive technology change no look: they go last, folded.
+  const quiet = (s) => /(-focus|^--ring)$|(^|-)(label|status)$/.test(s.name)
+  const visual = settings.filter((s) => !quiet(s))
+  const quietRows = settings.filter(quiet)
+  const names = [...new Set(visual.map((s) => s.group))]
+  const groups =
+    names.length > 1 && names.every((g) => visual.filter((s) => s.group === g).length >= 2) ? names : [null]
+
+  $('#view').insertAdjacentHTML(
+    'afterbegin',
+    `<div class="tools">${replayButton}<rdev-tooltip>${button('compare', 'Compare', 'Compare', true)}<span hidden role="tooltip" id="compare-tip">Compare to defaults</span></rdev-tooltip>${segment('Background', ['Dark', 'Light', 'Checker'])}${segment('Width', ['Full', 'Mobile'])}</div><span id="badge" hidden>Showing defaults</span>${button('expand', 'Expand preview', '⤢')}`,
+  )
+  $('.controls').innerHTML =
+    `<div class="head"><strong>${icon('Behavior')} Customize</strong>${actionTip('undo', 'Undo', 'Undo')}${actionTip('redo', 'Redo', 'Redo')}${actionTip('shuffle', 'Shuffle', 'Shuffle')}${actionTip('reset', 'Reset all', 'Reset')}${actionTip('share', 'Copy link', 'Share')}</div>
+<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. ${button('guide', 'Open the Guide', 'Open the Guide')} shows what to change.</p>`}${presets.length > 1 ? `<h3 id="preset-title">Presets</h3>
+<div class="presets" role="radiogroup" aria-labelledby="preset-title">${presets.map((p, i) => button('preset' + i, p.name, `<span class="mini" aria-hidden="true" style="background:linear-gradient(115deg,${p.tint.length > 1 ? p.tint.join(',') : p.tint[0] + ',' + p.tint[0]})"></span>` + p.name, true)).join('')}</div>` : ''}
+<div class="settings">${groups
+      .map(
+        (g) =>
+          `<section>${g ? '<h3>' + g + '</h3>' : ''}${visual
+            .filter((s) => g === null || s.group === g)
+            .map(row)
+            .join('')}</section>`,
+      )
+      .join('')}${quietRows.length ? `<details class="quiet"${visual.length ? '' : ' open'}><summary>Accessibility</summary>${quietRows.map(row).join('')}</details>` : ''}</div>
+</div><footer><span id="count" aria-live="polite"></span>${button('restore', 'Restore preset', 'Restore')}${button('copy', 'Copy code', icon('Copy') + 'Copy code')}</footer>`
+  if (!visual.length) $('.controls [data-action=shuffle]')?.closest('rdev-tooltip').remove()
+  $('.controls').insertAdjacentHTML('afterend', '<rdev-toast id="notice"></rdev-toast>')
+  $('.settings-head .copy-example').insertAdjacentHTML(
+    'beforebegin',
+    `<rdev-segment id="scope" role="group" aria-label="Code settings" title="Changes only includes values that differ from library defaults"><button value="all" aria-pressed="true">All settings</button><button value="changes" aria-label="Changes only — differs from library defaults" aria-pressed="false">Changes only</button></rdev-segment>`,
+  )
+  const field = (s) => $('#set-' + s.name + ' [name]')
+  function serialize(input, changes = false) {
+    const result = new Map()
+    for (const s of settings) {
+      const v = input[s.name]
+      if (v == null || v === false || (changes && v === s.default)) continue
+      if (s.modes && v === 'colorful') {
+        result.set('colorful', true)
+        if (!changes) result.set(s.name, s.default)
+      } else
+        result.set(
+          s.name,
+          v === true ? '' : String(v) + (s.alpha || (s.name.startsWith('--') ? s.unit || '' : '')),
+        )
+    }
+    return result
+  }
+  function render() {
+    apply(serialize(comparing ? defaults : state), presets[comparing ? 0 : origin]?.name || presets[0].name)
+  }
+  function update(patch, source, record = true, index) {
+    const next = { ...state, ...patch }
+    if (record && (index !== undefined || Object.keys(patch).some((k) => next[k] !== state[k]))) {
+      if (!grouped || !source || source !== dragging) undo.push(snapshot())
+      grouped = !!source && source === dragging
+      redo.length = 0
+    }
+    if (index !== undefined) {
+      origin = index
+      baseline = next
+    }
+    state = next
+    $('[data-action=undo]').disabled = !undo.length
+    $('[data-action=redo]').disabled = !redo.length
+
+    for (const s of settings) {
+      const v = state[s.name]
+      $('#set-' + s.name).classList.toggle('changed', v !== baseline[s.name])
+      for (const mode of s.modes || [])
+        $('[data-action=mode-' + mode + ']').setAttribute('aria-pressed', v === mode)
+      if (source === s) continue
+      const input = field(s)
+      if (s.type === 'toggle') input.checked = v
+      else {
+        input.value = s.modes?.includes(v) ? s.default : (v ?? presets[0].values[s.name])
+        input.parentElement.refresh?.()
+      }
+    }
+    const changed = settings.some((s) => state[s.name] !== s.default)
+    const diff = settings.filter((s) => state[s.name] !== baseline[s.name]).length
+    $('#count').textContent =
+      (presets[origin]?.name ?? 'Defaults') + (diff ? ' · ' + diff + (diff === 1 ? ' edit' : ' edits') : '')
+    $('[data-action=restore]').parentElement.hidden = !diff
+    compare.disabled = !changed
+    if (!changed && comparing) hold(false)
+    render()
+    paint()
+    values.clear()
+    for (const [key, value] of serialize(state)) values.set(key, value)
+    publish()
+    if (replay && Object.keys(patch).length && !document.hidden && !reduced.matches) play()
+  }
+  function publish() {
+    $('.properties').panelValues = serialize(state, changesOnly)
+    $('.properties').dispatchEvent(new Event('settingschange'))
+  }
+  function parse(s, v) {
+    if (v == null) return s.default
+    if (s.type === 'range')
+      return /^-?(?:\d+\.?\d*|\.\d+)$/.test(v) &&
+        +v >= s.min &&
+        +v <= s.max &&
+        Math.abs((v - s.min) / s.step - Math.round((v - s.min) / s.step)) < 1e-6
+        ? +v
+        : s.default
+    if (s.type === 'toggle') return ['true', 'false'].includes(v) ? v === 'true' : s.default
+    if (s.type === 'choice') return Object.hasOwn(s.options, v) ? v : s.default
+    if (s.type === 'color')
+      return /^#[a-f0-9]{6}$/i.test(v) || s.modes?.includes(v) ? v.toLowerCase() : s.default
+    if (s.numeric) return /^\d+(\.\d+)?$/.test(v) && +v <= 99999999 ? v : s.default
+    if (s.swatches && v && !/^#[a-f0-9]{6}(?:[, ]+#[a-f0-9]{6})*$/i.test(v)) return s.default
+    if (
+      s.name.startsWith('--') &&
+      (!CSS.supports(s.name.endsWith('fill') ? 'color' : 'border', v) || /url|var/i.test(v))
+    )
+      return s.default
+    // Announcement templates need braces; CSS values never do.
+    const unsafe = s.name.startsWith('--') ? /[<>"{};\\]/ : /[<>"\\]/
+    return unsafe.test(v) || v.length > (s.max || 48) ? s.default : v
+  }
+  for (const s of settings) {
+    const f = field(s)
+    $('#set-' + s.name + ' rdev-tooltip button').onclick = () => f.focus()
+    if (s.type === 'range')
+      f.onpointerdown = () => {
+        dragging = s
+        grouped = false
+      }
+    f.oninput = f.onchange = () => {
+      const v = s.type === 'toggle' ? f.checked : parse(s, f.value)
+      if (v !== state[s.name]) update({ [s.name]: v }, s)
+    }
+    if (s.type === 'text')
+      f.onblur = () => {
+        f.value = state[s.name]
+      }
+    for (const mode of s.modes || []) {
+      f.parentElement.insertAdjacentHTML(
+        'afterend',
+        button(
+          'mode-' + mode,
+          mode === 'none' ? 'No background' : 'Colorful icons',
+          mode === 'none' ? 'No background' : 'Colorful icons',
+        ),
+      )
+      $('[data-action=mode-' + mode + ']').onclick = () => update({ [s.name]: mode })
+    }
+  }
+  for (const event of ['pointerup', 'pointercancel', 'blur'])
+    window.addEventListener(event, () => {
+      dragging = null
+      grouped = false
+    })
+  $('#scope').onchange = ({ detail }) => {
+    changesOnly = detail.value === 'changes'
+    publish()
+  }
+  $('.controls').onkeydown = (e) => {
+    if (
+      !(e.ctrlKey || e.metaKey) ||
+      e.key.toLowerCase() !== 'z' ||
+      e.target.matches('input[type=text],input[type=number],textarea,[contenteditable]')
+    )
+      return
+    e.preventDefault()
+    e.shiftKey ? restore(redo, undo) : restore(undo, redo)
+  }
+  for (const lock of document.querySelectorAll('[data-action^=lock-]'))
+    lock.setAttribute('aria-pressed', 'false')
+  $('#Width').onchange = ({ detail }) => $('.stage').classList.toggle('mobile', detail.value === 'Mobile')
+
+  $('#Background').onchange = ({ detail }) => (stage.dataset.background = detail.value)
+  $('.workspace').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-action]')
+    if (!b) return
+    const a = b.dataset.action
+    if (a === 'undo') restore(undo, redo)
+    if (a === 'redo') restore(redo, undo)
+    if (a.startsWith('lock-')) {
+      const name = a.slice(5)
+      locks.has(name) ? locks.delete(name) : locks.add(name)
+      b.setAttribute('aria-pressed', locks.has(name))
+    }
+    if (a === 'expand') {
+      const open = $('.preview').classList.toggle('expanded')
+      b.setAttribute('aria-expanded', open)
+      b.setAttribute('aria-label', (b.title = open ? 'Collapse preview' : 'Expand preview'))
+    }
+    if (a === 'restore') update(baseline)
+    if (a === 'guide') return $('#show-guide')?.click()
+    if (a === 'reset') update(presets[0].values, null, true, 0)
+    if (a.startsWith('reset-')) {
+      const name = a.slice(6)
+      update({ [name]: baseline[name] })
+      $('#set-' + name + ' button').focus()
+    }
+    if (a.startsWith('preset')) update(presets[+a.slice(6)].values, null, true, +a.slice(6))
+    if (a === 'play') play()
+    if (a === 'shuffle') {
+      const pick = (list) => list[Math.floor(Math.random() * list.length)]
+      const patch = {}
+      for (const s of settings) {
+        if (locks.has(s.name)) continue
+        if (s.type === 'text') patch[s.name] = pick(presets).values[s.name]
+        else if (s.type === 'range') {
+          const [lo, hi] = s.shuffle || [s.min, s.max]
+          patch[s.name] = +(
+            lo +
+            Math.floor(Math.random() * (1 + Math.round((hi - lo) / s.step))) * s.step
+          ).toFixed(3)
+        } else
+          patch[s.name] =
+            s.type === 'toggle'
+              ? !state[s.name]
+              : pick(s.options ? Object.keys(s.options) : colors.split(','))
+      }
+      update(patch)
+    }
+    if (a === 'copy' || a === 'share') {
+      try {
+        const share = a === 'share'
+        if (share) {
+          const url = new URL(location.href)
+          url.search = ''
+          for (const s of settings)
+            if (state[s.name] !== s.default) url.searchParams.set(s.name, state[s.name])
+          history.replaceState(history.state, '', url)
+        }
+        await navigator.clipboard.writeText(
+          share ? location.href : $('#settings-example code').textContent.trimEnd(),
+        )
+        $('#notice').show(share ? 'Link copied' : 'Copied')
+      } catch {
+        $('#notice').show('Clipboard unavailable')
+      }
+    }
+  })
+  const compare = $('[data-action=compare]')
+  compare.setAttribute('aria-pressed', 'false')
+  let comparing = false
+  function hold(active) {
+    if (active === comparing || (active && compare.disabled)) return
+    comparing = active
+    $('#badge').hidden = !active
+    compare.setAttribute('aria-pressed', active)
+    stage.inert = active
+    render()
+    if (replay && !reduced.matches) play()
+  }
+  let press
+  function begin(e) {
+    if (press || compare.disabled) return
+    press = { time: e.timeStamp, previous: comparing }
+    hold(true)
+  }
+  function release(e) {
+    if (!press) return
+    const tap = ['pointerup', 'keyup'].includes(e.type) && e.timeStamp - press.time < 300
+    const { previous } = press
+    press = null
+    hold(tap ? !previous : previous)
+  }
+  compare.onpointerdown = (e) => {
+    if (e.button !== 0) return
+    compare.setPointerCapture(e.pointerId)
+    begin(e)
+  }
+  compare.onpointerup = compare.onpointercancel = compare.onlostpointercapture = compare.onblur = release
+  window.addEventListener('blur', release)
+  document.addEventListener('visibilitychange', release)
+  compare.onkeydown = compare.onkeyup = (e) => {
+    if (![' ', 'Enter'].includes(e.key)) return
+    e.preventDefault()
+    if (e.type === 'keydown') begin(e)
+    else release(e)
+  }
+  compare.onclick = (e) => {
+    if (!e.detail && !press) hold(!comparing)
+  }
+
+  const cards = [...document.querySelectorAll('.controls .presets button[data-action]')]
+  function paint() {
+    const selected = settings.every((s) => state[s.name] === baseline[s.name]) ? origin : -1
+    cards.forEach((card, i) => {
+      card.tabIndex = i === Math.max(0, origin) ? 0 : -1
+      card.classList.toggle('modified', i === origin && selected < 0)
+      card.setAttribute('aria-checked', i === selected)
+    })
+
+    const live = settings
+      .filter((s) => s.type === 'color' && state[s.name]?.startsWith('#'))
+      .sort((a, b) => Number(state[b.name] !== baseline[b.name]) - Number(state[a.name] !== baseline[a.name]))
+      .map((s) => state[s.name])
+    const [a, b = a] = live.length ? live : (presets[origin] || presets[0]).tint
+    const style = $('.controls').style
+    style.setProperty('--first', a)
+    style.setProperty('--second', b)
+    style.setProperty('--ink', ink(a))
+    style.setProperty('--lock-color', a)
+  }
+  cards.forEach((card, i) => {
+    card.setAttribute('role', 'radio')
+    card.onkeydown = (e) => {
+      const delta = {
+        ArrowDown: 1,
+        ArrowRight: 1,
+        ArrowLeft: -1,
+        ArrowUp: -1,
+        Home: -i,
+        End: cards.length - 1 - i,
+      }[e.key]
+      if (delta === undefined) return
+      e.preventDefault()
+      const next = cards[(i + delta + cards.length) % cards.length]
+      next.focus()
+      next.click()
+    }
+  })
+
+  const params = new URLSearchParams(location.search)
+  state = settings.some((s) => params.has(s.name))
+    ? Object.fromEntries(settings.map((s) => [s.name, parse(s, params.get(s.name))]))
+    : presets[0].values
+  origin = presets.findIndex((p) => settings.every((s) => state[s.name] === p.values[s.name]))
+  baseline = presets[origin]?.values || defaults
+  update({})
+  return update
+}

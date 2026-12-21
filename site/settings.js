@@ -1,6 +1,7 @@
 import {openButton} from './stackblitz.js'
 import {connectCopy} from './copy.js'
 import {properties} from './props.js'
+import {panels} from './demos/panels.js'
 import {example, isFlag, isSlot, sample} from './example.js'
 import {codeLines, languageOf} from './highlight.js'
 
@@ -32,7 +33,7 @@ export function connectSettings(section, effect) {
     return values
   }
   function render(focusName) {
-    const values = settings()
+    const values = section.panelValues ?? settings()
     const file = {HTML:'index.html', React:'Example.jsx', Vue:'Example.vue', Svelte:'Example.svelte'}[technology]
     const source = example(key, technology, values)
     const lines = codeLines(source.map(([text]) => text).join('\n'), languageOf(file))
@@ -48,7 +49,7 @@ export function connectSettings(section, effect) {
     const line = section.querySelector('tbody').insertRow()
     const heading = document.createElement('th')
     heading.scope = 'row'
-    if (isPart(row) || isSlot(row) || complete) heading.append(text(name))
+    if (section.panelValues || isPart(row) || isSlot(row) || complete) heading.append(text(name))
     else {
       const button = document.createElement('button')
       button.type = 'button'
@@ -74,6 +75,28 @@ export function connectSettings(section, effect) {
       cell.append(value)
     })
   }
+  // Content settings of Customize change this example only, so they are listed apart.
+  const extra = (panels[key]?.controls ?? []).filter(control => control.content)
+  if (extra.length) {
+    const head = section.querySelector('tbody').insertRow()
+    head.className = 'preview-content'
+    const cell = Object.assign(document.createElement('th'), {colSpan:5, scope:'rowgroup'})
+    cell.append('Preview content', Object.assign(document.createElement('small'), {textContent:'These change the example on this page. In your project, write the content and styles yourself.'}))
+    head.append(cell)
+    for (const control of extra) {
+      const line = section.querySelector('tbody').insertRow()
+      const heading = Object.assign(document.createElement('th'), {scope:'row'})
+      heading.append(text(control.label), Object.assign(document.createElement('small'), {textContent:'example content'}))
+      line.append(heading)
+      const values = control.type === 'choice' ? Object.values(control.options).join(', ') : control.type === 'color' ? 'color' : 'text'
+      const description = control.name.startsWith('--') ? 'Color used by the example styles.' : control.type === 'text' && control.max > 48 ? 'Comma-separated list.' : 'Shown in the example and its code.'
+      ;['—', values, text(String(control.options?.[control.default] ?? control.default)), description].forEach((value, index) => {
+        const cell = line.insertCell()
+        cell.dataset.label = ['React', 'Values', 'Default', 'Description'][index]
+        cell.append(value)
+      })
+    }
+  }
   if (complete) {
     section.querySelector('.settings-code').remove()
     section.querySelector('.properties-intro').textContent = 'Set these CSS variables on the outer element. The full HTML and React code is in the Code tab.'
@@ -84,6 +107,47 @@ export function connectSettings(section, effect) {
   if (!chosen.size) chosen.add(rows.find(row => !isSlot(row))[0])
 
   document.querySelector('.panel-head').append(openButton(effect, () => 'HTML'))
+  if (section.panelValues) {
+    section.classList.add('reference')
+    section.querySelector('.properties-intro').remove()
+    // The code card stays next to the table; narrow screens put it first (site.css).
+    const card = section.querySelector('.settings-code')
+    const head = card.querySelector('.settings-head')
+    const open = openButton(effect, () => technology)
+    const launch = document.createElement('rdev-press-button')
+    launch.append(open)
+    head.querySelector('#scope').after(launch)
+    const list = head.querySelector('.frameworks')
+    const tabs = document.createElement('rdev-tabs')
+    tabs.setAttribute('selected', technologies.indexOf(technology))
+    tabs.append(list)
+    const panels = technologies.map(name => {
+      list.append(Object.assign(document.createElement('button'), {textContent:name, id:'settings-' + name}))
+      const panel = document.createElement('div')
+      tabs.append(panel)
+      return panel
+    })
+    const pre = code.parentElement
+    function select(index) {
+      technology = technologies[index]
+      launch.hidden = index > 1
+      try { localStorage.setItem('rdev-technology', technology) } catch {}
+      panels[index].append(pre)
+      pre.removeAttribute('role')
+      pre.removeAttribute('tabindex')
+      render()
+    }
+    tabs.onchange = event => select(event.detail.selected)
+    head.before(tabs)
+    const copy = head.querySelector('.copy-example')
+    const wrap = document.createElement('rdev-press-button')
+    wrap.append(copy)
+    head.append(wrap)
+    connectCopy(copy, code)
+    section.addEventListener('settingschange', () => render())
+    select(technologies.indexOf(technology))
+    return
+  }
   const open = openButton(effect, () => technology)
   section.querySelector('.settings-head .copy-example').before(open)
   const list = section.querySelector('.frameworks')

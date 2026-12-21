@@ -32,6 +32,12 @@ export function projectStage({markup, stage}) {
     if (host.matches('rdev-card-fan')) host.setAttribute('fit', '')
     if (host.matches('rdev-echo,rdev-ripple')) copyStyle(host, live, 'color')
     if (host.matches('rdev-halftone,rdev-glow')) host.innerHTML = live.innerHTML
+    // Toss takes its words, shapes and pill colors from the Customize panel.
+    if (host.matches('rdev-toss')) {
+      host.innerHTML = live.innerHTML
+      for (const child of host.children) child.removeAttribute('style')
+      for (const key of [...live.style]) if (key.startsWith('--')) copyStyle(host, live, key)
+    }
     if (host.matches('rdev-contour')) {
       host.removeAttribute('data-theme')
       host.className = live.dataset.theme.toLowerCase()

@@ -4,7 +4,7 @@ test('sorted neighbours and back link', async ({ page: p }) => {
   await go(p, '/gallery/')
   const names = () => p.locator('.tile:visible h2').allTextContents()
   const slugs = await p.$$eval('.tile', (e) => e.map((x) => x.dataset.slug))
-  expect(effectCount).toBe(86)
+  expect(effectCount).toBe(88)
   check('catalog tiles', slugs.length === effects.length)
   check('all selected', await p.locator('[name=category][value=""]').isChecked())
   await p.selectOption('[name=sort]', 'name')

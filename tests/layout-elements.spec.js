@@ -17,7 +17,8 @@ for (const name of names)
     for (const [key, , type, fallback] of properties[name]) {
       const input = page.locator('.settings [name="' + key + '"]')
       if (type === 'attribute present') await expect(input).not.toBeChecked()
-      else await expect(input).toHaveValue(fallback.replace(/(px|ms)$/, ''))
+      // A color that follows the text, like currentColor, starts at the preset value.
+      else if (type !== 'color' || fallback.startsWith('#')) await expect(input).toHaveValue(fallback.replace(/(px|ms)$/, ''))
       const expected = await input.evaluate((control) => {
         if (control.type === 'checkbox') control.checked = true
         else if (control.type === 'range') control.value = control.value === control.max ? control.min : control.max

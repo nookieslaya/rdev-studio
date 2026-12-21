@@ -117,15 +117,15 @@ test('Dock expands symmetrically in a falling wave and eases back', async ({ pag
 test('Dock controls update per-icon and shared example backgrounds', async ({ page }) => {
   const dock = await open(page, 'dock')
   // Colorful is what the page opens with, and what Reset returns to.
-  const colorful = page.getByRole('button', { name: 'Colorful' })
-  await expect(colorful).toHaveAttribute('aria-pressed', 'true')
+  const colorful = page.getByRole('radio', { name: 'Colorful' })
+  await expect(colorful).toHaveAttribute('aria-checked', 'true')
   const backgrounds = () =>
     dock.locator('button').evaluateAll((list) => new Set(list.map((icon) => getComputedStyle(icon).backgroundColor)).size)
   expect(await backgrounds()).toBe(5)
-  await page.getByRole('button', { name: 'Classic' }).click()
+  await page.getByRole('radio', { name: 'Ocean' }).click()
   expect(await backgrounds()).toBe(1)
-  await page.locator('#reset').click()
-  await expect(colorful).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('[data-action=reset]').click()
+  await expect(colorful).toHaveAttribute('aria-checked', 'true')
   expect(
     await dock.evaluate(
       (el) => new Set([...el.children].map((e) => getComputedStyle(e).backgroundColor)).size,
@@ -133,7 +133,7 @@ test('Dock controls update per-icon and shared example backgrounds', async ({ pa
   ).toBe(5)
   const code = page.locator('#settings-example code')
   await expect(code).toContainText('style="--dock-item:')
-  await page.getByLabel('No background').check()
+  await page.getByRole('button', { name: 'No background', exact:true }).click()
   await expect(code).toContainText('--dock-item: none')
   await expect(dock.locator('button').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })

@@ -1,0 +1,18 @@
+rdev-range:defined {display:grid;grid-template-columns:minmax(0,1fr);position:relative;--track-end:0px}
+rdev-range[chip]:defined {--track-end:90px}
+rdev-range:defined:has(>span)>input {grid-area:1/1;width:calc(100% - var(--track-end));height:32px;margin:0;opacity:0;cursor:pointer;touch-action:pan-y;z-index:1}
+rdev-range>span {grid-area:1/1;display:flex;align-items:center;justify-content:space-between}
+rdev-range i {position:relative;margin:0 8px;width:calc(100% - var(--track-end) - 16px);height:4px;border-radius:4px;background:linear-gradient(var(--range-fill,var(--rdev-accent,currentColor)) 0 0) left/var(--position) 100% no-repeat var(--range-track,color-mix(in srgb,currentColor 22%,transparent))}
+rdev-range i:after,rdev-range[default] i:before {content:'';position:absolute;top:50%;left:var(--position);translate:-50% -50%;width:14px;height:14px;border-radius:100%;background:var(--range-thumb,white);box-shadow:0 1px 5px #0006}
+rdev-range[default] i:before {left:var(--origin);height:9px;width:2px;background:currentColor;box-shadow:0 0 0 1px Canvas}
+rdev-range>input:focus-visible+span i:after {outline:2px solid Highlight;outline-offset:3px}
+rdev-range label:not([hidden]) {display:flex;align-items:center;box-sizing:border-box;width:76px;height:30px;background:var(--range-field,color-mix(in srgb,currentColor 6%,transparent));color:inherit;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:7px;padding:0 7px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+rdev-range label input {width:100%;min-width:0;background:none;color:inherit;border:none;text-align:right;font:inherit;appearance:textfield}
+rdev-range input::-webkit-inner-spin-button {appearance:none}
+rdev-range small {color:currentColor;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-reduced-motion:no-preference){
+ rdev-range:not(:active) i {transition:background-size 190ms}
+ rdev-range:not(:active) i:after {transition:left 190ms}
+}
+rdev-range em{position:absolute;bottom:100%;right:0;font:12px system-ui;color:currentColor}
+rdev-range label input{height:26px}

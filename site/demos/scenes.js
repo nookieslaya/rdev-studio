@@ -1,11 +1,23 @@
 import { gift, heart } from '../button-icons.js'
-import { content } from '../example.js'
+import { content, tossWords } from '../example.js'
 
 const star = `<svg aria-hidden="true" width=".62em" height=".62em" viewBox="0 0 40 40"><path stroke="currentColor" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34L34 6"/></svg>`
 const arrow =
   '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 const citrus = `<span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="3" />${Array.from({length:8}, (_, i) => `<path d="M32 29 24 11Q32 7 40 11Z" fill="currentColor" transform="rotate(${i * 45} 32 32)" />`).join('')}</svg></span>`
+
+const leaf = `<span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50C14 26 28 12 52 12 52 36 38 50 14 50ZM14 50 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>`
+const berry = `<span aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true">${[[24,28],[40,28],[32,42],[32,22]].map(([x, y]) => `<circle cx="${x}" cy="${y + 4}" r="10" fill="none" stroke="currentColor" stroke-width="3" />`).join('')}<path d="M32 16V8" stroke="currentColor" stroke-width="3" /></svg></span>`
+export const tossShapes = { citrus, leaf, berry, none: '' }
+// A shape follows these words, as in the original scene.
+const shaped = new Set([0, 3, 6, 11, 13, 14, 15, 16])
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+export function tossItems(words = tossWords, shape = 'citrus', headline = 'Pulp!') {
+  const list = words.split(',').map((w) => w.trim()).filter(Boolean)
+  return `<strong data-fixed>${escape(headline)}</strong>\n` + list.map((w, i) =>
+    `<a href="mailto:hello@pulp.example?subject=${encodeURIComponent(w)}">${escape(w)}</a>${shaped.has(i) ? tossShapes[shape] : ''}`).join('\n')
+}
 
 const shop = (title, description, action) => `<div class="button-study shop">
   <img src="/photos/wave.webp" alt="Ocean wave">
@@ -40,6 +52,8 @@ const scenes = {
   'dialog': ["Press Details and close with Escape", `<div class="rift">${collection}<rdev-dialog><rdev-press-button><button type="button" commandfor="info" command="show-modal">Details</button></rdev-press-button><dialog id="info" aria-label="Export details" closedby="any"><p>24 photos · 86 MB</p><form method="dialog"><rdev-press-button><button autofocus data-close>Close</button></rdev-press-button></form></dialog></rdev-dialog></div>`],
   'tooltip': ["Hover or Tab to Queue and dismiss with Escape", `<div class="rift">${collection}<rdev-tooltip><rdev-press-button><button type="button" aria-describedby="hint">Queue</button></rdev-press-button><span id="hint" role="tooltip" hidden>Review the saved settings</span></rdev-tooltip></div>`],
   'toast': ["Save twice, then hover, focus or swipe a notice", `<div class="rift">${collection}<rdev-toast>${content.toast.join('')}</rdev-toast><rdev-press-button><button type="button">Save settings</button></rdev-press-button></div>`],
+  color: ['Pick a swatch or type a hex color', `<form style="width:min(86%,320px);margin:auto;color:#20251f;text-align:left"><strong>Accent</strong><rdev-color swatches="#52ffc9 #9652ed #2962dc #ff6163"><input type="color" aria-label="Accent" name="accent" value="#52ffc9"></rdev-color></form>`],
+  range: ['Drag, use arrow keys or type a percentage', `<form style="width:min(86%,320px);margin:auto;color:#20251f;text-align:left"><strong>Opacity</strong><rdev-range chip default="40" unit="%"><input type="range" aria-label="Opacity" name="opacity" min="0" max="100" step="5" value="65"></rdev-range></form>`],
   'switch': ["Click or press Space to toggle", `<div class="rift">${collection}<label>Include GPS <rdev-switch>${content.switch.join('')}</rdev-switch></label></div>`],
   'progress': ["Cycle through waiting, exporting and finished", `<div class="rift">${collection}<rdev-progress>${content.progress.join('')}</rdev-progress><rdev-press-button><button type="button">Next step</button></rdev-press-button></div>`],
   'transition': ["Change layout to preview the shared photo and heading", `<div class="rift"><rdev-transition>${content.transition.join('')}</rdev-transition><rdev-press-button><button type="button">Change layout</button></rdev-press-button></div>`],
@@ -97,25 +111,7 @@ const scenes = {
 <a href="mailto:swim@saltline.example">Join a swim <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg></a></rdev-spill></section>
 <rdev-wake tabindex="0" role="group" aria-label="Press Enter to make a ripple"><img alt="A breaking ocean wave" src="/photos/wave.webp" /></rdev-wake></div>`],
   toss: ["Drag a shape and let go", `<div class="study"><div class="mast"><h2>Small batch soda</h2><span>Made in Bristol</span></div>
-<rdev-toss><strong data-fixed>Pulp!</strong>
-<a href="mailto:hello@pulp.example?subject=Lemon">Lemon</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Ginger">Ginger</a>
-<a href="mailto:hello@pulp.example?subject=Sea%20salt">Sea salt</a>
-<a href="mailto:hello@pulp.example?subject=Lime">Lime</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Pink%20grapefruit">Pink grapefruit</a>
-<a href="mailto:hello@pulp.example?subject=Mint">Mint</a>
-<a href="mailto:hello@pulp.example?subject=Yuzu">Yuzu</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Blood%20orange">Blood orange</a>
-<a href="mailto:hello@pulp.example?subject=Basil">Basil</a>
-<a href="mailto:hello@pulp.example?subject=Passion%20fruit">Passion fruit</a>
-<a href="mailto:hello@pulp.example?subject=Sour%20cherry">Sour cherry</a>
-<a href="mailto:hello@pulp.example?subject=Peach">Peach</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Honey">Honey</a>
-<a href="mailto:hello@pulp.example?subject=Coconut">Coconut</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Kiwi">Kiwi</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Fig">Fig</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Melon">Melon</a>${citrus}
-<a href="mailto:hello@pulp.example?subject=Pear">Pear</a></rdev-toss><footer> Throw the ingredients around or tap one to ask about a flavour. </footer></div>`],
+<rdev-toss>${tossItems()}</rdev-toss><footer> Throw the ingredients around or tap one to ask about a flavour. </footer></div>`],
   roam: ["Drag or use the arrow keys", `<div class="study"><div class="mast"><h2>Field Notes</h2> Photo archive </div>
 <rdev-roam tabindex="0" role="region" aria-label="Photo archive. Drag or use arrow keys.">
 <a href="/photos/fox.webp"><img src="/photos/fox.webp" alt="" />Fox</a>

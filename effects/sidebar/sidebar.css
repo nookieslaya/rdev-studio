@@ -16,6 +16,7 @@ rdev-sidebar dialog::backdrop{background:#10182788}
  rdev-sidebar[data-drawer]{display:block}
  rdev-sidebar[data-drawer]>:is(nav,[role=navigation]){position:static;min-height:auto}
  rdev-sidebar[data-drawer]:defined>button{display:flex}
+rdev-sidebar :is(nav,[role=navigation]) [aria-current]{color:var(--sidebar-highlight-ink,currentColor)}
 @property --sidebar-highlight{syntax:"<color>";inherits:true;initial-value:#dbeafe}
 rdev-sidebar{overflow-x:clip}
 rdev-sidebar :is(nav,[role=navigation]) summary::-webkit-details-marker{display:none}

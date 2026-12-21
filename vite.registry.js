@@ -30,10 +30,10 @@ function adapter(name) {
   const rotating = declaration.endsWith(', Rotating')
   const playable = /,\s*Playable$/.test(declaration)
   const squish = name === 'squish'
-  const props = declaration.replace(/,\s*(Playable|Rotating|Squishable|WakeElement|SubmitElement|ToastElement|DialogElement)$/, '')
+  const props = declaration.replace(/,\s*(RangeElement|ColorElement|Playable|Rotating|Squishable|WakeElement|SubmitElement|ToastElement|DialogElement)$/, '')
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
   const map = attributes[component]
-  const extra = name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
+  const extra = name === "range" || name === "color" ? component + "Element" : name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
   const definition = extra ? types.split('\n').find(line => line.startsWith('type ' + extra + ' =')) : ''
   return `'use client'
 
@@ -41,7 +41,7 @@ import {createElement, forwardRef, useEffect${bubble ? ', useImperativeHandle, u
 ${base}${definition}
 type Props = Omit<HTMLAttributes<HTMLElement>, 'style'${bubble ? " | 'onChange'" : ''}> & {style?: Style} & ${props}
 
-${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
+${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${name === "range" || name === "color" ? component + "Element" : name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
   function ${component}({children, className, ${bubble ? 'onChange, ' : ''}...props}, ref) {
     useEffect(() => {
       // @ts-ignore The bundled JavaScript registers the element as a side effect.

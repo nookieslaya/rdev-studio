@@ -88,12 +88,12 @@ showFavourite()
 
 const code = $('#source code')
 const source = () => highlight(code, files[selector.value], languageOf(selector.value))
-if (files['gesture.js']) {
+if (variantNames.includes(selected)) {
+  $('.properties').addEventListener('settingschange', source)
+} else if (files['gesture.js']) {
   // The host's style can change on every frame. Only settings change the example.
   $('.settings').addEventListener('input', source)
   $('.settings').addEventListener('click', source)
-} else if (variantNames.includes(selected)) {
-  new MutationObserver(source).observe($('.stage rdev-' + selected), {attributes:true})
 }
 selector.onchange = source
 source()

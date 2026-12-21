@@ -42,8 +42,8 @@ i svg { width: 17px; height: 17px; }
 .brand em { font-size: .94em; font-weight: 300; font-style: normal; color: #7185a8; margin-inline: 2px; }
 .mark { width: 27px; height: 25px; margin-right: 8px; background: var(--accent); clip-path: polygon(0 83%, 35% 16%, 54% 16%, 19% 83%, 29% 83%, 64% 16%, 83% 16%, 48% 83%, 58% 83%, 86% 30%, 100% 44%, 79% 83%); }
 .bar-separator { width: 1px; height: 19px; background: #243758; }
-.download { display: flex; align-items: center; gap: 8px; margin-left: auto; background: var(--accent); color: #1d0c05; padding: 8px 13px; border-radius: 6px; font-size: var(--text-13); font-weight: 620; }
-.download:hover { background: #ff9a76; }
+.download { display: flex; align-items: center; gap: 8px; margin-left: auto; background: #eef3fb; color: #101a2d; padding: 8px 13px; border-radius: 6px; font-size: var(--text-13); font-weight: 620; }
+.download:hover { background: #fff; }
 @media(max-width:620px) {
   .bar { min-height: 58px; gap: 10px; }
 }
@@ -163,3 +163,5 @@ header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--l
 @media (min-width:1001px) {
   .menu-panel { height:min(590px, 100dvh - 84px); }
 }
+:is(.download,.button.primary,[data-action=copy]):focus-visible { outline: 2px solid #9cc4ff; outline-offset: 3px; }
+:is(.download,.button.primary,[data-action=copy]):active { background: #cedcf0; }

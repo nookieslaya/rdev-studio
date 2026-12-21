@@ -52,7 +52,7 @@ main, #install { width: min(100%, var(--wide)); margin-inline: auto; padding-inl
 .tile-form legend { margin-bottom: 8px; padding: 0; }
 .tile-form rdev-magnet { display: flex; gap: 3px; padding: 4px; border: 1px solid #455571; border-radius: 8px; }
 .tile-form rdev-magnet label { display: flex; flex: 1; justify-content: center; padding: .5em; border-radius: 5px; cursor: pointer; }
-.tile-form button { justify-self: start; padding: .55em 1em; border-radius: 6px; background: var(--accent); color: #1d0c05; font-weight: 600; }
+.tile-form button { justify-self: start; padding: .55em 1em; border-radius: 6px; background: #eef3fb; color: #101a2d; font-weight: 600; }
 .tile-form rdev-receipt { min-height: 1.6em; }
 
 .tile-info { display: flex; align-items: flex-start; gap: 8px; padding-top: 11px; }
@@ -114,3 +114,6 @@ main, #install { width: min(100%, var(--wide)); margin-inline: auto; padding-inl
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.22,.75,.3,1); }
   .star, .tile-info h2 { transition: color 140ms ease-out; }
 }
+.tile-form button:hover { background:white }
+.tile-form button:focus-visible { outline-color:#9cc4ff }
+.tile-form button:active { background:#cedcf0 }

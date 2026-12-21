@@ -404,6 +404,7 @@ Place a nav or role="navigation" before the page. Put link labels in spans besid
 - `--sidebar-width` (220px) — Menu width. Range 140–400.
 - `--sidebar-rail-width` (68px) — Folded width. Range 48–140.
 - `--sidebar-highlight` (#dbeafe) — Active row color.
+- `--sidebar-highlight-ink` (currentColor) — Text color of the active row. Set it when the highlight is dark.
 - `open-label` (Open menu) — Accessible name for the open button.
 - `close-label` (Close menu) — Accessible name for the close button.
 - `collapse-label` (Collapse menu) — Accessible name for the collapse button.
@@ -620,6 +621,26 @@ Set progress.value from 0 to 100, or set max and use your own scale. Remove valu
 ```
 
 `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished.
+
+### Color
+
+Label a native color input. Separate six-digit hex swatches with spaces or commas. The # is optional. Invalid entries are skipped and invalid edits revert on blur. The host value is a lowercase hex string including #. Assign it silently or listen for native input and change events.
+
+```html
+<rdev-color swatches="#52ffc9 #9652ed #2962dc #ff6163"><input type="color" aria-label="Accent" name="accent" value="#52ffc9"></rdev-color>
+```
+
+`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor). Percentages mix with transparent.
+
+### Range
+
+Label a native range input and set min, max, step and value on it. Add default for a marker and chip for a number field with an optional unit. Invalid edits revert on blur. The host value is a number. An invalid marker falls back to the midpoint. Assign it silently or listen for native input and change events.
+
+```html
+<rdev-range chip default="40" unit="%"><input type="range" aria-label="Opacity" name="opacity" min="0" max="100" step="5" value="65"></rdev-range>
+```
+
+`--range-fill` (var(--rdev-accent,currentColor)). `--range-track` (22% currentColor). `--range-thumb` (white). `--range-field` (6% currentColor). Percentages mix with transparent.
 
 ### Switch
 

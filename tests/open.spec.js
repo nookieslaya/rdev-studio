@@ -166,6 +166,8 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
     })
     await go(page, '/effects/' + slug + '/')
     const stage = page.locator('.stage')
+    // Focus colors and labels sit in the folded Accessibility group.
+    await page.locator('.settings details').evaluateAll(list => list.forEach(d => { d.open = true }))
     const slider = page.locator('.settings input[type=range]').first()
     if (await slider.count()) await slider.press('ArrowRight')
     else await page.locator('.settings input[type=color]').first().fill('#346789')

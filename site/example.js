@@ -1,5 +1,8 @@
 import {icons, colors} from './catalog.js'
 import {properties} from './props.js'
+import {contentCode} from './demos/content.js'
+// The words of the Toss preview scene.
+export const tossWords = 'Lemon, Ginger, Sea salt, Lime, Pink grapefruit, Mint, Yuzu, Blood orange, Basil, Passion fruit, Sour cherry, Peach, Honey, Coconut, Kiwi, Fig, Melon, Pear'
 // Build copy-ready code for one element in every supported technology.
 // Each line carries the setting it belongs to, so the page can point at it.
 const image = ['<img src="/photo.webp" alt="What it shows">']
@@ -11,6 +14,8 @@ export const content = {
   'dialog': ["<button type=\"button\" commandfor=\"info\" command=\"show-modal\">Details</button><dialog id=\"info\" aria-label=\"Export details\" closedby=\"any\"><p>24 photos · 86 MB</p><form method=\"dialog\"><button autofocus data-close>Close</button></form></dialog>"],
   'tooltip': ["<button type=\"button\" aria-describedby=\"hint\">Queue</button><span id=\"hint\" role=\"tooltip\" hidden>Review the saved settings</span>"],
   'toast': ["<div role=\"status\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions\"></div>"],
+  color: ['<input type="color" aria-label="Accent" name="accent" value="#52ffc9">'],
+  range: ['<input type="range" aria-label="Opacity" name="opacity" min="0" max="100" step="5" value="65">'],
   'switch': ["<input type=\"checkbox\" role=\"switch\" name=\"gps\" aria-label=\"Include GPS\">"],
   'progress': ["<progress value=\"35\" max=\"100\" aria-label=\"Export\"></progress>"],
   'transition': ["<figure><img src=\"/photos/volcano-morning.webp\" alt=\"Volcano at dawn\"></figure><h2>Fire line</h2>"],
@@ -80,6 +85,7 @@ export const content = {
   receipt:['Changes saved.']
 }
 const samples = {
+  default:'40', unit:'%', swatches:'#52ffc9 #9652ed #2962dc',
   'strap-text':'STUDIO',
   '--holo-image':'linear-gradient(gold, violet)',
   '--rdev-accent':'#ff7a4d', '--rdev-error':'#ff8f8f', '--rdev-success':'#7fe0b8',
@@ -106,8 +112,16 @@ export function example(key, technology, values) {
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
   let children = content[key] ?? image
+  if (react && ['range','color'].includes(key)) children = children.map(line => line.replace(' value=', ' defaultValue='))
   if (key === 'dock' && values.get('colorful')) children = icons.map((icon,i) =>
     icon.replace('<button ', react ? `<button style={{'--dock-item': '${colors[i]}'}} ` : `<button style="--dock-item: ${colors[i]}" `))
+  // Toss shows the words typed in the Customize panel.
+  const words = key === 'toss' && values.get('words')
+  const headline = key === 'toss' && values.get('headline')
+  if ((words && words !== tossWords) || (headline && headline !== 'Pulp!'))
+    children = [`<strong data-fixed>${(headline || 'Pulp!').replace(/&/g, '&amp;')}</strong>`, ...(words || tossWords).split(',').map(w => w.trim()).filter(Boolean)
+      .map(w => `<button>${w.replace(/&/g, '&amp;')}</button>`)]
+  children = contentCode(key, values) ?? children
   if (key === 'counter') {
     const decimals = Number(values.get('decimals') || 0)
     const number = new Intl.NumberFormat(values.get('locale') || 'en', {

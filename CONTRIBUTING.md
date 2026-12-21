@@ -15,7 +15,8 @@ Run `npm install` and `npm run dev`. Open the local address Vite prints.
 ## Add an effect
 
 1. Add an entry at the top of the list in `site/catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
-2. Add its preview to `site/demos/` and connect it in the `demos` map in `site/detail.js`.
+2. Add the preview to `site/demos/scenes.js` and an entry in `site/demos/panels.js` for automatic registration. Use Aurora as an example. Each control needs the exact `name` from `site/props.js`, a label and a type (`range`, `choice`, `color`, `toggle` or `text`). Supply min, max, step and unit for ranges, and an options map for choices. Optional `shuffle: [low, high]` bounds must align with the step. Use groups only when each has at least two controls. Defaults come from the reference table. Settings that change the preview scene rather than the element, such as words or photos, go in `site/demos/content.js` with `content: true`, their own default and an `edit(values, root)` that runs on the live stage and on the exported copy. Focus colors and labels for assistive technology are folded under Accessibility automatically.
+   Each preset has a name, one or two hex colors in `tint`, and `values` keyed by control name. Use numbers without units for sliders. The first preset opens with the page. Set `replay: true` for entrance effects with a play method. For a bespoke demo, register its initializer in `site/detail.js` instead.
 3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview.
 4. List its attributes and CSS variables in `site/props.js`. If it wraps something other than one photo, add the content to `site/example.js`.
 

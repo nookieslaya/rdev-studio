@@ -1,0 +1,10 @@
+rdev-color,rdev-color>span {display:flex;align-items:center;flex-wrap:wrap}
+rdev-color>span {margin-left:auto}
+rdev-color input {box-sizing:border-box;height:32px;border:1px solid var(--color-edge,color-mix(in srgb,currentColor 28%,transparent));background:var(--color-field,color-mix(in srgb,currentColor 6%,transparent));color:inherit}
+rdev-color input[type=color] {width:34px;padding:5px;border-right:none;border-radius:7px 0 0 7px;cursor:pointer}
+rdev-color input::-webkit-color-swatch-wrapper {padding:0}
+rdev-color input::-webkit-color-swatch {border:0;border-radius:4px}
+rdev-color input[type=text] {width:9ch;border-left:none;border-radius:0 7px 7px 0;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+rdev-color button {display:grid;place-items:center;width:26px;height:30px;padding:0;border:none;background:none;cursor:pointer}
+rdev-color button:before {content:'';width:16px;height:16px;background:var(--sample);border-radius:50%}
+rdev-color button:is(:hover,[aria-pressed=true]):before {outline:1px solid var(--color-ring,currentColor);outline-offset:2px}

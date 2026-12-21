@@ -244,3 +244,40 @@ test('drawer defaults to right and returns focus on Escape and backdrop', async 
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+for (const name of ['range','color']) test(name + ' native edits, reset and reconnect', async ({page}) => {
+  const host = await open(page, name)
+  const range = name === 'range'
+  const native = host.locator('input[type=' + name + ']')
+  const editor = host.locator(range ? 'input[type=number]' : 'input[type=text]')
+  const initial = range ? 65 : '#52ffc9'
+  await expect(host).toHaveJSProperty('value', initial)
+  await host.evaluate(el => {
+    el.parentElement.append(el)
+    el.addEventListener('input', event => { el.dataset.source = event.target.name })
+  })
+  await expect(editor).toHaveCount(1)
+  if (range) {
+    await native.press('ArrowRight')
+    await expect(editor).toHaveValue('70')
+  } else {
+    await host.getByRole('button', {name:'Accent: #9652ed'}).click()
+    await expect(editor).toHaveValue('#9652ed')
+    await host.getByRole('button', {name:'Accent: #2962dc'}).press('Space')
+    await expect(native).toHaveValue('#2962dc')
+  }
+  await page.emulateMedia({reducedMotion:'reduce'})
+  const value = range ? 35 : '#abcdef'
+  await editor.fill(range ? '35' : 'ABCDEF')
+  await editor.blur()
+  await expect(host).toHaveJSProperty('value', value)
+  await expect(host).toHaveAttribute('data-source', range ? 'opacity' : 'accent')
+  expect(await native.evaluate(el => new FormData(el.form).get(el.name))).toBe(String(value))
+  await editor.fill(range ? '37' : '#invalid')
+  if (range) await expect(host.getByRole('status')).toHaveText('0–100, step 5')
+  await editor.blur()
+  await expect(editor).toHaveValue(String(value))
+  await expect.poll(() => host.evaluate(animations)).toBe(0)
+  await native.evaluate(el => el.form.reset())
+  await expect(editor).toHaveValue(String(initial))
+})

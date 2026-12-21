@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Added Customize to 60 effect pages with preset editing, undo and redo, Shuffle locks, shareable settings, comparison and live code in four formats. Primary site buttons now use a light background.
+
+- Customize now covers every setting of its effect except Canopy `scroller` and Bubble `value`. The Settings table lists the preview content separately, and the code follows edited content.
+
+- Customize can edit the preview content: words, headline, shapes and pill colors in Toss, and photos and text in Peek, Roll, Press Button, Pointer, Glimpse, Trail and Roam. Open in StackBlitz exports those edits.
+
+- Sidebar has `--sidebar-highlight-ink` (currentColor) for the text of the active row, so a dark highlight stays readable.
+
+- Added Range with a default marker, optional number chip and unit, and Color with hex editing and suggested swatches. Both include React wrappers and Riftroom colors.
+
 ## 0.39.0
 
 - React types accept `commandFor` and `command` on buttons, so the Dialog example type-checks.

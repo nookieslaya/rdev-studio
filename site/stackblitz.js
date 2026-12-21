@@ -5,6 +5,15 @@ export function rememberStage(stage, behavior) {
   measure()
 }
 
+// Content settings edit the scene, so the exported copy gets the same edit.
+export function editStage(edit) {
+  if (!scene) return
+  const template = document.createElement('template')
+  template.innerHTML = scene.markup
+  edit(template.content.firstElementChild)
+  scene.markup = template.innerHTML
+}
+
 // How much larger the window is than the stage. A hidden stage keeps the last values.
 function measure() {
   const {clientWidth:width, clientHeight:height} = scene.stage

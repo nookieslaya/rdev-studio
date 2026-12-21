@@ -18,6 +18,21 @@ export const properties = {
   'toast': [
     ["--toast-hover", null, "color", "color-mix(in srgb, currentColor 14%, transparent)", "Button hover background."],
     ["duration", "duration", "1500–60000", "6000", "Duration in milliseconds."], ["--toast-paper", null, "color", "#182021", "Background."], ["--toast-ink", null, "color", "#ffffff", "Text."]],
+  color: [
+    ['swatches','swatches','hex list','none','Suggested colors separated by commas or spaces.'],
+    ['--color-edge',null,'color','color-mix(in srgb,currentColor 28%,transparent)','Edge color.'],
+    ['--color-ring',null,'color','currentColor','Ring color.'],
+    ['--color-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
+  ],
+  range: [
+    ['default','default','number','none','Marker position within the native bounds.'],
+    ['chip','chip','attribute present','absent','Show a number field.'],
+    ['unit','unit','text','none','Suffix in the number field.'],
+    ['--range-fill',null,'color','var(--rdev-accent,currentColor)','Fill color.'],
+    ['--range-track',null,'color','color-mix(in srgb,currentColor 22%,transparent)','Track color.'],
+    ['--range-thumb',null,'color','white','Thumb color.'],
+    ['--range-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
+  ],
   'switch': [
     ["--switch-thumb", null, "color", "white", "Checked thumb."],
     ["duration", "duration", "0–900", "330", "Duration in milliseconds."], ["--switch-on", null, "color", "#006954", "On."], ["--switch-off", null, "color", "#687374", "Off."]],
@@ -41,7 +56,7 @@ export const properties = {
   toss: [["--toss-focus", null, "color", "black", "Keyboard focus outline color."]],
   roam: [["--roam-focus", null, "color", "currentColor", "Keyboard focus outline color."]],
   sideways: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."]],
-  sidebar: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."], ["rail", "rail", "attribute present", "false", "Start folded."], ["duration", "duration", "number", "290", "Menu motion in milliseconds. Range 0–2000."], ["--sidebar-width", null, "length", "220px", "Menu width. Range 140–400."], ["--sidebar-rail-width", null, "length", "68px", "Folded width. Range 48–140."], ["--sidebar-highlight", null, "color", "#dbeafe", "Active row color."], ["open-label", "openLabel", "text", "Open menu", "Accessible name for the open button."], ["close-label", "closeLabel", "text", "Close menu", "Accessible name for the close button."], ["collapse-label", "collapseLabel", "text", "Collapse menu", "Accessible name for the collapse button."], ["expand-label", "expandLabel", "text", "Expand menu", "Accessible name for the expand button."]],
+  sidebar: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."], ["rail", "rail", "attribute present", "false", "Start folded."], ["duration", "duration", "number", "290", "Menu motion in milliseconds. Range 0–2000."], ["--sidebar-width", null, "length", "220px", "Menu width. Range 140–400."], ["--sidebar-rail-width", null, "length", "68px", "Folded width. Range 48–140."], ["--sidebar-highlight", null, "color", "#dbeafe", "Active row color."], ["--sidebar-highlight-ink", null, "color", "currentColor", "Text color of the active row. Set it when the highlight is dark."], ["open-label", "openLabel", "text", "Open menu", "Accessible name for the open button."], ["close-label", "closeLabel", "text", "Close menu", "Accessible name for the close button."], ["collapse-label", "collapseLabel", "text", "Collapse menu", "Accessible name for the collapse button."], ["expand-label", "expandLabel", "text", "Expand menu", "Accessible name for the expand button."]],
   bento: [["duration", "duration", "number", "480", "Tile motion in milliseconds. Range 0–2000."], ["open", "open", "number", "-1", "Zero-based tile index. Use -1 to close."], ["--bento-span", null, "number", "1", "Columns per closed tile. Range 1–2."], ["--bento-open-span", null, "number", "2", "Columns per expanded tile. Range 1–2."]],
   chapters: [["wipe", "wipe", "number", "0.42", "Scroll distance per wipe in viewport heights. Range 0.1–1."]],
   expand: [["radius", "radius", "number", "32", "Starting corner radius in pixels. Range 0–200."]],

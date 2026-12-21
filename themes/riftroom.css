@@ -5,6 +5,9 @@
   &[data-accent=Clay]{--day:#923e27;--night:#ffb194}
   &[data-accent=Pine]{--day:#234f42;--night:#9bdfbe}
   --dialog-paper:var(--rr-surface); --dialog-ink:var(--rr-ink);
+  --range-fill:var(--rr-accent); --range-track:var(--rr-border); --range-thumb:var(--rr-thumb);
+  --range-field:var(--rr-surface); --color-field:var(--rr-surface);
+  --color-edge:var(--rr-edge); --color-ring:var(--rr-accent);
   --check-trace-size:24px; --switch-thumb:var(--rr-thumb);
   --toast-hover:color-mix(in srgb,currentColor 14%,transparent);
   --rr-bg:#f4f3ec; --rr-surface:#fffef7; --rr-ink:#20251f; --rr-muted:#53594f;
