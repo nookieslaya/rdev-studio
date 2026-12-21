@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.38.0
 
 - Centered Select Motion labels and chevrons, matched the arrow to the text color and styled Riftroom menu spacing, hover and selection in both modes.
 - Added the optional Riftroom theme with light and dark palettes, three accents and CSS primitives for buttons, fields, status and layout.
