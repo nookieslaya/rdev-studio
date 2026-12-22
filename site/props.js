@@ -20,9 +20,11 @@ export const properties = {
     ["duration", "duration", "1500–60000", "6000", "Duration in milliseconds."], ["--toast-paper", null, "color", "#182021", "Background."], ["--toast-ink", null, "color", "#ffffff", "Text."]],
   color: [
     ['swatches','swatches','hex list','none','Suggested colors separated by commas or spaces.'],
+    ['popup','popup','attribute present','absent','Keep the suggested colors in a small popup.'],
     ['--color-edge',null,'color','color-mix(in srgb,currentColor 28%,transparent)','Edge color.'],
     ['--color-ring',null,'color','currentColor','Ring color.'],
     ['--color-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
+    ['--color-popup',null,'color','Canvas','Popup background.'],
   ],
   range: [
     ['default','default','number','none','Marker position within the native bounds.'],
@@ -368,4 +370,52 @@ export const properties = {
     ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.']
   ],
   preset: [accent('Shared color of every field in the form.', '#ff7a4d')]
+}
+
+// Not settings of the element: attributes of its children and ordinary CSS that shape the effect.
+const button = [
+  ['--rdev-button-height', 'CSS variable', '44px', 'Smallest height of the button.'],
+  ['--rdev-button-width', 'CSS variable', '44px', 'Smallest width of the button.']
+]
+export const parts = {
+  roll: button, shine: button, 'press-button': button, trace: button, hold: button, submit: button, segment: button,
+  toss: [
+    ['data-fixed', 'on a child', null, 'Keeps one item still in the middle. The others bounce off it.'],
+    ['height', 'your CSS', null, 'Size of the box the items fall into.'],
+    ['border-radius', 'your CSS, on a child', null, 'Round the ends fully, as in the example.'],
+    ['font-size, padding', 'your CSS, on a child', null, 'Size of each item. Collisions use the real size.']
+  ],
+  pointer: [
+    ['data-pointer="View"', 'on a link', null, 'Shows this word next to the pointer.'],
+    ['data-pointer="Drag"', 'on a strip', null, 'Lets people drag a row that is wider than the page.']
+  ],
+  glimpse: [['<img>', 'in each link', null, 'The photo that appears. One per link.']],
+  trail: [
+    ['<img>', 'direct children', null, 'Photos left behind the pointer. Place them before the text.'],
+    ['height', 'your CSS', null, 'Size of the area that reacts.'],
+    ['tabindex="0"', 'on the element', null, 'Lets the keyboard reach it.']
+  ],
+  roam: [
+    ['height', 'your CSS', null, 'Size of the window onto the wall.'],
+    ['tabindex="0"', 'on the element', null, 'Lets arrow keys move the wall.'],
+    ['data-roam-exit', 'on a button beside it', null, 'Gives scrolling back to the page.']
+  ],
+  sideways: [
+    ['width', 'your CSS, on a child', null, 'Width of a panel. Keep it below the window width.']
+  ],
+  chapters: [
+    ['<img> or <picture>', 'in each child', null, 'The photo of a chapter.']
+  ],
+  expand: [
+    ['<img> or <video>', 'in a wrapper', null, 'What grows to the full width.'],
+    ['data-copy', 'on a child', null, 'Text that shows on top of the photo.']
+  ],
+  curtain: [
+    ['first child', 'your content', null, 'The cover. Give it a solid background.'],
+    ['second child', 'your content', null, 'What the cover uncovers.']
+  ],
+  drift: [['width, aspect-ratio', 'your CSS', null, 'Size of the frame. The photo moves inside it.']],
+  press: [['<img>', 'inside', null, 'The photo that bends under the finger.']],
+  halftone: [['<img> or a heading', 'inside', null, 'What gets printed in dots.']],
+  preset: [['save', 'second argument of connectPreset', null, 'Your own function that stores the form.']]
 }

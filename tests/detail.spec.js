@@ -25,8 +25,6 @@ test('live settings and remembered technology', async ({ page: p }) => {
 test('tabs and copy', async ({ page }) => {
   await go(page, '/effects/fragment/')
   await page.locator('#show-preview').press('End')
-  await expect(page.locator('#guide')).toBeVisible()
-  await page.keyboard.press('ArrowLeft')
   await expect(page.locator('#source')).toBeVisible()
   await clipboard(page)
   for (const name of ['HTML', 'Source']) {

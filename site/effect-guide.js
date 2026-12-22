@@ -1,6 +1,4 @@
-import {installCommand} from './command.js'
 import {connectCopy} from './copy.js'
-import {origin} from './routes.js'
 
 export function command(text) {
   const box = document.createElement('div')
@@ -19,268 +17,109 @@ export function command(text) {
 // Each entry describes the content passed to the wrapper and its configuration.
 // The interaction hint is shared with the live demo.
 const guides = {
-  tabs: ["Read event.detail.selected on change. Tabs takes a named first child with buttons followed by one sibling per panel. Leave panels visible in HTML. The zero-based `selected` attribute sets the initial tab, falling back to the first enabled button. Focus selects automatically. Left/Right wrap, Home/End jump, disabled buttons are skipped. The line follows size changes.", "CSS defaults are `--tabs-gap: 20px`, `--tabs-edge: #8885` and `--tabs-color: var(--rdev-accent,currentColor)`."],
-  menu: ["Menu takes a trigger button and a final hidden container of actions or links. Use hr for separators, kbd for hints and data-danger for destructive items. `align=\"start\"` aligns left, otherwise end (right). Uses manual Popover with CSS anchors and flip fallbacks where available, fixed coordinates otherwise. Up/Down open or move, Home/End jump, Escape restores trigger focus, Tab exits and outside presses dismiss.", "CSS defaults are `--menu-paper: Canvas`, `--menu-ink: CanvasText`, `--menu-edge: #8885`, `--menu-danger: #c43c27`."],
-  drawer: ["Drawer wraps one or more data-open-drawer buttons and a direct, labelled dialog with a data-close button. Native showModal handles focus containment and Escape. Backdrop dismissal requires a press and click outside. Closing returns focus to the opener. `side` accepts left, bottom or right (default and fallback). At 560px or narrower all sides become bottom sheets.", "CSS defaults are `--drawer-width: 420px`, `--drawer-paper: Canvas`, `--drawer-ink: CanvasText`, `--drawer-veil: #09151188`."],
-  'dialog': ["Use a unique dialog id and matching commandfor. Escape, the backdrop, data-close and dismiss() return focus. In React, await customElements.whenDefined(\"rdev-dialog\") before calling dismiss() from a mount effect. Native commandfor and closedby support determine script-free behavior.", "`duration` (310, 0–1200) — Duration in milliseconds. `--dialog-veil` (#11182788, color) — Backdrop. Panel background uses `--dialog-paper` (#fffef7). Panel text uses `--dialog-ink` (inherit)."],
-  'tooltip': ["Give the hidden tooltip a unique id and reference it with aria-describedby. Touch skips hover. The pointer can move onto the tooltip without closing it. Keep essential information visible. The tooltip is fixed to the viewport, so keep it outside ancestors with transform, filter or contain, which would move or clip it.", "`delay` (360, 0–2000) — Delay in milliseconds. `--tooltip-paper` (#172223, color) — Background. `--tooltip-ink` (#ffffff, color) — Text."],
-  'toast': ["Call toast.show(\"Saved\") or toast.show(\"Saved\", \"Undo\", restore). Press wraps both controls. One polite status region announces additions. Hover, focus and hidden tabs pause dismissal. Swipe over 60px or choose Close. In React, show() exists once the element is defined: await customElements.whenDefined(\"rdev-toast\") before calling it from a mount effect.", "`duration` (6000, 1500–60000) — Duration in milliseconds. `--toast-paper` (#182021, color) — Background. `--toast-ink` (#ffffff, color) — Text. Button hover background uses `--toast-hover` (color-mix(in srgb, currentColor 14%, transparent))."],
-  color: ['Label a native color input. Separate six-digit hex swatches with spaces or commas. The # is optional. Invalid entries are skipped and invalid edits revert on blur.', '`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor).'],
-  range: ['Label a native range input and set min, max, step and value on it. Add default for a marker and chip for a number field with an optional unit. Invalid edits revert on blur.', '`--range-fill` (var(--rdev-accent,currentColor)). `--range-track` (22% currentColor). `--range-thumb` (white). `--range-field` (6% currentColor).'],
-  'switch': ["Label the native checkbox. Use checked for its initial state and listen for change. Duration controls the pulse.", "`duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off. Checked thumb uses `--switch-thumb` (white)."],
-  'progress': ["Set progress.value from 0 to 100, or set max and use your own scale. Remove value for stripes. At 100 the fill changes color and shines once. Duration controls fill travel.", "`duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished."],
-  'transition': ["Put `<style>@view-transition { navigation: auto; }</style>` early in both same-origin document heads and load the module on both pages. Wrap one figure and one h2 per page; only the first rdev-transition on a page is active. Links and history stay native. Unsupported browsers navigate normally. The preview uses startViewTransition within this page.", "`duration` (300, 0–1000) — Duration in milliseconds. `--transition-rise` (14px, length) — Rise."],
-  'roll': ["Use direct text beside an optional decorative SVG. The original label supplies the accessible name.", "`--roll-focus` (Highlight) — Focus color."],
-  'shine': ["Move the pointer to tilt the surface. Keyboard focus sweeps the highlight.", "`--shine` (#fff4) — Shine color."],
-  'press-button': ["Press with a pointer, Enter or Space. Release, blur or cancel to spring back.", "`--ring` (currentColor) — Ring color."],
-  'burst': ["Include aria-pressed to toggle and fill a decorative SVG. Omit it to burst on every click. Read the updated state on wrapper click.", "`shape` (spark) — Choose the shape. spark, star, dot. `--burst` (currentColor) — Burst color. `--spark` (currentColor) — Spark color."],
-  'hold': ["Bind the action only to the bubbling confirm event (React onConfirm). Early release cancels. Click defaults are prevented. Instructions and confirmation are announced politely.", "`duration` (1300) — Hold time in milliseconds. 400–10000. `--fill` (currentColor) — Fill color. `--confirmed` (#155843) — Confirmed color."],
-  'submit': ["Set action(signal) to return a promise. Removal aborts the signal. Without action call done() or fail() after click via the element or React ref. Submit checks validity and prevents native submission. A polite status announces progress and the button resets 1.6 seconds after feedback.", "`--mark` (white) — Mark color. `--error` (#a51e39) — Error color."],
-  'segment': ["Label the group. The first enabled pressed button wins, otherwise the first enabled button. Click or use arrows. The bubbling change event (React onChange) exposes detail.value from the button value or trimmed text.", "`--track` (#ddd) — Track color. `--pill` (#222) — Pill color. `--selected` (white) — Selected color."],
-  'morph': ["Supply a direct decorative SVG fallback and a stable aria-label. Menu uses aria-expanded. Play and plus use aria-pressed. If both are present both update on click.", "`icon` (menu) — Choose the icon. menu, play, plus. `--morph-focus` (Highlight) — Focus color."],
-  'trace': ["Use a uniform corner radius. Pointer entry sets the origin. Keyboard focus draws the outline.", "`--trace` (currentColor) — Trace color."],
-  pointer: ["Wrap a section. Add data-pointer=\"View\" to a link for a badge. Headings h1–h3 invert under the disc. Use data-pointer=\"Drag\" on a horizontal strip with overflowing children. Drag, wheel or focus it and use arrow keys.", "`--pointer-label-bg` (white) — Fill behind a data-pointer label."],
-  tug: ["Wrap a link or button, optionally inside rdev-spill. Put its contents in a span or SVG. Add data-tug-area to an ancestor to limit tracking.", "`strength` (0.35) — Pull from 0 to 1. `reach` (90) — Positive distance beyond the control in pixels. `max-pull` (0) — Maximum displacement in pixels. Zero removes the cap. `--tug-fill` (transparent) — Control background color. `--tug-border` (none) — Control border."],
-  glimpse: ["Place one image in each link. Hover or tab through links to preview photos. Touch and reduced motion keep inline thumbnails.", "`--glimpse-focus` (currentColor) — Keyboard focus outline color."],
-  trail: ["Place decorative images before the foreground content as direct children. Give the host a height and tabindex=\"0\". Keyboard focus restores the first five photos.", "`--trail-focus` (currentColor) — Keyboard focus outline color."],
-  peek: ["Supply two direct layers, front first. Use presentational layers with a label. Enter and Space toggle the inert layer and aria-pressed. Reduced motion also supports tapping.", "`--peek-focus` (white) — Keyboard focus outline color. `label` (empty) — Accessible toggle name. Leave empty for a passive reveal."],
-  wake: ["Give the host a height, tabindex=\"0\" and a same-origin or CORS-enabled image. Enter drops a wave in the middle. Call drop(x, y) on the element or React ref.current with coordinates from 0 to 1 from the top left. Both default to 0.5.", "`strength` (0.65) — Refraction from 0 to 1. `calm` (0.45) — Wave damping from 0 to 1."],
-  toss: ["Size the host and give each direct link or button rounded ends. Add data-fixed to one stationary central child. Drag horizontally on touch. Resizing resets positions.", "`--toss-focus` (black) — Keyboard focus outline color."],
-  roam: ["Use direct photo links without IDs. Give the wall a height and tabindex=\"0\". Tab centers links. Use arrows or a focused wheel. Tap to explore both axes. Escape, an outside tap or a sibling button with data-roam-exit releases scrolling.", "`--roam-focus` (currentColor) — Keyboard focus outline color."],
-  sideways: ["Give each direct child a width smaller than the viewport. Focus brings its panel into view. Narrow screens and reduced motion use native horizontal scrolling.", "`breakpoint` (800) — Window width in pixels for desktop mode. Range 480–1600."],
-  sidebar: ["Place a nav or role=\"navigation\" before the page. Put link labels in spans beside icons. Supply a direct button and a menu button or let Sidebar create them. Set aria-current in your app. With a dark --sidebar-highlight, set --sidebar-highlight-ink to a light color. User folds reflect rail and emit change with detail.rail.", "`breakpoint` (800) — Window width in pixels for desktop mode. Range 480–1600. `rail` (false) — Start folded. `duration` (290) — Menu motion in milliseconds. Range 0–2000. `--sidebar-width` (220px) — Menu width. Range 140–400. `--sidebar-rail-width` (68px) — Folded width. Range 48–140. `--sidebar-highlight` (#dbeafe) — Active row color. `open-label` (Open menu) — Accessible name for the open button. `close-label` (Close menu) — Accessible name for the close button. `collapse-label` (Collapse menu) — Accessible name for the collapse button. `expand-label` (Expand menu) — Accessible name for the expand button."],
-  bento: ["Put a button and a sibling details block inside each tile. Tiles without buttons stay plain. Set spans on individual tiles. The open property reflects the index. User changes emit change with detail.index. Escape closes the tile.", "`duration` (480) — Tile motion in milliseconds. Range 0–2000. `open` (-1) — Zero-based tile index. Use -1 to close. `--bento-span` (1) — Columns per closed tile. Range 1–2. `--bento-open-span` (2) — Columns per expanded tile. Range 1–2."],
-  chapters: ["Give every direct child an image or picture and some text. The sticky copies are decorative.", "`wipe` (0.42) — Scroll distance per wipe in viewport heights. Range 0.1–1."],
-  expand: ["Wrap an image or video in a div. Add an optional two-span heading and an article or data-copy block on top. Set a poster on videos.", "`radius` (32) — Starting corner radius in pixels. Range 0–200."],
-  curtain: ["Place an opaque cover first and the revealed content second. Tall footers scroll through to the end.", "`offset` (0) — Lift a short footer by this many pixels. Range 0–300."],
-  squish: ["Give the element a height. Mark text or controls with data-squish-avoid to keep them clear. Call press(x, y) with coordinates from 0 to 1 from the top left, including through a React ref.", "`amount` (0.32) — Fraction covered by drops. Range 0.15–0.6. `size` (1) — Relative drop size. Range 0.4–2. `thickness` (1) — Resistance to motion. Range 0.3–3. `mix` (false) — Blend the colors. `still` (false) — Stop idle movement. `--squish-oil` (#ffefb5) — Base liquid. `--squish-a` (#3445bb) — First dye. `--squish-b` (#ed3164) — Second dye. `--squish-c` (#3445bb) — Third dye, follows the first unless set."],
-  canopy: ["Wrap a header that holds a logo, a `<nav>` with links and an optional action. Below 800px the links move to a menu that the element builds for you. To use your own, add `data-menu` to the button and `data-panel` to the panel. Escape closes the menu.", "`label` (Menu): accessible name of the menu button. `still` (false): keep the bar on screen while scrolling down. `scroller` (window): selector of the scrolling ancestor the bar belongs to. `--canopy-width` (780px): width of the floating bar. `--canopy-background` (#ffffff): background of the floating bar and the open menu. `--canopy-ink` (#111111): text color on that background. `--canopy-top-ink` (#ffffff): text color at the top of the page, before scrolling."],
-  spill: ["Wrap one button or link. The color enters where the pointer does and drains where it leaves. On touch it fills while pressed. If the button has a gradient or an image as its background, set it with `--spill-base`.", "`--spill-color` (#111111): color that pours in. `--spill-ink` (#ffffff): text color on the poured color. `--spill-shift` (5px): how far an SVG icon inside moves. `--rdev-duration` (550ms): time to fill and to drain."],
-  reveal: ["Wrap the elements that should arrive one after another. `rise` suits any content, `wipe` suits photos. Content in the first screen is never hidden. Call `play()` to repeat the entrance.", "`effect` (rise): how items arrive. `duration` (900): entrance time in milliseconds. `stagger` (90): delay between items in milliseconds. `distance` (56): how far items travel in pixels."],
-  pile: ["Put each card directly inside and give it its own background. Cards stop below the top edge and the next one lands on them. When a card is taller than the window, they stay a plain list.", "`--pile-top` (92px): distance from the top where cards stop. `--pile-step` (14px): how much of each covered card stays visible. `scale` (0.045): how much a card shrinks for every card on top of it, from 0 to 1. `--pile-shade` (0.22): how much a covered card darkens, from 0 to 1."],
-  split: ["Add two images or figures of the same size. The second one shows after the line. Drag it or use the arrow keys. The `change` event carries `detail.value`.", "`value` (50): position of the line from 0 to 100. `bend` (1): how much the line bends while it moves, from 0 to 1. `label` (Compare): accessible name of the control. `--split-line` (#ffffff): color of the line and the handle. `--split-ink` (#10211f): color of the arrows on the handle."],
-  fold: ["Put native `<details>` elements inside, each starting with a `<summary>`. One answer is open at a time unless you add `multiple`. In React, keep each answer in one element.", "`multiple` (false): let several answers stay open. `speed` (1): speed of the motion from 0.5 to 2."],
-  drift: ["Wrap one photo and set the size of the frame in CSS. Inside a link or a button it reacts to the whole link, also on keyboard focus.", "`--drift-zoom` (0.08): how much the photo grows: 0.08 is 8%."],
-  fluid: [
-    'Wrap a festival heading and buttons in `<rdev-fluid>`. Give the background some height and move or tap to stir the colors.',
-    'Set `strength`, `swirl` and `fade` from 0 to 1. Adjust `speed` for the flow rate. Mix `--fluid-from` and `--fluid-to` over `--fluid-ground`.'
-  ],
-  beams: [
-    'Put a product headline inside `<rdev-beams>`. Move across the light to steer it.',
-    'Choose `top-left`, `top` or `top-right` for `origin`. Adjust `spread` and `length` for the fan, `speed` for drift and `strength` for brightness. Set `--beams-color` and `--beams-accent` for the light.'
-  ],
-  badge: [
-    'Place the front in `<rdev-badge>` and add a second child with `slot="back"`. Drag the card or flip it with a click or Enter. Style `::part(card)`, `::part(clip)` and `::part(strap)` separately.',
-    'Set `length` in pixels. Higher `gravity` speeds up the swing and higher `damping` shortens it. Print `strap-text` in `--badge-ink` on `--badge-strap`.'
-  ],
-  arc: [
-    'Place photos or links inside `<rdev-arc>`. Drag or use arrow keys to center an item. Use `{index}` and `{total}` in the status message.',
-    'Set `bend` from −1 to 1 and `gap` in pixels. Set `autoplay` in seconds or leave it at zero for manual control. Customize the announcement with `status`.'
-  ],
-  rotor: [
-    'Inside `<rdev-rotor>`, use one child per word or separate lines. The first word completes the accessible sentence. Call `next()` or `play()` to advance.',
-    'Choose `roll`, `slide`, `flip` or `blur` for `effect`. Set `interval`, `stagger` and `duration` in milliseconds. Style the word with `--rotor-background` and `--rotor-padding`.'
-  ],
-  bubble: [
-    'Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`.',
-    'Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track.'
-  ],
-  contour: [
-    'Wrap a padded heading or hero in `<rdev-contour>`.',
-    'Set `density` for the number of lines, `speed` for drift and `strength` for the height of peaks. Color valleys with `--contour-line` and peaks with `--contour-accent`.'
-  ],
-  warp: [
-    'Give `<rdev-warp>` a dark background and some height.',
-    'Set `direction="down"` for falling stars or use `forward` for flight. Adjust `speed`, star `count` and trail `strength`. Choose `--warp-color` and `--warp-accent` for the stars.'
-  ],
-  swell: [
-    'Put plain text in `<rdev-swell>` and use a variable font. Call `play()` to repeat the wave.',
-    'Set `from` and `to` to font weights. The `radius` in pixels controls how many letters respond at once.'
-  ],
-  ticker: [
-    'Wrap short phrases or images in `<rdev-ticker>`. Hover or focus to pause.',
-    'Set `speed` in pixels per second. Use a negative value to move right or `boost="0"` to ignore scrolling. Set `--ticker-gap` between items and `--ticker-fade` at each edge.'
-  ],
-  dock: [
-    'Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`.',
-    'Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`.'
-  ],
-  orbit: [
-    'Wrap a card or button in `<rdev-orbit>` and set its border radius.',
-    'Set `speed` in pixels per second, `length` as a fraction of the outline and `count` from 1 to 3. Use `--orbit-color`, `--orbit-width` and `::part(light)` to style the light.'
-  ],
-  dots: [
-    'Wrap content in `<rdev-dots>` and give it padding or height.',
-    'Set `pattern` and `speed` for the waves, then adjust `spacing`, `size`, `strength`, `--dots-from` and `--dots-to`.'
-  ],
-  aurora: [
-    'Wrap content in `<rdev-aurora>` and allow space for the sky.',
-    'Move the lights with `level`. Tune `height`, `speed` and `strength`, then choose `--aurora-from` and `--aurora-to`.'
-  ],
-  assemble: [
-    'Put plain text inside `<rdev-assemble>` in a heading.',
-    'Choose an entrance with `from`. Set `duration` and `stagger` in milliseconds. Call `play()` to repeat.'
-  ],
-  cipher: [
-    'Put plain text in `<rdev-cipher>`. Each letter reserves its final width.',
-    'Choose a `charset`, set `duration` in milliseconds and tint the scramble with `--cipher-color`. Call `play()` to repeat.'
-  ],
-  counter: [
-    'Put the formatted fallback inside `<rdev-counter>` and set `value` to the number.',
-    'Choose `locale`, `decimals`, `prefix` and `suffix` for formatting. Set `duration` in milliseconds and call `play()` to repeat.'
-  ],
-  stack: [
-    'Place images with alt text inside `<rdev-stack>`. Set the stack width and aspect ratio in CSS.',
-    'Adjust `spread` and `rotation`. Translate `label` and `status` using `{index}`, `{count}` and `{name}`.'
-  ],
-  holo: [
-    'Put an image or a whole HTML card inside `<rdev-holo>`. Set the width and corner radius on the wrapper. It works with any image file, including a scanned card.',
-    'The `pattern` attribute picks the foil: `cosmos`, `rainbow` or `cracked`. `tilt` sets the tilt in degrees and `--holo-strength` the strength of the foil from 0 to 1. To cover only the artwork, pass the distances from the edges in `--holo-area`, e.g. `12% 6% 31% 6%`. Replace the pattern with any CSS image in `--holo-image`, such as `url(/foil.png)` or a gradient.'
-  ],
-  bevel: [
-    'Put one photo inside `<rdev-bevel>`. Set the width and corner radius on the wrapper. The reflection travels around the edge of the photo.',
-    'Use `--bevel-color` for the edge light. Set `--bevel-width` in pixels. A picture with straight lines makes it easy to compare how wide the refraction is.'
-  ],
-  press: [
-    'Put a photo inside `<rdev-press>`. Pressing bends the image right under the finger or pointer. Once the photo has focus, you can also hold Space or Enter.',
-    'Change `--press-radius` in pixels to set the radius of the dent. With reduced motion, shading marks the pressed spot instead.'
-  ],
-  halftone: [
-    'Wrap a photo or a heading in `<rdev-halftone>`. Choose the material in the preview, then hover over the card. Darker areas take more ink.',
-    'The `--halftone-pitch` property sets the distance between dots. Start at 8px and increase it to see the print structure up close.'
-  ],
-  fragment: [
-    'Put one photo with alt text inside `<rdev-fragment>`. Set the width of the card on that element. Use `--fragment-color` for the glow and lightning.',
-    'Start with `gap` (distance in px) and `rotation` (in degrees). `speed` sets how long the pieces take to join, in ms. Add `no-lightning` to turn the lightning off.'
-  ],
-  lenticular: [
-    'Put two photos inside `<rdev-lenticular>` and give the second one `slot="back"`. Each end of the scale shows one complete photo.',
-    'With `orientation="auto"`, entering from the top or bottom selects the vertical axis, and entering from the sides the horizontal one. On touch screens, the edge closest to the finger decides. Add `orientation="vertical"` to move between the photos from top to bottom. The default is horizontal. Set `--lenticular-pitch` on the card. A smaller value gives finer ridges. Start at 6px.'
-  ],
-  aperture: [
-    'Put two photos inside `<rdev-aperture>` and give the second one `slot="back"`. The blades close in the middle and reveal the other photo. Set `--aperture-color` to tint the shaded blades.',
-    'The `duration` attribute sets the length of the full cycle in milliseconds. The default is 680.'
-  ],
-  peel: [
-    'Wrap a photo in `<rdev-peel>`. To show a second image underneath, add it next to the first one with `slot="back"`.',
-    'Set the peel time with `--rdev-duration` and the color of the back of the paper with `--peel-paper`. With a single photo, `--peel-limit` caps the size of the fold.'
-  ],
-  seam: [
-    'Put neighboring photos or cards directly inside one `<rdev-seam>`. Leave space between them with the CSS `gap` property so the thread is visible.',
-    'The `--seam-strength` property takes values from 0 to 100. Start at 60. Set the thread color with `--rdev-accent`.'
-  ],
-  raster: [
-    'Put one photo inside `<rdev-raster>`. Move across different parts of the image to see the trail come back into focus.',
-    'The `cell` attribute sets the size of a single pixel and `radius` the reach of the effect. Both values are in pixels.'
-  ],
-  diorama: [
-    'Wrap a photo in `<rdev-diorama>`. The depth is easiest to see in a photo with both bright and dark areas.',
-    'Set `tilt` in degrees to change the tilt, and `depth` in pixels to make the relief stronger or weaker.'
-  ],
-  prism: [
-    'Put a photo inside `<rdev-prism>`. The shift is clearest on lines that cross the band of glass.',
-    'Set `band` and `depth` in pixels. The `angle` attribute fixes the angle in degrees. Leave it out if the slant should follow the pointer.'
-  ],
-  slats: [
-    'Put a photo inside `<rdev-slats>`. Leave the card, then enter from another side to change the order in which the strips line up.',
-    'Choose `orientation="vertical"` or `orientation="horizontal"`. The `count` attribute sets the number of strips from 3 to 24.'
-  ],
-  spotlight: [
-    'Put a heading or a paragraph inside `<rdev-spotlight>`. The text should inherit its color so the beam can change it.',
-    'Set `--spotlight-color` for the lit letters and `--spotlight-ink` for the rest. Change the size and softness with `--spotlight-radius` and `--spotlight-softness`.'
-  ],
-  ripple: [
-    'Wrap text in `<rdev-ripple>`. Keep the pointer over the letters to watch the wave move.',
-    'The `radius` attribute sets the area of the effect and `strength` the amount of distortion. Both values are in pixels.'
-  ],
-  echo: [
-    'Put text inside `<rdev-echo>`. Set the base color of the letters in CSS as usual.',
-    'Change the colors of the reflections with `--echo-left` and `--echo-right`. Set `spread` in pixels to move them further from the letters.'
-  ],
-  'select-motion': [
-    'Put a single `<select>` with its options directly inside `<rdev-select-motion>`. Connect the field to a label. In React, pass value and onChange to the select.',
-    'Set `--select-duration` and `--select-offset`. Browsers that support `appearance: base-select` animate the list of options. Others use the system picker.'
-  ],
-  signature: [
-    'Put a text input or a textarea inside `<rdev-signature>`. Connect the field to a label. Keyboard focus unrolls the line from the middle.',
-    'The `--signature-thickness` property sets the thickness of the line, and `--signature-inset` the distance from its ends to the sides of the field.'
-  ],
-  'check-trace': [
-    'Put an `<input type="checkbox">` directly inside `<rdev-check-trace>`. Wrap both in a label, or connect the label to the field with for and id.',
-    'Style the shape and background of the checkbox itself. Set the color of the mark with `--rdev-accent` and the timing with `--rdev-duration`. Checkbox size uses `--check-trace-size` (1.15em).'
-  ],
-  scale: [
-    'Wrap a horizontal `<input type="range">` in `<rdev-scale>`. Set min, max and step on the field itself.',
-    'The `--scale-step` property sets the distance between tick marks. The active part of the scale takes its color from `--rdev-accent`.'
-  ],
-  'field-note': [
-    'Wrap one field in `<rdev-field-note>` and give the field a rule, such as required. Leaving an invalid field shows the message. Correcting the value removes it.',
-    'The `message` attribute on the wrapper sets your own text. Leave it out to show the message that matches the cause of the error. `--rdev-error` changes the color of the bar.'
-  ],
-  'file-drop': [
-    'Put a labeled `<input type="file">` inside `<rdev-file-drop>`. Read the selected file from input.files or from FormData.',
-    'Add `multiple` to the field to accept several files. Set the shape of the drop area with `border-radius` on the wrapper.'
-  ],
-  receipt: [
-    'Put an empty `<rdev-receipt>` in your form. After a successful save, set its textContent. In React, pass the message as a child of the Receipt component.',
-    'Clear the text when editing starts again. The `--rdev-success` property sets the color of the check mark.'
-  ],
-  magnet: [
-    'Put labels with radio buttons inside `<rdev-magnet>`. Place each input directly in its label and give all of them the same name.',
-    'Set `border-radius` on the labels to shape the highlight. Set `--rdev-accent` and `--rdev-duration` on the group. Adjust opacity with `--magnet-strength` or style `rdev-magnet > label:has(> :checked)::before` directly.'
-  ],
-  flow: [
-    'Put your content inside `<rdev-flow>`. The ribbon is drawn behind it and fills the whole element, so give the element a background and enough padding or height.',
-    'Keep text readable: place it where the ribbon is calm, or put a gradient between the text and the ribbon.',
-    'The animation runs only while the element is on screen. With reduced motion the ribbon stands still.'
-  ],
-  autoplay: [
-    'Wrap your `<input type="range">` fields in `<rdev-autoplay>`. The pointer visits them one by one and sends the same `input` events as a person, so your page needs no extra code.',
-    'Style the pointer and name tag with `::part(pointer)` and `::part(label)`. Choose the values it visits with `data-autoplay="1.35 0.7"` on a field. Without it the pointer picks them itself.',
-    'A mouse, a touch or keyboard focus stops the pointer at once. It comes back about four seconds after the person has left. With reduced motion it never starts.'
-  ],
-  glow: [
-    'Put your cards directly inside `<rdev-glow>`. Each direct child is one card and keeps its own styles. The light follows its border and `border-radius`.',
-    'The group is a grid that fits as many cards as it can. Set your own `grid-template-columns` and `gap` on it when you need another layout.',
-    'Set `--glow-color` on the group, or on a single card to give it its own color. Adjust the light with `--glow-size`, `--glow-width` and `--glow-fill`.'
-  ],
-  'card-fan': [
-    'Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or any other element, and their number is up to you. Wrap the content of a card in `<rdev-holo>` and the foil will follow the light shared by the whole fan.',
-    'Change the angle with `--fan-step` and the size with `--fan-card`. Add `fit` to shrink the cards when the fan has too little room. The limit is `--fan-card` or `min(38vw, 200px)` by default. Add `track="page"` to let the light follow the pointer across the whole page. `--fan-glow` lights up the background behind the cards.'
-  ],
-  hero: [
-    'Copy the complete section from the Code tab and replace the headline, links and images. It is made of `<rdev-card-fan>` and `<rdev-holo>`, so it needs no script of its own.',
-    'Add or remove cards freely, the fan centers them by itself. Change the colors with `--hero-background`, `--hero-accent` and `--fan-glow`, and the fan with `--fan-card` and `--fan-step`.'
-  ],
-  preset: [
-    'Copy the complete form from the Code tab. Enter a name, choose the intensity and attach a thumbnail if you like. Saving keeps the data in IndexedDB in this browser.',
-    'Set `--rdev-accent` on the form to change the color of every field. You can pass your own save function to connectPreset as the second argument.'
-  ]
+  tabs: ["Put a `<div>` with the buttons first inside `<rdev-tabs>` and give it an `aria-label`. Then add one panel per button, in the same order. All panels stay readable without JavaScript. Listen for `change`: `event.detail.selected` holds the number of the open tab, counted from 0."],
+  menu: ["Put a button first inside `<rdev-menu>` and then a `<div hidden>` with buttons or links. Add `<hr>` to separate groups, `<kbd>` to show a shortcut and `data-danger` to an action that deletes something. Arrow keys move through the menu and Escape closes it."],
+  drawer: ["Put a button with `data-open-drawer` and a `<dialog>` inside `<rdev-drawer>`. Name the dialog with `aria-labelledby` and give it a button with `data-close`. Escape and a click outside also close it. On phones every drawer opens from the bottom."],
+  dialog: ["Put a button and a `<dialog>` with an `id` inside `<rdev-dialog>`. Set `commandfor` on the button to that `id`, and `command=\"show-modal\"`. Add `data-close` to the button that closes it. Escape and a click outside also close it. To close it from your code, call `dismiss()` on the element."],
+  tooltip: ["Put a button and a hidden `<span role=\"tooltip\">` with an `id` inside `<rdev-tooltip>`. Set `aria-describedby` on the button to that `id`. The hint does not show on touch screens, so never keep important information only there. Keep it out of parents with `transform` or `filter`, which would move or cut it."],
+  toast: ["Put one empty `<rdev-toast>` on the page with the `<div role=\"status\">` from the example inside. Call `show(\"Saved\")` on it to show a note. For a button in the note, add its text and a function: `show(\"Saved\", \"Undo\", restore)`. Notes wait while someone points at them or uses the keyboard inside. They can be closed with a swipe or the Close button."],
+  color: ["Put one `<input type=\"color\">` with a label inside `<rdev-color>`. List your colors in `swatches`, with spaces between them. Add `popup` to keep them behind a button."],
+  range: ["Put one `<input type=\"range\">` with a label inside `<rdev-range>`. Set `min`, `max`, `step` and `value` on the input. Add `default` to mark the usual value. Add `chip` for a field where the number can be typed, and `unit` for the sign after it."],
+  switch: ["Put one `<input type=\"checkbox\" role=\"switch\">` with a label inside `<rdev-switch>`. Add `checked` when it should start switched on. It works in forms like any checkbox."],
+  progress: ["Put one `<progress>` with an `aria-label` inside `<rdev-progress>`. Change its `value` from your code and the bar moves there. Remove `value` when you do not know how long it will take. When the bar is full, it changes color."],
+  transition: ["Add `@view-transition { navigation: auto; }` to the styles of both pages and load the element on both. On each page, put one `<figure>` and one `<h2>` inside `<rdev-transition>`. An ordinary link between the pages then moves the photo and the heading to their new places. Both pages have to be on the same site. Browsers without this feature open the page as usual."],
+  roll: ["Put one button or link with plain text inside `<rdev-roll>` and style it in your CSS. The letters roll over when the pointer or the keyboard reaches it. Screen readers get the text once."],
+  shine: ["Put one button or link inside `<rdev-shine>` and style it in your CSS. A light follows the pointer across it. With the keyboard, the light passes over once."],
+  'press-button': ["Put one button or link inside `<rdev-press-button>` and style it in your CSS. It gives way under the pointer, Enter or Space, and springs back when released."],
+  burst: ["Put one button inside `<rdev-burst>`. With `aria-pressed` it works as a switch: each click changes it, and the icon fills with color. Without `aria-pressed`, every click gives a burst. To save the choice, listen for `click` on `<rdev-burst>` and read `aria-pressed` from the button."],
+  hold: ["Put one button inside `<rdev-hold>` and run your action on the `confirm` event (`onConfirm` in React). It comes only after a full hold. Letting go early cancels it. Do not put the action on `click`. Screen readers hear how to use the button."],
+  submit: ["Put one submit button inside `<rdev-submit>`. After a click it shows that something is loading. Send your request, then call `done()` or `fail()` on the element. In a `<form>`, the button checks the fields first and does not reload the page. For requests you want to cancel when the element leaves the page, set `action(signal)` to a function that returns a promise."],
+  segment: ["Put two or more buttons inside `<rdev-segment>` and set `aria-pressed=\"true\"` on the chosen one. Give the group a name with `role=\"group\"` and `aria-label`. Listen for `change`: `event.detail.value` holds the `value` of the chosen button, or its text."],
+  morph: ["Put one button with an `<svg>` icon and an `aria-label` inside `<rdev-morph>`. Your icon shows until the script loads. The menu icon uses `aria-expanded`, the play and plus icons use `aria-pressed`. A click changes both the icon and that attribute."],
+  trace: ["Put one button or link inside `<rdev-trace>` and give it a corner radius. The line starts where the pointer enters and runs around the edge."],
+  pointer: ["Put a section of your page inside `<rdev-pointer>`. A disc follows the pointer and inverts headings under it. Add `data-pointer=\"View\"` to a link to show that word next to the pointer. Add `data-pointer=\"Drag\"` to a row that is wider than the page, and people can drag it, or move it with the arrow keys."],
+  tug: ["Put a link or a button inside `<rdev-tug>`, with its text or icon in a `<span>` or an `<svg>`. It moves towards the pointer when you come close. Add `data-tug-area` to a parent, and it reacts only while the pointer is inside that parent."],
+  glimpse: ["Put links inside `<rdev-glimpse>` with one photo in each. The photo shows next to the pointer, or when the keyboard reaches the link. On touch screens and with reduced motion the photos stay small and visible in the list."],
+  trail: ["Put the photos directly inside `<rdev-trail>`, before your text. Give it a height and `tabindex=\"0\"`. The photos follow the pointer and disappear. With the keyboard, the first five photos show at once."],
+  peek: ["Put two layers directly inside `<rdev-peek>`, the front one first. The pointer uncovers the second layer. Set `label` to a short name, such as `Show the night`, so that people can switch the layers with a tap or the keyboard."],
+  wake: ["Put one photo inside `<rdev-wake>` and give it a height. The photo has to come from your own site or from a server that allows CORS (a permission to read files from another site). Add `tabindex=\"0\"` so the keyboard can reach it: Enter makes a wave in the middle. Call `drop(x, y)` to make one from your code. Both numbers go from 0 to 1, starting at the top left."],
+  toss: ["Put links, buttons or short words directly inside `<rdev-toss>`. Give it a height: that is the box they fall into. Round their ends in your CSS: collisions treat every item as a pill. Links and buttons still work: a tap opens them, a drag throws them.", "`--toss-focus` (black) — Keyboard focus outline color."],
+  roam: ["Put links with one photo each directly inside `<rdev-roam>`. Give it a height and `tabindex=\"0\"`. Drag the wall, or move it with the arrow keys. On touch screens the first tap turns moving on. To give scrolling back to the page, press Escape, tap outside, or use a button with `data-roam-exit` next to the wall."],
+  sideways: ["Each direct child is one panel. Make it narrower than the window. Scroll down the page and the row moves sideways. On narrow screens and with reduced motion people swipe the row instead. Moving with Tab brings the focused panel into view."],
+  sidebar: ["Put a `<nav>` first and your page after it inside `<rdev-sidebar>`. In each link, put the icon in an `<svg>` and the text in a `<span>`. Set `aria-current=\"page\"` on the current link. On narrow screens the menu moves behind a button, which is added for you. When people fold the menu, `change` tells you about it in `event.detail.rail`."],
+  bento: ["Each direct child is one tile. Put a `<button>` in it and the details right after the button. A tile without a button stays as it is. One tile is open at a time. Escape closes it. To react in your code, listen for `change`: `event.detail.index` is the open tile, or −1."],
+  chapters: ["Each direct child is one chapter: a photo and its text. Scroll the page: the photos stay in place and wipe over each other while the text moves. On phones the photo stays at the top. With reduced motion every photo sits next to its own text."],
+  expand: ["Put one `<div>` inside with a photo or a video. Add a heading made of two `<span>` elements: they move apart as the photo grows. Text in an `<article>` or an element with `data-copy` shows at the end. Give a video a `poster`."],
+  curtain: ["Put exactly two elements inside: the cover first, then the part it hides. Give the cover a solid background. At the end of the page the cover lifts and shows the second part. If that part is taller than the window, it scrolls to its end."],
+  squish: ["Put your content inside `<rdev-squish>` and give it a height. Add `data-squish-avoid` to text and buttons, so the drops keep away from them. Call `press(x, y)` to press from your code. Both numbers go from 0 to 1, starting at the top left."],
+  canopy: ["Wrap a `<header>` with your logo, a `<nav>` with links and, if you like, one button. The bar hides when people scroll down and comes back as a small floating bar when they scroll up. Below 800px the links move into a menu that the element builds for you. To use your own menu, add `data-menu` to its button and `data-panel` to its panel."],
+  spill: ["Put one button or link inside `<rdev-spill>`. The color pours in where the pointer enters and drains where it leaves. On touch screens it fills while pressed. When the button has a gradient or a photo as its background, set it with `--spill-base`."],
+  reveal: ["Wrap the elements that should arrive one after another. Set the layout, such as a grid, on `<rdev-reveal>` itself. Use `rise` for any content and `wipe` for photos. What is already on the first screen is never hidden. Call `play()` to repeat the entrance."],
+  pile: ["Put each card directly inside `<rdev-pile>` and give it its own background. While you scroll, a card stops below the top edge and the next one lands on it. When a card is taller than the window, the cards stay an ordinary list."],
+  split: ["Put two photos of the same size inside. The first one is left of the line, the second one right of it. A `<figure>` with a caption works too. Give the element a height. Drag the line, or focus it and press the arrow keys. To react in your code, listen for `change`: `event.detail.value` is the position."],
+  fold: ["Put `<details>` elements inside `<rdev-fold>`. Each one starts with a `<summary>`, followed by one `<div>` with another `<div>` inside for the answer. One answer is open at a time, unless you add `multiple`."],
+  drift: ["Put one photo inside `<rdev-drift>` and set the size of the frame in your CSS. Inside a link or a button, the photo reacts to the whole link, also when the keyboard reaches it."],
+  fluid: ["Put your content inside `<rdev-fluid>` and give it a height. Move the pointer or tap to stir the colors."],
+  beams: ["Put your content inside `<rdev-beams>` and give it a height. The light follows the pointer. Place text at the bottom, where the light is weaker."],
+  badge: ["Put the front of the card inside `<rdev-badge>`. Add a second element with `slot=\"back\"` for the other side. Drag the card and let go, or click it to turn it over. Enter works too. To style the pieces, use `::part(card)`, `::part(clip)` and `::part(strap)`."],
+  arc: ["Put photos, links or cards directly inside `<rdev-arc>`. Give them one size in your CSS. Drag the row, or focus it and press the arrow keys. The item in the middle is read out to screen readers with the text from `status`."],
+  rotor: ["Put one tag per word inside `<rdev-rotor>`. The words change one after another and stop while the pointer is over them. Screen readers get the sentence with the first word. Call `next()` to change the word from your code, or `play()` to start again."],
+  bubble: ["Put buttons or links inside `<rdev-bubble>`. Mark the chosen button with `aria-pressed=\"true\"`, or the chosen link with `aria-current=\"page\"`. Listen for `change`: `event.detail.value` holds the `value` of the item, or its text. Arrow keys move between items."],
+  contour: ["Put your content inside `<rdev-contour>` and give it padding or a height. The map lines are drawn behind the content."],
+  warp: ["Put your content inside `<rdev-warp>` and give it a height and a dark background. Move the pointer to steer. Hold it down to fly faster."],
+  swell: ["Put plain text inside `<rdev-swell>`. The letters under the pointer get thicker, so use a variable font (one font file with every weight in it). Call `play()` to repeat the wave."],
+  ticker: ["Put short phrases or photos directly inside `<rdev-ticker>`. They repeat by themselves, so add each one once. Scrolling the page speeds the row up or turns it around. It stops under the pointer and while something inside has focus. Set `boost` to 0 to ignore scrolling."],
+  dock: ["Put buttons or links with an `<svg>` icon and an `aria-label` inside `<rdev-dock>`. The label shows above the icon. Set `--dock-item` on the dock for one color, or on a single button to give it its own. Style the bar and the label with `::part(bar)` and `::part(label)`."],
+  orbit: ["Put a card or a button inside `<rdev-orbit>`. Set its corner radius in your CSS: the light runs along that edge. It moves towards the pointer when you come close."],
+  dots: ["Put your content inside `<rdev-dots>` and give it a height and a background. The dots are drawn behind the content."],
+  aurora: ["Put your content inside `<rdev-aurora>` and give it a height. Raise or lower the lights with `level` to leave a calm place for text."],
+  assemble: ["Put plain text inside `<rdev-assemble>`, best in a heading. The letters come together when the text appears on screen. Call `play()` to repeat it."],
+  cipher: ["Put plain text inside `<rdev-cipher>`. Random characters turn into your text, and nothing around it moves. Call `play()` to repeat it."],
+  counter: ["Set `value` to the number and put the finished text, such as `$24,860`, inside `<rdev-counter>`. That text shows when JavaScript is off. `locale` decides how the number is written, for example `en` or `de`. Call `play()` to count again."],
+  stack: ["Put photos with alt text inside `<rdev-stack>` and set the width and proportions of the stack in your CSS. Drag the top card away, or click it, to see the next one. `label` and `status` are read by screen readers: translate them and keep `{index}`, `{count}` and `{name}`."],
+  holo: ["Put a photo or a whole HTML card inside `<rdev-holo>`. Set its width and corner radius in your CSS. Move the pointer or a finger over the card to see the foil. To cover only the picture on a card, give `--holo-area` its distance from the edges, for example `12% 6% 31% 6%`. For your own foil, set `--holo-image` to any CSS image."],
+  bevel: ["Put one photo inside `<rdev-bevel>`. Set its width and corner radius in your CSS: the light follows the rounded edge. Photos with straight lines show the bent edge best."],
+  press: ["Put one photo inside `<rdev-press>` and set its width. Hold the pointer or a finger on it and the photo bends there. With the keyboard, focus the photo and hold Space or Enter. With reduced motion a shadow marks the spot instead."],
+  halftone: ["Put a photo or a heading inside `<rdev-halftone>`. The dots show under the pointer. Dark areas get bigger dots. Start with a distance of 8px and raise it to see the print up close."],
+  fragment: ["Put one photo with alt text inside `<rdev-fragment>` and set its width. Nine pieces join into the photo under the pointer. Leave some free space around it for the pieces. In React the component is called `FragmentCard`."],
+  lenticular: ["Put two photos inside `<rdev-lenticular>` and add `slot=\"back\"` to the second one. Moving across the card turns one photo into the other, like a ridged postcard. With `orientation=\"auto\"` the side you enter from decides the direction."],
+  aperture: ["Put two photos inside `<rdev-aperture>` and add `slot=\"back\"` to the second one. The blades close in the middle and open on the other photo."],
+  peel: ["Put a photo inside `<rdev-peel>`. For a second photo underneath, add it next to the first one with `slot=\"back\"`. With one photo only the corner folds, up to `--peel-limit`."],
+  seam: ["Put two or more photos or cards directly inside `<rdev-seam>`. Leave a `gap` between them: that is where the thread shows. Add `tabindex=\"0\"` to photos so the keyboard can reach them."],
+  raster: ["Put one photo inside `<rdev-raster>`. The photo turns into large pixels where the pointer moves and comes back into focus after a moment."],
+  diorama: ["Put one photo inside `<rdev-diorama>`. The depth shows best in a photo with both bright and dark areas."],
+  prism: ["Put one photo inside `<rdev-prism>`. A band of glass follows the pointer and shifts what is under it. Lines that cross the band show it best. Leave `angle` out if the slant should follow the pointer."],
+  slats: ["Put one photo inside `<rdev-slats>` and set its width. The strips line up when the pointer enters. The side it comes from decides which strip goes first."],
+  spotlight: ["Put a heading or a paragraph inside `<rdev-spotlight>`. A beam of light follows the pointer and changes the color of the letters. Do not set `color` on tags inside, or the beam cannot change it."],
+  ripple: ["Put text inside `<rdev-ripple>` and set its font and color in your CSS. Move the pointer over the letters to send waves through them."],
+  echo: ["Put text inside `<rdev-echo>` and set its font and color in your CSS. Near the pointer the letters split into two colors. Raise `spread` to move the colors further apart."],
+  'select-motion': ["Put one `<select>` with a label inside `<rdev-select-motion>`. Browsers with styleable selects animate the list. The others show their usual one."],
+  signature: ["Put one text input or `<textarea>` with a label inside `<rdev-signature>`. A line unrolls from the middle when the field is in use."],
+  'check-trace': ["Put one `<input type=\"checkbox\">` inside `<rdev-check-trace>` and both of them inside a `<label>`. The mark is drawn as if by hand. The box itself is yours to style."],
+  scale: ["Put one `<input type=\"range\">` with a label inside `<rdev-scale>`. Set `min`, `max` and `step` on the input."],
+  'field-note': ["Put one input with a label and a rule, such as `required`, inside `<rdev-field-note>`. The message shows when someone leaves the field with a mistake, and goes away once it is fixed. Without `message`, the browser's own text is used."],
+  'file-drop': ["Put one `<input type=\"file\">` with a label inside `<rdev-file-drop>`. Files can be dropped or chosen. Add `multiple` to the input to take more than one file. Read them from the input or from `FormData`, as usual."],
+  receipt: ["Put an empty `<rdev-receipt>` in your form. After saving works, set its `textContent` to your message. Clear the text when someone starts typing again. In React you can also pass the message as a child."],
+  magnet: ["Put labels with one radio input each inside `<rdev-magnet>` and give all inputs the same `name`. The highlight slides to the chosen one. Round it with `border-radius` on the labels."],
+  flow: ["Put your content inside `<rdev-flow>` and give it a height and a background. The ribbon is drawn behind the content. Place text where the ribbon is calm, so it stays easy to read."],
+  autoplay: ["Put your range inputs inside `<rdev-autoplay>`. A pointer moves them one by one, as a person would, so your own code reacts without changes. `data-autoplay=\"1.35 0.7\"` on an input sets the values to visit. The pointer stops as soon as someone uses the inputs, and comes back about four seconds after they leave. With reduced motion it never starts."],
+  glow: ["Put your cards directly inside `<rdev-glow>`. The light follows the border of each card, with the corner radius you gave it. The cards sit in a CSS grid, so set your own `grid-template-columns` and `gap` when you need another layout. For a different color on one card, set `--glow-color` on that card."],
+  'card-fan': ["Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or anything else, and you can add as many as you like. Wrap a card in `<rdev-holo>` for the shiny foil: all cards then share one light. Add `fit` to shrink the cards when there is too little room."],
+  hero: ["Copy the whole section from the Code tab and put in your own headline, links and photos. Add or remove cards as you like: the fan centers them by itself."],
+  preset: ["Copy the whole form from the Code tab. It saves the name, intensity and photo in this browser. To save them on your server, give `connectPreset` your own function as the second argument."]
 }
 
-for (const name of ['roll','shine','press-button','hold','submit','segment','trace']) {
-  guides[name][1] += ' Set minimum sizes with `--rdev-button-height` and `--rdev-button-width`.'
+export function prose(target, content) {
+  for (const [index, part] of content.split('`').entries()) {
+    target.append(index % 2 ? Object.assign(document.createElement('code'), {textContent:part}) : part)
+  }
+  return target
 }
 
-export function renderGuide(panel, key, hint) {
-  const [setup, settings] = guides[key]
-  for (const [label, content] of [['How to add it', setup], ['How to try it', hint], ['How to customize it', settings]]) {
-    const heading = document.createElement('h3')
-    heading.textContent = label
-    const paragraph = document.createElement('p')
-    for (const [index, part] of content.split('`').entries()) {
-      if (index % 2 === 0) paragraph.append(part)
-      else {
-        const code = document.createElement('code')
-        code.textContent = part
-        paragraph.append(code)
-      }
-    }
-    panel.append(heading, paragraph)
-    if (label === 'How to add it' && !['hero', 'preset'].includes(key)) {
-      const intro = document.createElement('p')
-      intro.textContent = 'Or copy the source into your project with shadcn'
-      panel.append(command(installCommand), intro, command(`npx shadcn@latest add ${origin}/r/${key}.json`))
-    }
+// One line per sentence. Texts that only repeat the Settings table (`--name` (default) …) are left out.
+export function renderGuide(list, key) {
+  const lines = guides[key].filter((text, index) => !index || !/^`[^`]+` \(/.test(text))
+  for (const line of lines.flatMap(text => text.split(/(?<=[^.][.!?]) (?=[A-Z`])/))) {
+    list.append(prose(document.createElement('li'), line))
   }
 }

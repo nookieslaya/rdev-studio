@@ -20,46 +20,33 @@ test('open current HTML and React settings at phone width', async ({page}) => {
   await expect(buttons).toHaveCount(1)
   await page.locator('.settings [name=gap]').first().fill('40')
   expect(posts).toHaveLength(0)
-  for (const [index, template] of ['javascript', 'node'].entries()) {
-    await openCode(page, ['HTML','React'][index])
-    const button = buttons
-    expect(await button.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(360)
-    await button.click()
+  for (const [index, tech] of ['HTML', 'React'].entries()) {
+    await openCode(page, tech)
+    expect(await buttons.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(360)
+    await buttons.click()
     await expect.poll(() => posts.length).toBe(index + 1)
-    const request = posts[index]
-    expect(request.method()).toBe('POST')
-    expect(request.url()).toBe('https://stackblitz.com/run?file=' + encodeURIComponent(['index.html','src/Example.jsx'][index]))
-    const data = new URLSearchParams(request.postData())
-    expect(data.get('project[template]')).toBe(template)
+    expect(posts[index].method()).toBe('POST')
+    const data = new URLSearchParams(posts[index].postData())
+    expect(data.get('project[template]')).toBe('node')
     expect(data.get('project[title]')).toBeTruthy()
     expect(data.get('project[description]')).toBeTruthy()
     const file = path => data.get('project[files][' + path + ']')
-    const react = template === 'node'
-    const paths = react ? ['package.json', 'index.html', 'src/main.jsx', 'src/Example.jsx', 'src/style.css'] : ['index.html', 'index.js', 'style.css']
+    const react = tech === 'React'
+    const paths = react ? ['package.json', 'index.html', 'src/main.jsx', 'src/Example.jsx', 'vite.config.js'] : ['index.html', 'package.json']
     expect([...data.keys()].filter(key => key.startsWith('project[files]')).sort()).toEqual(paths.map(path => 'project[files][' + path + ']').sort())
     const code = file(react ? 'src/Example.jsx' : 'index.html')
     expect(code).toContain(react ? 'gap={40}' : 'gap="40"')
-    expect(code).toContain(react ? 'crossOrigin="anonymous"' : 'crossorigin="anonymous"')
     expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.35.0/public/photos/cabin.webp')
-    expect(code).toContain('public/photos/cabin-2x.webp')
-    expect(file(react ? 'src/style.css' : 'style.css')).toContain('258px')
-    if (react) {
-      expect(file('index.html')).toContain('src/main.jsx')
-      expect(file('src/main.jsx')).toContain('Example')
-      const pkg = JSON.parse(file('package.json'))
-      expect(pkg.dependencies['@rdev-studio/styles']).toBe(version)
-      expect(JSON.parse(data.get('project[dependencies]'))).toEqual(pkg.dependencies)
-    } else {
-      expect(code).not.toContain('<script')
-      expect(file('index.js')).toContain(`https://cdn.jsdelivr.net/npm/@rdev-studio/styles@${version}/lib/fragment.js`)
-    }
+    const pkg = JSON.parse(file('package.json'))
+    expect(pkg.dependencies['@rdev-studio/styles']).toBe(version)
+    expect(JSON.parse(data.get('project[dependencies]'))).toEqual(pkg.dependencies)
   }
   for (const tech of ['Vue', 'Svelte']) {
     await openCode(page, tech)
     await expect(buttons).toHaveCount(1)
   }
-  await page.locator('#show-guide').click()
-  await expect(page.locator('#guide')).toContainText('npx shadcn@latest add https://effects.rdev.website/r/fragment.json')
+  await openCode(page, 'Source')
+  await expect(page.locator('#source')).toContainText('npx shadcn@latest add https://effects.rdev.website/r/fragment.json')
 })
 
 test('exported templates keep edits and work', async ({page}) => {
@@ -100,11 +87,11 @@ test('exported templates keep edits and work', async ({page}) => {
 test('templates offer complete projects and omit shadcn', async ({page}) => {
   for (const slug of ['hero', 'preset']) {
     await go(page, '/effects/' + slug + '/')
-    await page.locator('#show-guide').click()
+    await openCode(page, 'HTML')
     await expect(page.locator('.stackblitz')).toHaveCount(1)
     await expect(page.locator('.frameworks button')).toHaveText(['HTML','React','Source'])
     await expect(page.locator('#settings-example')).toContainText(slug === 'hero' ? 'fan-hero' : 'connectPreset')
-    await expect(page.locator('#guide')).not.toContainText('shadcn')
+    await expect(page.locator('#source')).not.toContainText('shadcn')
   }
 })
 

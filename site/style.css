@@ -145,11 +145,6 @@ h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.04; letter-spac
 .lenticular-stage rdev-lenticular { width: min(78%, 440px); border-radius: 5px; }
 .lenticular-stage img:not([slot]) { aspect-ratio: 1.55; object-fit: cover; }
 
-#guide { padding: 20px clamp(16px, 3vw, 32px); line-height: 1.55; }
-#guide h3 { margin: 0 0 .25em; font-size: var(--text-15); }
-#guide p { max-width: 62ch; margin: 0 0 1.25em; color: var(--muted); overflow-wrap: anywhere; }
-#guide p:last-child { margin-bottom: 0; }
-#guide code { color: var(--text); font: .88em var(--mono); }
 .panel-head { height: auto; min-height: 49px; flex-wrap: wrap; padding-block: 7px; }
 
 .stage.material-stage { background: #152135; }

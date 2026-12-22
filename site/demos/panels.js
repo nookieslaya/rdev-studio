@@ -85,9 +85,11 @@ export const panels = {
   "color": {
     controls: [
       {name: "swatches", label: "Swatches", type: "text", swatches: true},
+      {name: "popup", label: "Popup", type: "toggle"},
       {name: "--color-edge", label: "Edge", type: "color"},
       {name: "--color-ring", label: "Ring", type: "color"},
       {name: "--color-field", label: "Field", type: "color"},
+      {name: "--color-popup", label: "Popup fill", type: "color"},
     ],
     presets: [
       {name: "Pine", tint: ["#787e73", "#234f42"], values: {swatches: "#52ffc9 #9652ed #2962dc #ff6163", "--color-edge": "#787e73", "--color-ring": "#234f42", "--color-field": "#fffef7"}},
@@ -536,9 +538,9 @@ export const panels = {
       {name: "strap-text", label: "Strap text", type: "text", group: "Behavior"},
     ],
     presets: [
-      {name: "Conference", tint: ["#4433dd", "#ffffff"], values: {length: 145, gravity: 1800, damping: 0.015, "--badge-strap": "#4433dd", "--badge-ink": "#ffffff"}},
-      {name: "Light", tint: ["#b0ff64", "#142920"], values: {length: 185, gravity: 700, damping: 0.009, "--badge-strap": "#b0ff64", "--badge-ink": "#142920"}},
-      {name: "Heavy", tint: ["#181821", "#ff875b"], values: {length: 100, gravity: 3500, damping: 0.03, "--badge-strap": "#181821", "--badge-ink": "#ff875b"}},
+      {name: "Conference", tint: ["#4433dd", "#ffffff"], values: {"strap-text": "FORMA 27", length: 145, gravity: 1800, damping: 0.015, "--badge-strap": "#4433dd", "--badge-ink": "#ffffff"}},
+      {name: "Light", tint: ["#b0ff64", "#142920"], values: {"strap-text": "FORMA 27", length: 185, gravity: 700, damping: 0.009, "--badge-strap": "#b0ff64", "--badge-ink": "#142920"}},
+      {name: "Heavy", tint: ["#181821", "#ff875b"], values: {"strap-text": "FORMA 27", length: 100, gravity: 3500, damping: 0.03, "--badge-strap": "#181821", "--badge-ink": "#ff875b"}},
     ],
   },
   "arc": {
@@ -950,6 +952,9 @@ for (const [id, panel] of Object.entries(panels))
   for (const s of settingsFor(id))
     for (const preset of panel.presets) if (!(s.name in preset.values)) preset.values[s.name] = s.default
 
+// Scenes that fill the whole view: a different page background would not show.
+export const covered = new Set('roll shine hold burst press-button morph segment submit trace pointer tug glimpse trail roam toss wake peek sideways expand sidebar bento chapters curtain spill canopy squish reveal fold split pile beams drift badge fluid bubble contour warp aurora'.split(' '))
+
 export function settingsFor(id) {
   return panels[id].controls.map(control => {
     if (control.content) return {...control, raw: String(control.default), description: control.label}
@@ -963,7 +968,7 @@ export function settingsFor(id) {
           ? '#' + [...raw.slice(1,4)].map(x => x+x).join('')
           : raw.slice(0,7) : ({white:'#ffffff', black:'#000000'})[raw] ?? null
         break
-      case 'text': if (raw === 'browser message' || raw === 'none' && !control.name.startsWith('--')) value = ''
+      case 'text': if (raw === 'browser message' || raw === 'empty string' || raw === 'none' && !control.name.startsWith('--')) value = ''
     }
     return {...control, default:'default' in control ? control.default : value, raw, description}
   })

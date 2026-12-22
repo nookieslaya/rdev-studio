@@ -1,8 +1,9 @@
 import {openButton} from './stackblitz.js'
 import {connectCopy} from './copy.js'
-import {properties} from './props.js'
-import {command} from './effect-guide.js'
+import {parts, properties} from './props.js'
+import {command, prose} from './effect-guide.js'
 import {installCommand} from './command.js'
+import {origin} from './routes.js'
 import {example, isSlot} from './example.js'
 import {examples} from './examples.js'
 import {codeLines, languageOf} from './highlight.js'
@@ -35,25 +36,33 @@ export function connectSettings(section, card, effect, files) {
   source.onchange = render
 
   const text = value => Object.assign(document.createElement('code'), {textContent:value})
-  for (const row of properties[key]) {
-    const [name, react, values, fallback, description] = row
+  function addRow(name, kind, react, values, fallback, description) {
     const line = section.querySelector('tbody').insertRow()
     const heading = document.createElement('th')
     heading.scope = 'row'
-    heading.append(text(name))
-    const kind = document.createElement('small')
-    kind.textContent = isPart(row) ? 'CSS part' : name.startsWith('--') ? 'CSS variable' : isSlot(row) ? (key === 'badge' ? 'content slot' : 'photo attribute') : values === 'CSS property' ? 'CSS' : 'attribute'
-    heading.append(kind)
+    const small = document.createElement('small')
+    small.append(kind)
+    if (react && react !== name) small.append(' · React: ', text(react))
+    heading.append(text(name), small)
     line.append(heading)
+    const about = line.insertCell()
+    about.append(prose(document.createElement('span'), description))
+    if (values && !['color', 'boolean', 'number', 'text', 'length', 'CSS property', 'attribute present'].includes(values)) {
+      about.append(Object.assign(document.createElement('small'), {textContent:values}))
+    }
     // Words such as "required" explain the default. Everything else is a literal value.
-    const words = /\p{L} \p{L}|^(required|optional|off)$/u.test(fallback)
-    const cells = [react ? text(react) : 'style', values, words ? fallback : text(fallback), description]
-    cells.forEach((value, index) => {
-      const cell = line.insertCell()
-      cell.dataset.label = ['React', 'Values', 'Default', 'Description'][index]
-      cell.append(value)
-    })
+    const words = !fallback || /\p{L} \p{L}|^(required|optional|off|absent|none)$/u.test(fallback)
+    const cell = line.insertCell()
+    cell.dataset.label = 'Default'
+    if (fallback?.startsWith('#')) cell.append(Object.assign(document.createElement('i'), {style:'--sample:' + fallback}))
+    if (fallback) cell.append(words ? fallback : text(fallback))
   }
+  for (const row of properties[key]) {
+    const [name, react, values, fallback, description] = row
+    const kind = isPart(row) ? 'CSS part' : name.startsWith('--') ? 'CSS variable' : isSlot(row) ? (key === 'badge' ? 'content slot' : 'photo attribute') : values === 'CSS property' ? 'CSS' : 'attribute'
+    addRow(name, kind, react, values, fallback, description)
+  }
+  for (const [name, where, fallback, description] of parts[key] ?? []) addRow(name, where, null, null, fallback, description)
   const main = openButton(effect, () => opens(technology) ? technology : 'HTML', openCode)
   document.querySelector('.panel-head').append(main)
   card.classList.add('reference')
@@ -69,15 +78,18 @@ export function connectSettings(section, card, effect, files) {
     return panel
   })
   const install = command(installCommand)
+  // Source files can also be added to a project with shadcn.
+  const add = complete ? null : command(`npx shadcn@latest add ${origin}/r/${key}.json`)
   const pre = code.parentElement
   function select(index) {
     technology = tabNames[index]
     const own = technology === 'Source'
     install.hidden = head.querySelector('#scope').hidden = own
     source.hidden = !own
+    if (add) add.hidden = !own
     main.refresh()
     if (!own) try { localStorage.setItem('rdev-technology', technology) } catch {}
-    views[index].append(install, pre)
+    views[index].append(install, ...(add ? [add] : []), pre)
     pre.removeAttribute('role')
     pre.removeAttribute('tabindex')
     render()

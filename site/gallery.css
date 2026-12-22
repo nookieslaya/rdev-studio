@@ -103,7 +103,7 @@ main, #install { width: min(100%, var(--wide)); margin-inline: auto; padding-inl
   .categories label { min-height: 40px; align-items: center; }
   .effect-bar { flex-wrap: wrap; padding-top: 14px; }
   .crumb { order: 3; width: 100%; }
-  .neighbours a span { display: none; }
+  .neighbours a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .neighbours a, .back { min-height: 40px; }
   .star { width: 44px; height: 44px; }
   #detail .stage:not(.preset-stage) { --stage-height: max(315px, 54dvh); }

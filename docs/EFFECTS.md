@@ -630,7 +630,7 @@ Label a native color input. Separate six-digit hex swatches with spaces or comma
 <rdev-color swatches="#52ffc9 #9652ed #2962dc #ff6163"><input type="color" aria-label="Accent" name="accent" value="#52ffc9"></rdev-color>
 ```
 
-`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor). Percentages mix with transparent.
+`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor). `--color-popup` (Canvas). Add `popup` to keep the swatches in a small popup. Percentages mix with transparent.
 
 ### Range
 

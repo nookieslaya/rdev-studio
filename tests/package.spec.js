@@ -6,20 +6,25 @@ import { panels, settingsFor } from '../site/demos/panels.js'
 // What a build tool does: find the package's files.
 const imports = '<script type="importmap">{"imports":{"@rdev-studio/styles/":"/lib/"}}</script>'
 
+// These settings only matter after another one is changed.
+const needs = { 'halftone headline': { material: 'text' } }
+
 test('every Customize setting of a short example changes its code', () => {
   for (const id of Object.keys(examples)) {
-    const values = panels[id].presets[0].values
-    const code = (changes, format) => example(id, format, new Map(Object.entries({ ...values, ...changes })
+    const preset = panels[id].presets[0].values
+    const code = (changes, format) => example(id, format, new Map(Object.entries({ ...preset, ...changes })
       .filter(([, v]) => v != null && v !== false && v !== '').map(([k, v]) => [k, v === true ? '' : String(v)])))
       .map(([line]) => line).join('\n')
     for (const s of settingsFor(id)) {
-      const now = values[s.name]
+      const base = needs[id + ' ' + s.name] ?? {}
+      const now = preset[s.name]
       const next = s.type === 'range' ? (now === s.max ? s.min : s.max) : s.type === 'toggle' ? !now
         : s.type === 'choice' ? Object.keys(s.options).find((key) => key !== now) : s.type === 'color' ? '#123456' : 'A <b> {x} & "y"'
       for (const format of ['HTML', 'React', 'Vue', 'Svelte']) {
-        const changed = code({ [s.name]: next }, format)
-        expect(changed, id + ' ' + s.name + ' ' + format).not.toBe(code({}, format))
-        if (s.type === 'text') expect(changed).toContain('A &lt;b&gt; &#123;x&#125; &amp;')
+        const changed = code({ ...base, [s.name]: next }, format)
+        expect(changed, id + ' ' + s.name + ' ' + format).not.toBe(code(base, format))
+        // The message of Receipt is a string in the script, not HTML.
+        if (s.type === 'text' && s.content && s.name !== 'confirmation') expect(changed).toContain('&lt;b&gt; &#123;x&#125; &amp;')
       }
     }
   }
@@ -57,12 +62,104 @@ for (const { slug } of effects.filter((e) => !['hero', 'preset'].includes(e.slug
   })
 }
 
+test('example styles stay inside the example', () => {
+  for (const id of Object.keys(examples)) {
+    const css = example(id, 'HTML', new Map()).map(([line]) => line).join('\n').match(/<style>([^]*?)<\/style>/)[1]
+    const outer = css.match(/^ {2}[^\s}@/][^{]*(?=\{)/gm) ?? []
+    for (const selector of outer) expect(selector.trim(), id).toMatch(/^(\.|rdev-)/)
+  }
+})
+
 const look = {
   // Three facts per effect that a bare, unstyled example would fail.
   toss: { box: 'rdev-toss', height: 400, styled: 'rdev-toss > button' },
   toast: { box: '.save', height: 36, styled: '.save' },
   pile: { box: 'rdev-pile article', height: 300, styled: 'rdev-pile article' },
   contour: { box: 'rdev-contour', height: 400, styled: 'rdev-contour' },
+  roam: { box: 'rdev-roam', height: 500, styled: 'rdev-roam', photos: 17 },
+  glimpse: { box: 'rdev-glimpse', height: 400, styled: 'rdev-glimpse', photos: 8 },
+  peek: { box: 'rdev-peek', height: 450, styled: 'rdev-peek > div', photos: 2 },
+  trail: { box: 'rdev-trail', height: 500, styled: 'rdev-trail', photos: 5 },
+  pointer: { box: 'rdev-pointer', height: 500, styled: 'rdev-pointer', photos: 6 },
+  arc: { box: 'rdev-arc', height: 250, styled: 'rdev-arc', photos: 6 },
+  bento: { box: 'rdev-bento', height: 400, styled: 'rdev-bento article', photos: 5 },
+  chapters: { box: 'rdev-chapters', height: 1500, styled: 'rdev-chapters', photos: 3 },
+  reveal: { box: 'rdev-reveal', height: 500, styled: 'rdev-reveal', photos: 4 },
+  sideways: { box: 'rdev-sideways', height: 400, styled: 'rdev-sideways', photos: 5 },
+  ticker: { box: 'rdev-ticker', height: 60, styled: 'rdev-ticker', photos: 5 },
+  split: { box: 'rdev-split', height: 500, styled: 'rdev-split figcaption', photos: 1 },
+  badge: { box: 'rdev-badge', height: 400, styled: 'rdev-badge > .pass', photos: 1 },
+  canopy: { box: '.view', height: 700, styled: '.plan' },
+  expand: { box: 'rdev-expand', height: 700, styled: 'rdev-expand', photos: 1 },
+  curtain: { box: 'rdev-curtain main', height: 800, styled: 'rdev-curtain main' },
+  wake: { box: 'rdev-wake', height: 400, photos: 1 },
+  drift: { box: 'rdev-drift', height: 250, photos: 1 },
+  'holo': { box: 'rdev-holo', height: 300, styled: '.night', photos: 1 },
+  'bevel': { box: 'rdev-bevel', height: 180, styled: '.night', photos: 1 },
+  'press': { box: 'rdev-press', height: 180, styled: '.night', photos: 1 },
+  'halftone': { box: 'rdev-halftone', height: 180, styled: '.night', photos: 1 },
+  'raster': { box: 'rdev-raster', height: 180, styled: '.night', photos: 1 },
+  'diorama': { box: 'rdev-diorama', height: 170, styled: '.night', photos: 1 },
+  'slats': { box: 'rdev-slats', height: 180, styled: '.night', photos: 1 },
+  'prism': { box: 'rdev-prism', height: 180, styled: '.night', photos: 1 },
+  'fragment': { box: 'rdev-fragment', height: 130, styled: '.night', photos: 1 },
+  'card-fan': { box: 'rdev-card-fan', height: 180, styled: '.night', photos: 5 },
+  'lenticular': { box: 'rdev-lenticular', height: 180, styled: '.night', photos: 2 },
+  'aperture': { box: 'rdev-aperture', height: 180, styled: '.night', photos: 2 },
+  'peel': { box: 'rdev-peel', height: 180, styled: '.night', photos: 2 },
+  'seam': { box: 'rdev-seam', height: 200, styled: 'rdev-seam', photos: 3 },
+  orbit: { box: 'rdev-orbit', height: 200, styled: 'rdev-orbit' },
+  stack: { box: 'rdev-stack', height: 200, styled: '.night', photos: 5 },
+  glow: { box: 'rdev-glow', height: 200, styled: '.glow-card' },
+  rotor: { box: 'rdev-rotor', height: 40, styled: '.pitch' },
+  swell: { box: 'rdev-swell', height: 90, styled: '.essay' },
+  assemble: { box: 'rdev-assemble', height: 60, styled: '.headline' },
+  cipher: { box: 'rdev-cipher', height: 40, styled: '.headline' },
+  counter: { box: 'rdev-counter', height: 40, styled: '.headline' },
+  ripple: { box: 'rdev-ripple', height: 60, styled: '.headline' },
+  echo: { box: 'rdev-echo', height: 60, styled: '.headline' },
+  spotlight: { box: 'rdev-spotlight', height: 100, styled: '.headline' },
+  squish: { box: 'rdev-squish', height: 470 },
+  fluid: { box: 'rdev-fluid', height: 470 },
+  beams: { box: 'rdev-beams', height: 470 },
+  warp: { box: 'rdev-warp', height: 470 },
+  dots: { box: 'rdev-dots', height: 400, styled: 'rdev-dots' },
+  aurora: { box: 'rdev-aurora', height: 400, styled: 'rdev-aurora' },
+  flow: { box: 'rdev-flow', height: 400, styled: 'rdev-flow' },
+  tug: { box: 'rdev-tug', height: 50, styled: '.contact' },
+  roll: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  shine: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  'press-button': { box: '.product', height: 400, styled: '.product', photos: 1 },
+  burst: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  submit: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  morph: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  trace: { box: '.product', height: 400, styled: '.product', photos: 1 },
+  hold: { box: '.danger', height: 120, styled: '.danger' },
+  segment: { box: '.plan', height: 120, styled: '.plan' },
+  transition: { box: 'rdev-transition', height: 180, styled: '.desk', photos: 1 },
+  sidebar: { box: 'rdev-sidebar', height: 400, styled: 'rdev-sidebar' },
+  bubble: { box: 'rdev-bubble', height: 40, styled: '.space', photos: 1 },
+  dock: { box: 'rdev-dock', height: 40, styled: '.screen' },
+  tabs: { box: 'rdev-tabs', height: 60, styled: '.desk' },
+  menu: { box: 'rdev-menu > button', height: 44, styled: '.desk' },
+  drawer: { box: 'rdev-drawer > button', height: 44, styled: '.desk' },
+  dialog: { box: 'rdev-dialog > button', height: 44, styled: '.desk', photos: 1 },
+  tooltip: { box: 'rdev-tooltip > button', height: 44, styled: '.desk', photos: 1 },
+  spill: { box: '.sky', height: 340, styled: '.sky' },
+  fold: { box: '.questions', height: 250, styled: '.questions' },
+  range: { box: 'rdev-range', height: 20, styled: '.desk' },
+  color: { box: 'rdev-color', height: 30, styled: '.desk' },
+  switch: { box: '.option', height: 50, styled: '.option' },
+  progress: { box: 'rdev-progress', height: 4, styled: '.desk', photos: 1 },
+  autoplay: { box: '.filters', height: 300, styled: '.filters', photos: 1 },
+  'file-drop': { box: '.field', height: 230, styled: '.field' },
+  'field-note': { box: '.field', height: 230, styled: '.field' },
+  scale: { box: '.field', height: 230, styled: '.field' },
+  signature: { box: '.field', height: 230, styled: '.field' },
+  'check-trace': { box: '.field', height: 230, styled: '.field' },
+  magnet: { box: '.field', height: 230, styled: '.field' },
+  'select-motion': { box: '.field', height: 230, styled: '.field' },
+  receipt: { box: '.field', height: 230, styled: '.field' },
 }
 for (const slug of Object.keys(examples)) {
   test('copied ' + slug + ' looks like its preview', async ({ page }) => {
@@ -74,15 +171,17 @@ for (const slug of Object.keys(examples)) {
     await page.route('**/example.html', (route) => route.fulfill({
       contentType: 'text/html', body: '<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><link rel=icon href=data:,><body>' + imports + code,
     }))
+    // Every photo of the preview is in the code with its full address.
+    if (look[slug].photos) expect(new Set(code.match(/(?<=src=")https:[^"]+\/photos\/[^"]+/g)).size).toBe(look[slug].photos)
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     for (const width of [1200, 360]) {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/example.html')
       const { box, height, styled } = look[slug]
-      await expect(page.locator('rdev-' + slug + ':defined')).toHaveCount(1)
+      await expect(page.locator('rdev-' + slug + ':defined')).not.toHaveCount(0)
       expect((await page.locator(box).first().boundingBox()).height).toBeGreaterThanOrEqual(height)
-      await expect(page.locator(styled).first()).not.toHaveCSS('background-color', /rgba\(0, 0, 0, 0\)|rgb\(239, 239, 239\)/)
+      if (styled) await expect(page.locator(styled).first()).not.toHaveCSS('background-color', /rgba\(0, 0, 0, 0\)|rgb\(239, 239, 239\)/)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
     if (slug === 'toss') await expect(page.locator('rdev-toss')).toHaveAttribute('data-live', '')

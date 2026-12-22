@@ -36,7 +36,7 @@ favourite.onclick = () => { toggleFavourite(selected); showFavourite() }
 showFavourite()
 
 connectSettings($('.properties'), $('#source'), current, files)
-renderGuide($('#guide'), selected, $('.hint span').textContent)
+renderGuide($('#guide'), selected)
 const tabs = [...document.querySelectorAll('.tabs [role="tab"]')]
 function activateTab(active) {
   for (const tab of tabs) {

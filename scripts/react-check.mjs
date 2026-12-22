@@ -34,6 +34,7 @@ for (const key of keys) {
       .replace('export default function Example()', `export default function ${name}()`)
       // The page shows JavaScript. TypeScript needs to know what the ref holds.
       .replace('useRef(null)', 'useRef<any>(null)')
+      .replace(/^( *(?:async )?function \w+)\((event|\{ currentTarget \})\)/gm, '$1($2: any)')
     writeFileSync(join(dir, 'src/examples', name + '.tsx'), code)
     names.push([name, key])
   }
@@ -94,7 +95,9 @@ try {
     }
     const broken = await page.evaluate(() => [...document.querySelectorAll('section[data-key]')].filter(section => {
       const host = section.querySelector('rdev-' + section.dataset.key)
-      return !host || !customElements.get(host.localName) || !host.childNodes.length
+      // Backgrounds such as Dots only hold a comment that shows where content goes.
+      const background = ['dots', 'aurora'].includes(section.dataset.key)
+      return !host || !customElements.get(host.localName) || !(host.childNodes.length || background)
     }).map(section => section.dataset.name))
     if (broken.length) failures.push(`${type.name()}: elements not defined or empty: ${broken.join(', ')}`)
 

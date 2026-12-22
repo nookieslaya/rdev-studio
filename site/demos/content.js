@@ -4,10 +4,17 @@ import {collectible, holoStory} from '../holo-card.js'
 export const escapeField = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll('{', '&#123;').replaceAll('}', '&#125;')
 
-// A readable text color for a background.
+const luminance = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
+  })
+  return .2126 * r + .7152 * g + .0722 * b
+}
+// The text color with more contrast (WCAG) on a background.
 export const ink = (background, dark = '#220f1c') => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(background.slice(i, i + 2), 16))
-  return r * .299 + g * .587 + b * .114 > 150 ? dark : '#ffffff'
+  const ground = luminance(background) + .05
+  return ground / (luminance(dark) + .05) > 1.05 / ground ? dark : '#ffffff'
 }
 
 // Content settings change the preview scene, not the element. Each edit runs on the
@@ -51,7 +58,9 @@ function headline(el, value) {
   const html = at < 0 ? `<i>${escape(value.trim())}</i>` : `${escape(value.slice(0, at).trim())}<br><i>${escape(value.slice(at + 1))}</i>`
   if (el.innerHTML.replace('<br />', '<br>') !== html) el.innerHTML = html
 }
-const sets = {
+// The Roam wall: photo and caption.
+export const archive = [['fox', 'Fox'], ['wave', 'Wave'], ['ice-cave', 'Ice cave'], ['lorikeet', 'Lorikeet'], ['milky-way', 'Milky Way'], ['volcano', 'Volcano'], ['night-seat', 'Night seat'], ['jellyfish', 'Jellyfish'], ['sun-parrot', 'Sun parrot'], ['eruption', 'Eruption'], ['balloons', 'Balloons'], ['cabin', 'Cabin'], ['night-bunk', 'Night bunk'], ['aurora', 'Aurora'], ['tiger', 'Tiger'], ['night-cabin', 'Night cabin'], ['cabin-2x', 'Cabin in the mountains']]
+export const sets = {
   wildlife: ['fox', 'tiger', 'lorikeet', 'jellyfish', 'sun-parrot'],
   landscapes: ['ice-cave', 'milky-way', 'balloons', 'volcano', 'wave'],
   night: ['milky-way', 'aurora', 'night-cabin', 'night-seat', 'cabin'],
@@ -311,24 +320,6 @@ scene('glow', [
   ...glowCards.flatMap(([, title, body], i) => [t('title' + i, 'Headline ' + (i + 1), title), t('body' + i, 'Text ' + (i + 1), body, 120)]),
 ], (get, values) => glowCards.map(([icon,,, color], i) =>
   glowCard([icon, escapeField(get('title' + i)), escapeField(get('body' + i)), color], values.has('each'))).join('\n'))
-
-// Code for the example, shown once a content setting differs from its default.
-const img = (name, alt = '') => `<img src="/photos/${name}.webp" alt="${alt && photos[name]}">`
-const glimpseOrder = ['ice-cave', 'milky-way', 'balloons', 'aurora', 'volcano', 'wave', 'eruption', 'cabin']
-const code = {
-  peek: (v) => [`<div>${img(v.get('day'), 1)}<h2>${escape(v.get('day-text'))}</h2></div>`, `<div>${img(v.get('night'), 1)}<h2>${escape(v.get('night-text'))}</h2></div>`],
-  roll: (v) => [`<button type="button">${escape(v.get('text'))}</button>`],
-  'press-button': (v) => [`<button type="button">Skip ${escape(v.get('text'))}</button>`],
-  pointer: (v) => [`<h2>${escape(v.get('name'))}</h2><a href="/film" data-pointer="${escape(v.get('cursor'))}">Trailer</a>`],
-  glimpse: (v) => list(v.get('places')).slice(0, 8).map((p, i) => `<a href="#${i + 1}">${escape(p)}${img(glimpseOrder[i])}</a>`),
-  trail: (v) => [...(sets[v.get('photos')] || sets.wildlife).map((n) => img(n)), `<h2>${escape(v.get('title'))}</h2>`],
-  roam: (v) => (sets[v.get('photos')] || [...glimpseOrder]).map((n) => `<a href="/photos/${n}.webp">${img(n, 1)}</a>`),
-}
-export function contentCode(key, values) {
-  const controls = content[key]?.controls
-  if (!code[key] || !controls?.some((c) => values.has(c.name) && values.get(c.name) !== String(c.default))) return null
-  return code[key](new Map(controls.map((c) => [c.name, values.get(c.name) ?? String(c.default)])))
-}
 
 // Preset cards need distinct colors.
 const tints = [['#ffb36b', '#e8553d'], ['#7aa7ff', '#3c4fd6'], ['#8fe3c0', '#1f8a68']]

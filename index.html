@@ -106,12 +106,11 @@
       <p>Nine pieces of a photo join into one picture under the pointer.</p>
     </section>
       <div class="workspace">
-        <section class="preview" aria-label="Preview, code and guide">
+        <section class="preview" aria-label="Preview and code">
           <div class="panel-head">
             <div class="tabs" role="tablist" aria-label="Effect view">
               <button id="show-preview" role="tab" aria-controls="view" aria-selected="true" class="tab active"><i data-icon="eye"></i>Preview</button>
               <button id="show-code" role="tab" aria-controls="source" aria-selected="false" tabindex="-1" class="tab"><i data-icon="code"></i>Code</button>
-              <button id="show-guide" role="tab" aria-controls="guide" aria-selected="false" tabindex="-1" class="tab">Guide</button>
             </div>
             <code class="component-tag">&lt;rdev-fragment&gt;</code>
           </div>
@@ -122,7 +121,6 @@
             </div>
             <div class="hint"><i data-icon="mouse"></i><span>Hover over or touch the photo to join it</span></div>
           </div>
-          <div id="guide" role="tabpanel" aria-labelledby="show-guide" tabindex="0" hidden></div>
           <div id="source" role="tabpanel" aria-labelledby="show-code" hidden>
             <div class="settings-code">
               <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><select aria-label="Source file" hidden></select><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
@@ -132,9 +130,9 @@
         </section>
         <aside class="controls"></aside>
       </div>
-    <section class="properties" id="settings" aria-labelledby="properties-title">
-      <h2 id="properties-title">Settings</h2>
-      <div class="settings-table"><table><thead><tr><th scope="col">HTML and CSS</th><th scope="col">React</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody></tbody></table></div>
+    <section class="properties" id="settings" aria-label="How to use and settings">
+      <div><h2>How to use</h2><ul id="guide"></ul></div>
+      <div><h2>Settings</h2><table><thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody></tbody></table></div>
     </section>
   </main>
   <section id="install">

@@ -261,7 +261,9 @@ test.describe('touch', () => {
 test.describe('without JavaScript', () => {
   test.use({javaScriptEnabled:false})
   test('authored content stays visible', async ({page,baseURL}) => {
-    await page.setContent('<base href="' + baseURL + '">' + names.map(n => '<rdev-' + n + '>' + insides(n) + '</rdev-' + n + '>').join(''))
+    await page.setContent('<base href="' + baseURL + '">' + names.map(n => '<rdev-' + n + '>' + insides(n) + '</rdev-' + n + '>').join('')
+      // This page has no address of its own, so the test server's photos would be refused.
+      .replaceAll(' crossorigin="anonymous"', ''))
     for (const n of names) await expect(page.locator('rdev-' + n + ' > *').first()).toBeVisible()
   })
 })

@@ -5,6 +5,11 @@ rdev-color input[type=color] {width:34px;padding:5px;border-right:none;border-ra
 rdev-color input::-webkit-color-swatch-wrapper {padding:0}
 rdev-color input::-webkit-color-swatch {border:0;border-radius:4px}
 rdev-color input[type=text] {width:9ch;border-left:none;border-radius:0 7px 7px 0;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-rdev-color button {display:grid;place-items:center;width:26px;height:30px;padding:0;border:none;background:none;cursor:pointer}
-rdev-color button:before {content:'';width:16px;height:16px;background:var(--sample);border-radius:50%}
-rdev-color button:is(:hover,[aria-pressed=true]):before {outline:1px solid var(--color-ring,currentColor);outline-offset:2px}
+rdev-color>span button {display:grid;place-items:center;width:26px;height:30px;padding:0;border:none;background:none;cursor:pointer}
+rdev-color>span button:before {content:'';width:16px;height:16px;background:var(--sample);border-radius:50%}
+rdev-color>span button:is(:hover,[aria-pressed=true]):before {outline:1px solid var(--color-ring,currentColor);outline-offset:2px}
+rdev-color>button {display:grid;place-items:center;width:28px;height:32px;padding:0;border:none;background:none;color:inherit;cursor:pointer}
+rdev-color>button[hidden] {display:none}
+rdev-color>button:before {content:'';width:6px;height:6px;margin-top:-3px;border:solid;border-width:0 1.5px 1.5px 0;rotate:45deg}
+rdev-color>span[popover] {position:fixed;inset:auto;margin:0;box-sizing:border-box;width:max-content;max-width:min(224px,100vw - 16px);padding:8px;border:1px solid var(--color-edge,color-mix(in srgb,currentColor 28%,transparent));border-radius:12px;background:var(--color-popup,Canvas);color:inherit;box-shadow:0 12px 32px #0005}
+rdev-color>span[popover]:not(:popover-open) {display:none}

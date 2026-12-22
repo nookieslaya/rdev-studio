@@ -6,9 +6,13 @@
 
 - Card Fan Hero and Create Preset open in StackBlitz as complete projects. Exported projects keep the text size of the preview.
 
-- Toss, Toast, Pile and Contour have short examples that look like their preview. Open in StackBlitz opens the same code in HTML, React, Vue or Svelte. Copied HTML imports the effect from the npm package, like the other formats.
+- Every effect has a short example that looks like its preview, with the styles, photos and script it needs. Open in StackBlitz opens the same code in HTML, React, Vue or Svelte. Copied HTML imports the effect from the npm package, like the other formats.
 
-- Effect pages show code in one place: the Code tab, next to Customize, with HTML, React, Vue, Svelte and the source files. The Settings table lists only settings of the element. Contour has a background color in Customize.
+- How to use is rewritten in plain language on every effect page.
+
+- Previews show the button colors made for them again, such as the red Hold and the white text on the chosen Segment.
+
+- Effect pages show code in one place: the Code tab, next to Customize, with HTML, React, Vue, Svelte and the source files. How to use and Settings share one section below, which also lists the child attributes and CSS that shape the effect. On phones a small preview stays above Customize. Contour has a background color in Customize.
 
 - Copied examples include the labels, form logic and styles they need. Autoplay examples update the photo in HTML, React, Vue and Svelte.
 
@@ -18,7 +22,7 @@
 
 - Sidebar has `--sidebar-highlight-ink` (currentColor) for the text of the active row, so a dark highlight stays readable.
 
-- Added Range with a default marker, optional number chip and unit, and Color with hex editing and suggested swatches. Both include React wrappers and Riftroom colors.
+- Added Range with a default marker, optional number chip and unit, and Color with hex editing and suggested swatches, which `popup` keeps in a small popup (`--color-popup`). Both include React wrappers and Riftroom colors.
 
 ## 0.39.0
 

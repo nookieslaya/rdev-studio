@@ -231,3 +231,5 @@ export const Wake = props => props
 export const Toss = props => props
 
 export const Roam = props => props
+
+export const Color = ({popup, ...props}) => ({...props, popup: popup ? '' : undefined})

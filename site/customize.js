@@ -1,16 +1,7 @@
 import './customize.css'
-import { panels, settingsFor } from './demos/panels.js'
+import { ink } from './demos/content.js'
+import { covered, panels, settingsFor } from './demos/panels.js'
 
-function ink(hex) {
-  const [r, g, b] = hex
-    .slice(1)
-    .match(/../g)
-    .map((pair) => {
-      const c = parseInt(pair, 16) / 255
-      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-    })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? 'black' : 'white'
-}
 const paths = {
   Undo: 'M9 4 3 10l6 6M3 10h11q7 0 7 9',
   Redo: 'M15 4l6 6-6 6M21 10H10q-7 0-7 9',
@@ -36,6 +27,46 @@ const actionTip = (action, label, key) =>
   `<rdev-tooltip>${button(action, label, icon(key), true)}<span hidden role="tooltip" id="action-${action}">${label}</span></rdev-tooltip>`
 const segment = (id, items) =>
   `<rdev-segment role="group" aria-label="${id}" id="${id}">${items.map((v, i) => `<button value="${v}" title="${v}" aria-label="${v}" aria-pressed="${!i}">${paths[v] ? icon(v) : `<i class="${v}"></i>`}</button>`).join('')}</rdev-segment>`
+
+// On phones the panel is taller than the screen. A small copy of the view stays above it:
+// the stage keeps its size and is only scaled, so the effect does not restart.
+function keepInView(stage) {
+  const holder = stage.parentElement
+  const narrow = matchMedia('(max-width:959.98px) and (min-height:600px)')
+  let past = false
+  const show = () => {
+    const small = past && narrow.matches && !holder.hidden
+    if (small === stage.classList.contains('mini')) return
+    if (small) {
+      const { width, height } = stage.getBoundingClientRect()
+      const top = $header().getBoundingClientRect().bottom
+      const room = innerHeight * 0.3 - top
+      const scale = Math.min((room - 16) / height, 1)
+      holder.style.setProperty('--mini-top', top + 'px')
+      holder.style.setProperty('--mini-room', room + 'px')
+      holder.style.paddingBottom = height + 'px'
+      Object.assign(stage.style, {
+        width: width + 'px',
+        height: height + 'px',
+        top: top + 8 + 'px',
+        left: (innerWidth - width * scale) / 2 + 'px',
+        scale,
+      })
+    } else {
+      holder.style.paddingBottom = ''
+      for (const name of ['width', 'height', 'top', 'left', 'scale']) stage.style[name] = ''
+    }
+    stage.classList.toggle('mini', small)
+    holder.classList.toggle('has-mini', small)
+  }
+  // The panel crosses a line at 30% of the screen height.
+  new IntersectionObserver((entries) => {
+    past = entries.at(-1).isIntersecting
+    show()
+  }, { rootMargin: '-30% 0px -69% 0px' }).observe(document.querySelector('.controls'))
+  narrow.addEventListener('change', show)
+}
+const $header = () => document.querySelector('header')
 
 export function customize(id, values, apply, play) {
   const $ = (selector) => document.querySelector(selector)
@@ -72,7 +103,7 @@ export function customize(id, values, apply, play) {
       type === 'range'
         ? `<rdev-range chip unit="${unit}" ${s.default == null ? '' : `default="${s.default}"`}><input type="range" ${attrs} min="${min}" max="${max}" step="${step}" ></rdev-range>`
         : type === 'color'
-          ? `<rdev-color swatches="${colors}"><input type="color" ${attrs} ></rdev-color>`
+          ? `<rdev-color popup swatches="${colors}"><input type="color" ${attrs} ></rdev-color>`
           : type === 'choice'
             ? `<rdev-select-motion><select ${attrs}>${Object.entries(options)
                 .map(([v, o]) => `<option value="${v}">${o}</option>`)
@@ -92,11 +123,11 @@ export function customize(id, values, apply, play) {
 
   $('#view').insertAdjacentHTML(
     'afterbegin',
-    `<div class="tools">${replayButton}<rdev-tooltip>${button('compare', 'Compare', 'Compare', true)}<span hidden role="tooltip" id="compare-tip">Compare to defaults</span></rdev-tooltip>${segment('Background', ['Dark', 'Light', 'Checker'])}${segment('Width', ['Full', 'Mobile'])}</div><span id="badge" hidden>Showing defaults</span>${button('expand', 'Expand preview', '⤢')}`,
+    `<div class="tools">${replayButton}<rdev-tooltip>${button('compare', 'Compare', 'Compare', true)}<span hidden role="tooltip" id="compare-tip">Compare to defaults</span></rdev-tooltip>${covered.has(id) ? '' : segment('Background', ['Dark', 'Light', 'Checker'])}${segment('Width', ['Full', 'Mobile'])}</div><span id="badge" hidden>Showing defaults</span>${button('expand', 'Expand preview', '⤢')}`,
   )
   $('.controls').innerHTML =
     `<div class="head"><strong>${icon('Behavior')} Customize</strong>${actionTip('undo', 'Undo', 'Undo')}${actionTip('redo', 'Redo', 'Redo')}${actionTip('shuffle', 'Shuffle', 'Shuffle')}${actionTip('reset', 'Reset all', 'Reset')}${actionTip('share', 'Copy link', 'Share')}</div>
-<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. ${button('guide', 'Open the Guide', 'Open the Guide')} shows what to change.</p>`}${presets.length > 1 ? `<h3 id="preset-title">Presets</h3>
+<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. <a href="#settings">How to use it</a> shows what to change.</p>`}${presets.length > 1 ? `<h3 id="preset-title">Presets</h3>
 <div class="presets" role="radiogroup" aria-labelledby="preset-title">${presets.map((p, i) => button('preset' + i, p.name, `<span class="mini" aria-hidden="true" style="background:linear-gradient(115deg,${p.tint.length > 1 ? p.tint.join(',') : p.tint[0] + ',' + p.tint[0]})"></span>` + p.name, true)).join('')}</div>` : ''}
 <div class="settings">${groups
       .map(
@@ -254,7 +285,9 @@ export function customize(id, values, apply, play) {
     lock.setAttribute('aria-pressed', 'false')
   $('#Width').onchange = ({ detail }) => $('.stage').classList.toggle('mobile', detail.value === 'Mobile')
 
-  $('#Background').onchange = ({ detail }) => (stage.dataset.background = detail.value)
+  const background = $('#Background')
+  if (background) background.onchange = ({ detail }) => (stage.dataset.background = detail.value)
+  keepInView(stage)
   $('.workspace').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-action]')
     if (!b) return
@@ -272,7 +305,6 @@ export function customize(id, values, apply, play) {
       b.setAttribute('aria-label', (b.title = open ? 'Collapse preview' : 'Expand preview'))
     }
     if (a === 'restore') update(baseline)
-    if (a === 'guide') return $('#show-guide')?.click()
     if (a === 'reset') {
       update(presets[0].values, null, true, 0)
       stage.querySelector('.preset-form')?.reset()
@@ -390,7 +422,7 @@ export function customize(id, values, apply, play) {
     const style = $('.controls').style
     style.setProperty('--first', a)
     style.setProperty('--second', b)
-    style.setProperty('--ink', ink(a))
+    style.setProperty('--ink', ink(a, '#000000'))
     style.setProperty('--lock-color', a)
   }
   cards.forEach((card, i) => {

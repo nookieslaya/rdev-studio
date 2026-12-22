@@ -413,7 +413,7 @@ export const Toast: Effect<{duration?: number}, ToastElement>
 
 /** `duration` (330, 0–900) — Duration in milliseconds. `--switch-on` (#006954, color) — On. `--switch-off` (#687374, color) — Off. */
 type ColorElement = HTMLElement & {value: string}
-export const Color: Effect<{swatches?: string}, ColorElement>
+export const Color: Effect<{swatches?: string, popup?: boolean}, ColorElement>
 type RangeElement = HTMLElement & {value: number}
 export const Range: Effect<{default?: number, chip?: boolean, unit?: string}, RangeElement>
 export const Switch: Effect<{duration?: number}>

@@ -1,7 +1,8 @@
-import {filters} from './content.js'
+import {archive, filters} from './content.js'
 import {fieldParts, mountField} from './fields.js'
 import { gift, heart } from '../button-icons.js'
-import { content, tossWords } from '../example.js'
+import { tossWords } from '../example.js'
+import { icons } from '../catalog.js'
 
 const star = `<svg aria-hidden="true" width=".62em" height=".62em" viewBox="0 0 40 40"><path stroke="currentColor" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34L34 6"/></svg>`
 const arrow =
@@ -46,6 +47,18 @@ const account = (action, danger) => `<div class="button-study account">
 
 const collection = `<header><img src="/photos/volcano-morning.webp" alt="">
   <div><strong>Fire line</strong><small>Iceland · 24 frames</small></div></header>`
+
+// Markup inside the elements of the preview.
+const content = {
+  tabs: ["<div aria-label=\"Studio\"><button type=\"button\">Projects</button><button type=\"button\">Clients</button><button type=\"button\">Team</button></div><p>Fire line</p><p>Atlas Journal</p><p>Jane Doe</p>"],
+  menu: [`<button type="button">Actions</button><div hidden><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>View details</button><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 4 2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1z"/></svg>Favorite</button><hr><button type="button" data-danger><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v4H4zM6 9v10h12V9M10 13h4"/></svg>Archive</button></div>`],
+  drawer: ["<button type=\"button\" data-open-drawer>Details</button><dialog aria-labelledby=\"drawer-title\"><img src=\"/photos/volcano-morning.webp\" alt=\"Volcano at dawn\"><h2 id=\"drawer-title\">Fire line</h2><p>Atlas Journal · 48 frames</p><button type=\"button\" data-close>Close</button></dialog>"],
+  'toast': ["<div role=\"status\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions\"></div>"],
+  'switch': ["<input type=\"checkbox\" role=\"switch\" name=\"gps\" aria-label=\"Include GPS\">"],
+  'progress': ["<progress value=\"35\" max=\"100\" aria-label=\"Export\"></progress>"],
+  'transition': ["<figure><img src=\"/photos/volcano-morning.webp\" alt=\"Volcano at dawn\"></figure><h2>Fire line</h2>"],
+  dock:icons
+}
 
 const scenes = {
   tabs: ["Switch panels with Left and Right", `<div class="ui-demo"><rdev-tabs>${content.tabs.join("")}</rdev-tabs></div>`],
@@ -116,23 +129,7 @@ const scenes = {
 <rdev-toss>${tossItems()}</rdev-toss><footer> Throw the ingredients around or tap one to ask about a flavour. </footer></div>`],
   roam: ["Drag or use the arrow keys", `<div class="study"><div class="mast"><h2>Field Notes</h2> Photo archive </div>
 <rdev-roam tabindex="0" role="region" aria-label="Photo archive. Drag or use arrow keys.">
-<a href="/photos/fox.webp"><img src="/photos/fox.webp" alt="" />Fox</a>
-<a href="/photos/wave.webp"><img src="/photos/wave.webp" alt="" />Wave</a>
-<a href="/photos/ice-cave.webp"><img src="/photos/ice-cave.webp" alt="" />Ice cave</a>
-<a href="/photos/lorikeet.webp"><img src="/photos/lorikeet.webp" alt="" />Lorikeet</a>
-<a href="/photos/milky-way.webp"><img src="/photos/milky-way.webp" alt="" />Milky Way</a>
-<a href="/photos/volcano.webp"><img src="/photos/volcano.webp" alt="" />Volcano</a>
-<a href="/photos/night-seat.webp"><img src="/photos/night-seat.webp" alt="" />Night seat</a>
-<a href="/photos/jellyfish.webp"><img src="/photos/jellyfish.webp" alt="" />Jellyfish</a>
-<a href="/photos/sun-parrot.webp"><img src="/photos/sun-parrot.webp" alt="" />Sun parrot</a>
-<a href="/photos/eruption.webp"><img src="/photos/eruption.webp" alt="" />Eruption</a>
-<a href="/photos/balloons.webp"><img src="/photos/balloons.webp" alt="" />Balloons</a>
-<a href="/photos/cabin.webp"><img src="/photos/cabin.webp" alt="" />Cabin</a>
-<a href="/photos/night-bunk.webp"><img src="/photos/night-bunk.webp" alt="" />Night bunk</a>
-<a href="/photos/aurora.webp"><img src="/photos/aurora.webp" alt="" />Aurora</a>
-<a href="/photos/tiger.webp"><img src="/photos/tiger.webp" alt="" />Tiger</a>
-<a href="/photos/night-cabin.webp"><img src="/photos/night-cabin.webp" alt="" />Night cabin</a>
-<a href="/photos/cabin-2x.webp"><img src="/photos/cabin-2x.webp" alt="" />Cabin in the mountains</a></rdev-roam><aside>Tap to explore · Drag or use arrow keys</aside>
+${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/photos/${name}.webp" alt="" />${label}</a>`).join('\n')}</rdev-roam><aside>Tap to explore · Drag or use arrow keys</aside>
 <rdev-spill><button data-roam-exit> Exit explore mode </button></rdev-spill></div>`],
   sideways: ["Scroll to move sideways ↓", `<div class="layout-scroll norda-scroll"><rdev-sideways><figure><img src="/photos/volcano.webp" alt="The crater"><figcaption><em>The crater</em><br>Iceland<br><a href="/photos/volcano.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/eruption.webp" alt="New rock"><figcaption><em>New rock</em><br>Iceland<br><a href="/photos/eruption.webp">View print</a></figcaption></figure>

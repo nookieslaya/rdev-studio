@@ -8,7 +8,7 @@ import { colors, deck } from '../catalog.js'
 import gl from '../../effects/gl.js?raw'
 import surface from '../../effects/surface.js?raw'
 import { mountScene, tossItems } from './scenes.js'
-import { content, example } from '../example.js'
+import { example } from '../example.js'
 import layout from '../../effects/layout.js?raw'
 import gesture from '../../effects/gesture.js?raw'
 import sharedInterface from '../../effects/interface.js?raw'
@@ -89,7 +89,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     else if (name === 'spotlight') {
       el.className = 'spotlight-sample'
       el.tabIndex = 0
-    } else if (category === 'text' && !sceneContent[name]) el.textContent = content[name][0]
+    } else if (name === 'counter') el.textContent = '$24,860'
     art.replaceWith(el)
   }
   const values = new Map()
