@@ -3,7 +3,7 @@ import {properties} from './props.js'
 
 const names = {
   commandfor:'commandFor', autofocus:'autoFocus', class:'className', for:'htmlFor', tabindex:'tabIndex', crossorigin:'crossOrigin',
-  srcset:'srcSet', autocomplete:'autoComplete', checked:'defaultChecked'
+  maxlength:'maxLength', srcset:'srcSet', autocomplete:'autoComplete', checked:'defaultChecked'
 }
 const camel = key => key.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

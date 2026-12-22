@@ -1,4 +1,4 @@
-import {assetUrls} from './project-stage.js'
+import {assetUrls} from './cdn.js'
 
 // Split lists outside :is(), :not() and :has().
 function selectors(text) {
@@ -25,7 +25,6 @@ function unwrap(selector) {
 
 function simplify(root, selector) {
   return selector.replace(/^#detail /, '').replace(':not(.preset-stage)', '')
-    .replace(/\[data-theme="?([\w-]+)"?\]/g, (_, theme) => '.' + theme.toLowerCase())
     .replace(/:is\(([^():]+)\)/g, (original, group) => {
       const parts = selectors(group).filter(part => matches(root, part))
       return parts.length === 1 ? parts[0] : original
@@ -57,6 +56,9 @@ export function projectCss(root, sheets, ratio) {
   const fixed = root.querySelector(':scope > rdev-flow, .scene.dock')
   const size = '--stage-height: 100dvh; min-height: var(--stage-height);' +
     (fixed ? ' height: var(--stage-height);' : '')
+  // In the project the stage fills the window, so sizes taken from the window grow to match.
+  const scale = css => css.replace(/\b([\d.]+)([dsl]?v([wh]))\b/g,
+    (_, size, unit, side) => +(size * ratio[side]).toFixed(1) + unit)
   function collect(rules) {
     const lines = new Set()
     for (const rule of rules) {
@@ -67,13 +69,11 @@ export function projectCss(root, sheets, ratio) {
           .map(s => simplify(root, s))
           .filter(s => matches(root, s))
         if (!list.length) continue
-        // In the project the stage fills the window, so sizes taken from the window grow to match.
         let css = rule.style.cssText
-        if (!list.some(s => s.includes('dialog'))) css = css.replace(/\b([\d.]+)([dsl]?v([wh]))\b/g,
-          (_, size, unit, side) => +(size * ratio[side]).toFixed(1) + unit)
+        if (!list.some(s => s.includes('dialog'))) css = scale(css)
         if (list.includes(':root')) {
           for (const key of rule.style) {
-            if (key.startsWith('--')) variables.set(key, rule.style.getPropertyValue(key).trim())
+            if (key.startsWith('--')) variables.set(key, scale(rule.style.getPropertyValue(key).trim()))
           }
           css = css.replace(/(?:--[\w-]+|scroll-padding-top|scrollbar-color):[^;]*;\s*/g, '')
         }

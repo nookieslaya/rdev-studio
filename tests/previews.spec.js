@@ -90,11 +90,12 @@ for (const { slug } of [...effects, { slug: 'gallery' }]) {
   })
 }
 async function fan(page) {
-  const input = page.locator('[name=card]')
+  const input = page.locator('[name=--fan-card]')
   const value = await input.inputValue()
   const check = async (size) => {
     await expect(input).toHaveValue(size)
-    await expect(page.locator('label:has([name=card]) output')).toHaveText(size + ' px')
+    await expect(page.locator('#set---fan-card input[type=number]')).toHaveValue(size)
+    await expect(page.locator('#set---fan-card small')).toHaveText('px')
     await expect(page.locator('.stage rdev-card-fan')).toHaveCSS(
       '--fan-card',
       new RegExp('^\\s*' + size + 'px\\s*$'),
@@ -103,9 +104,9 @@ async function fan(page) {
   await check(value)
   await input.fill('60')
   await check('60')
-  await page.locator('#reset').click()
+  await page.locator('[data-action=reset]').click()
   await check(value)
-  for (const name of ['card', 'step']) {
+  for (const name of ['--fan-card', '--fan-step']) {
     const range = page.locator('[name=' + name + ']')
     await range.fill(await range.getAttribute('max'))
   }
@@ -122,7 +123,7 @@ async function fan(page) {
       )
     })
   await expect.poll(inside).toBe(true)
-  await page.locator('#reset').click()
+  await page.locator('[data-action=reset]').click()
   await check(value)
   await page.setViewportSize({ width: 360, height: 800 })
   await expect.poll(inside).toBe(true)

@@ -1,6 +1,6 @@
 import { test, expect, go } from './helpers.js'
 import { properties } from '../site/props.js'
-import { content } from '../site/example.js'
+import { insides } from '../site/example.js'
 
 const names = ['pointer', 'tug', 'glimpse', 'trail', 'peek', 'wake', 'toss', 'roam']
 
@@ -50,7 +50,7 @@ for (const name of names) {
 test('library examples retain their authored markup after removal', async ({page}) => {
   await open(page, 'pointer')
   for (const name of names) {
-    const markup = content[name].join('')
+    const markup = insides(name)
     expect(await page.evaluate(async ({name, markup}) => {
       const el = document.createElement('rdev-' + name)
       el.innerHTML = markup
@@ -261,7 +261,7 @@ test.describe('touch', () => {
 test.describe('without JavaScript', () => {
   test.use({javaScriptEnabled:false})
   test('authored content stays visible', async ({page,baseURL}) => {
-    await page.setContent('<base href="' + baseURL + '">' + names.map(n => '<rdev-' + n + '>' + content[n].join('') + '</rdev-' + n + '>').join(''))
+    await page.setContent('<base href="' + baseURL + '">' + names.map(n => '<rdev-' + n + '>' + insides(n) + '</rdev-' + n + '>').join(''))
     for (const n of names) await expect(page.locator('rdev-' + n + ' > *').first()).toBeVisible()
   })
 })

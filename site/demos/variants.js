@@ -1,6 +1,8 @@
+import {fitFan} from '../fit-fan.js'
+import {mountTemplate, templateFiles} from './templates.js'
 import {customize} from '../customize.js'
 import {panels} from './panels.js'
-import {content as sceneContent} from './content.js'
+import {content as sceneContent, ink} from './content.js'
 import {editStage} from '../stackblitz.js'
 import { colors, deck } from '../catalog.js'
 import gl from '../../effects/gl.js?raw'
@@ -13,22 +15,56 @@ import sharedInterface from '../../effects/interface.js?raw'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 import button from '../../effects/button.js?raw'
+import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,select-motion,signature,check-trace,scale,field-note,receipt,file-drop,magnet,press,bevel,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
     eager: true,
   },
 )
-export const variantNames = Object.keys(panels)
+const details = {
+  'flow': ["A ribbon of fine, glowing threads turns slowly behind your content.", "Move the sliders to shape the ribbon.", "flow-stage"],
+  'autoplay': ["A drawn pointer moves your sliders to show what they do, and steps aside when someone takes over.", "Watch the pointer, then move a slider yourself.", "autoplay-stage"],
+  'card-fan': ["Cards open like a hand. One light runs across all of them, and each foil catches it at its own angle.", "Move the pointer across the cards. On a phone, scroll the page.", "fan-stage card-fan-stage"],
+  'hero': ["The opening section of our home page as a template. Five cards open like a hand, and one light runs across all of them. It is built from Card Fan and Hologram.", "Move the pointer across the cards. On a phone, scroll the page.", "fan-stage"],
+  'fragment': ["Nine pieces of a photo join into one picture under the pointer.", "Hover over or touch the photo to join it", "fragment-stage"],
+  'preset': ["A name, an intensity and a thumbnail in one form. Presets are saved locally in this browser.", "Move between the fields with Tab and save the preset.", "select-stage preset-stage"],
+  'echo': ["Two colored reflections slide out from under the letters at the pointer.", "Move the pointer or a finger over the letters", "echo-stage"],
+  'ripple': ["While the pointer is over the text, rings travel through the letters as if across water.", "Move the pointer or a finger over the letters", "ripple-stage"],
+  'diorama': ["Move light across the photo. Bright and dark areas shift against each other as in a carved relief.", "Move over the photo with a finger, the pointer or the arrow keys", "diorama-stage"],
+  'raster': ["The photo breaks into pixels under the pointer. A short trail follows your hand and slowly comes back into focus.", "Move over the photo with a finger, the pointer or the arrow keys", "raster-stage"],
+
+  glow: ['A light follows the pointer along the edges of your cards and crosses from one to the next.', 'Move the pointer between the cards, or drag a finger over them.', 'glow-stage'],
+  holo: ['The card tilts after the pointer while colors and glare slide across the foil. The steeper the angle, the more light the print catches.', 'Move the pointer or a finger over the card. On a keyboard, use the arrow keys.', 'holo-stage'],
+  lenticular: ['Two photos interlace under the lenses. Moving the pointer along the chosen axis changes the angle you view the print from.', 'Move the pointer or a finger along the chosen axis. On a keyboard, use the arrow keys.', 'lenticular-stage'],
+  aperture: ['Six graphite blades close for a moment. When they part again, a second photo appears in the opening.', 'Hover over the photo. A click, a touch or Enter switches the view.', 'aperture-stage'],
+  peel: ['The corner of the photo folds like paper. The further you take it into the card, the more of the second photo you reveal.', 'Move the pointer from a corner past the middle of the card. On a phone, tap to reveal the photo and tap again to close it.', 'peel-stage'],
+  seam: ['A thread joins the edges of two photos where the pointer crosses. A slow move leaves a loose arc, a fast one tightens the stitch and sends a wave into the next photo.', 'Cross the gap between the photos, or tap two photos in turn.', 'seam-stage'],
+  spotlight: ['Move the light across the text. Letters change color where the beam falls.', 'Move the pointer or a finger over the text', 'spotlight-stage'],
+  prism: ['Seven glass facets shift the lines of the photo and split the light behind the pointer.', 'Move over the photo with a finger, the pointer or the arrow keys', 'prism-stage'],
+  slats: ['Strips of the photo line up into a full picture, starting from the edge the pointer crosses.', 'Enter from any side, or touch the photo near an edge', 'slats-stage'],
+  halftone: ['The image turns into dot print. Ink forms larger dots in the shadows, and paper shows through in the highlights.', 'Hover, hold a finger on it or focus it with Tab.', 'material-stage'],
+  'select-motion': ['The list slides out gently and the arrow turns as it opens.', 'Open the list and choose a file format'],
+  'file-drop': ['The edge of the field lights up under a dragged file. Once dropped, its name appears next to the file button.', 'Drag a file onto the field, or press Enter to choose one'],
+  'receipt': ['After a successful save, a check mark draws itself beside the message.', 'Name the preset and save it in this tab'],
+  'field-note': ['When a field needs attention, a hint with a vertical bar appears below it. Once the value is corrected, the hint disappears.', 'Leave the empty field with Tab, then enter an email address'],
+  'scale': ['Highlighted tick marks reach up to the handle. As you drag it or use the arrow keys, the highlight follows.', 'Drag the handle or change the value with the arrow keys'],
+  'signature': ['The line unrolls from where you click. When you enter with Tab, it starts in the middle of the field.', 'Click near the edge of the field, or move to it with Tab'],
+  'check-trace': ['The check mark is drawn in one stroke. Clearing the box reverses it.', 'Click the option or toggle it with Space'],
+  'magnet': ['The highlight follows your choice and adapts to the width of the next option.', 'Choose a size or change it with the arrow keys'],
+  'bevel': ['A narrow strip of the photo refracts along the cut edge. The reflection turns the corner with the pointer.', 'Guide the pointer or a finger along the edge and around a corner.'],
+  'press': ['The surface of the photo gives way where you hold it. Let go and the image springs back.', 'Hold the photo with a finger or the mouse. On a keyboard, hold Space.'],
+}
 
 export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
-  const el = document.createElement('rdev-' + name)
+  const complete = name === 'hero' || name === 'preset'
+  const el = complete ? mountTemplate(name) : document.createElement('rdev-' + name)
   document.title = title + ' · rdev/studio'
   document.querySelector('.crumb strong').textContent = document.querySelector('h1').textContent = title
-  document.querySelector('.component-tag').textContent = '<rdev-' + name + '>'
-  document.querySelector('.intro p').textContent = blurb + '.'
+  document.querySelector('.component-tag').textContent = complete ? 'HTML / React' : '<rdev-' + name + '>'
+  document.querySelector('.intro p').textContent = details[name]?.[0] ?? blurb + '.'
   document.querySelector('.hint span').textContent =
     category === 'backgrounds'
       ? 'Move the pointer or tap the background'
@@ -38,20 +74,30 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
           ? 'Move over the letters or tap to decode again'
           : 'Press Replay to see the motion again'
 
-  document.querySelector('.stage').classList.add('flow-stage')
-  document.querySelector('.stage').style.background = stage
-  const secondary = mountScene(name, el)
+  if (!details[name]) {
+    document.querySelector('.stage').classList.add('flow-stage')
+    document.querySelector('.stage').style.background = stage
+  } else {
+    document.querySelector('.hint span').textContent = details[name][1]
+    document.querySelector('.stage').classList.add(...(details[name][2] ?? (category === 'forms' ? 'select-stage' : 'material-stage')).split(' '))
+  }
+  const secondary = complete ? null : mountScene(name, el)
   const art = document.querySelector('#art')
   if (art) {
-    if (name === 'stack') el.innerHTML = deck
-    else if (category === 'text') el.textContent = content[name][0]
+    if (['echo','ripple'].includes(name)) el.className = name + '-sample'
+    else if (name === 'stack') el.innerHTML = deck
+    else if (name === 'spotlight') {
+      el.className = 'spotlight-sample'
+      el.tabIndex = 0
+    } else if (category === 'text' && !sceneContent[name]) el.textContent = content[name][0]
     art.replaceWith(el)
   }
   const values = new Map()
   const targets = [el, ...el.closest('.study')?.querySelectorAll('nav rdev-tug') ?? []]
   if (secondary) targets.push(secondary)
-  function apply(current, title) {
-    if (name === 'contour') el.dataset.theme = title
+  let fit
+  function apply(current) {
+    if (name === 'contour') el.style.color = ink(current.get('--ground'), '#183d31')
     if (name === 'dock') {
       const on = current.has('colorful')
       el.toggleAttribute('data-colorful', on)
@@ -67,14 +113,16 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
         edits.edit(current, document.querySelector('.stage'))
         editStage((root) => edits.edit(current, root))
         // Elements read their content when they connect.
-        if (!first) el.replaceWith(el)
+        if (!first && !complete && category !== 'forms' && category !== 'backgrounds') el.replaceWith(el)
       }
     }
     for (const target of new Set(targets)) {
       for (const {name:key, content} of panels[name].controls) {
+        if (key === 'ink') target.style.color = current.get(key)
         if (content && !key.startsWith('--')) continue
         const value = current.get(key)
-        if (key.startsWith('--')) target.style.setProperty(key, value ?? '')
+        if (key === '--bevel-color' && value === '#ffffff') target.style.removeProperty(key)
+        else if (key.startsWith('--') || (name === 'seam' && key === 'gap')) target.style.setProperty(key, value ?? '')
         else if (value == null) target.removeAttribute(key)
         else {
           const attr = String(target === secondary && key === 'speed' ? -value : value)
@@ -84,6 +132,12 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
         }
       }
     }
+    if (name === 'hero' || name === 'card-fan') {
+      fit ??= fitFan(document.querySelector('.stage'), el)
+      fit(current)
+    }
+    if (name === 'fragment') el.setAttribute('aria-label', current.get('photo') === 'cabin'
+      ? 'Join the photo of a cabin under the northern lights' : 'Join the photo of ' + el.querySelector('img').alt)
   }
   // Toss rebuilds its scene from the words, headline and shape, and picks a readable ink per pill color.
   let edited
@@ -91,8 +145,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   function toss(current) {
     for (const n of [1, 2, 3, 4]) {
       const hex = current.get('--pill-' + n)
-      const [r, g, b] = hex ? [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) : []
-      el.style.setProperty('--pill-' + n + '-ink', hex ? (r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#220f1c' : '#ffffff') : '')
+      el.style.setProperty('--pill-' + n + '-ink', hex ? ink(hex) : '')
     }
     const next = tossItems(current.get('words') || undefined, current.get('shape') || undefined, current.get('headline') || undefined)
     if (next === built) return
@@ -107,6 +160,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     if (event.target !== el || !event.detail) return
     update(name === 'bento' ? {open:event.detail.index} : {rail:event.detail.rail})
   })
+  if (complete) return templateFiles(name, values)
   const code = (language) =>
     example(name, language, values)
       .map(([line]) => line)
@@ -119,8 +173,13 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       return code('React')
     },
   }
-  for (const ext of ['js', 'css'])
-    files[name + '.' + ext] = sources['../../effects/' + name + '/' + name + '.' + ext]
+  for (const ext of ['js', 'css']) {
+    const file = name + '.' + ext
+    const source = sources['../../effects/' + name + '/' + file]
+    if (source) files[file] = source
+  }
+  if (files[name + '.js']?.includes('../photo-rect.js')) files['photo-rect.js'] = rect
+  if (details[name]) return files
   if (['tabs','menu','drawer','dialog','tooltip','toast','range','color','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface
   if (category === 'buttons') files['button.js'] = button
   if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']

@@ -161,11 +161,11 @@ Import `@rdev-studio/styles/seam` and wrap neighboring photos or cards in `<rdev
 
 ### Peel
 
-Import `@rdev-studio/styles/peel` and wrap a photo in `<rdev-peel>` (React: `Peel`). An optional second photo with `slot="back"` is a decorative layer under the fold. With a second photo, moving from a corner past the middle reveals the whole picture. Touch toggles the view, and keyboard focus reveals the layer underneath. `--rdev-duration` controls the peel time. With a single photo, set the largest fold with `--peel-limit`, the paper color with `--peel-paper` and the corner radius on the wrapper.
+Import `@rdev-studio/styles/peel` and wrap a photo in `<rdev-peel>` (React: `Peel`). An optional second photo with `slot="back"` is a decorative layer under the fold. With a second photo, moving from a corner past the middle reveals the whole picture. Touch toggles the view, and keyboard focus reveals the layer underneath. `--rdev-duration` controls the peel time and `--peel-background` (`#191b19`) the background under the fold when there is a second photo. With a single photo, set the largest fold with `--peel-limit`, the paper color with `--peel-paper` and the corner radius on the wrapper.
 
 ### Aperture
 
-Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (React: `Aperture`). Give the second one `slot="back"`. Use `--aperture-color` (React prop `color`) to tint the shaded blades. The blades close and open around the fixed center of the photo. The `duration` attribute sets the length of the full cycle of closing and opening in milliseconds (680 by default). Touch or Enter switches the photo, Escape closes the aperture. The button is described by the `alt` texts of both photos; set `aria-label` on `<rdev-aperture>` to use your own description.
+Import `@rdev-studio/styles/aperture` and wrap two photos in `<rdev-aperture>` (React: `Aperture`). Give the second one `slot="back"`. Use `--aperture-color` (React prop `color`) to tint the shaded blades and `--aperture-background` (`#171918`) for the background around the second photo. The blades close and open around the fixed center of the photo. The `duration` attribute sets the length of the full cycle of closing and opening in milliseconds (680 by default). Touch or Enter switches the photo, Escape closes the aperture. The button is described by the `alt` texts of both photos; set `aria-label` on `<rdev-aperture>` to use your own description.
 
 ### Lenticular
 

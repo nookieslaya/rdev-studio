@@ -16,9 +16,17 @@ Run `npm install` and `npm run dev`. Open the local address Vite prints.
 
 1. Add an entry at the top of the list in `site/catalog.js`: name, category, interaction, description and tile content. The order of the list defines the “Newest” sorting. The `slug` is the element name without the `rdev-` prefix.
 2. Add the preview to `site/demos/scenes.js` and an entry in `site/demos/panels.js` for automatic registration. Use Aurora as an example. Each control needs the exact `name` from `site/props.js`, a label and a type (`range`, `choice`, `color`, `toggle` or `text`). Supply min, max, step and unit for ranges, and an options map for choices. Optional `shuffle: [low, high]` bounds must align with the step. Use groups only when each has at least two controls. Defaults come from the reference table. Settings that change the preview scene rather than the element, such as words or photos, go in `site/demos/content.js` with `content: true`, their own default and an `edit(values, root)` that runs on the live stage and on the exported copy. Focus colors and labels for assistive technology are folded under Accessibility automatically.
-   Each preset has a name, one or two hex colors in `tint`, and `values` keyed by control name. Use numbers without units for sliders. The first preset opens with the page. Set `replay: true` for entrance effects with a play method. For a bespoke demo, register its initializer in `site/detail.js` instead.
-3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview.
-4. List its attributes and CSS variables in `site/props.js`. If it wraps something other than one photo, add the content to `site/example.js`.
+   Each preset has a name, one or two hex colors in `tint`, and `values` keyed by control name. Use numbers without units for sliders. The first preset opens with the page. Set `replay: true` for entrance effects with a play method. Element presets need code in all four formats. Complete sections from `examples/` go in `site/demos/templates.js`.
+3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview; a longer page description and hint go in `details` in `site/demos/variants.js`.
+4. List its attributes and CSS variables in `site/props.js`.
+5. Write its short example in `site/examples.js`. The code card and Open in StackBlitz both use it, so it is written once and comes out as HTML, React, Vue and Svelte.
+   - Pasted into an empty page, it looks like a small version of the preview: two to four items, the needed styles, a height where the effect needs one and room to scroll.
+   - Every Customize setting changes the code, including content and colors. `get(name)` returns the current value; pass typed text through `escapeField`.
+   - Name colors and parts as the panel does: “Main pills” becomes `.pill.main`. Use classes, not `:nth-child`, when colors follow a setting.
+   - Explain unusual attributes in a short comment. If the element does nothing on its own, add a `script` that calls its method or handles its event.
+   - Copy the closest pattern: Toss (styles), Toast (JavaScript), Pile (scrolling) or Contour (background). Add a line for the effect to `look` in `tests/package.spec.js`.
+
+   Older effects still use `content` and `sceneStyles` in `site/example.js` and export their preview. Move them to `site/examples.js` when you change them.
 
 Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/` and the `templates` category.
 

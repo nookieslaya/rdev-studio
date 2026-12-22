@@ -47,7 +47,7 @@ for (const { slug, title, blurb } of [
     if (!blurb) return
     await expect(page.locator('#detail')).toBeVisible()
     await expect(page.locator('#detail h1').first()).toHaveText(title)
-    expect(await page.locator('#source code').evaluate((e) => e.textContent.length)).toBeGreaterThan(40)
+    expect(await page.locator('#settings-example code').evaluate((e) => e.textContent.length)).toBeGreaterThan(40)
     expect(await page.locator('#guide > *').count()).toBeGreaterThanOrEqual(6)
     await expect(page.locator('.properties tbody tr').first()).toBeAttached()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440)

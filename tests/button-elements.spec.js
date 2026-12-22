@@ -1,9 +1,9 @@
 import {test, expect, go} from './helpers.js'
 import {properties} from '../site/props.js'
-import {content} from '../site/example.js'
+import {insides} from '../site/example.js'
 
 const names = ['roll','shine','press-button','burst','hold','submit','segment','morph','trace']
-const markup = name => `<rdev-${name}>${content[name].join('')}</rdev-${name}>`
+const markup = name => `<rdev-${name}>${insides(name)}</rdev-${name}>`
 async function open(page, name) {
   await go(page, '/effects/' + name + '/')
   const host = page.locator('.stage rdev-' + name)

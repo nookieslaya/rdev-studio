@@ -83,7 +83,7 @@ export function customize(id, values, apply, play) {
     return `<div id="set-${name}" class="row kind-${type}${s.max > 48 ? ' wide' : ''}"><rdev-tooltip><rdev-press-button><button>${label}</button></rdev-press-button><span hidden role="tooltip" id="tip-${name}">${type === 'range' ? min + ' to ' + max + unit + ' · ' : ''}Default ${s.raw || 'empty'}</span></rdev-tooltip>${button('lock-' + name, 'Lock ' + label + ' for Shuffle', icon('Lock'))}${button('reset-' + name, 'Reset ' + label, icon('Reset'))}${field}</div>`
   }
   // Focus colors and labels for assistive technology change no look: they go last, folded.
-  const quiet = (s) => /(-focus|^--ring)$|(^|-)(label|status)$/.test(s.name)
+  const quiet = (s) => id !== 'autoplay' && (s.type === 'color' && s.inherited || /(-focus|^--ring)$|(^|-)(label|status)$/.test(s.name))
   const visual = settings.filter((s) => !quiet(s))
   const quietRows = settings.filter(quiet)
   const names = [...new Set(visual.map((s) => s.group))]
@@ -119,6 +119,8 @@ export function customize(id, values, apply, play) {
     const result = new Map()
     for (const s of settings) {
       const v = input[s.name]
+      if (s.omitDefault && v === s.default) continue
+      if ((s.name === 'label' && id === 'autoplay' || s.name === 'message' || s.name === 'aria-label') && !v) continue
       if (v == null || v === false || (changes && v === s.default)) continue
       if (s.modes && v === 'colorful') {
         result.set('colorful', true)
@@ -153,12 +155,14 @@ export function customize(id, values, apply, play) {
       const v = state[s.name]
       $('#set-' + s.name).classList.toggle('changed', v !== baseline[s.name])
       for (const mode of s.modes || [])
-        $('[data-action=mode-' + mode + ']').setAttribute('aria-pressed', v === mode)
-      if (source === s) continue
+        $('[data-action=mode-' + mode + ']').setAttribute('aria-pressed', mode === 'auto' ? v == null : v === mode)
       const input = field(s)
+      if (s.disabledBy) input.disabled = state[s.disabledBy]
+      if (s.type === 'color' && s.raw === 'transparent') input.parentElement.classList.toggle('transparent', v == null)
+      if (source === s) continue
       if (s.type === 'toggle') input.checked = v
       else {
-        input.value = s.modes?.includes(v) ? s.default : (v ?? presets[0].values[s.name])
+        input.value = s.modes?.includes(v) ? s.default : (v ?? state[s.raw] ?? s.inherited ?? presets[0].values[s.name])
         input.parentElement.refresh?.()
       }
     }
@@ -193,6 +197,7 @@ export function customize(id, values, apply, play) {
     if (s.type === 'choice') return Object.hasOwn(s.options, v) ? v : s.default
     if (s.type === 'color')
       return /^#[a-f0-9]{6}$/i.test(v) || s.modes?.includes(v) ? v.toLowerCase() : s.default
+    if (s.literal) return v.length <= s.max ? v : s.default
     if (s.numeric) return /^\d+(\.\d+)?$/.test(v) && +v <= 99999999 ? v : s.default
     if (s.swatches && v && !/^#[a-f0-9]{6}(?:[, ]+#[a-f0-9]{6})*$/i.test(v)) return s.default
     if (
@@ -221,15 +226,9 @@ export function customize(id, values, apply, play) {
         f.value = state[s.name]
       }
     for (const mode of s.modes || []) {
-      f.parentElement.insertAdjacentHTML(
-        'afterend',
-        button(
-          'mode-' + mode,
-          mode === 'none' ? 'No background' : 'Colorful icons',
-          mode === 'none' ? 'No background' : 'Colorful icons',
-        ),
-      )
-      $('[data-action=mode-' + mode + ']').onclick = () => update({ [s.name]: mode })
+      const label = mode === 'auto' ? 'Follow pointer' : mode === 'none' ? 'No background' : 'Colorful icons'
+      f.parentElement.insertAdjacentHTML('afterend', button('mode-' + mode, label, label))
+      $('[data-action=mode-' + mode + ']').onclick = () => update({ [s.name]: mode === 'auto' ? null : mode })
     }
   }
   for (const event of ['pointerup', 'pointercancel', 'blur'])
@@ -274,7 +273,15 @@ export function customize(id, values, apply, play) {
     }
     if (a === 'restore') update(baseline)
     if (a === 'guide') return $('#show-guide')?.click()
-    if (a === 'reset') update(presets[0].values, null, true, 0)
+    if (a === 'reset') {
+      update(presets[0].values, null, true, 0)
+      stage.querySelector('.preset-form')?.reset()
+      const autoplay = stage.querySelector('.autoplay-demo')
+      if (autoplay) {
+        for (const input of autoplay.querySelectorAll('input')) input.value = input.defaultValue
+        autoplay.querySelector('rdev-autoplay').dispatchEvent(new Event('input'))
+      }
+    }
     if (a.startsWith('reset-')) {
       const name = a.slice(6)
       update({ [name]: baseline[name] })
@@ -310,6 +317,8 @@ export function customize(id, values, apply, play) {
           url.search = ''
           for (const s of settings)
             if (state[s.name] !== s.default) url.searchParams.set(s.name, state[s.name])
+          if (!url.search && settings.some(s => s.default !== presets[0].values[s.name]))
+            url.searchParams.set(settings[0].name, state[settings[0].name] ?? '')
           history.replaceState(history.state, '', url)
         }
         await navigator.clipboard.writeText(

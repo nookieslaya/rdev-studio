@@ -1,9 +1,5 @@
+import {assetUrls} from './cdn.js'
 import {properties} from './props.js'
-
-const photoTag = 'v0.35.0'
-const assets = `https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@${photoTag}/public`
-// StackBlitz blocks photos from our own host. After adding a photo, point the tag at a release that has it.
-export const assetUrls = text => text.replace(/(?:https?:\/\/[^/\s"']+)?\/(photos|fonts)\//g, assets + '/$1/')
 
 function copyStyle(node, live, key) {
   node.style.setProperty(key, live.style.getPropertyValue(key))
@@ -23,25 +19,21 @@ export function projectStage({markup, stage}) {
     const live = stage.querySelectorAll(tag)[index]
     for (const [key, , type] of properties[tag.slice(5)]) {
       if (key.startsWith('--') || type === 'CSS property') copyStyle(host, live, key)
-      else if (/^[\w-]+$/.test(key) && key !== 'preview') {
+      else if (/^[\w-]+$/.test(key)) {
         if (live.hasAttribute(key)) host.setAttribute(key, live.getAttribute(key))
         else host.removeAttribute(key)
       }
     }
-    // The gallery caps the width slider. Let the fan enforce that cap on resize.
-    if (host.matches('rdev-card-fan')) host.setAttribute('fit', '')
+    if (tag === 'rdev-fragment') host.setAttribute('aria-label', live.getAttribute('aria-label'))
+    if (tag === 'rdev-card-fan' && stage.fanValues) {
+      // Export the requested width, never the size of the gallery stage.
+      const hero = host.closest('.fan-hero')
+      const target = hero ?? host
+      if (hero) hero.removeAttribute('style')
+      target.style.removeProperty('--fan-card')
+      for (const [key, value] of stage.fanValues) if (key.startsWith('--')) target.style.setProperty(key, value)
+    }
     if (host.matches('rdev-echo,rdev-ripple')) copyStyle(host, live, 'color')
-    if (host.matches('rdev-halftone,rdev-glow')) host.innerHTML = live.innerHTML
-    // Toss takes its words, shapes and pill colors from the Customize panel.
-    if (host.matches('rdev-toss')) {
-      host.innerHTML = live.innerHTML
-      for (const child of host.children) child.removeAttribute('style')
-      for (const key of [...live.style]) if (key.startsWith('--')) copyStyle(host, live, key)
-    }
-    if (host.matches('rdev-contour')) {
-      host.removeAttribute('data-theme')
-      host.className = live.dataset.theme.toLowerCase()
-    }
     host.removeAttribute('data-colorful')
   }
 
@@ -64,6 +56,7 @@ export function projectStage({markup, stage}) {
   })
   sync('rdev-fold > details', (el, live) => el.toggleAttribute('open', live.hasAttribute('data-open')))
   sync('input', (el, live) => {
+    if (el.closest('.preset-form')) return
     if (el.matches('[type=checkbox],[type=radio]')) el.toggleAttribute('checked', live.checked)
     else if (el.type !== 'file' && (live.value || el.hasAttribute('value'))) el.defaultValue = live.value
   })

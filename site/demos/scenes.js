@@ -1,3 +1,5 @@
+import {filters} from './content.js'
+import {fieldParts, mountField} from './fields.js'
 import { gift, heart } from '../button-icons.js'
 import { content, tossWords } from '../example.js'
 
@@ -168,7 +170,7 @@ const scenes = {
 <article><img src="/photos/night-cabin.webp" alt="Sleeper train cabin"><time>02:00</time><h2>Somewhere in the Alps</h2><p>The silence wakes me. We have stopped beside a wall of stone, close enough to touch. A door clicks shut two cars down. Then a small tug runs the length of the train and the glass of water starts to tremble again.</p></article>
 <article><img src="/photos/night-bunk.webp" alt="Sleeper train bunk"><time>07:00</time><h2>Breakfast on the lagoon</h2><p>There is coffee in a paper cup and a warm roll in a bag hanging from the door. I fold the blanket and pull up the blind. Water on both sides, a thin line of poles, then the first roofs of Venice.</p></article>
 </rdev-chapters></div>`],
-  expand: ["Scroll to open the view ↓", `<div class="layout-scroll norda-scroll"><rdev-expand><div><h1><span>Rise</span> <span>early</span></h1><img src="/photos/balloons.webp" alt="Hot air balloons in flight"><article><h2>Above the valley</h2>Sunrise balloon flights over Cappadocia</article></div></rdev-expand></div>`],
+  expand: ["Scroll to open the view ↓", `<div class="layout-scroll norda-scroll"><rdev-expand></rdev-expand></div>`],
   curtain: ["Scroll to lift the cover ↓", `<div class="layout-scroll norda-scroll"><rdev-curtain><div class="layout-page"><h1>Have a project<br>in mind?</h1>
 <section><h2>New work</h2><p>Tell us what you’re making, when it needs to launch and what you’d like us to design.</p><a href="mailto:work@formline.example">work@formline.example</a></section>
 <section><h2>Studio visits</h2><p>Unit 6, 42 King Street<br>Manchester M2 6BA</p>Monday to Thursday by appointment</section>
@@ -231,10 +233,7 @@ const scenes = {
   ],
   rotor: [
     'Hover to pause or choose Next word',
-    `<article><small>${star}　STUDIO PUNKT</small><h3>We build sites <br>that <rdev-rotor>engage
-tell stories
-sell
-stay with you</rdev-rotor></h3><button>Meet the studio ${arrow}</button></article>`,
+    `<article><small>${star}　STUDIO PUNKT</small><h3>We build sites <br>that <rdev-rotor></rdev-rotor></h3><button>Meet the studio ${arrow}</button></article>`,
   ],
   bubble: [
     'Select a section or use the arrow keys',
@@ -267,6 +266,23 @@ stay with you</rdev-rotor></h3><button>Meet the studio ${arrow}</button></articl
 }
 
 export function mountScene(name, el) {
+  if (name === 'autoplay') {
+    const demo = document.createElement('div')
+    demo.className = 'autoplay-demo'
+    demo.innerHTML = `<img src="/photos/lorikeet.webp" alt="Rainbow lorikeet"><rdev-autoplay>${filters.map(([name, label, min, max, value, stops]) =>
+      `<label class="demo-slider"><span>${label} <output></output></span><input name="${name}" type="range" min="${min}" max="${max}" step="0.01" value="${value}" data-autoplay="${stops}"></label>`).join('')}</rdev-autoplay>`
+    const controls = demo.querySelector('rdev-autoplay')
+    el.replaceChildren(...controls.childNodes)
+    controls.replaceWith(el)
+    document.querySelector('#art').replaceWith(demo)
+    return
+  }
+  const parts = fieldParts(name, new Map())
+  if (parts) return mountField(name, el, parts)
+  if (name === 'press' || name === 'bevel') {
+    el.innerHTML = '<img alt="Photo">'
+    return
+  }
   const scene = scenes[name]
   if (!scene) return
   const wrapper = document.createElement('div')
@@ -294,12 +310,11 @@ export function mountScene(name, el) {
   document.querySelector('#art').replaceWith(wrapper)
   if (wrapper.querySelector('slot')) {
     wrapper.querySelector('slot').replaceWith(el)
-    el.innerHTML = content[name].join('')
+    if (content[name]) el.innerHTML = content[name].join('')
   } else {
     wrapper.replaceWith(el)
     el.append(wrapper)
   }
-  if (name === 'swell') el.textContent = 'City after\ndark'
   if (name === 'ticker') {
     const photos = wrapper.lastElementChild
     photos.innerHTML = ['fox', 'lorikeet', 'wave', 'tiger', 'jellyfish']

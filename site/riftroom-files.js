@@ -1,5 +1,5 @@
 import {version} from '../package.json'
-import {assetUrls} from './project-stage.js'
+import {assetUrls} from './cdn.js'
 import {installCommand} from './command.js'
 import template from './riftroom-sheet.html?raw'
 import icons from './riftroom-icons.html?raw'

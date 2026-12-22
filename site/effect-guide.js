@@ -2,7 +2,7 @@ import {installCommand} from './command.js'
 import {connectCopy} from './copy.js'
 import {origin} from './routes.js'
 
-function command(text) {
+export function command(text) {
   const box = document.createElement('div')
   box.className = 'guide-command'
   const code = document.createElement('code')

@@ -1,4 +1,4 @@
-import { test, expect, go } from './helpers.js'
+import { test, expect, go, openCode } from './helpers.js'
 
 async function open(page, name) {
   await go(page, '/effects/' + name + '/')
@@ -139,7 +139,7 @@ for (const [name, variant, key, value] of [
     await expect(el).toHaveAttribute(key, value)
     const code = page.locator('#settings-example code')
     await expect(code).toContainText(key + '="' + value + '"')
-    await page.locator('.properties').getByRole('tab', { name: 'React' }).click()
+    await openCode(page, 'React')
     await expect(code).toContainText(key + '={' + value + '}')
     await control.evaluate((input, value) => {
       input.value = value

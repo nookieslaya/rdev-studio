@@ -1,8 +1,10 @@
+import {examples} from '../site/examples.js'
 import {transformWithOxc} from 'vite'
+import {panels} from '../site/demos/panels.js'
 import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
 import {readFileSync} from 'node:fs'
-import {test, expect, go, effects} from './helpers.js'
+import {test, expect, go, effects, openCode} from './helpers.js'
 
 const {version} = JSON.parse(readFileSync('package.json'))
 
@@ -14,19 +16,19 @@ test('open current HTML and React settings at phone width', async ({page}) => {
     await route.fulfill({contentType:'text/html', body:'Intercepted'})
   })
   await go(page, '/effects/fragment/')
-  const buttons = page.getByRole('button', {name:/Open in StackBlitz.*new tab/})
-  await expect(buttons).toHaveCount(2)
-  await page.locator('#ranges input').first().fill('40')
-  await page.locator('#settings-React').click()
+  const buttons = page.getByRole('button', {name:/Open \w+ in StackBlitz.*new tab/})
+  await expect(buttons).toHaveCount(1)
+  await page.locator('.settings [name=gap]').first().fill('40')
   expect(posts).toHaveLength(0)
   for (const [index, template] of ['javascript', 'node'].entries()) {
-    const button = buttons.nth(index)
+    await openCode(page, ['HTML','React'][index])
+    const button = buttons
     expect(await button.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(360)
     await button.click()
     await expect.poll(() => posts.length).toBe(index + 1)
     const request = posts[index]
     expect(request.method()).toBe('POST')
-    expect(request.url()).toBe('https://stackblitz.com/run')
+    expect(request.url()).toBe('https://stackblitz.com/run?file=' + encodeURIComponent(['index.html','src/Example.jsx'][index]))
     const data = new URLSearchParams(request.postData())
     expect(data.get('project[template]')).toBe(template)
     expect(data.get('project[title]')).toBeTruthy()
@@ -53,18 +55,55 @@ test('open current HTML and React settings at phone width', async ({page}) => {
     }
   }
   for (const tech of ['Vue', 'Svelte']) {
-    await page.locator('#settings-' + tech).click()
+    await openCode(page, tech)
     await expect(buttons).toHaveCount(1)
   }
   await page.locator('#show-guide').click()
   await expect(page.locator('#guide')).toContainText('npx shadcn@latest add https://effects.rdev.website/r/fragment.json')
 })
 
-test('templates omit StackBlitz and shadcn', async ({page}) => {
+test('exported templates keep edits and work', async ({page}) => {
+  const posts = []
+  await page.context().route('https://stackblitz.com/**', route => {
+    posts.push(new URLSearchParams(route.request().postData()))
+    return route.fulfill({contentType:'text/html', body:'Intercepted'})
+  })
+  for (const slug of ['hero', 'preset']) {
+    posts.length = 0
+    await go(page, '/effects/' + slug + '/')
+    if (slug === 'hero') await page.locator('.settings [name=headline]').fill('Slow travel')
+    else await page.locator('[data-action=preset1]').click()
+    for (const i of [0, 1]) {
+      await openCode(page, ['HTML','React'][i])
+      await page.locator('.stackblitz').click()
+      await expect.poll(() => posts.length).toBe(i + 1)
+    }
+    const file = path => posts[0].get('project[files][' + path + ']')
+    for (const path of ['src/main.jsx', 'src/Example.jsx']) await transformWithOxc(posts[1].get('project[files][' + path + ']'), path)
+    const {preview, errors} = await draw(page, file, {width:900, height:700})
+    if (slug === 'hero') {
+      await expect(preview.locator('h2')).toHaveText('Slow travel')
+      await expect(preview.locator('rdev-card-fan rdev-holo')).toHaveCount(5)
+    } else {
+      const form = preview.locator('.preset-form')
+      await expect(form.locator('button')).toHaveCount(1)
+      expect(await form.evaluate(el => getComputedStyle(el).getPropertyValue('--rdev-accent').trim())).toBe('#d1f68a')
+      await form.locator('[name=title]').fill('Sunset')
+      await form.locator('button').click()
+      await expect(form.locator('rdev-receipt')).not.toBeEmpty()
+    }
+    expect(errors).toEqual([])
+    await preview.close()
+  }
+})
+
+test('templates offer complete projects and omit shadcn', async ({page}) => {
   for (const slug of ['hero', 'preset']) {
     await go(page, '/effects/' + slug + '/')
     await page.locator('#show-guide').click()
-    await expect(page.locator('.stackblitz')).toHaveCount(0)
+    await expect(page.locator('.stackblitz')).toHaveCount(1)
+    await expect(page.locator('.frameworks button')).toHaveText(['HTML','React','Source'])
+    await expect(page.locator('#settings-example')).toContainText(slug === 'hero' ? 'fan-hero' : 'connectPreset')
     await expect(page.locator('#guide')).not.toContainText('shadcn')
   }
 })
@@ -156,7 +195,7 @@ function appearance(stage, slug) {
   })
 }
 
-for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect.slug))) {
+for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect.slug) && !(effect.slug in examples))) {
   test('export the live ' + slug + ' stage in both formats', async ({page}) => {
     await page.emulateMedia({reducedMotion:'reduce'})
     const posts = []
@@ -168,19 +207,28 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
     const stage = page.locator('.stage')
     // Focus colors and labels sit in the folded Accessibility group.
     await page.locator('.settings details').evaluateAll(list => list.forEach(d => { d.open = true }))
-    const slider = page.locator('.settings input[type=range]').first()
+    const controls = panels[slug]?.controls
+    const input = type => {
+      const field = controls?.find(c => c.type === type)
+      return page.locator(field ? `.settings [name="${field.name}"]` : `.settings input[type=${type}]`).first()
+    }
+    const slider = input('range')
     if (await slider.count()) await slider.press('ArrowRight')
-    else await page.locator('.settings input[type=color]').first().fill('#346789')
+    else await input('color').fill('#346789')
     if (slug === 'receipt') {
       await stage.locator('input').fill('Evening {blue}')
       await stage.locator('button').evaluate(el => el.click())
       await expect(stage.locator('rdev-receipt')).toContainText('Evening {blue}')
     }
-    if (slug === 'halftone') await page.locator('.settings select').selectOption({label:'Text'})
+    if (slug === 'card-fan') {
+      await expect(page.locator('#settings-example')).not.toContainText('--fan-card')
+      await page.locator('.settings [name=--fan-card]').fill('60')
+    }
+    if (slug === 'prism') await page.locator('.settings [name=preview]').check()
+    if (slug === 'halftone') await page.locator('.settings [name=material]').selectOption({label:'Text'})
     if (slug === 'glow') await page.locator('.settings [name=each]').uncheck()
     if (slug === 'bubble' || slug === 'dock') await stage.locator('button').nth(1).evaluate(el => el.click())
     if (slug === 'select-motion') await stage.locator('select').selectOption('png')
-    await page.locator('#settings-React').click()
     await stage.scrollIntoViewIfNeeded()
     await stage.evaluate(async el => {
       await Promise.all([...el.querySelectorAll('img')].map(img => img.decode()))
@@ -208,7 +256,8 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       }), properties[slug])
     expect(settings.length).toBeGreaterThan(0)
     for (const [i, template] of ['javascript','node'].entries()) {
-      await page.locator('.stackblitz').nth(i).click()
+      await openCode(page, ['HTML','React'][i])
+      await page.locator('.stackblitz').click()
       await expect.poll(() => posts.length).toBe(i + 1)
       const data = posts[i]
       expect(data.get('project[template]')).toBe(template)
@@ -218,12 +267,14 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       expect(code + css).not.toMatch(/data:|#detail|preset-stage|tile-stage|--reach:|--_extra/)
       expect(code).not.toMatch(/class(?:Name)?="frame"|slot="(?:copies|card-)|\binert\b|\bdata-(?!(?:autoplay|squish-avoid|pointer|fixed|roam-exit|tug-area|close|danger|open-drawer)(?=[\s=>]))|(?:translate|rotate|z-index|zIndex|transform|will-change|willChange):/)
       expect(css).toContain('100dvh')
+      if (slug === 'card-fan') expect(code).toContain('60px')
+      if (slug === 'prism') expect(code).toMatch(/<(?:(?:rdev-)?prism)\b[^>]*\spreview\b/i)
       for (const photo of photos) expect(code).toContain(assets + photo)
       expect(code.match(/crossorigin="anonymous"/gi) ?? []).toHaveLength(photos.length)
       for (const text of texts) expect(code).toContain(text.replaceAll('&','&amp;'))
       for (const tag of tags) expect(code).toContain('<' + (i ? componentName(tag) : 'rdev-' + tag))
       for (const [name, prop, value] of settings) {
-        const mapped = i && prop && !(slug === 'magnet' && name === '--magnet-strength')
+        const mapped = i && prop
         if (mapped && /^-?[\d.]+(px|ms|%)?$/.test(value) && prop !== 'area') {
           const number = parseFloat(value)
           expect(code).toContain(prop + '={' + (prop === 'offset' ? Math.abs(number) : number) + '}')
@@ -232,7 +283,7 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
           expect(code).toContain(value)
         } else expect(code).toContain((mapped ? prop : name) + '="' + value + '"')
       }
-      if (['submit','sidebar','badge','bubble','dock','fluid','rotor','warp','orbit','contour','receipt','autoplay'].includes(slug)) {
+      if (['submit','sidebar','badge','bubble','dock','fluid','rotor','warp','orbit','receipt','autoplay'].includes(slug)) {
         const behavior = file(i ? 'src/behavior.js' : 'behavior.js')
         expect(behavior).toContain('export function connect(root)')
         expect(behavior).toBe(posts[0].get('project[files][behavior.js]'))
@@ -257,6 +308,28 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
       }).toEqual(expected)
       expect(errors).toEqual([])
       await preview.close()
+    }
+  })
+}
+
+for (const slug of Object.keys(examples)) {
+  test('Open in StackBlitz holds the shown code of ' + slug, async ({page}) => {
+    const posts = []
+    await page.context().route('https://stackblitz.com/**', route => {
+      posts.push(route.request())
+      return route.fulfill({contentType:'text/html', body:'Intercepted'})
+    })
+    await go(page, '/effects/' + slug + '/')
+    for (const [tech, path] of Object.entries({HTML:'index.html', React:'src/Example.jsx', Vue:'src/Example.vue', Svelte:'src/Example.svelte'})) {
+      await openCode(page, tech)
+      const code = (await page.locator('#settings-example code').textContent()).trim()
+      const buttons = page.getByRole('button', {name:`Open ${tech} in StackBlitz`})
+      posts.length = 0
+      await buttons.click()
+      await expect.poll(() => posts.length).toBe(1)
+      expect(new URL(posts[0].url()).searchParams.get('file')).toBe(path)
+      const data = new URLSearchParams(posts[0].postData())
+      expect(data.get(`project[files][${path}]`).replaceAll('\r\n', '\n')).toContain(code)
     }
   })
 }

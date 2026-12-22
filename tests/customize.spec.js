@@ -92,13 +92,13 @@ for (const [key, selector, property, original] of [
     await go(page, `/effects/${key}/`)
     const layer = page.locator(`.stage rdev-${key}`).locator(selector)
     await expect(layer).toHaveCSS(property, original)
-    await page.locator('.settings input[type=color]').evaluate(input => {
+    await page.locator(`.settings [name=--${key}-color]`).evaluate(input => {
       input.value = '#ff0000'
       input.dispatchEvent(new Event('input', {bubbles: true}))
     })
     await expect(page.locator('#settings-example code')).toContainText('#ff0000')
     await expect(layer).not.toHaveCSS(property, original)
-    await page.locator('#reset').click()
+    await page.locator('[data-action=reset]').click()
     await expect(layer).toHaveCSS(property, original)
   })
 }

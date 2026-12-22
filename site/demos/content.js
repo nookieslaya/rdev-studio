@@ -1,3 +1,15 @@
+import {glowCard, glowCards} from '../glow-cards.js'
+import {collectible, holoStory} from '../holo-card.js'
+
+export const escapeField = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll('{', '&#123;').replaceAll('}', '&#125;')
+
+// A readable text color for a background.
+export const ink = (background, dark = '#220f1c') => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(background.slice(i, i + 2), 16))
+  return r * .299 + g * .587 + b * .114 > 150 ? dark : '#ffffff'
+}
+
 // Content settings change the preview scene, not the element. Each edit runs on the
 // live stage and on the copy that Open in StackBlitz exports.
 export const photos = {
@@ -168,6 +180,138 @@ export const content = {
   },
 }
 
+const labelText = value => t('caption', 'Label', value)
+const choices = names => names.map((value, i) => t('option' + i, 'Option ' + (i + 1), value, 24))
+const fields = {
+  'select-motion':[labelText('File format'), ...choices(['WebP','AVIF','PNG','JPEG'])],
+  signature:[labelText('Search the library'), t('placeholder', 'Placeholder', 'Effect name')],
+  'check-trace':[labelText('Show grid')],
+  scale:[labelText('Intensity')],
+  'field-note':[labelText('Email address')],
+  'file-drop':[labelText('Attach a file')],
+  magnet:[labelText('Size'), ...choices(['S','M','L'])],
+  receipt:[labelText('Preset name'), t('button', 'Button', 'Save preset'), t('confirmation', 'Receipt message', 'Preset “{name}” saved.', 96)],
+}
+for (const [id, controls] of Object.entries(fields)) {
+  content[id] = {
+    controls:controls.map(control => ({...control, literal:true})),
+    edit(v, root) {
+      text(root.querySelector('legend, label[for], label > span'), v.get('caption'))
+      root.querySelectorAll('option, rdev-magnet label span').forEach((el, i) => text(el, v.get('option' + i)))
+      if (id === 'signature') root.querySelector('input').placeholder = v.get('placeholder')
+      if (id === 'receipt') {
+        text(root.querySelector('button[type=submit]'), v.get('button'))
+        const receipt = root.querySelector('rdev-receipt')
+        if (v.get('confirmation') === controls.at(-1).default) delete receipt.dataset.message
+        else receipt.dataset.message = v.get('confirmation')
+        if (receipt.textContent) text(receipt, v.get('confirmation').replaceAll('{name}', () => root.querySelector('#preset').value))
+      }
+    },
+  }
+}
+for (const [id, name] of [['press','wave'], ['bevel','ice-cave']]) {
+  content[id] = {
+    controls:[c('photo', 'Photo', name, photos)],
+    edit(v, root) { photo(root.querySelector('img'), v.get('photo')) },
+  }
+}
+
+// Use the same authored children for the stage, exported project and examples.
+const captions = {
+  balloons:'Hot air balloons at sunset', 'milky-way':'Milky Way over rocks', volcano:'Volcano at dawn',
+  jellyfish:'Glowing jellyfish', 'sun-parrot':'Sun parakeet', aurora:'Aurora over a forest',
+  'ice-cave':'Ice cave lit from inside', tiger:'Tiger up close', fox:'Fox in tall grass',
+}
+const picture = (name, attrs = '', alt = captions[name] ?? photos[name]) => `<img${attrs} src="/photos/${escapeField(name)}.webp" alt="${escapeField(alt)}">`
+const photoChoice = name => c('photo', 'Photo', name, photos)
+function scene(id, controls, render) {
+  function markup(values) {
+    const get = name => values.get(name) ?? controls.find(x => x.name === name).default
+    return render(get, values)
+  }
+  content[id] = {
+    controls:controls.map(x => x.type === 'text' ? {...x, literal:true} : x),
+    markup,
+    edit(values, root) { root.querySelector('rdev-' + id).innerHTML = markup(values) },
+  }
+}
+for (const [id, title] of Object.entries({
+  flow:'Calm seas for busy teams', echo:'Reverb.', ripple:'High tide.', assemble:'Everything in its place',
+  cipher:'Secret signal', swell:'City after dark', aurora:'', dots:'',
+})) {
+  scene(id, [t('headline', 'Headline', title)], get => {
+    const value = escapeField(get('headline'))
+    if (['flow','aurora','dots'].includes(id)) return value && `<h2>${value}</h2>`
+    return id === 'swell' ? value.replace(/ (\S+)$/, '&#10;$1') : value
+  })
+}
+// Preserve decorative line breaks and icons when restoring a background.
+for (const [id, title] of Object.entries({
+  fluid:'SOUND WAVE', beams:'Silence. In stereo.', contour:'Beyond the tree line.', warp:'Perseid night',
+})) {
+  let original
+  content[id] = {
+    controls:[{...t('headline','Headline',title), literal:true}],
+    markup:values => `<h2>${escapeField(values.get('headline') ?? title)}</h2>`,
+    edit(values, root) {
+      const heading = root.querySelector('.scene h3')
+      original ??= heading.innerHTML
+      if (values.get('headline') === title) heading.innerHTML = original
+      else text(heading, values.get('headline'))
+    },
+  }
+}
+content.hero = {
+  controls:[{...t('headline','Headline','Your headline goes here'), literal:true}],
+  edit(values, root) { text(root.querySelector('.hero-copy h2'), values.get('headline')) },
+}
+scene('expand', [t('headline','Headline','Rise early'), t('caption','Caption','Above the valley')], get => {
+  const [first, ...rest] = get('headline').trim().split(/\s+/)
+  return `<div><h1><span>${escapeField(first)}</span> <span>${escapeField(rest.join(' '))}</span></h1>
+<img src="/photos/balloons.webp" alt="Hot air balloons in flight">
+<article><h2>${escapeField(get('caption'))}</h2>Sunrise balloon flights over Cappadocia</article></div>`
+})
+for (const [id, words] of [['ticker','Wildlife ✳, Forests ✳, Oceans ✳'], ['rotor','engage, tell stories, sell, stay with you']])
+  scene(id, [t('words','Words (comma-separated)',words,120)], get =>
+    id === 'rotor' ? list(get('words')).map(escapeField).join('&#10;') : list(get('words')).map(word => `<span>${escapeField(word)}</span>`).join('\n'))
+
+const fanAlt = {wave:'Ocean wave in the sun', lorikeet:'Rainbow lorikeet'}
+const cards = ['aurora','wave','tiger','lorikeet','jellyfish']
+scene('card-fan', cards.map((name,i) => c('photo' + (i+1), 'Card ' + (i+1), name, photos)), get =>
+  cards.map((_,i) => {
+    const name = get('photo' + (i+1))
+    return `<rdev-holo pattern="${i === 0 || i === 3 ? 'rainbow' : 'cosmos'}">${picture(name, '', fanAlt[name])}</rdev-holo>`
+  }).join('\n'))
+scene('fragment', [photoChoice('cabin')], get => get('photo') === 'cabin'
+  ? picture('cabin', ' srcset="/photos/cabin.webp 1x, /photos/cabin-2x.webp 2x"', 'Cabin under the northern lights')
+  : picture(get('photo')))
+for (const [id, front, back] of [['lenticular','balloons','milky-way'], ['aperture','volcano','jellyfish'], ['peel','sun-parrot','fox']]) {
+  scene(id, [
+    c('front', 'Front photo', front, photos),
+    c('back', 'Back photo', back, id === 'peel' ? {none:'No photo', ...photos} : photos),
+  ], get => picture(get('front')) + (get('back') === 'none' ? '' : '\n' + picture(get('back'), ' slot="back"', id === 'peel' ? '' : undefined)))
+}
+scene('seam', [
+  c('first', 'First photo', 'aurora', photos), c('second', 'Second photo', 'ice-cave', photos), c('third', 'Third photo', 'volcano', photos),
+], get => ['first','second','third'].map(key => picture(get(key), ' tabindex="0"')).join('\n'))
+for (const [id, name] of [['prism','jellyfish'], ['slats','balloons'], ['diorama','eruption'], ['raster','lorikeet']])
+  scene(id, [photoChoice(name)], get => picture(get('photo'), ' width="960" height="640"',
+    {eruption:'Ash cloud above a volcano', lorikeet:'Rainbow lorikeet'}[get('photo')]))
+scene('halftone', [
+  c('material', 'Material', 'photo', {photo:'Photo', text:'Text'}), photoChoice('tiger'), t('headline', 'Headline', 'Ink', 16),
+], get => get('material') === 'text'
+  ? `<strong class="ink-print">${escapeField(get('headline'))}</strong>`
+  : picture(get('photo')))
+scene('spotlight', [t('headline', 'First line', 'Light'), t('second', 'Second line', 'and shade.')],
+  get => escapeField(get('headline')) + '<br>' + escapeField(get('second')))
+scene('holo', [photoChoice('fox'), t('headline', 'Headline', 'Forest Guard', 16), t('realm', 'Realm', 'Forest', 20), t('story', 'Description', holoStory, 60)],
+  get => collectible(escapeField(get('headline')), picture(get('photo')), escapeField(get('realm')), escapeField(get('story'))))
+scene('glow', [
+  {name:'each', label:'A color for each card', type:'toggle', content:true, default:false, group:'Content'},
+  ...glowCards.flatMap(([, title, body], i) => [t('title' + i, 'Headline ' + (i + 1), title), t('body' + i, 'Text ' + (i + 1), body, 120)]),
+], (get, values) => glowCards.map(([icon,,, color], i) =>
+  glowCard([icon, escapeField(get('title' + i)), escapeField(get('body' + i)), color], values.has('each'))).join('\n'))
+
 // Code for the example, shown once a content setting differs from its default.
 const img = (name, alt = '') => `<img src="/photos/${name}.webp" alt="${alt && photos[name]}">`
 const glimpseOrder = ['ice-cave', 'milky-way', 'balloons', 'aurora', 'volcano', 'wave', 'eruption', 'cabin']
@@ -182,7 +326,7 @@ const code = {
 }
 export function contentCode(key, values) {
   const controls = content[key]?.controls
-  if (!controls?.some((c) => values.has(c.name) && values.get(c.name) !== String(c.default))) return null
+  if (!code[key] || !controls?.some((c) => values.has(c.name) && values.get(c.name) !== String(c.default))) return null
   return code[key](new Map(controls.map((c) => [c.name, values.get(c.name) ?? String(c.default)])))
 }
 
@@ -194,6 +338,9 @@ export function addContent(panels) {
     const base = panel.presets[0].values
     const defaults = Object.fromEntries(controls.map((x) => [x.name, x.default]))
     panel.controls = [...controls, ...panel.controls]
+    if (!presets) continue
     panel.presets = presets.map(([name, values], i) => ({ name, tint: tints[i], values: { ...base, ...defaults, ...values } }))
   }
 }
+
+export const filters = [['brightness', 'Brightness', .4, 1.6, 1, '1.35 0.7'], ['contrast', 'Contrast', .4, 1.8, 1, '1.5 0.75'], ['saturate', 'Saturation', 0, 2, 1, '1.8 0.2']]

@@ -21,6 +21,7 @@ A library of visual effects as native custom elements, with a React adapter and 
 ## Changes
 
 - An element that uses no new setting must look exactly as before.
+- Before writing HTML, CSS or browser JavaScript, look up the pattern in Google's Modern Web Guidance and follow it: `npx -y modern-web-guidance@latest search "<2-5 words>"`, then `retrieve "<id>"`. This also covers the examples on effect pages. The rules in this file win over a guide.
 - Keep the code small and the comments short. Code, comments and site text are in English.
 - A new setting also belongs in `site/props.js`, `site/effect-guide.js`, `react/index.d.ts`, `docs/EFFECTS.md` and `CHANGELOG.md` ("Unreleased").
 - Tests wait for states, never for fixed times.

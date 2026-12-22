@@ -47,11 +47,11 @@
             </div>
           </rdev-flow>
           <rdev-autoplay>
-            <label class="range" for="studio-twist"><span>Twist <output aria-hidden="true"></output></span><input id="studio-twist" name="twist" type="range" min="0" max="4" step="0.05" value="1.6" data-autoplay="2.8 0.8"></label>
-            <label class="range" for="studio-wave"><span>Wave <output aria-hidden="true"></output></span><input id="studio-wave" name="wave" type="range" min="0" max="1" step="0.01" value="0.45" data-autoplay="0.76 0.28"></label>
-            <label class="range" for="studio-spread"><span>Spread <output aria-hidden="true"></output></span><input id="studio-spread" name="spread" type="range" min="0" max="1" step="0.01" value="0.35" data-autoplay="0.72 0.32"></label>
-            <label class="range" for="studio-angle"><span>Angle <output aria-hidden="true"></output></span><input id="studio-angle" name="angle" type="range" min="-45" max="45" step="1" value="-12" data-autoplay="14 -18"></label>
-            <label class="range" for="studio-speed"><span>Speed <output aria-hidden="true"></output></span><input id="studio-speed" name="speed" type="range" min="0" max="2" step="0.01" value="0.55" data-autoplay="1.3 0.45"></label>
+            <label class="demo-slider" for="studio-twist"><span>Twist <output aria-hidden="true"></output></span><input id="studio-twist" name="twist" type="range" min="0" max="4" step="0.05" value="1.6" data-autoplay="2.8 0.8"></label>
+            <label class="demo-slider" for="studio-wave"><span>Wave <output aria-hidden="true"></output></span><input id="studio-wave" name="wave" type="range" min="0" max="1" step="0.01" value="0.45" data-autoplay="0.76 0.28"></label>
+            <label class="demo-slider" for="studio-spread"><span>Spread <output aria-hidden="true"></output></span><input id="studio-spread" name="spread" type="range" min="0" max="1" step="0.01" value="0.35" data-autoplay="0.72 0.32"></label>
+            <label class="demo-slider" for="studio-angle"><span>Angle <output aria-hidden="true"></output></span><input id="studio-angle" name="angle" type="range" min="-45" max="45" step="1" value="-12" data-autoplay="14 -18"></label>
+            <label class="demo-slider" for="studio-speed"><span>Speed <output aria-hidden="true"></output></span><input id="studio-speed" name="speed" type="range" min="0" max="2" step="0.01" value="0.55" data-autoplay="1.3 0.45"></label>
             <div class="studio-colors" role="group" aria-label="Colors"><span>Colors</span><input type="color" name="--flow-from" value="#ff7a4d" aria-label="Start color"><input type="color" name="--flow-to" value="#9cc4ff" aria-label="End color"></div>
           </rdev-autoplay>
         </div>
@@ -118,40 +118,23 @@
           <div id="view" role="tabpanel" aria-labelledby="show-preview">
             <div class="stage">
               <div class="frame" aria-hidden="true"></div>
-              <rdev-fragment id="art" aria-label="Join the photo of a cabin under the northern lights">
-                <img src="/photos/cabin.webp" srcset="/photos/cabin.webp 1x, /photos/cabin-2x.webp 2x" alt="Cabin under the northern lights">
-              </rdev-fragment>
+              <div id="art"></div>
             </div>
             <div class="hint"><i data-icon="mouse"></i><span>Hover over or touch the photo to join it</span></div>
           </div>
           <div id="guide" role="tabpanel" aria-labelledby="show-guide" tabindex="0" hidden></div>
           <div id="source" role="tabpanel" aria-labelledby="show-code" hidden>
-            <div class="codebar"><select aria-label="Code file"></select><button id="copy" class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
-            <pre tabindex="0" role="region" aria-label="Source code"><code></code></pre>
+            <div class="settings-code">
+              <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><select aria-label="Source file" hidden></select><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+              <pre id="settings-example" role="tabpanel" tabindex="0"><code></code></pre>
+            </div>
           </div>
         </section>
-        <aside class="controls">
-          <h2><i data-icon="sliders"></i>Parameters</h2>
-          <div class="settings">
-            <div class="group">Geometry</div><div id="ranges"></div>
-            <div class="divider"></div><div class="group">Visual effects</div>
-            <label class="toggle"><i data-icon="sun"></i>Edge glow<input type="checkbox" id="glow" role="switch" checked></label>
-            <label class="toggle"><i data-icon="bolt"></i>Lightning<input type="checkbox" id="lightning" role="switch" checked></label>
-            <div class="divider"></div><button id="reset"><i data-icon="reset"></i>Reset to defaults</button>
-          </div>
-        </aside>
+        <aside class="controls"></aside>
       </div>
     <section class="properties" id="settings" aria-labelledby="properties-title">
       <h2 id="properties-title">Settings</h2>
-      <p class="properties-intro">In HTML, Vue and Svelte these are attributes and CSS variables, in React they are props. Click a name to add the setting to the example. The sliders in the preview change this code too. The HTML example assumes that the <code>lib</code> folder from the package sits next to your page.</p>
-      <div class="settings-layout">
-        <div class="settings-table"><table><thead><tr><th scope="col">HTML and CSS</th><th scope="col">React</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody></tbody></table></div>
-        <div class="settings-code code-card">
-          <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
-          <div class="code-file"><span></span></div>
-          <pre id="settings-example" role="tabpanel" tabindex="0"><code></code></pre>
-        </div>
-      </div>
+      <div class="settings-table"><table><thead><tr><th scope="col">HTML and CSS</th><th scope="col">React</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody></tbody></table></div>
     </section>
   </main>
   <section id="install">

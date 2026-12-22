@@ -60,7 +60,7 @@
 .customize .controls .row [data-action^=reset-] { color:var(--tone) }
 .customize .controls .row:not(.changed) [data-action^=reset-] { visibility:hidden }
 .customize .controls .row :is(rdev-select-motion,rdev-switch),.customize .kind-text input { margin-left:auto }
-.customize .controls .row select,.customize .kind-text input { background:#101a2d;border:1px solid #526480;border-radius:7px;color:inherit;padding:0 8px;width:134px;height:32px;font:12px/16px var(--mono) }
+.customize .controls .row select,.customize .kind-text input { background:#101a2d;border:1px solid #526480;border-radius:7px;color:inherit;padding:0 8px;width:134px;height:32px;font:12px/16px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
 .customize .controls .row.kind-range { display:grid;grid-template-columns:auto auto 1fr;justify-items:start;grid-template-rows:32px 32px }
 .customize .controls .row :is(rdev-range,rdev-color) { grid-column:1/-1;width:100% }
 .customize .controls .row rdev-range label { position:absolute;bottom:calc(100% + 4px);right:0;height:32px }
@@ -91,11 +91,13 @@
 #Background .Dark,.customize [data-background=Dark] { background:#090f1c!important }
 #Background .Light,.customize [data-background=Light] { background:#edf1f8!important }
 #Background .Checker,.customize [data-background=Checker] { background:repeating-conic-gradient(#1b2940 0 25%,#111b2e 25% 50%) 0 0/24px 24px!important }
-.reference .settings-code { position:sticky;top:76px;--tabs-color:#9cc4ff;--tabs-gap:14px }
+.reference { position:relative;--tabs-color:#9cc4ff;--tabs-gap:14px }
+.reference .guide-command { margin:12px 20px }
+.reference .guide-command code { font:var(--text-13) var(--mono) }
+.reference .settings-head select { padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:#1c2840;color:var(--text);font:var(--text-13) var(--mono) }
 .reference .settings-head { position:absolute;right:8px;top:5px;border:0;background:none;--rdev-button-height:34px }
 .reference .frameworks { padding:6px 12px;min-height:48px }
-.reference .code-file { display:none }
-.reference #settings-example { height:auto;max-height:none;white-space:pre-wrap;overflow-wrap:anywhere }
+.reference #settings-example { white-space:pre-wrap;overflow-wrap:anywhere }
 .reference #settings-example code { width:auto;white-space:inherit }
 .reference #settings-example code>span { white-space:inherit }
 @media(max-width:959.98px) {
@@ -111,7 +113,7 @@
   .customize .head strong svg { display:none }
 }
 @media(max-width:760px) {
-  .reference .settings-code { display:flex;flex-direction:column }
+  .settings-code.reference { display:flex;flex-direction:column }
   .reference .settings-head { position:static;justify-content:space-between;padding:6px;order:-1;flex-wrap:wrap }
   .reference .settings-head .copy-example { margin:0;padding:0 6px }
   .reference #scope button { padding:0 5px }
@@ -120,11 +122,12 @@
   .customize .panel-head { padding-inline:4px;gap:2px }
   .customize .tab { padding-inline:6px }
 }
-.reference .settings-head .stackblitz span { display:none }
 .reference .frameworks [aria-selected=true] { background:none;color:#b9d5ff }
 .reference .frameworks button { padding:0 4px }
 .customize .controls [data-action^=mode][aria-pressed=true] { background:#34496c;color:white }
 .customize .controls :focus-visible { outline:2px solid var(--tone);outline-offset:2px }
+.customize rdev-color.transparent::before { content:"Transparent"; font-size:12px }
+.customize rdev-color.transparent input:not(:focus) { opacity:0 }
 .customize .controls .row rdev-color>span { max-width:100%;flex-wrap:wrap }
 .customize .controls .row rdev-color button { width:24px }
 @media(max-width:959.98px) {
@@ -160,18 +163,9 @@
   .customize .controls .row rdev-switch { padding-block:10px }
   .reference .settings-head button,.reference .frameworks button { min-height:44px }
 }
-.reference .settings-head .stackblitz:not([hidden]) { min-height:34px }
-.reference .settings-head rdev-press-button:has(.stackblitz) { --rdev-button-width:34px }
-.reference .settings-head .stackblitz .press-ring { display:block }
 .reference .settings-head .copy-example .press-ring { pointer-events:none }
 .reference .settings-head .copy-example { white-space:nowrap }
 
-/* Next to the table the code card is narrow: put its tools on their own row. */
-@media (min-width:1181px) {
-  .reference .settings-code { display:flex;flex-direction:column }
-  .reference .settings-head { position:static;justify-content:flex-end;gap:2px;padding:6px 8px 0;order:-1;flex-wrap:wrap }
-  .reference .frameworks { min-height:44px }
-}
 /* Four presets sit in one row. */
 .customize .presets:has(> :nth-child(4):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)) }
 /* Locks show on hover or focus, when set, and always on touch screens. */
@@ -192,6 +186,3 @@
 }
 /* Long text settings take the full row. */
 .customize .controls .row.wide input[type=text] { flex:1 0 100%;margin-top:6px }
-/* Example content rows below the element settings. */
-.reference tr.preview-content th { padding-top:22px;text-align:left;font-weight:600 }
-.reference tr.preview-content small { display:block;margin-top:4px;font-weight:400;color:var(--muted) }

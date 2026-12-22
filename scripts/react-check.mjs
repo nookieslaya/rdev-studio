@@ -32,6 +32,8 @@ for (const key of keys) {
     const name = componentName(key).replace(/\W/g, '') + suffix + 'Example'
     const code = example(key, 'React', values).map(([text]) => text).join('\n')
       .replace('export default function Example()', `export default function ${name}()`)
+      // The page shows JavaScript. TypeScript needs to know what the ref holds.
+      .replace('useRef(null)', 'useRef<any>(null)')
     writeFileSync(join(dir, 'src/examples', name + '.tsx'), code)
     names.push([name, key])
   }
@@ -84,6 +86,12 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('section[data-key]')].every(section =>
       [...section.querySelectorAll('*')].filter(el => el.localName.startsWith('rdev-')).every(el => customElements.get(el.localName))), null, {timeout: 20000})
       .catch(() => {})
+    // Receipt stays empty until its form is saved.
+    for (const form of await page.locator('section[data-key=receipt] form').all()) {
+      await form.locator('input').fill('Evening')
+      await form.locator('button').click()
+      await form.locator('rdev-receipt').filter({hasText: 'Evening'}).waitFor({timeout: 5000}).catch(() => {})
+    }
     const broken = await page.evaluate(() => [...document.querySelectorAll('section[data-key]')].filter(section => {
       const host = section.querySelector('rdev-' + section.dataset.key)
       return !host || !customElements.get(host.localName) || !host.childNodes.length

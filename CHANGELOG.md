@@ -2,9 +2,17 @@
 
 ## Unreleased
 
-- Added Customize to 60 effect pages with preset editing, undo and redo, Shuffle locks, shareable settings, comparison and live code in four formats. Primary site buttons now use a light background.
+- Every effect page now has Customize with presets, undo and redo, Shuffle locks, shareable settings, comparison and live code. Edit headlines, captions and words in Expand, Assemble, Cipher, Swell, Ticker, Rotor, Flow, Echo, Ripple, Card Fan Hero, Aurora, Dots, Fluid, Beams, Contour and Warp. Primary site buttons now use a light background.
 
-- Customize now covers every setting of its effect except Canopy `scroller` and Bubble `value`. The Settings table lists the preview content separately, and the code follows edited content.
+- Card Fan Hero and Create Preset open in StackBlitz as complete projects. Exported projects keep the text size of the preview.
+
+- Toss, Toast, Pile and Contour have short examples that look like their preview. Open in StackBlitz opens the same code in HTML, React, Vue or Svelte. Copied HTML imports the effect from the npm package, like the other formats.
+
+- Effect pages show code in one place: the Code tab, next to Customize, with HTML, React, Vue, Svelte and the source files. The Settings table lists only settings of the element. Contour has a background color in Customize.
+
+- Copied examples include the labels, form logic and styles they need. Autoplay examples update the photo in HTML, React, Vue and Svelte.
+
+- Customize covers every setting of its effect except Canopy `scroller` and Bubble `value`. The code follows edited content.
 
 - Customize can edit the preview content: words, headline, shapes and pill colors in Toss, and photos and text in Peek, Roll, Press Button, Pointer, Glimpse, Trail and Roam. Open in StackBlitz exports those edits.
 

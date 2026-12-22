@@ -5,7 +5,7 @@ import './gallery.css'
 import '../examples/hero/hero.css'
 import './site.css'
 import './holo-card.css'
-import {legacyUrl, readRoute} from './routes.js'
+import {homeUrl, legacyUrl, readRoute} from './routes.js'
 import {drawIcons} from './icons.js'
 import {connectInstall} from './install.js'
 import {connectHeader} from './header.js'
@@ -25,7 +25,11 @@ async function showPage() {
   }
   if (page !== 'detail') await import('../elements/index.js')
   drawIcons()
-  connectInstall()
+  // An effect page shows code in one place, its Code tab.
+  if (page === 'detail') {
+    document.getElementById('install').remove()
+    document.querySelector('.site-footer [href="#install"]').href = homeUrl() + '#install'
+  } else connectInstall()
   connectHeader(page)
   if (page === 'gallery') (await import('./gallery.js')).connectGallery()
   else {

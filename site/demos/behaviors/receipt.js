@@ -12,7 +12,7 @@ export function connect(root) {
     event.preventDefault()
     try {
       sessionStorage.setItem('rdev-demo-preset', field.value)
-      receipt.textContent = `Preset “${field.value}” saved.`
+      receipt.textContent = (receipt.dataset.message ?? 'Preset “{name}” saved.').replaceAll('{name}', () => field.value)
     } catch {
       receipt.textContent = ''
       field.setCustomValidity('Saving is not available in this tab.')

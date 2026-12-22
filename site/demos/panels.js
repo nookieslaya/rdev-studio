@@ -1,3 +1,4 @@
+import {artArea} from '../holo-card.js'
 import {addContent} from './content.js'
 import {properties} from '../props.js'
 
@@ -589,13 +590,14 @@ export const panels = {
       {name: "density", label: "Density", type: "range", min: 2, max: 14, step: 1, unit: "", group: "Behavior"},
       {name: "speed", label: "Speed", type: "range", min: 0, max: 4, step: 0.1, unit: "", group: "Behavior"},
       {name: "strength", label: "Strength", type: "range", min: 0, max: 1, step: 0.05, unit: "", group: "Behavior"},
+      {name: "--ground", label: "Background", type: "color", content: true, default: "#efebd7", group: "Color"},
       {name: "--contour-line", label: "Lines", type: "color", group: "Color"},
       {name: "--contour-accent", label: "Accent", type: "color", group: "Color"},
     ],
     presets: [
-      {name: "Map", tint: ["#577965", "#cf672d"], values: {density: 7, speed: 1, strength: 0.85, "--contour-line": "#577965", "--contour-accent": "#cf672d"}},
-      {name: "Night", tint: ["#426e98", "#72eed9"], values: {density: 9, speed: 0.6, strength: 1, "--contour-line": "#426e98", "--contour-accent": "#72eed9"}},
-      {name: "Chalk", tint: ["#c7cbbb", "#fff3b7"], values: {density: 5, speed: 0.4, strength: 0.7, "--contour-line": "#c7cbbb", "--contour-accent": "#fff3b7"}},
+      {name: "Map", tint: ["#577965", "#cf672d"], values: {density: 7, speed: 1, strength: 0.85, "--ground": "#efebd7", "--contour-line": "#577965", "--contour-accent": "#cf672d"}},
+      {name: "Night", tint: ["#426e98", "#72eed9"], values: {density: 9, speed: 0.6, strength: 1, "--ground": "#08172e", "--contour-line": "#426e98", "--contour-accent": "#72eed9"}},
+      {name: "Chalk", tint: ["#c7cbbb", "#fff3b7"], values: {density: 5, speed: 0.4, strength: 0.7, "--ground": "#303c34", "--contour-line": "#c7cbbb", "--contour-accent": "#fff3b7"}},
     ],
   },
   "warp": {
@@ -763,6 +765,184 @@ export const panels = {
 }
 
 // null leaves a contextual color or an optional marker up to the element.
+const range = (name, label, min, max, step = 1, unit = 'px') => ({name, label, type:'range', min, max, step, unit})
+const color = (name, label) => ({name, label, type:'color'})
+const preset = (name, tint, values = {}) => ({name, tint:[tint], values})
+const glide = 'cubic-bezier(.22,.75,.3,1)'
+function field(title, controls = [], quick = {}, slow = {}) {
+  const select = title === 'Select Motion'
+  const duration = select ? '--select-duration' : '--rdev-duration'
+  return {
+    controls: [
+      ...controls, color('--rdev-accent', 'Accent'),
+      range(duration, 'Duration', 0, select ? 500 : 700, 10, 'ms'),
+      {name:'--rdev-ease', label:'Easing', type:'choice', options:{[glide]:'Glide', 'ease-out':'Ease out', 'ease-in-out':'Ease in out', linear:'Linear'}},
+    ],
+    presets: [
+      preset(title, '#ff7a4d', {'--rdev-accent':'#ff7a4d', ...(title === 'Field Note' ? {message:'Enter an email address, e.g. name@example.com.'} : {}), ...(title === 'Check Trace' ? {'--check-trace-size':1.5} : {})}),
+      preset('Iris', '#bd9aff', {'--rdev-accent':'#bd9aff', [duration]:120, '--rdev-ease':'ease-out', ...quick}),
+      preset('Lagoon', '#62e1cb', {'--rdev-accent':'#62e1cb', [duration]:480, '--rdev-ease':'ease-in-out', ...slow}),
+    ],
+  }
+}
+
+Object.assign(panels, {
+  'select-motion': field('Select Motion', [range('--select-offset', 'Offset', -24, 0)], {'--select-offset':-2}, {'--select-offset':-18}),
+  signature: field('Signature', [
+    range('--signature-thickness', 'Thickness', 1, 6), range('--signature-inset', 'Inset', 0, 3, .05, 'em'),
+  ], {'--signature-thickness':4, '--signature-inset':.4}, {'--signature-thickness':1, '--signature-inset':1.5}),
+  'check-trace': field('Check Trace', [range('--check-trace-size', 'Size', .8, 3, .05, 'em')], {'--check-trace-size':1.25}, {'--check-trace-size':2}),
+  scale: field('Scale', [range('--scale-step', 'Tick spacing', 3, 32)], {'--scale-step':5}, {'--scale-step':18}),
+  magnet: field('Magnet', [range('--magnet-strength', 'Strength', 0, 1, .01, '')], {'--magnet-strength':.45}, {'--magnet-strength':.3}),
+  'field-note': field('Field Note', [{name:'message', label:'Field message', type:'text', max:96, literal:true}, color('--rdev-error', 'Error')]),
+  receipt: field('Receipt', [color('--rdev-success', 'Success')]),
+  'file-drop': field('File Drop'),
+  press: {
+    controls:[range('--press-radius', 'Press radius', 20, 220)],
+    presets:[preset('Press', '#688798'), preset('Pinpoint', '#dc9456', {'--press-radius':36, photo:'fox'}), preset('Deep', '#426b91', {'--press-radius':175, photo:'ice-cave'})],
+  },
+  bevel: {
+    controls:[range('--bevel-width', 'Bevel width', 3, 22), color('--bevel-color', 'Edge light')],
+    presets:[preset('Bevel', '#ffffff'), preset('Amber', '#ffbd79', {'--bevel-width':18, '--bevel-color':'#ffbd79', photo:'tiger'}), preset('Frost', '#99eeff', {'--bevel-width':4, '--bevel-color':'#99eeff', photo:'wave'})],
+  },
+})
+
+const choice = (name, label, options) => ({name, label, type:'choice', options})
+const toggle = (name, label) => ({name, label, type:'toggle'})
+const focus = {...color('--rdev-accent', 'Focus outline'), inherited:'#ff7a4d'}
+Object.assign(panels, {
+  glow: {
+    controls:[{...color('--glow-color', 'Shared color'), disabledBy:'each'}, range('--glow-size', 'Light size', 120, 520, 10), range('--glow-width', 'Edge width', .5, 6, .5), range('--glow-fill', 'Light inside', 0, 1, .01, '')],
+    presets:[
+      preset('Glow', '#ff7a4d', {each:true, '--glow-color':'#ff7a4d'}),
+      preset('Lagoon', '#7fe0b8', {'--glow-color':'#7fe0b8', '--glow-size':440, '--glow-fill':.22}),
+      preset('Neon', '#df91ff', {'--glow-color':'#df91ff', '--glow-size':160, '--glow-width':3, '--glow-fill':0}),
+    ],
+  },
+  holo: {
+    controls:[
+      choice('pattern', 'Foil pattern', {cosmos:'Stardust', rainbow:'Rainbow bands', cracked:'Cracked mirror'}),
+      choice('--holo-area', 'Foil area', {0:'Whole card', [artArea]:'Artwork'}),
+      {...choice('--holo-image', 'Pattern override', {
+        'built-in pattern':'None',
+        'linear-gradient(125deg, gold, violet, cyan)':'Opal',
+        'repeating-linear-gradient(45deg, silver, transparent 8px)':'Silver',
+      }), omitDefault:true},
+      range('--holo-strength', 'Foil strength', 0, 1, .01, ''), range('tilt', 'Tilt', 0, 30, 1, '°'),
+    ],
+    presets:[
+      preset('Hologram', '#e6cb8b'),
+      preset('Tropical', '#7fe0b8', {pattern:'rainbow', '--holo-area':artArea, photo:'lorikeet', headline:'Canopy King', tilt:22}),
+      preset('Frost', '#99eeff', {pattern:'cracked', '--holo-strength':.55, photo:'ice-cave', headline:'Ice Vault', realm:'Glacier', tilt:9}),
+    ],
+  },
+  lenticular: {
+    controls:[choice('orientation', 'Direction', {auto:'Automatic', horizontal:'Left–right', vertical:'Top–bottom'}), range('--lenticular-pitch', 'Lens pitch', 2, 24), focus],
+    presets:[
+      preset('Lenticular', '#ffad70', {orientation:'auto'}),
+      preset('Tide', '#69d6e0', {front:'wave', back:'jellyfish', orientation:'vertical', '--lenticular-pitch':12}),
+      preset('Wild', '#ebba68', {front:'tiger', back:'fox', '--lenticular-pitch':3}),
+    ],
+  },
+  aperture: {
+    controls:[range('duration', 'Cycle time', 0, 3000, 10, 'ms'), {...color('--aperture-color', 'Blades'), omitDefault:true}, color('--aperture-background', 'Background'), focus, {name:'aria-label', label:'Button label', type:'text', literal:true, max:96, default:''}],
+    presets:[
+      preset('Aperture', '#303438'),
+      preset('Brass', '#ab783e', {duration:1150, '--aperture-color':'#ab783e', front:'tiger', back:'fox'}),
+      preset('Steel', '#526d87', {duration:280, '--aperture-color':'#526d87', front:'ice-cave', back:'aurora'}),
+    ],
+  },
+  peel: {
+    controls:[range('--rdev-duration', 'Peel time', 0, 1200, 10, 'ms'), range('--peel-limit', 'Single photo fold', 16, 320), color('--peel-paper', 'Paper'), color('--peel-background', 'Background')],
+    presets:[
+      preset('Peel', '#fffaf0', {'--rdev-duration':350}),
+      preset('Postcard', '#ffc49e', {front:'balloons', back:'volcano', '--peel-paper':'#ffc49e', '--rdev-duration':540}),
+      preset('Ice', '#addef8', {front:'ice-cave', back:'none', '--peel-paper':'#addef8', '--peel-limit':210}),
+    ],
+  },
+  seam: {
+    controls:[range('--seam-strength', 'Stitch strength', 0, 100, 1, ''), choice('gap', 'Gap', {'1rem':'Regular', 'clamp(12px, 2vw, 28px)':'Responsive', '6px':'Narrow', '32px':'Wide'}), color('--rdev-accent', 'Thread color')],
+    presets:[
+      preset('Seam', '#ff7a4d', {'--rdev-accent':'#ff7a4d', gap:'clamp(12px, 2vw, 28px)'}),
+      preset('Surf', '#70ddff', {gap:'6px', '--seam-strength':90, '--rdev-accent':'#70ddff', first:'wave', third:'jellyfish'}),
+      preset('Safari', '#ffce79', {gap:'32px', '--seam-strength':25, '--rdev-accent':'#ffce79', first:'fox', second:'tiger', third:'lorikeet'}),
+    ],
+  },
+  spotlight: {
+    controls:[range('--spotlight-radius', 'Radius', 24, 220), range('--spotlight-softness', 'Edge softness', 0, 100, 1, '%'), color('--spotlight-color', 'Light color'), color('--spotlight-ink', 'Ink')],
+    presets:[
+      preset('Spotlight', '#bcff85', {'--spotlight-ink':'#b7c7e3'}),
+      preset('Ember', '#ff9664', {'--spotlight-radius':165, '--spotlight-softness':75, '--spotlight-color':'#ff9664', '--spotlight-ink':'#d7b6ac'}),
+      preset('Ice', '#83eeff', {'--spotlight-radius':62, '--spotlight-softness':5, '--spotlight-color':'#83eeff', '--spotlight-ink':'#8297c8'}),
+    ],
+  },
+  prism: {
+    controls:[range('band', 'Band width', 0, 300), range('depth', 'Refraction', 0, 60), {...range('angle', 'Fixed angle', 0, 360, 1, '°'), default:null, modes:['auto']}, toggle('no-spectrum', 'Disable spectrum'), toggle('preview', 'Always visible')],
+    presets:[
+      preset('Prism', '#ac8bf8', {angle:22}),
+      preset('Crystal', '#91e6ff', {photo:'ice-cave', band:150, depth:36, angle:90, 'no-spectrum':true, preview:true}),
+      preset('Sunset', '#ff9966', {photo:'balloons', band:60, depth:26, preview:true}),
+    ],
+  },
+  slats: {
+    controls:[choice('orientation', 'Orientation', {vertical:'Vertical', horizontal:'Horizontal'}), range('count', 'Number of strips', 3, 24, 1, '')],
+    presets:[preset('Slats', '#ffad70'), preset('Horizon', '#84c5eb', {orientation:'horizontal', count:5, photo:'wave'}), preset('Reeds', '#87cda8', {count:19, photo:'aurora'})],
+  },
+  halftone: {
+    controls:[range('--halftone-pitch', 'Dot pitch', 3, 16)],
+    presets:[preset('Halftone', '#e4ac65'), preset('Poster', '#f2e9d5', {material:'text', '--halftone-pitch':13}), preset('Fine print', '#90bafb', {photo:'wave', '--halftone-pitch':4})],
+  },
+})
+
+const fan = hero => [
+  {...range('--fan-step', 'Fan angle', 4, 18, 1, 'deg'), ...(hero && {default:null, inherited:12})},
+  {...range('--fan-card', 'Card width', 40, hero ? 320 : 280), default:null, inherited:hero ? 160 : 200},
+  color('--fan-glow', 'Light behind the cards'),
+]
+const ink = value => ({...color('ink', 'Text'), content:true, default:value})
+Object.assign(panels, {
+  flow: {
+    controls:[range('twist','Twist',0,4,.05,''), range('wave','Wave',0,1,.01,''), range('spread','Spread',0,1,.01,''), range('angle','Angle',-45,45,1,'°'), range('speed','Speed',0,2,.01,''), color('--flow-from','Start color'), color('--flow-to','End color')],
+    presets:[preset('Flow','#ff7a4d'), preset('Lagoon','#58fada',{twist:.5, wave:.8, angle:24, '--flow-from':'#58fada','--flow-to':'#386aff'}), preset('Silk','#ed83fe',{twist:3.2, spread:.15, speed:.25,'--flow-from':'#ed83fe','--flow-to':'#ffd797'})],
+  },
+  autoplay: {
+    controls:[{name:'label', label:'Label', type:'text', max:24, literal:true}, color('--rdev-accent','Pointer')],
+    presets:[preset('Autoplay','#ff7a4d'), preset('Mint','#72f2bb',{label:'Studio','--rdev-accent':'#72f2bb'}), preset('Lilac','#ceaaff',{label:'Guest','--rdev-accent':'#ceaaff'})],
+  },
+  'card-fan': {
+    controls:[...fan(false), choice('track','Follow pointer',{self:'On cards',page:'Across page'}), toggle('fit','Fit container')],
+    presets:[preset('Card Fan','#2b4a96',{'--fan-glow':'#2b4a96'}), preset('Alpine','#448c9a',{'--fan-step':7,'--fan-glow':'#448c9a',photo2:'ice-cave',photo3:'cabin',photo4:'night-cabin'}), preset('Embers','#ab463a',{'--fan-step':16,'--fan-glow':'#ab463a',photo1:'balloons',photo2:'fox',photo3:'eruption'})],
+  },
+  hero: {
+    controls:[...fan(true), color('--hero-background','Background'), color('--hero-text','Text'), color('--hero-accent','Accent'), color('--hero-accent-text','Button text')],
+    presets:[preset('Card Fan Hero','#ff7a4d'), preset('Pine','#96eec7',{'--hero-background':'#082720','--hero-accent':'#96eec7','--fan-glow':'#157862'}), preset('Plum','#ffc6de',{'--hero-background':'#301932','--hero-accent':'#ffc6de','--fan-glow':'#873d83'})],
+  },
+  fragment: {
+    controls:[range('gap','Gap',0,44), range('rotation','Rotation',0,32,1,'°'), range('speed','Joining time',0,1500,50,'ms'), {...color('--fragment-color','Glow and lightning'), omitDefault:true}, toggle('no-glow','Disable edge glow'), toggle('no-lightning','Disable lightning'), toggle('paused','Pause animation')],
+    presets:[preset('Fragment','#75e0a2'), preset('Frost','#a4e5ff',{photo:'ice-cave',gap:10,rotation:4,'--fragment-color':'#a4e5ff','no-lightning':true}), preset('Spark','#ff8844',{photo:'eruption',gap:32,rotation:22,speed:350,'--fragment-color':'#ff8844'})],
+  },
+  preset: {
+    controls:[color('--rdev-accent','Form accent')],
+    presets:[preset('Create Preset','#ff7a4d'), preset('Lime','#d1f68a',{'--rdev-accent':'#d1f68a'}), preset('Sky','#80ceff',{'--rdev-accent':'#80ceff'})],
+  },
+  echo: {
+    controls:[range('radius','Radius',0,400), range('spread','Spread',0,40), ink('#f9ece0'), color('--echo-left','Left reflection'), color('--echo-right','Right reflection')],
+    presets:[preset('Echo','#fd547e'), preset('Neon','#bdff65',{radius:170,spread:14,'--echo-left':'#bdff65','--echo-right':'#a67aff'}), preset('Gold','#ffbf6a',{radius:60,spread:4,ink:'#fff7dd','--echo-left':'#ffbf6a','--echo-right':'#ff693b'})],
+  },
+  ripple: {
+    controls:[range('radius','Radius',0,400), range('strength','Wave strength',0,60), ink('#cde8e8')],
+    presets:[preset('Ripple','#cde8e8'), preset('Surf','#72caff',{radius:240,strength:32,ink:'#72caff'}), preset('Dusk','#ffbfac',{radius:70,strength:8,ink:'#ffbfac'})],
+  },
+  diorama: {
+    controls:[range('tilt','Tilt',0,30,1,'°'), range('depth','Relief depth',0,50)],
+    presets:[preset('Diorama','#df9e7b'), preset('Glacier','#7adfff',{photo:'ice-cave',tilt:22,depth:38}), preset('Mist','#80b3aa',{photo:'volcano-morning',tilt:6,depth:10})],
+  },
+  raster: {
+    controls:[range('cell','Pixel size',4,48), range('radius','Trail radius',12,240)],
+    presets:[preset('Raster','#f4bf53'), preset('Blocks','#ef985a',{photo:'tiger',cell:32,radius:150}), preset('Grain','#6f93ff',{photo:'wave',cell:5,radius:48})],
+  },
+})
+
 addContent(panels)
 
 // Presets keep library defaults for settings they do not name.
@@ -783,8 +963,8 @@ export function settingsFor(id) {
           ? '#' + [...raw.slice(1,4)].map(x => x+x).join('')
           : raw.slice(0,7) : ({white:'#ffffff', black:'#000000'})[raw] ?? null
         break
-      case 'text': if (raw === 'none' && !control.name.startsWith('--')) value = ''
+      case 'text': if (raw === 'browser message' || raw === 'none' && !control.name.startsWith('--')) value = ''
     }
-    return {...control, default:value, raw, description}
+    return {...control, default:'default' in control ? control.default : value, raw, description}
   })
 }

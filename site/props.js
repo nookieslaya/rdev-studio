@@ -367,5 +367,5 @@ export const properties = {
     ['--fan-card', null, 'length', 'clamp(210px, 12vw + 140px, 370px)', 'Width of a card.'],
     ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.']
   ],
-  preset: [accent('Shared color of every field in the form.', '#d1f68a')]
+  preset: [accent('Shared color of every field in the form.', '#ff7a4d')]
 }
