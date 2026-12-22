@@ -46,8 +46,7 @@ export function check(label, condition, details) {
   expect(condition, details === undefined ? label : label + ' ' + JSON.stringify(details)).toBeTruthy()
 }
 
-// The Code tab is the only place on an effect page that shows code.
+// The block under the preview is the only place on an effect page that shows code.
 export async function openCode(page, technology) {
-  await page.locator('#show-code').click()
   if (technology) await page.locator('#settings-' + technology).click()
 }

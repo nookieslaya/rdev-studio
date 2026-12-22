@@ -5,6 +5,18 @@ import {icon} from './icons.js'
 import {onShortcut} from './palette.js'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+// These tiles open and close by themselves while they are on screen.
+const looping = new Set(['range','color','tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'])
+
+function slide(range, end) {
+  const start = range.value, began = performance.now()
+  const move = now => {
+    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, now - began) / 900)
+    range.value = Math.round(start + (end - start) * (1 - (1 - t) ** 3))
+    if (t < 1 && range.isConnected) requestAnimationFrame(move)
+  }
+  requestAnimationFrame(move)
+}
 
 export function connectGallery() {
   const find = selector => document.querySelector(selector)
@@ -51,6 +63,7 @@ export function connectGallery() {
       if (grid.moveBefore) grid.moveBefore(tile, occupant)
       else grid.insertBefore(tile, occupant)
     })
+    find('#gallery h1').textContent = categories[category] ?? 'All effects'
     empty.hidden = visible.length > 0
     empty.querySelector('p').textContent = query ? `Nothing matches “${query}” with the selected filters.` : 'No effect matches the selected filters.'
     find('#gallery [role=status]').textContent = `${visible.length} ${visible.length === 1 ? 'effect' : 'effects'}`
@@ -78,6 +91,11 @@ export function connectGallery() {
   onShortcut(() => { search.focus(); search.select() })
   restore()
   apply()
+  // On phones the categories are one row, so bring the chosen one into it.
+  document.addEventListener('page-shown', () => {
+    const row = filters.querySelector('rdev-magnet')
+    row.scrollLeft = row.querySelector(':checked').parentElement.offsetLeft - 16
+  }, {once:true})
 
   // Effects start when a tile comes near the screen. Endless motion stops again outside it.
   const observer = new IntersectionObserver(entries => {
@@ -87,7 +105,30 @@ export function connectGallery() {
       stage.querySelector('rdev-fragment')?.toggleAttribute('paused', !isIntersecting)
     }
   }, {rootMargin:'300px'})
-  document.addEventListener('page-shown', () => { for (const tile of tiles.values()) observer.observe(tile) }, {once:true})
+  const onScreen = new Set()
+  let timer, turn = 0
+  // Neighbours take turns, so they never move all at once.
+  const step = () => {
+    turn++
+    let i = 0
+    for (const tile of onScreen) if ((turn + i++) % 3 === 0 && tile.firstElementChild.hasChildNodes()) tile.step()
+  }
+  const sync = () => {
+    clearInterval(timer)
+    if (onScreen.size && !document.hidden && !reduced.matches) timer = setInterval(step, 700)
+  }
+  const watcher = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) isIntersecting ? onScreen.add(target) : onScreen.delete(target)
+    sync()
+  }, {threshold:.3})
+  document.addEventListener('visibilitychange', sync)
+  reduced.addEventListener('change', sync)
+  document.addEventListener('page-shown', () => {
+    for (const tile of tiles.values()) {
+      observer.observe(tile)
+      if (tile.step) watcher.observe(tile)
+    }
+  }, {once:true})
 }
 
 function createTile(effect) {
@@ -217,9 +258,9 @@ function createTile(effect) {
       }
     })
   }
-  if (['tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'].includes(effect.slug)) for (const event of ['pointerenter','pointerleave','focusin','focusout']) {
-    tile.addEventListener(event, () => {
-      const active = tile.matches(':hover,:focus-within')
+  if (looping.has(effect.slug)) {
+    const show = active => {
+      tile.active = active
       const stage = tile.firstElementChild
       const trigger = stage.querySelector('rdev-tooltip button')
       trigger?.dispatchEvent(new PointerEvent(active ? 'pointerenter' : 'pointerleave', {pointerType:'mouse'}))
@@ -243,7 +284,19 @@ function createTile(effect) {
           part.animate([{transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`}, {transformOrigin:'0 0', transform:'none'}], {duration:360, easing:'cubic-bezier(.22,.72,.2,1)'})
         })
       }
-    })
+      const range = stage.querySelector('rdev-range')
+      if (range) slide(range, active ? 90 : 25)
+      const color = stage.querySelector('rdev-color')
+      if (color) {
+        const swatches = [...color.querySelectorAll('button[value]')].map(button => button.value)
+        color.value = swatches[(swatches.indexOf(color.value) + 1) % swatches.length]
+      }
+    }
+    // Pointing at the tile or focusing it holds the open state. The loop goes on afterwards.
+    const held = () => tile.matches(':hover,:focus-within')
+    for (const event of ['pointerenter','pointerleave','focusin','focusout'])
+      tile.addEventListener(event, () => { if (tile.active !== held()) show(held()) })
+    tile.step = () => { if (!held()) show(!tile.active) }
   }
   const star = tile.querySelector('.star')
   star.addEventListener('click', () => {

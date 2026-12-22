@@ -51,7 +51,16 @@ for (const [width, height, deviceScaleFactor] of [
             const cs = getComputedStyle(e)
             if (cs.visibility === 'hidden' || parseFloat(cs.fontSize) < 2) continue
             const st = []
-            for (let x = e; x; x = x.parentElement) st.push(rgb(getComputedStyle(x).backgroundColor))
+            for (let x = e; x; x = x.parentElement) {
+              // The chosen option gets its color from a highlight that slides behind it.
+              const slide = x.matches('rdev-segment > [aria-pressed=true]') ? getComputedStyle(x.parentElement.querySelector('.segment-pill'))
+                : x.matches('rdev-magnet > :has(:checked)') ? getComputedStyle(x, '::before') : null
+              if (slide) {
+                const color = rgb(slide.backgroundColor)
+                st.push([...color.slice(0, 3), color[3] * slide.opacity])
+              }
+              st.push(rgb(getComputedStyle(x).backgroundColor))
+            }
             let bg = [11, 18, 32, 1]
             for (const s of st.reverse()) if (s[3]) bg = over(s, bg)
             const fg = over(rgb(cs.color), bg)

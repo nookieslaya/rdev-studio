@@ -1,33 +1,11 @@
 main { min-width: 0; padding: 29px clamp(22px, 3.5vw, 60px) 42px; }
-.intro { margin: 30px 0 28px; }
 h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.04; letter-spacing: -.075em; margin: 0 0 10px; }
-.intro p { margin: 0; color: #a8b5ca; font-size: var(--text-15); }
-.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(230px, 19vw, 268px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
-.preview { min-width: 0; }
-.panel-head { display: flex; align-items: center; height: 49px; margin: 0; padding-inline: 19px; border-bottom: 1px solid var(--line); }
-.panel-head { justify-content: space-between; gap: 10px; }
-.tabs { display: flex; gap: 6px; }
-.tab { display: flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 5px; font-size: var(--text-13); color: var(--muted); }
-.tab.active { background: #1e2e4a; color: #fff; box-shadow: inset 0 0 0 1px #293f66; }.tab:hover { color: #fff; }
-.component-tag { color: #8b9cb8; font: var(--text-12) var(--mono); }
 .stage { position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; min-height: 390px; height: clamp(390px, 46dvh, 550px); background: #152032; }
 .stage::before { position: absolute; inset: -5px; content: ""; z-index: -2; background: url('/photos/cabin-2x.webp') center 46% / cover; filter: grayscale(.8) blur(2px); opacity: .24; }
 .stage::after { position: absolute; inset: 0; content: ""; z-index: -1; background: radial-gradient(ellipse at 50% 43%, transparent 15%, #080d15a8 100%); }
-.frame { position: absolute; pointer-events: none; inset: 17px; --stroke: #95a4be9c; background:
-  linear-gradient(var(--stroke),var(--stroke)) left top / 12px 1px,
-  linear-gradient(var(--stroke),var(--stroke)) left top / 1px 12px,
-  linear-gradient(var(--stroke),var(--stroke)) right top / 12px 1px,
-  linear-gradient(var(--stroke),var(--stroke)) right top / 1px 12px,
-  linear-gradient(var(--stroke),var(--stroke)) left bottom / 12px 1px,
-  linear-gradient(var(--stroke),var(--stroke)) left bottom / 1px 12px,
-  linear-gradient(var(--stroke),var(--stroke)) right bottom / 12px 1px,
-  linear-gradient(var(--stroke),var(--stroke)) right bottom / 1px 12px; background-repeat: no-repeat; }
 .fragment-stage rdev-fragment { width: min(53%, 258px); }
-.hint { display: flex; min-height: 46px; align-items: center; gap: 9px; padding: 6px 15px; border-top: 1px solid var(--line); font-size: var(--text-13); color: #a8b4c9; }
-.hint i { color: #9aa8c1; }
 #copy-command { margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 5px; color: #b9c9e4; }
 #copy-command:hover { background: #1f304c; }
-.controls { border-left: 1px solid var(--line); }
 .install-heading h2 { font-size: var(--text-15); font-weight: 580; letter-spacing: -.02em; }
 
 .demo-slider { display: block; margin: 15px 0 18px; }
@@ -46,20 +24,15 @@ h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.04; letter-spac
 .ink-print { display: block; padding: .6em; background: #f2e9d5; color: #242124; font: 900 clamp(3rem,10vw,6rem)/1 system-ui; }
 .spotlight-sample { padding: 12px; font: italic 500 clamp(3.75rem, 2rem + 5vw, 8rem)/.91 Georgia, serif; letter-spacing: -.075em; cursor: crosshair; --spotlight-ink: #b7c7e3; }
 @media(max-width:1050px) {
-  main { padding-inline: 22px; }.workspace { grid-template-columns: minmax(0,1fr) 217px; }
-}
-@media(max-width:820px) {
+  main { padding-inline: 22px; }
 }
 @media(max-width:620px) {
-  main { padding: 22px 14px 32px; }.workspace { grid-template-columns: 1fr; }.controls { border: 0; border-top: 1px solid var(--line); }
-  .stage { min-height: 315px; height: 44dvh; max-height: 420px; }.panel-head { padding: 0 10px; }.component-tag { font-size: var(--text-12); }
-  .hint { font-size: var(--text-12); }.intro p { font-size: var(--text-15); }.brand .mark { margin-right: 6px; }
+  main { padding: 22px 14px 32px; }
+  .stage { min-height: 315px; height: 44dvh; max-height: 420px; }
 }
 .prism-stage { background: #0f1826; }
 .prism-stage::before { background-image: url('/photos/jellyfish.webp'); opacity: .12; filter: grayscale(1) blur(4px); }
 .prism-stage rdev-prism { width: min(76%, 420px); border-radius: 8px; box-shadow: 0 20px 48px #05080c80; cursor: crosshair; }
-@media(max-width:450px) {
-}
 .slats-stage { background: #131c2d; }
 .slats-stage::before { background-image: url('/photos/balloons.webp'); opacity: .13; }
 /* The backdrop repeats the default photo, so it goes away with it. */
@@ -69,10 +42,6 @@ h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.04; letter-spac
 .echo-stage { background: #141f32; }
 .echo-stage::before { background: radial-gradient(ellipse at center, #253859, transparent 70%); opacity: .6; filter: none; }
 .echo-sample { padding: 12px; font: 700 clamp(3.4rem, 2rem + 5vw, 7.8rem)/1.2 Georgia, serif; letter-spacing: -.065em; color: #e4eaf5; cursor: crosshair; }
-@media (max-width:820px) {
-}
-@media (max-width:620px) {
-}
 
 .ripple-stage { background: #111928; }
 .ripple-stage::before { background: radial-gradient(ellipse at 30% 25%, #223452, transparent 75%); filter: none; opacity: .8; }
@@ -145,7 +114,6 @@ h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.04; letter-spac
 .lenticular-stage rdev-lenticular { width: min(78%, 440px); border-radius: 5px; }
 .lenticular-stage img:not([slot]) { aspect-ratio: 1.55; object-fit: cover; }
 
-.panel-head { height: auto; min-height: 49px; flex-wrap: wrap; padding-block: 7px; }
 
 .stage.material-stage { background: #152135; }
 .material-stage::before { background: none; }

@@ -62,8 +62,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   const complete = name === 'hero' || name === 'preset'
   const el = complete ? mountTemplate(name) : document.createElement('rdev-' + name)
   document.title = title + ' · rdev/studio'
-  document.querySelector('.crumb strong').textContent = document.querySelector('h1').textContent = title
-  document.querySelector('.component-tag').textContent = complete ? 'HTML / React' : '<rdev-' + name + '>'
+  document.querySelector('h1').textContent = title
   document.querySelector('.intro p').textContent = details[name]?.[0] ?? blurb + '.'
   document.querySelector('.hint span').textContent =
     category === 'backgrounds'
@@ -98,6 +97,10 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   let fit
   function apply(current) {
     if (name === 'contour') el.style.color = ink(current.get('--ground'), '#183d31')
+    if (name === 'color' || name === 'range') {
+      const field = current.get(`--${name}-field`)
+      el.style.setProperty('--field-ink', field ? ink(field, '#20251f') : '')
+    }
     if (name === 'dock') {
       const on = current.has('colorful')
       el.toggleAttribute('data-colorful', on)

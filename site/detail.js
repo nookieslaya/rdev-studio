@@ -1,9 +1,10 @@
 import {rememberStage} from './stackblitz.js'
-import {effectUrl, galleryUrl, galleryBack, readRoute} from './routes.js'
+import {effectUrl, galleryBack, readRoute} from './routes.js'
 import {renderGuide} from './effect-guide.js'
 import {connectSettings} from './settings.js'
 import {initVariantDemo} from './demos/variants.js'
-import {effects as catalog, categories, readOrder, recall, isFavourite, toggleFavourite} from './catalog.js'
+import {connectSide} from './side.js'
+import {effects as catalog, readOrder, recall, isFavourite, toggleFavourite} from './catalog.js'
 
 const $=s=>document.querySelector(s)
 const selected = readRoute(location.href).slug
@@ -16,8 +17,7 @@ const path = './demos/behaviors/' + behavior + '.js'
 rememberStage($('.stage'), behaviors[path] && path)
 await import('../elements/index.js')
 behaviors[path]?.connect($('.stage'))
-$('.crumb-category').textContent = categories[current.category]
-$('.crumb-category').href = galleryUrl({category:current.category})
+connectSide($('.side'), current)
 
 // Follow the order the visitor last saw in the gallery.
 const order = readOrder(selected)
@@ -37,24 +37,13 @@ showFavourite()
 
 connectSettings($('.properties'), $('#source'), current, files)
 renderGuide($('#guide'), selected)
-const tabs = [...document.querySelectorAll('.tabs [role="tab"]')]
-function activateTab(active) {
-  for (const tab of tabs) {
-    const selected = active === tab
-    tab.tabIndex = selected ? 0 : -1
-    tab.setAttribute('aria-selected', String(selected))
-    tab.classList.toggle('active', selected)
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
-  }
+
+// The code grows and the preview makes room for it.
+const grow = document.createElement('rdev-press-button')
+grow.innerHTML = '<button type="button" aria-expanded="false" aria-controls="settings-example">Show more</button>'
+grow.firstElementChild.onclick = ({currentTarget:button}) => {
+  const open = $('.workspace').classList.toggle('open')
+  button.setAttribute('aria-expanded', open)
+  button.textContent = open ? 'Show less' : 'Show more'
 }
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateTab(tab))
-  tab.addEventListener('keydown', event => {
-    const positions = {ArrowLeft:(index + tabs.length - 1) % tabs.length, ArrowRight:(index + 1) % tabs.length, Home:0, End:tabs.length - 1}
-    if (!Object.hasOwn(positions, event.key)) return
-    event.preventDefault()
-    const next = tabs[positions[event.key]]
-    next.focus()
-    activateTab(next)
-  })
-})
+$('#code-title').after(grow)

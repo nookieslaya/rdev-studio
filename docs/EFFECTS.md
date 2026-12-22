@@ -692,7 +692,7 @@ form {
 - **Scale** (`@rdev-studio/styles/scale`, React: `Scale`) — wrap a horizontal `input[type="range"]` in `<rdev-scale>`. Set the distance between the tick marks with `--scale-step`.
 - **Magnet** (`@rdev-studio/styles/magnet`, React: `Magnet`) — put labels inside `<rdev-magnet>`, each with a directly nested radio button of the same name. Name the group with a fieldset and a legend. The highlight takes the shape of the label. Set its opacity with `--magnet-strength` (0–1, default 0.2) or the React `strength` prop. Magnet uses light DOM and low-specificity `:where()` rules, so page CSS can style the highlight directly with `rdev-magnet > label:has(> :checked)::before`.
 
-In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code tab. The reduced motion preference turns the animations off but still marks the active field or the selected value.
+In React, pass the state, the control ref and onChange to the native field. HTML and JSX examples are in the Code section. The reduced motion preference turns the animations off but still marks the active field or the selected value.
 
 ## React and TypeScript
 

@@ -91,6 +91,10 @@ for (const { slug } of [...effects, { slug: 'gallery' }]) {
 }
 async function fan(page) {
   const input = page.locator('[name=--fan-card]')
+  // Wait until the page has fitted the cards to the stage.
+  await expect
+    .poll(() => input.evaluate((e) => document.querySelector('.stage [style*="--fan-card"]')?.style.getPropertyValue('--fan-card') === e.value + 'px'))
+    .toBe(true)
   const value = await input.inputValue()
   const check = async (size) => {
     await expect(input).toHaveValue(size)

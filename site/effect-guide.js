@@ -105,8 +105,8 @@ const guides = {
   autoplay: ["Put your range inputs inside `<rdev-autoplay>`. A pointer moves them one by one, as a person would, so your own code reacts without changes. `data-autoplay=\"1.35 0.7\"` on an input sets the values to visit. The pointer stops as soon as someone uses the inputs, and comes back about four seconds after they leave. With reduced motion it never starts."],
   glow: ["Put your cards directly inside `<rdev-glow>`. The light follows the border of each card, with the corner radius you gave it. The cards sit in a CSS grid, so set your own `grid-template-columns` and `gap` when you need another layout. For a different color on one card, set `--glow-color` on that card."],
   'card-fan': ["Put the cards directly inside `<rdev-card-fan>`. A card can be a photo, a link or anything else, and you can add as many as you like. Wrap a card in `<rdev-holo>` for the shiny foil: all cards then share one light. Add `fit` to shrink the cards when there is too little room."],
-  hero: ["Copy the whole section from the Code tab and put in your own headline, links and photos. Add or remove cards as you like: the fan centers them by itself."],
-  preset: ["Copy the whole form from the Code tab. It saves the name, intensity and photo in this browser. To save them on your server, give `connectPreset` your own function as the second argument."]
+  hero: ["Copy the whole section from the Code section and put in your own headline, links and photos. Add or remove cards as you like: the fan centers them by itself."],
+  preset: ["Copy the whole form from the Code section. It saves the name, intensity and photo in this browser. To save them on your server, give `connectPreset` your own function as the second argument."]
 }
 
 export function prose(target, content) {

@@ -5,6 +5,7 @@ import './gallery.css'
 import '../examples/hero/hero.css'
 import './site.css'
 import './holo-card.css'
+import './blocks.css'
 import {homeUrl, legacyUrl, readRoute} from './routes.js'
 import {drawIcons} from './icons.js'
 import {connectInstall} from './install.js'
@@ -25,7 +26,7 @@ async function showPage() {
   }
   if (page !== 'detail') await import('../elements/index.js')
   drawIcons()
-  // An effect page shows code in one place, its Code tab.
+  // An effect page shows code in one place, under the preview.
   if (page === 'detail') {
     document.getElementById('install').remove()
     document.querySelector('.site-footer [href="#install"]').href = homeUrl() + '#install'

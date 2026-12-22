@@ -267,7 +267,8 @@ test('scenes keep the height of the preview in low and wide windows', async ({ p
               )
               const card = stage.querySelector('rdev-badge')?.shadowRoot.querySelector('article')
               return (
-                box.height <= parseFloat(getComputedStyle(stage).minHeight) + 1 &&
+                // The stage fills the room beside the settings, and its scene never makes it taller.
+                document.querySelector('.workspace').offsetHeight <= Math.max(innerHeight, 832) &&
                 [...parts, ...(card ? [card] : [])].every((part) => {
                   const inner = part.getBoundingClientRect()
                   return inner.top >= box.top && inner.bottom <= box.bottom

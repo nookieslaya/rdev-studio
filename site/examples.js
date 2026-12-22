@@ -24,20 +24,20 @@ const twoLines = value => word(value).replace(/ (?=\S+$)/, '<br>')
 const places = [['ice-cave', 'Iceland'], ['milky-way', 'Chile'], ['balloons', 'Türkiye'], ['aurora', 'Norway'], ['volcano', 'USA'], ['wave', 'Portugal'], ['eruption', 'Iceland'], ['cabin', 'Finland']]
 // The photos of the preview, one per line.
 const scene = (key, get) => (content[key].markup?.({get}) ?? image(get('photo'))).split('\n').map(line => line.replace(/^ {2}/, ''))
-// Photos on the dark background of the preview.
-const night = '<div class="night">'
-const onNight = css => css + '\n.night { display: grid; place-items: center; padding: 48px 24px; background: #101a2e; overflow: clip; }'
+// Photos on the background of the preview: the color of the preset, or dark.
+const frame = '<div class="frame">'
+const framed = (css, get) => css + `\n.frame { display: grid; place-items: center; padding: 48px 24px; background: ${get('ground') || '#101a2e'}; overflow: clip; }`
 const pair = key => get => ({
-  css:onNight(`rdev-${key} {
+  css:framed(`rdev-${key} {
   width: min(100%, 440px);
   border-radius: 5px;
   img:not([slot]) { aspect-ratio: 1.55; object-fit: cover; }
-}`),
-  wrap:night, children:scene(key, get)
+}`, get),
+  wrap:frame, children:scene(key, get)
 })
 const single = (key, width, radius) => get => ({
-  css:onNight(`rdev-${key} { width: min(100%, ${width}px); border-radius: ${radius}px; }`),
-  wrap:night, children:scene(key, get)
+  css:framed(`rdev-${key} { width: min(100%, ${width}px); border-radius: ${radius}px; }`, get),
+  wrap:frame, children:scene(key, get)
 })
 // One line of large text on the dark background of the preview.
 const headline = '<h2 class="headline">'
@@ -118,6 +118,8 @@ const desk = (extra = '', head = false) => `.desk {
 const trip = ['<header>', `  ${image('volcano-morning')}`, '  <span><strong>Fire line</strong><br>Iceland · 24 frames</span>', '</header>']
 const green = 'min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: #234f42; color: white; font: 600 15px system-ui;'
 const line = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" /></svg>`
+// White text when the chosen field background is dark.
+const fieldInk = (selector, field) => field && ink(field, '#20251f') === '#ffffff' ? `\n${selector} { color: #ffffff; }` : ''
 const strokes = size => `svg { width: ${size}px; height: ${size}px; fill: none; stroke: currentColor; stroke-width: 1.8; }`
 
 // One form field on the dark background of the preview. The native control and its label stay yours.
@@ -569,20 +571,20 @@ rdev-drift { aspect-ratio: 6 / 5; margin-bottom: 14px; border-radius: 24px; }`,
   slats:single('slats', 400, 0),
   prism:single('prism', 420, 8),
   halftone:get => ({
-    css:onNight(`rdev-halftone { width: min(100%, 440px); border-radius: 12px; }${get('material') === 'text' ? '\n.ink-print { display: block; padding: .6em; background: #f2e9d5; color: #242124; font: 900 clamp(3rem, 10vw, 6rem)/1 system-ui; }' : ''}`),
-    wrap:night, children:scene('halftone', get)
+    css:framed(`rdev-halftone { width: min(100%, 440px); border-radius: 12px; }${get('material') === 'text' ? '\n.ink-print { display: block; padding: .6em; background: #f2e9d5; color: #242124; font: 900 clamp(3rem, 10vw, 6rem)/1 system-ui; }' : ''}`, get),
+    wrap:frame, children:scene('halftone', get)
   }),
   fragment:get => ({
-    css:onNight(`rdev-fragment { width: min(60%, 264px); margin: 48px; }`),
-    wrap:night, children:scene('fragment', get)
+    css:framed(`rdev-fragment { width: min(60%, 264px); margin: 48px; }`, get),
+    wrap:frame, children:scene('fragment', get)
   }),
   'card-fan':get => ({
-    css:onNight(`rdev-card-fan {
+    css:framed(`rdev-card-fan {
   width: 100%;
   rdev-holo { width: 100%; border-radius: 12px; box-shadow: 0 16px 34px -12px #01030acc; }
   img { aspect-ratio: 5 / 7; object-fit: cover; }
-}`),
-    uses:['holo'], wrap:night, children:scene('card-fan', get)
+}`, get),
+    uses:['holo'], wrap:frame, children:scene('card-fan', get)
   }),
   lenticular:pair('lenticular'),
   aperture:pair('aperture'),
@@ -597,7 +599,7 @@ rdev-drift { aspect-ratio: 6 / 5; margin-bottom: 14px; border-radius: 24px; }`,
     children:scene('seam', get)
   }),
   holo:get => ({
-    css:onNight(`rdev-holo { width: min(100%, 290px); border-radius: 4.6% / 3.3%; }
+    css:framed(`rdev-holo { width: min(100%, 290px); border-radius: 4.6% / 3.3%; }
 /* The card is ordinary HTML. A single photo works too. */
 .collectible {
   container-type: inline-size;
@@ -614,11 +616,11 @@ rdev-drift { aspect-ratio: 6 / 5; margin-bottom: 14px; border-radius: 24px; }`,
 }
 .collectible-name { top: 5cqi; font-size: 8cqi; path { fill: #12352a; } }
 .collectible-kind { top: 99cqi; font-size: 4.5cqi; }
-.collectible-foot { bottom: 6cqi; font-size: 4cqi; }`),
-    wrap:night, children:scene('holo', get)
+.collectible-foot { bottom: 6cqi; font-size: 4cqi; }`, get),
+    wrap:frame, children:scene('holo', get)
   }),
-  orbit:() => ({
-    css:onNight(`rdev-orbit {
+  orbit:get => ({
+    css:framed(`rdev-orbit {
   width: min(100%, 340px);
   box-sizing: border-box;
   padding: 36px;
@@ -629,22 +631,22 @@ rdev-drift { aspect-ratio: 6 / 5; margin-bottom: 14px; border-radius: 24px; }`,
   text-align: center;
   h3 { margin: 12px 0; font-size: 48px; line-height: 1; }
   button { width: 100%; padding: 14px; border: 0; border-radius: 99px; background: #323255; color: white; font: inherit; }
-}`),
-    wrap:night,
+}`, get),
+    wrap:frame,
     children:['<small>STUDIO / PRO PLAN</small>', '<h3>$49</h3>', 'per month', '<p>Unlimited projects<br>Priority support</p>', '<button type="button">Choose Pro</button>']
   }),
-  stack:() => ({
-    css:onNight(`rdev-stack {
+  stack:get => ({
+    css:framed(`rdev-stack {
   width: 180px;
   aspect-ratio: 4 / 5;
   img { border-radius: 8%; object-fit: cover; }
-}`),
-    wrap:night, children:['balloons', 'jellyfish', 'eruption', 'lorikeet', 'cabin-2x'].map(name => image(name))
+}`, get),
+    wrap:frame, children:['balloons', 'jellyfish', 'eruption', 'lorikeet', 'cabin-2x'].map(name => image(name))
   }),
   glow(get) {
     const colors = get('each') === 'false' ? '' : '\n' + glowCards.map(([,,, color], i) => `  &:nth-child(${i + 1}) { --glow-color: ${color}; }`).join('\n')
     return {
-      css:onNight(`rdev-glow {
+      css:framed(`rdev-glow {
   width: min(100%, 700px);
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
@@ -662,8 +664,8 @@ rdev-drift { aspect-ratio: 6 / 5; margin-bottom: 14px; border-radius: 24px; }`,
   h3 { margin: 14px 0 6px; }
   p { margin: 0; color: #b4c1d8; }
   @media (max-width: 540px) { &:nth-child(n) { grid-column: 1 / -1; } }
-}`),
-      wrap:night,
+}`, get),
+      wrap:frame,
       children:glowCards.flatMap(([name], i) => [
         '<article class="glow-card">',
         '  ' + icon(name).replace(/<svg[^>]*>/, '<svg viewBox="0 0 24 24" aria-hidden="true">'),
@@ -1003,13 +1005,13 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
     children:[['What if we see no lights?', 'It happens. You can join another group that winter and pay only for the cabin.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
       .flatMap(([question, answer], i) => [`<details${i ? '' : ' open'}>`, `  <summary>${question}</summary>`, `  <div><div class="answer">${answer}</div></div>`, '</details>'])
   }),
-  range:() => ({
-    css:desk('\nrdev-range { width: 100%; }\n.desk label { justify-self: start; font-weight: 600; }'),
+  range:get => ({
+    css:desk('\nrdev-range { width: 100%; }\n.desk label { justify-self: start; font-weight: 600; }' + fieldInk('.desk rdev-range label > *', get('--range-field'))),
     wrap:'<form class="desk">', before:['<label for="opacity">Opacity</label>'],
     children:['<input id="opacity" name="opacity" type="range" min="0" max="100" step="5" value="65">']
   }),
-  color:() => ({
-    css:desk('\nrdev-color { width: 100%; }\n.desk label { justify-self: start; font-weight: 600; }'),
+  color:get => ({
+    css:desk('\nrdev-color { width: 100%; }\n.desk label { justify-self: start; font-weight: 600; }' + fieldInk('rdev-color input[type="text"]', get('--color-field'))),
     wrap:'<form class="desk">', before:['<label for="accent">Accent</label>'],
     children:['<input id="accent" name="accent" type="color" value="#52ffc9">']
   }),

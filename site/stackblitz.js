@@ -2,7 +2,6 @@ let scene, pending, submit
 
 export function rememberStage(stage, behavior) {
   scene = {stage, behavior, markup:stage.outerHTML, sheets:[...document.styleSheets]}
-  // The stage is hidden while the Code tab is open, so keep its last visible size.
   new ResizeObserver(measure).observe(stage)
 }
 

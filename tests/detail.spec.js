@@ -22,10 +22,14 @@ test('live settings and remembered technology', async ({ page: p }) => {
   check('technology remembered', /from '@rdev-studio\/styles\/react'/.test(await code()))
 })
 
-test('tabs and copy', async ({ page }) => {
+test('code grows and copies', async ({ page }) => {
   await go(page, '/effects/fragment/')
-  await page.locator('#show-preview').press('End')
-  await expect(page.locator('#source')).toBeVisible()
+  const height = () => page.locator('#source').evaluate(el => el.offsetHeight)
+  const before = await height()
+  await page.getByRole('button', { name: 'Show more' }).click()
+  await expect.poll(height).toBeGreaterThan(before + 100)
+  await page.getByRole('button', { name: 'Show less' }).click()
+  await expect.poll(height).toBe(before)
   await clipboard(page)
   for (const name of ['HTML', 'Source']) {
     await openCode(page, name)

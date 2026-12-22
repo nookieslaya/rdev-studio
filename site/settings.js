@@ -9,7 +9,7 @@ import {examples} from './examples.js'
 import {codeLines, languageOf} from './highlight.js'
 import {templateFiles} from './demos/templates.js'
 
-// The table under the preview, and the Code tab: the only place that shows code.
+// The table under the preview, and the code block: the only place that shows code.
 export function connectSettings(section, card, effect, files) {
   const key = effect.slug
   const isPart = row => row[0].startsWith('::part(')
@@ -64,8 +64,6 @@ export function connectSettings(section, card, effect, files) {
   }
   for (const [name, where, fallback, description] of parts[key] ?? []) addRow(name, where, null, null, fallback, description)
   const main = openButton(effect, () => opens(technology) ? technology : 'HTML', openCode)
-  document.querySelector('.panel-head').append(main)
-  card.classList.add('reference')
   const head = card.querySelector('.settings-head')
   const list = head.querySelector('.frameworks')
   const tabs = document.createElement('rdev-tabs')
@@ -99,7 +97,7 @@ export function connectSettings(section, card, effect, files) {
   const copy = head.querySelector('.copy-example')
   const wrap = document.createElement('rdev-press-button')
   wrap.append(copy)
-  head.append(wrap)
+  head.append(wrap, main)
   connectCopy(copy, code)
   section.addEventListener('settingschange', render)
   select(technologies.indexOf(technology))

@@ -953,6 +953,8 @@ for (const [id, panel] of Object.entries(panels))
     for (const preset of panel.presets) if (!(s.name in preset.values)) preset.values[s.name] = s.default
 
 // Scenes that fill the whole view: a different page background would not show.
+// Photo effects stand on the color of their preset. Seam and Fragment draw lines in that color.
+export const grounded = new Set('slats prism raster diorama halftone press bevel lenticular aperture peel holo card-fan stack'.split(' '))
 export const covered = new Set('roll shine hold burst press-button morph segment submit trace pointer tug glimpse trail roam toss wake peek sideways expand sidebar bento chapters curtain spill canopy squish reveal fold split pile beams drift badge fluid bubble contour warp aurora'.split(' '))
 
 export function settingsFor(id) {

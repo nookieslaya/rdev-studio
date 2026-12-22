@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- The gallery and effect pages have a new look with one color for each job: lilac to find, rose to name, mint to change and plum for code. A side menu lists every category and its effects. Preview, Customize and code are visible together, and Show more gives the code most of the screen.
+
+- The eleven interface tiles in the gallery, from Range to Transition, have their own background colors and play by themselves while on screen. The older form tiles have their own colors too.
+
+- The bars of the logo in the header slide in a short wave and change color on hover and keyboard focus.
+
+- Photo effects stand on the color of their preset, in the preview and in the copied code. The background switch still offers dark and light.
+
+- Color and Range keep their text readable on the dark Night preset, in the preview and in the copied code.
+
 ## 0.40.0
 
 - Every effect page now has Customize with presets, undo and redo, Shuffle locks, shareable settings, comparison and live code. Edit headlines, captions and words in Expand, Assemble, Cipher, Swell, Ticker, Rotor, Flow, Echo, Ripple, Card Fan Hero, Aurora, Dots, Fluid, Beams, Contour and Warp. Primary site buttons now use a light background.

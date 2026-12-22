@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#2b1036">
   <!-- page metadata -->
 </head>
 <body>
@@ -82,54 +82,39 @@
     </section>
   </main>
   <main id="gallery" hidden>
-    <div class="gallery-head">
-      <h1>Effect gallery</h1>
-      <p>Every tile is live. Hover, touch or click before you choose.</p>
-    </div>
+    <div class="gallery-head"><h1>All effects</h1><p>Every tile is live. Hover, touch or click before you choose.</p></div>
     <form class="filters" aria-label="Filters and sorting">
       <fieldset class="categories"><legend class="visually-hidden">Category</legend><rdev-magnet></rdev-magnet></fieldset>
-      <label class="picker">Interaction<rdev-select-motion><select name="trigger"><option value="">Any</option></select></rdev-select-motion></label>
-      <label class="picker">Sort<rdev-select-motion><select name="sort"><option value="">Newest</option><option value="name">Alphabetical</option><option value="favorites">Favorites first</option></select></rdev-select-motion></label>
+      <div class="pickers">
+        <label class="picker">Interaction<rdev-select-motion><select name="trigger"><option value="">Any</option></select></rdev-select-motion></label>
+        <label class="picker">Sort<rdev-select-motion><select name="sort"><option value="">Newest</option><option value="name">Alphabetical</option><option value="favorites">Favorites first</option></select></rdev-select-motion></label>
+      </div>
     </form>
     <p class="visually-hidden" role="status"></p>
     <div class="grid"></div>
     <div class="empty" hidden><h2>No matching effects</h2><p></p><button type="button">Clear filters</button></div>
   </main>
   <main id="detail" hidden>
-    <nav class="effect-bar" aria-label="Effect navigation">
-      <a class="back" href="{{gallery}}"><i data-icon="back"></i>Gallery</a>
-      <div class="crumb"><a class="crumb-category" href="{{gallery}}">Single photo</a> <span aria-hidden="true">/</span> <strong>Fragment</strong></div>
-      <div class="neighbours"><a class="previous" rel="prev"><i data-icon="back"></i><span></span></a><a class="next" rel="next"><span></span><i data-icon="forward"></i></a></div>
-    </nav>
-    <section class="intro">
-      <div class="title-row"><h1>Fragment</h1><button class="star" type="button" aria-label="Favorite" aria-pressed="false"><i data-icon="star"></i></button></div>
-      <p>Nine pieces of a photo join into one picture under the pointer.</p>
-    </section>
-      <div class="workspace">
-        <section class="preview" aria-label="Preview and code">
-          <div class="panel-head">
-            <div class="tabs" role="tablist" aria-label="Effect view">
-              <button id="show-preview" role="tab" aria-controls="view" aria-selected="true" class="tab active"><i data-icon="eye"></i>Preview</button>
-              <button id="show-code" role="tab" aria-controls="source" aria-selected="false" tabindex="-1" class="tab"><i data-icon="code"></i>Code</button>
-            </div>
-            <code class="component-tag">&lt;rdev-fragment&gt;</code>
-          </div>
-          <div id="view" role="tabpanel" aria-labelledby="show-preview">
-            <div class="stage">
-              <div class="frame" aria-hidden="true"></div>
-              <div id="art"></div>
-            </div>
-            <div class="hint"><i data-icon="mouse"></i><span>Hover over or touch the photo to join it</span></div>
-          </div>
-          <div id="source" role="tabpanel" aria-labelledby="show-code" hidden>
-            <div class="settings-code">
-              <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><select aria-label="Source file" hidden></select><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
-              <pre id="settings-example" role="tabpanel" tabindex="0"><code></code></pre>
-            </div>
-          </div>
-        </section>
-        <aside class="controls"></aside>
-      </div>
+    <div class="workspace">
+      <nav class="side" aria-label="All effects"><a class="back" href="{{gallery}}"><i data-icon="back"></i>Gallery</a><rdev-fold></rdev-fold></nav>
+      <section class="intro">
+        <div class="title-row"><h1>Fragment</h1><button class="star" type="button" aria-label="Favorite" aria-pressed="false"><i data-icon="star"></i></button></div>
+        <p>Nine pieces of a photo join into one picture under the pointer.</p>
+        <div class="neighbours"><rdev-spill><a class="previous" rel="prev"><i data-icon="back"></i><span></span></a></rdev-spill><rdev-spill><a class="next" rel="next"><span></span><i data-icon="forward"></i></a></rdev-spill></div>
+      </section>
+      <section id="view" aria-label="Preview">
+        <div class="stage"><div id="art"></div></div>
+        <div class="hint"><i data-icon="mouse"></i><span>Hover over or touch the photo to join it</span></div>
+      </section>
+      <aside class="controls" aria-label="Customize"></aside>
+      <section id="source" aria-labelledby="code-title">
+        <h2 id="code-title">Code</h2>
+        <div class="settings-code">
+          <div class="settings-head"><div class="frameworks" role="tablist" aria-label="Technology"></div><select aria-label="Source file" hidden></select><button class="copy-example" type="button"><i data-icon="copy"></i><span>Copy</span></button></div>
+          <pre id="settings-example" role="tabpanel" tabindex="0"><code></code></pre>
+        </div>
+      </section>
+    </div>
     <section class="properties" id="settings" aria-label="How to use and settings">
       <div><h2>How to use</h2><ul id="guide"></ul></div>
       <div><h2>Settings</h2><table><thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody></tbody></table></div>
@@ -149,7 +134,7 @@
 &lt;/rdev-slats&gt;</code></pre></div></li>
     </ul>
   </section>
-  <footer class="site-footer"><a class="brand" href="{{home}}"><i class="mark" aria-hidden="true"></i><strong>rdev</strong><em>/</em>studio</a><p>Interactive effects as native HTML elements</p><nav aria-label="Footer"><a href="{{gallery}}">Gallery</a><a href="/themes/riftroom/">Themes</a><a href="#install">Install</a><a download href="/{{archive}}">Package {{version}}</a></nav></footer>
+  <footer class="site-footer"><a class="brand" href="{{home}}"><svg class="mark" viewBox="0 0 27 25" aria-hidden="true"><path d="M0 20.75 9.45 4h5.13L5.13 20.75Z"/><path d="M7.83 20.75 17.28 4h5.13L12.96 20.75Z"/><path d="M15.66 20.75 23.22 7.5 27 11l-5.67 9.75Z"/></svg><strong>rdev</strong><em>/</em>studio</a><p>Interactive effects as native HTML elements</p><nav aria-label="Footer"><a href="{{gallery}}">Gallery</a><a href="/themes/riftroom/">Themes</a><a href="#install">Install</a><a download href="/{{archive}}">Package {{version}}</a></nav></footer>
   <script type="module" src="/site/main.js"></script>
 </body>
 </html>

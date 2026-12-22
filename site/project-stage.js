@@ -11,7 +11,6 @@ export function projectStage({markup, stage}) {
   const doc = document.implementation.createHTMLDocument()
   doc.body.innerHTML = markup
   const root = doc.body.firstElementChild
-  root.querySelector('.frame')?.remove()
   const hosts = [...root.querySelectorAll('*')].filter(el => el.localName.startsWith('rdev-'))
   for (const host of hosts) {
     const tag = host.localName

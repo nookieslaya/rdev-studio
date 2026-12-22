@@ -101,7 +101,7 @@ test('mobile layout, live reduced motion and shuffle lock', async ({ page }) => 
   await openCode(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   // The preview keeps its full height so scenes are not cut.
-  await expect(page.locator('.customize > .preview')).not.toHaveCSS('position', 'sticky')
+  await expect(page.locator('#view')).not.toHaveCSS('position', 'sticky')
 })
 
 test('form customization keeps the saved preset and edits its confirmation safely', async ({page}) => {
@@ -177,11 +177,24 @@ test('phones keep a small preview above the panel', async ({ page }) => {
   const width = await stage.evaluate(el => el.offsetWidth)
   await page.locator('#set---pill-3').evaluate(row => row.scrollIntoView({ block: 'center' }))
   await expect(stage).toHaveClass(/mini/)
-  await expect(stage).toBeInViewport({ ratio: 1 })
+  // A scaled box can miss a full ratio by a rounding error.
+  await expect(stage).toBeInViewport({ ratio: .99 })
   expect(await stage.evaluate(el => el.offsetWidth)).toBe(width)
   await page.evaluate(() => scrollTo(0, 0))
   await expect(stage).not.toHaveClass(/mini/)
-  await page.locator('#show-code').click()
-  await page.locator('#set---pill-3').evaluate(row => row.scrollIntoView({ block: 'center' }))
-  await expect(stage).not.toHaveClass(/mini/)
 })
+
+for (const [slug, text] of [['color', 'input[type=text]'], ['range', 'label input']])
+  test(`${slug} keeps its field readable on a dark preset`, async ({ page }) => {
+    await go(page, `/effects/${slug}/`)
+    const field = page.locator(`.stage rdev-${slug} ${text}`)
+    await page.getByRole('radio', { name: 'Night' }).click()
+    await expect(field).toHaveCSS('color', 'rgb(255, 255, 255)')
+    await expect(page.locator('#settings-example')).toContainText('color: #ffffff;')
+    await page.locator('[data-action=compare]').click()
+    await expect(field).toHaveCSS('color', 'rgb(32, 37, 31)')
+    await page.locator('[data-action=compare]').click()
+    await page.getByRole('radio', { name: 'Clay' }).click()
+    await expect(field).toHaveCSS('color', 'rgb(32, 37, 31)')
+    await expect(page.locator('#settings-example')).not.toContainText('color: #ffffff;')
+  })

@@ -1,6 +1,4 @@
-import './customize.css'
-import { ink } from './demos/content.js'
-import { covered, panels, settingsFor } from './demos/panels.js'
+import { covered, grounded, panels, settingsFor } from './demos/panels.js'
 
 const paths = {
   Undo: 'M9 4 3 10l6 6M3 10h11q7 0 7 9',
@@ -20,6 +18,8 @@ const paths = {
   Share: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
   Preview: 'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
 }
+// Colors of a preset as flat bands.
+const bands = (tint) => `linear-gradient(90deg,${tint.map((c, i) => `${c} ${100 * i / tint.length}% ${100 * (i + 1) / tint.length}%`).join(',')})`
 const icon = (key) => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`
 const button = (action, label, body, tip = false) =>
   `<rdev-press-button><button data-action="${action}"${tip ? '' : ' title="' + label + '"'} aria-label="${label}">${body}</button></rdev-press-button>`
@@ -35,13 +35,13 @@ function keepInView(stage) {
   const narrow = matchMedia('(max-width:959.98px) and (min-height:600px)')
   let past = false
   const show = () => {
-    const small = past && narrow.matches && !holder.hidden
+    const small = past && narrow.matches
     if (small === stage.classList.contains('mini')) return
     if (small) {
       const { width, height } = stage.getBoundingClientRect()
       const top = $header().getBoundingClientRect().bottom
       const room = innerHeight * 0.3 - top
-      const scale = Math.min((room - 16) / height, 1)
+      const scale = Math.floor(Math.min((room - 16) / height, 1) * 1000) / 1000
       holder.style.setProperty('--mini-top', top + 'px')
       holder.style.setProperty('--mini-room', room + 'px')
       holder.style.paddingBottom = height + 'px'
@@ -122,13 +122,12 @@ export function customize(id, values, apply, play) {
     names.length > 1 && names.every((g) => visual.filter((s) => s.group === g).length >= 2) ? names : [null]
 
   $('#view').insertAdjacentHTML(
-    'afterbegin',
-    `<div class="tools">${replayButton}<rdev-tooltip>${button('compare', 'Compare', 'Compare', true)}<span hidden role="tooltip" id="compare-tip">Compare to defaults</span></rdev-tooltip>${covered.has(id) ? '' : segment('Background', ['Dark', 'Light', 'Checker'])}${segment('Width', ['Full', 'Mobile'])}</div><span id="badge" hidden>Showing defaults</span>${button('expand', 'Expand preview', '⤢')}`,
+    'beforeend',
+    `<div class="tools">${replayButton}<rdev-tooltip>${button('compare', 'Compare', 'Compare', true)}<span hidden role="tooltip" id="compare-tip">Compare to defaults</span></rdev-tooltip>${covered.has(id) ? '' : segment('Background', [...(grounded.has(id) ? ['Preset'] : []), 'Dark', 'Light', 'Checker'])}${segment('Width', ['Full', 'Mobile'])}</div><span id="badge" hidden>Showing defaults</span>`,
   )
   $('.controls').innerHTML =
-    `<div class="head"><strong>${icon('Behavior')} Customize</strong>${actionTip('undo', 'Undo', 'Undo')}${actionTip('redo', 'Redo', 'Redo')}${actionTip('shuffle', 'Shuffle', 'Shuffle')}${actionTip('reset', 'Reset all', 'Reset')}${actionTip('share', 'Copy link', 'Share')}</div>
-<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. <a href="#settings">How to use it</a> shows what to change.</p>`}${presets.length > 1 ? `<h3 id="preset-title">Presets</h3>
-<div class="presets" role="radiogroup" aria-labelledby="preset-title">${presets.map((p, i) => button('preset' + i, p.name, `<span class="mini" aria-hidden="true" style="background:linear-gradient(115deg,${p.tint.length > 1 ? p.tint.join(',') : p.tint[0] + ',' + p.tint[0]})"></span>` + p.name, true)).join('')}</div>` : ''}
+    `<div class="head"><h2>Customize</h2>${actionTip('undo', 'Undo', 'Undo')}${actionTip('redo', 'Redo', 'Redo')}${actionTip('shuffle', 'Shuffle', 'Shuffle')}${actionTip('reset', 'Reset all', 'Reset')}${actionTip('share', 'Copy link', 'Share')}</div>
+<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. <a href="#settings">How to use it</a> shows what to change.</p>`}${presets.length > 1 ? `<div class="presets" role="radiogroup" aria-label="Presets">${presets.map((p, i) => button('preset' + i, p.name, `<span class="mini" aria-hidden="true" style="background:${bands(p.tint)}"></span>` + p.name, true)).join('')}</div>` : ''}
 <div class="settings">${groups
       .map(
         (g) =>
@@ -165,7 +164,9 @@ export function customize(id, values, apply, play) {
     return result
   }
   function render() {
-    apply(serialize(comparing ? defaults : state), presets[comparing ? 0 : origin]?.name || presets[0].name)
+    const preset = presets[comparing ? 0 : origin] ?? presets[0]
+    apply(serialize(comparing ? defaults : state), preset.name)
+    $('#view').style.setProperty('--ground', preset.tint[0])
   }
   function update(patch, source, record = true, index) {
     const next = { ...state, ...patch }
@@ -207,12 +208,18 @@ export function customize(id, values, apply, play) {
     render()
     paint()
     values.clear()
-    for (const [key, value] of serialize(state)) values.set(key, value)
+    for (const [key, value] of code()) values.set(key, value)
     publish()
     if (replay && Object.keys(patch).length && !document.hidden && !reduced.matches) play()
   }
+  // The copied code stands on the same color as the preview.
+  function code(changes) {
+    const result = serialize(state, changes)
+    if (grounded.has(id)) result.set('ground', (presets[origin] ?? presets[0]).tint[0])
+    return result
+  }
   function publish() {
-    $('.properties').panelValues = serialize(state, changesOnly)
+    $('.properties').panelValues = code(changesOnly)
     $('.properties').dispatchEvent(new Event('settingschange'))
   }
   function parse(s, v) {
@@ -286,6 +293,7 @@ export function customize(id, values, apply, play) {
   $('#Width').onchange = ({ detail }) => $('.stage').classList.toggle('mobile', detail.value === 'Mobile')
 
   const background = $('#Background')
+  if (grounded.has(id)) stage.dataset.background = 'Preset'
   if (background) background.onchange = ({ detail }) => (stage.dataset.background = detail.value)
   keepInView(stage)
   $('.workspace').addEventListener('click', async (e) => {
@@ -298,11 +306,6 @@ export function customize(id, values, apply, play) {
       const name = a.slice(5)
       locks.has(name) ? locks.delete(name) : locks.add(name)
       b.setAttribute('aria-pressed', locks.has(name))
-    }
-    if (a === 'expand') {
-      const open = $('.preview').classList.toggle('expanded')
-      b.setAttribute('aria-expanded', open)
-      b.setAttribute('aria-label', (b.title = open ? 'Collapse preview' : 'Expand preview'))
     }
     if (a === 'restore') update(baseline)
     if (a === 'reset') {
@@ -413,17 +416,6 @@ export function customize(id, values, apply, play) {
       card.classList.toggle('modified', i === origin && selected < 0)
       card.setAttribute('aria-checked', i === selected)
     })
-
-    const live = settings
-      .filter((s) => s.type === 'color' && state[s.name]?.startsWith('#'))
-      .sort((a, b) => Number(state[b.name] !== baseline[b.name]) - Number(state[a.name] !== baseline[a.name]))
-      .map((s) => state[s.name])
-    const [a, b = a] = live.length ? live : (presets[origin] || presets[0]).tint
-    const style = $('.controls').style
-    style.setProperty('--first', a)
-    style.setProperty('--second', b)
-    style.setProperty('--ink', ink(a, '#000000'))
-    style.setProperty('--lock-color', a)
   }
   cards.forEach((card, i) => {
     card.setAttribute('role', 'radio')

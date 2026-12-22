@@ -1,7 +1,7 @@
 import {escapeField} from './demos/content.js'
 import {properties} from './props.js'
 import {examples} from './examples.js'
-import {panels} from './demos/panels.js'
+import {grounded, panels} from './demos/panels.js'
 import {assetUrls} from './cdn.js'
 // The words of the Toss preview scene.
 export const tossWords = 'Lemon, Ginger, Sea salt, Lime, Pink grapefruit, Mint, Yuzu, Blood orange, Basil, Passion fruit, Sour cherry, Peach, Honey, Coconut, Kiwi, Fig, Melon, Pear'
@@ -67,7 +67,7 @@ function connect(key, technology, {before = [], after = [], wrap, script, on = {
 }
 
 const read = (key, values) => examples[key](name =>
-  values.get(name) ?? String(panels[key].controls.find(control => control.name === name)?.default ?? ''))
+  values.get(name) ?? (name === 'ground' && grounded.has(key) ? panels[key].presets[0].tint[0] : null) ?? String(panels[key].controls.find(control => control.name === name)?.default ?? ''))
 // The HTML inside the element, with default settings.
 export const insides = key => read(key, new Map()).children.join('')
 
