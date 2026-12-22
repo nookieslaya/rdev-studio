@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.40.0
 
 - Every effect page now has Customize with presets, undo and redo, Shuffle locks, shareable settings, comparison and live code. Edit headlines, captions and words in Expand, Assemble, Cipher, Swell, Ticker, Rotor, Flow, Echo, Ripple, Card Fan Hero, Aurora, Dots, Fluid, Beams, Contour and Warp. Primary site buttons now use a light background.
 
