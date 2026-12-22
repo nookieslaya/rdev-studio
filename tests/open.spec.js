@@ -36,7 +36,7 @@ test('open current HTML and React settings at phone width', async ({page}) => {
     expect([...data.keys()].filter(key => key.startsWith('project[files]')).sort()).toEqual(paths.map(path => 'project[files][' + path + ']').sort())
     const code = file(react ? 'src/Example.jsx' : 'index.html')
     expect(code).toContain(react ? 'gap={40}' : 'gap="40"')
-    expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.35.0/public/photos/cabin.webp')
+    expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.39.0/public/photos/cabin.webp')
     const pkg = JSON.parse(file('package.json'))
     expect(pkg.dependencies['@rdev-studio/styles']).toBe(version)
     expect(JSON.parse(data.get('project[dependencies]'))).toEqual(pkg.dependencies)
@@ -126,7 +126,7 @@ test('registry lists standalone components for every effect', async ({request}) 
   }
 })
 
-const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.35.0/public/'
+const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.39.0/public/'
 const library = `https://cdn.jsdelivr.net/npm/@rdev-studio/styles@${version}/lib/`
 
 async function draw(page, file, size) {

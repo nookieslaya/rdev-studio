@@ -62,6 +62,15 @@ for (const { slug } of effects.filter((e) => !['hero', 'preset'].includes(e.slug
   })
 }
 
+// Photos load from an older release, so each one has to be there already.
+test('every photo of an example has a working address', async ({ request }) => {
+  const found = new Set(Object.keys(examples).flatMap((id) => example(id, 'HTML', new Map())
+    .flatMap(([line]) => line.match(/https:\/\/cdn[^"') ]+/g) ?? [])))
+  expect(found.size).toBeGreaterThan(10)
+  const answers = await Promise.all([...found].map(async (url) => [url, (await request.head(url)).status()]))
+  expect(answers.filter(([, status]) => status !== 200)).toEqual([])
+})
+
 test('example styles stay inside the example', () => {
   for (const id of Object.keys(examples)) {
     const css = example(id, 'HTML', new Map()).map(([line]) => line).join('\n').match(/<style>([^]*?)<\/style>/)[1]
