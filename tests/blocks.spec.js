@@ -6,7 +6,7 @@ test('side menu opens one category at a time and leads to other effects', async 
   const current = side.locator('[aria-current]')
   await expect(current).toHaveText('Slats')
   await expect(current).toBeInViewport({ ratio: 1 })
-  await side.getByText('Buttons', { exact: true }).click()
+  await side.getByText('Button effects', { exact: true }).click()
   await expect(side.getByRole('link', { name: 'Roll' })).toBeVisible()
   await expect(current).toBeHidden()
   await side.getByRole('link', { name: 'Roll' }).click()
@@ -20,7 +20,7 @@ test('on phones the menu is one row with the open effect in view', async ({ page
   await expect(page.locator('.side [aria-current]')).toBeInViewport({ ratio: 1 })
   await expect(page.locator('.side summary').first()).toBeHidden()
   await go(page, '/gallery/?category=buttons')
-  await expect(page.locator('.categories label', { hasText: 'Buttons' })).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('.categories label', { hasText: 'Button effects' })).toBeInViewport({ ratio: 1 })
 })
 
 test('photo previews and their code take the color of the preset', async ({ page }) => {
@@ -37,14 +37,32 @@ test('photo previews and their code take the color of the preset', async ({ page
 test('gallery heading follows the category', async ({ page }) => {
   await go(page, '/gallery/')
   await expect(page.locator('#gallery h1')).toHaveText('All effects')
-  await page.locator('.categories label', { hasText: 'Buttons' }).click()
-  await expect(page.locator('#gallery h1')).toHaveText('Buttons')
+  await page.locator('.categories label', { hasText: 'Button effects' }).click()
+  await expect(page.locator('#gallery h1')).toHaveText('Button effects')
+})
+
+test('plain and effect buttons and cards lead to each other', async ({ page }) => {
+  for (const [plain, category, name, sample] of [['button', 'buttons', 'Button effects', 'shine'], ['card', 'cards', 'Card effects', 'orbit']]) {
+    await go(page, '/effects/' + plain + '/')
+    await page.locator('.related a').click()
+    await expect(page).toHaveURL('/gallery/?category=' + category)
+    await expect(page.locator('#gallery h1')).toHaveText(name)
+    await go(page, '/effects/' + sample + '/')
+    await page.locator('.related a').click()
+    await expect(page).toHaveURL('/effects/' + plain + '/')
+    // Firefox reports files that a page was still loading when it is left.
+    await expect(page.locator('main:visible')).toHaveCount(1)
+    await page.waitForLoadState('networkidle')
+  }
+  await go(page, '/effects/holo/')
+  await expect(page.locator('.related')).toHaveCount(0)
 })
 
 test('interface tiles play by themselves and rest with reduced motion', async ({ page }) => {
   await go(page, '/gallery/')
   const range = page.locator('[data-slug=range] input[type=range]')
   const color = page.locator('[data-slug=color] input[type=color]')
+  await range.scrollIntoViewIfNeeded()
   await expect(range).toHaveValue('90')
   await expect(range).toHaveValue('25')
   await expect(color).not.toHaveValue('#52ffc9')

@@ -1,4 +1,4 @@
-import {effects} from './catalog.js'
+import {effects, retired} from './catalog.js'
 
 export const origin = 'https://effects.rdev.website'
 export const homeUrl = () => '/'
@@ -31,7 +31,8 @@ export function readRoute(url) {
 export function legacyUrl(url) {
   const {pathname, searchParams, hash} = new URL(url, origin)
   if (pathname !== homeUrl() && pathname !== '/index.html') return
-  const slug = searchParams.get('effect')
+  const asked = searchParams.get('effect')
+  const slug = retired[asked]?.now ?? asked
   const gallery = searchParams.get('view') === 'gallery'
   if (searchParams.has('effect')) {
     if (!effects.some(effect => effect.slug === slug)) return

@@ -136,6 +136,12 @@ const card = (get, extra = '') => `.trip {
   font: 16px/1.45 system-ui;${extra && '\n  ' + extra}
 }`
 
+// The basics stand together, so the example sets their colors once for all of them.
+const wears = get => ['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius', 'success', 'warning', 'error', 'success-soft', 'warning-soft', 'error-soft']
+  .map(name => ['--rdev-' + name, get('--rdev-' + name)]).filter(([, value]) => /^[#\d]/.test(value)).map(([name, value]) => `${name}: ${value};`).join('\n  ')
+const row = get => card(get, wears(get)).replace('display: grid;', 'display: flex;\n  flex-wrap: wrap;\n  align-items: center;')
+const offer = ([photo, alt, label, title, text, initials, name, month]) => [image(photo, alt), '<div>', '  ' + label, `  <h3><a href="#${photo}">${title}</a></h3>`, `  <p>${text}</p>`, '  <footer>', `    <rdev-avatar><span role="img" aria-label="${name}">${initials}</span></rdev-avatar>`, `    <span>${month}</span>`, '  </footer>', '</div>']
+
 // One form field on the dark background of the preview. The native control and its label stay yours.
 const field = (extra = '') => `.field {
   display: grid;
@@ -1019,6 +1025,62 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
     children:[['What if we see no lights?', 'It happens. You can join another group that winter and pay only for the cabin.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
       .flatMap(([question, answer], i) => [`<details${i ? '' : ' open'}>`, `  <summary>${question}</summary>`, `  <div><div class="answer">${answer}</div></div>`, '</details>'])
   }),
+  button:get => ({
+    css:row(get), wrap:'<div class="trip">', children:[`<button type="button">${word(get('caption'))}</button>`],
+    after:['<rdev-button kind="quiet"><button type="button">Preview</button></rdev-button>', '<rdev-button kind="text"><a href="#later">Not now</a></rdev-button>', '<rdev-button kind="danger"><button type="button">Delete</button></rdev-button>',
+      '<!-- An icon alone needs a name. -->', '<rdev-button kind="quiet" icon>', '  <button type="button" aria-label="Add">', '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>', '  </button>', '</rdev-button>',
+      '<!-- Set aria-busy while you save. -->', '<rdev-button><button type="button" aria-busy="true">Saving</button></rdev-button>', '<rdev-button><button type="button" disabled>Sold out</button></rdev-button>']
+  }),
+  field:get => ({
+    css:card(get, wears(get)), wrap:'<form class="trip" @submit="send">',
+    script:['function send(event) {', '  event.preventDefault()', '  // The browser stops here first if a field is wrong.', '  console.log(Object.fromEntries(new FormData(event.currentTarget)))', '}'],
+    children:[`<label for="email">${word(get('caption'))}</label>`, '<input id="email" type="email" name="email" autocomplete="email" required>', `<p data-hint>${word(get('hint'))}</p>`, '<!-- Shows when the field is left with a mistake. -->', `<p data-error>${word(get('error'))}</p>`],
+    after:['<rdev-field>', '  <label for="trip">Trip</label>', '  <select id="trip" name="trip">', '    <option value="aurora">Northern lights, February</option>', '    <option value="cabin">Cabin weekend, March</option>', '    <option value="stars">Desert stars, April</option>', '  </select>', '</rdev-field>',
+      '<rdev-field>', '  <label for="note">Anything we should know?</label>', '  <textarea id="note" name="note" placeholder="Food, health, fear of the dark"></textarea>', '</rdev-field>',
+      '<rdev-button><button type="submit">Book the trip</button></rdev-button>'], uses:['button']
+  }),
+  choice:get => ({
+    css:card(get, wears(get)), wrap:'<form class="trip">',
+    children:['<fieldset>', `  <legend>${word(get('caption'))}</legend>`, '  <label>', '    <input type="radio" name="camera" value="own" checked>', `    <span>${word(get('option0'))}</span>`, '    <small>Any camera with a manual mode</small>', '  </label>', '  <label>', '    <input type="radio" name="camera" value="rent">', `    <span>${word(get('option1'))}</span>`, '    <small>Full frame, tripod and two lenses</small>', '  </label>', '</fieldset>'],
+    after:['<!-- Without card: plain checkboxes. -->', '<rdev-choice>', '  <label><input type="checkbox" name="boots" checked><span>Warm boots</span></label>', '  <label><input type="checkbox" name="lamp"><span>Headlamp</span></label>', '</rdev-choice>']
+  }),
+  card:get => ({
+    css:`.trips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+  max-width: 760px;
+  margin: 24px auto;
+  font: 16px/1.45 system-ui;${wears(get) && '\n  ' + wears(get)}
+}`, wrap:'<div class="trips">', uses:['label', 'avatar'],
+    children:offer(['aurora', 'Green northern lights over a forest', '<rdev-label tone="good">6 places left</rdev-label>', word(get('caption')), word(get('body')), 'IM', 'Ida Moen', 'February']),
+    after:['<rdev-card>', ...offer(['cabin', 'A lit cabin in the mountains at night', '<rdev-label>New</rdev-label>', 'Cabin weekend', 'Two quiet evenings in the mountains. A good first trip.', 'LB', 'Lena Bąk', 'March']).map(line => '  ' + line), '</rdev-card>']
+  }),
+  label:get => ({
+    css:row(get), wrap:'<div class="trip">', children:[word(get('caption'))],
+    after:['<rdev-label>Draft</rdev-label>', '<rdev-label tone="accent">New</rdev-label>', '<rdev-label tone="warning">Waiting</rdev-label>', '<rdev-label tone="bad">Cancelled</rdev-label>']
+  }),
+  alert:get => ({
+    css:card(get, wears(get)), wrap:'<div class="trip">', uses:['button'],
+    children:[`<strong>${word(get('caption'))}</strong>`, `<p>${word(get('body'))}</p>`],
+    after:['<rdev-alert tone="bad">', '  <strong>The payment did not go through</strong>', '  <p>Your place is held until midnight.</p>', '  <rdev-button kind="quiet" size="small"><button type="button">Pay again</button></rdev-button>', '</rdev-alert>',
+      '<rdev-alert tone="good">', '  <strong>Clear sky tonight</strong>', '  <p>We go as planned.</p>', '</rdev-alert>']
+  }),
+  avatar:get => ({
+    css:`.people {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  width: fit-content;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  color: #1c2420;
+  font: 16px/1.45 system-ui;${wears(get) && '\n  ' + wears(get)}
+}`, wrap:'<div class="people">', before:['<strong>Going with you</strong>'],
+    children:[image('lorikeet', 'Pip'), '<!-- Initials need a name for screen readers. -->', '<span role="img" aria-label="Ida Moen">IM</span>', image('tiger', 'Theo'), '<span role="img" aria-label="and 4 more">+4</span>'],
+    after:['<rdev-avatar><span role="img" aria-label="Lena Bąk">LB</span></rdev-avatar>']
+  }),
   combobox:get => ({
     css:card(get), wrap:'<form class="trip">', before:['<label for="place">Where to?</label>'],
     children:['<select id="place" name="place">', '  <!-- An empty option lets people clear the field. -->', '  <option value=""></option>',
@@ -1103,13 +1165,8 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
   rdev-file-drop { padding: 1.5em 1em; border: 1px dashed #5e749a; border-radius: 8px; background: #111a29; }
   input { width: 100%; color: inherit; font: inherit; }
   input::file-selector-button { margin-inline-end: .7em; padding: .5em .75em; border: 1px solid #465773; border-radius: 4px; background: #19263d; color: inherit; font: inherit; }`),
-  'field-note':get => control('field-note', get, box),
   scale:get => control('scale', get),
   signature:get => control('signature', get, box),
-  'check-trace':get => ({
-    ...control('check-trace', get, '', '<label class="field">'),
-    css:field('\n  grid-template-columns: auto auto;\n  align-items: center;')
-  }),
   magnet:get => ({
     ...control('magnet', get, `
   p { margin: 0; }
@@ -1118,18 +1175,17 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
   input { accent-color: var(--rdev-accent); }`),
     host:'role="radiogroup" aria-labelledby="size"', before:[`<p id="size">${word(get('caption'))}</p>`], after:[]
   }),
-  'select-motion':get => control('select-motion', get, `
-  select, select::picker(select) { border: 1px solid #495a78; border-radius: 9px; background: #152135; color: #ebf0f8; }
-  select { width: 100%; padding: 11px 15px; font: inherit; }
-  select::picker(select) { margin-block: 4px; padding: 4px; }
-  option { padding: 8px 12px; border-radius: 5px; }
-  option:is(:hover, :focus-visible) { background: #273b5f; }`),
   receipt(get) {
     const message = `'${get('confirmation').replace(/[\\']/g, '\\$&').replaceAll('<', '\\u003c')}'`
     return {
-      ...control('receipt', get, `${box}
+      ...control('receipt', get, `
+  --rdev-accent: ${get('--rdev-accent') || '#ff7a4d'};
+  --rdev-paper: #101827;
+  --rdev-ink: #e5ebf5;
+  --rdev-on-accent: #101827;
+  --rdev-error: #ff8d9c;
   button { justify-self: start; padding: .55em 1em; border: 0; border-radius: 5px; background: #ff7a4d; color: #101827; font: 600 15px system-ui; }`),
-      uses:['field-note'], wrap:'<form class="field" @submit="save" @input="clear">',
+      uses:['field'], wrap:'<form class="field" @submit="save" @input="clear">',
       script:['function clear() {', "  element.textContent = ''", '}', 'function save(event) {', '  event.preventDefault()', "  const name = event.currentTarget.elements.preset.value", '  // Save the name on your server first. Then show the message.', `  element.textContent = ${message}.replace('{name}', () => name)`, '}']
     }
   }

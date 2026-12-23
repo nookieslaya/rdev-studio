@@ -192,11 +192,8 @@ export const content = {
 const labelText = value => t('caption', 'Label', value)
 const choices = names => names.map((value, i) => t('option' + i, 'Option ' + (i + 1), value, 24))
 const fields = {
-  'select-motion':[labelText('File format'), ...choices(['WebP','AVIF','PNG','JPEG'])],
   signature:[labelText('Search the library'), t('placeholder', 'Placeholder', 'Effect name')],
-  'check-trace':[labelText('Show grid')],
   scale:[labelText('Intensity')],
-  'field-note':[labelText('Email address')],
   'file-drop':[labelText('Attach a file')],
   magnet:[labelText('Size'), ...choices(['S','M','L'])],
   receipt:[labelText('Preset name'), t('button', 'Button', 'Save preset'), t('confirmation', 'Receipt message', 'Preset “{name}” saved.', 96)],
@@ -218,6 +215,25 @@ for (const [id, controls] of Object.entries(fields)) {
     },
   }
 }
+// The basics: [setting, where its text goes in the preview].
+const basics = {
+  button:[[t('caption','Text','Book the trip'), 'button']],
+  field:[[t('caption','Name','Email'), 'label'], [t('hint','Hint','Only for this booking.', 96), '[data-hint]'], [t('error','Error','Enter an address like you@example.com.', 96), '[data-error]']],
+  choice:[[t('caption','Question','Camera'), 'legend'], [t('option0','Option 1','I bring my own'), 'label:nth-of-type(1) span'], [t('option1','Option 2','Lend me one'), 'label:nth-of-type(2) span']],
+  card:[[t('caption','Heading','Northern lights'), 'h3 a'], [t('body','Text','Three nights by the fjord. We drive to wherever the sky is clear.', 140), 'p']],
+  label:[[t('caption','Text','Confirmed'), null]],
+  alert:[[t('caption','Title','It gets cold out there'), 'strong'], [t('body','Text','Plan for minus fifteen. We lend warm boots in every size.', 140), 'p']],
+}
+for (const [id, rows] of Object.entries(basics)) {
+  content[id] = {
+    controls:rows.map(([control]) => ({...control, literal:true})),
+    edit(v, root) {
+      const host = root.querySelector('rdev-' + id)
+      for (const [{name}, selector] of rows) text(selector ? host.querySelector(selector) : host, v.get(name))
+    },
+  }
+}
+
 for (const [id, name] of [['press','wave'], ['bevel','ice-cave']]) {
   content[id] = {
     controls:[c('photo', 'Photo', name, photos)],

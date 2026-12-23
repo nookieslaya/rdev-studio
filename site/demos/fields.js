@@ -8,26 +8,19 @@ export function fieldParts(key, values) {
   const label = id => `<label for="${id}">${get('caption')}</label>`
   const input = attrs => '<input ' + attrs + '>'
   switch (key) {
-    case 'select-motion':
-      return [label('export-format'), ['<select name="format" id="export-format">',
-        ...['webp','avif','png','jpeg'].map((value, i) => `  <option value="${value}">${get('option' + i)}</option>`), '</select>']]
     case 'signature':
       return [label('query'), [input(`id="query" name="query" type="search" placeholder="${get('placeholder')}"`)]]
-    case 'check-trace':
-      return ['<label>', [input('type="checkbox" name="grid" value="on"')], `<span>${get('caption')}</span></label>`]
     case 'scale':
       return [label('intensity'), [input(`id="intensity" name="intensity" type="range" min="0" max="100" value="60"`)]]
     case 'file-drop':
       return [label('attachment'), [input('id="attachment" name="attachment" type="file"')]]
-    case 'field-note':
-      return [label('email'), [input(`id="email" name="email" type="email" autocomplete="email" required`)]]
     case 'magnet':
       return [`<fieldset><legend>${get('caption')}</legend>`, ['S','M','L'].map((value, i) => {
         const checked = i === 1 ? ' checked' : ''
         return `<label>${input(`type="radio" name="size" value="${value}"${checked}`)} <span>${get('option' + i)}</span></label>`
       }), '</fieldset>']
     case 'receipt': {
-      return [[label('preset'), `<rdev-field-note message="Enter a preset name.">${input('type="text" id="preset" name="preset" required')}</rdev-field-note>`,
+      return [[['<rdev-field>', '  ' + label('preset'), '  ' + input('type="text" id="preset" name="preset" required'), '  <p data-error>Enter a preset name.</p>', '</rdev-field>'].join('\n'),
         `<button type="submit">${get('button')}</button>`].join('\n'), []]
     }
   }
@@ -36,7 +29,7 @@ export function fieldParts(key, values) {
 export function mountField(key, el, parts) {
   const [before, children, after = ''] = parts
   const form = document.createElement('form')
-  form.className = key === 'select-motion' ? 'export-demo' : 'field-demo'
+  form.className = 'field-demo'
   form.innerHTML = before + '<slot></slot>\n' + after
   el.innerHTML = children.join('\n')
   form.querySelector('slot').replaceWith(el)

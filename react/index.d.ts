@@ -442,6 +442,27 @@ export const Stepper: Effect<{lessLabel?: string, moreLabel?: string}, StepperEl
 /** Wrap a text input that holds the tags separated by commas. */
 export const Tags: Effect<{max?: number, ideas?: string, placeholder?: string, ideasLabel?: string, removeLabel?: string, removedLabel?: string, undoLabel?: string, sameLabel?: string, fullLabel?: string}>
 
+/** Wrap one native button or link. Button, Field, Choice, Card, Label, Alert and Avatar share the variables of Combobox plus `--rdev-pop`, the color that slides in, and `--rdev-on-pop`. */
+export const Button: Effect<{kind?: 'quiet' | 'text' | 'danger', size?: 'small' | 'large', icon?: boolean}>
+
+/** Wrap a label, one input, select or textarea, and optional elements with `data-hint` and `data-error`. */
+export const Field: Effect<object>
+
+/** Wrap labels with a checkbox or a radio button. `card` makes the whole label the choice. */
+export const Choice: Effect<{card?: boolean}>
+
+/** Wrap a photo and a div. A link in the heading makes the whole card a link. `--card-photo` sets the proportions and `--card-space` the padding. */
+export const Card: Effect<object>
+
+/** Wrap a word or two. */
+export const Label: Effect<{tone?: 'accent' | 'good' | 'warning' | 'bad'}>
+
+/** Wrap a strong title, a paragraph and an optional button. */
+export const Alert: Effect<{tone?: 'accent' | 'good' | 'warning' | 'bad'}>
+
+/** Wrap one or more photos or initials. `--avatar-size` sets the size and `--avatar-ring` the line between faces. */
+export const Avatar: Effect<object>
+
 /** `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished. */
 export const Progress: Effect<{duration?: number}>
 

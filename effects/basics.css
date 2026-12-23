@@ -1,0 +1,13 @@
+/* Shared by Button, Field, Choice, Card, Label, Alert and Avatar. The name of the element replaces "rdev-basic".
+   They follow the same --rdev- variables as Combobox and Calendar. --rdev-pop is the color that slides in. */
+rdev-basic {
+  --paper: var(--rdev-paper, #fff); --ink: var(--rdev-ink, #1c2420); --accent: var(--rdev-accent, #006954); --on-accent: var(--rdev-on-accent, #fff);
+  --pop: var(--rdev-pop, #b9e3c9); --on-pop: var(--rdev-on-pop, #1c2420); --round: var(--rdev-radius, 10px);
+  --good: var(--rdev-success, #12684a); --bad: var(--rdev-error, #b3203a); --warn: var(--rdev-warning, #8a4b00);
+  --line: color-mix(in srgb, var(--ink) 62%, var(--paper)); --quiet: color-mix(in srgb, var(--ink) 74%, var(--paper)); --soft: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  --time: var(--rdev-duration, 320ms); --slide: var(--time) var(--rdev-ease, cubic-bezier(.2, .9, .25, 1));
+  box-sizing: border-box; min-width: 0;
+}
+rdev-basic[hidden] { display: none !important; }
+rdev-basic *, rdev-basic *::before { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { rdev-basic, rdev-basic *, rdev-basic *::before { transition: none !important; } }

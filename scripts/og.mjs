@@ -4,7 +4,10 @@ import {effects} from '../site/catalog.js'
 import {mountEffect} from '../site/mount.js'
 import {homeUrl, galleryUrl} from '../site/routes.js'
 
-const base = new URL(process.argv[2])
+// Names after the address limit the work to those pictures.
+const [, , address, ...only] = process.argv
+const wanted = name => !only.length || only.includes(name)
+const base = new URL(address)
 const output = new URL('../public/og/', import.meta.url)
 await mkdir(output, {recursive:true})
 const browser = await chromium.launch()
@@ -32,6 +35,7 @@ try {
   }
 
   async function save(name, title, effect) {
+    if (!wanted(name)) return
     await page.evaluate(async ({title, effect}) => {
       document.querySelector('#caption strong').textContent = title
       if (effect) {

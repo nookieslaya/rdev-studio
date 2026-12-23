@@ -6,7 +6,7 @@ import {onShortcut} from './palette.js'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 // These tiles open and close by themselves while they are on screen.
-const looping = new Set(['combobox','calendar','command','passcode','stepper','tags','range','color','tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'])
+const looping = new Set(['choice','alert','combobox','calendar','command','passcode','stepper','tags','range','color','tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'])
 
 function slide(range, end) {
   const start = range.value, began = performance.now()
@@ -283,6 +283,14 @@ function createTile(effect) {
           const a = before[i], b = part.getBoundingClientRect()
           part.animate([{transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`}, {transformOrigin:'0 0', transform:'none'}], {duration:360, easing:'cubic-bezier(.22,.72,.2,1)'})
         })
+      }
+      const choices = stage.querySelectorAll('rdev-choice input')
+      if (choices.length) choices[active ? 1 : 0].checked = true
+      const alert = stage.querySelector('rdev-alert')
+      if (alert) {
+        alert.setAttribute('tone', active ? 'warning' : 'good')
+        alert.firstElementChild.textContent = active ? 'Clouds after midnight' : 'Clear sky tonight'
+        alert.lastElementChild.textContent = active ? 'Bring warm layers.' : 'We go as planned.'
       }
       const range = stage.querySelector('rdev-range')
       if (range) slide(range, active ? 90 : 25)

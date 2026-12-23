@@ -7,7 +7,7 @@
     </picture>
   </a>
   <h3>Effects you want to touch.</h3>
-  <p>94 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
+  <p>98 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
   <p>
     <a href="https://www.npmjs.com/package/@rdev-studio/styles"><img alt="npm version" src="https://img.shields.io/npm/v/%40rdev-studio%2Fstyles?style=flat&label=npm&color=27272a&labelColor=18181b"></a>
     <a href="https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-27272a?style=flat&labelColor=18181b"></a>
@@ -33,12 +33,13 @@ Every effect has a live preview with controls, ready code and a guide. Open any 
 | --- | ---: | --- |
 | [Photos](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#photos) | 21 | Peek, Wake, Roam, Expand, hologram foil, card fans, curved galleries, peeling corners |
 | [Text](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#text) | 9 | Rotating words, scrambled letters, counters, tickers |
-| [Forms](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#forms) | 18 | Combobox, Calendar, Passcode, Stepper, Tags, Range, Color, Switch, Progress, selects, sliders, checkboxes, file fields, messages |
+| [Forms](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#forms) | 15 | Combobox, Calendar, Passcode, Stepper, Tags, Range, Color, Switch, Progress, sliders, file fields, messages |
 | [Backgrounds](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#backgrounds) | 8 | Squish, fluid color, light beams, northern lights, terrain lines |
-| [Cards](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#cards) | 4 | Hanging badges, glowing edges, swipeable stacks |
+| [Card effects](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#card-effects) | 4 | Hanging badges, glowing edges, swipeable stacks |
 | [Navigation](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#navigation) | 5 | Transition, Sidebar, Canopy, Dock and Bubble |
 | [Cursor](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#cursor) | 4 | Pointer, Tug, Glimpse and Trail |
-| [Buttons](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#buttons) | 9 | Roll, Shine, Press, Burst, Hold, Submit, Segment, Morph and Trace |
+| [Basics](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#basics) | 7 | Button, Field, Choice, Card, Label, Alert and Avatar |
+| [Button effects](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#button-effects) | 9 | Roll, Shine, Press, Burst, Hold, Submit, Segment, Morph and Trace |
 | [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 16 | Command, Tabs, Menu, Drawer, Dialog, Tooltip, Toast, Toss, Sideways, Bento, Chapters, Curtain, Spill, Reveal, Pile and Fold |
 
 - **No runtime dependencies.** Import one effect or all of them.

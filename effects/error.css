@@ -1,0 +1,4 @@
+/* The message of Field and Choice. It shows only while the field is wrong. */
+rdev-basic [data-error] { display: none; gap: 8px; margin: 7px 0 0; color: var(--bad); font-size: .9375em; font-weight: 550; line-height: 1.4; }
+rdev-basic [data-error]::before { content: '!'; content: '!' / ''; flex: none; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--bad); color: var(--paper); font-size: .9em; font-weight: 750; }
+rdev-basic:has(:user-invalid, [aria-invalid=true]) [data-error] { display: flex; }

@@ -13,9 +13,48 @@ const shared = [
   ['--rdev-ink',null,'color','#1c2420','Text.'],
   ['--rdev-radius',null,'length','10px','Corners.']
 ]
+const basic = [
+  ...shared.slice(0, 4),
+  ['--rdev-pop',null,'color','#b9e3c9','Block that slides in.'],
+  ['--rdev-on-pop',null,'color','#1c2420','Text on that block.'],
+  shared[4]
+]
+const slide = duration('Time the block takes to slide in.', '320ms')
+const wrong = ['--rdev-error',null,'color','#b3203a','Wrong field and its message.']
+const tones = ['tone','tone','accent | good | warning | bad','none','Meaning of the color.']
+const soft = [
+  ['--rdev-success',null,'color','#12684a','Good.'],
+  ['--rdev-warning',null,'color','#8a4b00','Warning.'],
+  ['--rdev-error',null,'color','#b3203a','Bad.'],
+  ['--rdev-success-soft',null,'color','color-mix(in srgb, var(--rdev-success) 18%, var(--rdev-paper))','Background of good.'],
+  ['--rdev-warning-soft',null,'color','color-mix(in srgb, var(--rdev-warning) 20%, var(--rdev-paper))','Background of warning.'],
+  ['--rdev-error-soft',null,'color','color-mix(in srgb, var(--rdev-error) 15%, var(--rdev-paper))','Background of bad.']
+]
 const says = (name, text, description) => [name, name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()), 'text', text, description]
 
 export const properties = {
+  button: [
+    ['kind','kind','quiet | text | danger','none','How strong the button is.'],
+    ['size','size','small | large','none','Height and text size.'],
+    ['icon','icon','attribute present','absent','Square button for an icon alone. Name it with aria-label.'],
+    ['--rdev-error',null,'color','#b3203a','Color of the danger button.'],
+    slide, ...basic
+  ],
+  field: [wrong, slide, ...basic],
+  choice: [['card','card','attribute present','absent','The whole label becomes the choice.'], wrong, slide, ...basic],
+  card: [
+    ['--card-photo',null,'aspect ratio','4 / 3','Proportions of the photo.'],
+    ['--card-space',null,'length','22px','Space around the text.'],
+    slide, ...basic
+  ],
+  label: [tones, ...soft, ...shared],
+  alert: [tones, ...soft, ...shared],
+  avatar: [
+    ['--avatar-size',null,'length','46px','Size of one face.'],
+    ['--avatar-radius',null,'length','50%','Corners of a face.'],
+    ['--avatar-ring',null,'color','--rdev-paper','Line between faces in a row.'],
+    ...basic.slice(4, 6)
+  ],
   tabs: [["selected", "selected", "zero-based index", "0", "Initial tab."], ["--tabs-gap", null, "length", "20px", "Gap."], ["--tabs-edge", null, "color", "#8885", "Edge."], ["--tabs-color", null, "color", "var(--rdev-accent,currentColor)", "Color."]],
   menu: [["align", "align", "start | end", "end", "Trigger edge."], ["--menu-paper", null, "color", "Canvas", "Paper."], ["--menu-ink", null, "color", "CanvasText", "Ink."], ["--menu-edge", null, "color", "#8885", "Edge."], ["--menu-danger", null, "color", "#c43c27", "Danger."]],
   drawer: [["side", "side", "left | right | bottom", "right", "Opening edge."], ["--drawer-width", null, "length", "420px", "Width."], ["--drawer-paper", null, "color", "Canvas", "Paper."], ["--drawer-ink", null, "color", "CanvasText", "Ink."], ["--drawer-veil", null, "color", "#09151188", "Veil."]],
@@ -365,19 +404,11 @@ export const properties = {
     ['--echo-left', 'leftColor', 'color', '#fd547e', 'Color of the left reflection.'],
     ['--echo-right', 'rightColor', 'color', '#53e7fa', 'Color of the right reflection.']
   ],
-  'select-motion': [
-    ['--select-duration', 'duration', 'time, ms in React', '180ms', 'Time the list takes to slide out.'],
-    ['--select-offset', 'offset', 'length, px in React', '-6px', 'Starting offset. In React, pass a positive number, e.g. 6.'],
-    accent('Color of the mark on the selected option.'), ['--rdev-ease', null, 'CSS easing', 'ease-out', 'Easing of the motion.']
-  ],
   signature: [
     ['--signature-thickness', null, 'length', '2px', 'Thickness of the line.'],
     ['--signature-inset', null, 'length', '.85em', 'Distance from the line to the sides of the field.'],
     accent('Color of the line.'), duration('Time the line takes to unroll.'), ease
   ],
-  'check-trace': [
-    ["--check-trace-size", null, "length", "1.15em", "Checkbox size."],
-    accent('Color of the check mark.'), duration('Time the stroke takes to draw.'), ease],
   magnet: [
     accent('Color of the highlight.'), duration('Time the highlight takes to slide.'), ease,
     ['--magnet-strength', 'strength', '0–1', '0.2', 'Opacity of the highlight.']
@@ -385,11 +416,6 @@ export const properties = {
   scale: [
     ['--scale-step', null, 'length', '8px', 'Distance between the tick marks.'],
     accent('Color of the active part.'), duration('Response time of the scale.'), ease
-  ],
-  'field-note': [
-    ['message', 'message', 'text', 'browser message', 'Your own hint text.'],
-    ['--rdev-error', null, 'color', '--rdev-accent', 'Color of the bar.'],
-    accent('Color of the bar when --rdev-error is not set.'), duration('Time the hint takes to appear.'), ease
   ],
   'file-drop': [accent('Color of the edge under a dragged file.'), duration('Response time of the edge.'), ease],
   receipt: [

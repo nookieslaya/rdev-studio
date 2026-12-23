@@ -108,7 +108,7 @@ test('home category links open the right number of effects', async ({ page }) =>
     await button.click()
     targets.push([await page.locator('.kind > .text-link').getAttribute('href'), Number(await button.locator('small').textContent())])
   }
-  expect(targets).toHaveLength(10)
+  expect(targets).toHaveLength(11)
   for (const [url, count] of targets) {
     await page.goto(url)
     await expect(page.locator('.tile:visible')).toHaveCount(count)
@@ -126,10 +126,10 @@ test('nested search and menu', async ({ page }) => {
   await expect(page.locator('.palette')).toBeVisible()
   await page.keyboard.type('checkbox')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL('/effects/check-trace/')
+  await expect(page).toHaveURL('/effects/choice/')
   await page.locator('.menu-button').press('Enter')
-  await expect(page.locator('#tab-forms')).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('.menu-panel [data-slug=check-trace]')).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#tab-basics')).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('.menu-panel [data-slug=choice]')).toHaveAttribute('aria-current', 'page')
   await page.locator('#tab-backgrounds').click()
   await page.locator('.menu-panel [data-slug=flow]').click()
   await expect(page).toHaveURL('/effects/flow/')

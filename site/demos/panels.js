@@ -868,16 +868,15 @@ const color = (name, label) => ({name, label, type:'color'})
 const preset = (name, tint, values = {}) => ({name, tint:[tint], values})
 const glide = 'cubic-bezier(.22,.75,.3,1)'
 function field(title, controls = [], quick = {}, slow = {}) {
-  const select = title === 'Select Motion'
-  const duration = select ? '--select-duration' : '--rdev-duration'
+  const duration = '--rdev-duration'
   return {
     controls: [
       ...controls, color('--rdev-accent', 'Accent'),
-      range(duration, 'Duration', 0, select ? 500 : 700, 10, 'ms'),
+      range(duration, 'Duration', 0, 700, 10, 'ms'),
       {name:'--rdev-ease', label:'Easing', type:'choice', options:{[glide]:'Glide', 'ease-out':'Ease out', 'ease-in-out':'Ease in out', linear:'Linear'}},
     ],
     presets: [
-      preset(title, '#ff7a4d', {'--rdev-accent':'#ff7a4d', ...(title === 'Field Note' ? {message:'Enter an email address, e.g. name@example.com.'} : {}), ...(title === 'Check Trace' ? {'--check-trace-size':1.5} : {})}),
+      preset(title, '#ff7a4d', {'--rdev-accent':'#ff7a4d'}),
       preset('Iris', '#bd9aff', {'--rdev-accent':'#bd9aff', [duration]:120, '--rdev-ease':'ease-out', ...quick}),
       preset('Lagoon', '#62e1cb', {'--rdev-accent':'#62e1cb', [duration]:480, '--rdev-ease':'ease-in-out', ...slow}),
     ],
@@ -885,14 +884,11 @@ function field(title, controls = [], quick = {}, slow = {}) {
 }
 
 Object.assign(panels, {
-  'select-motion': field('Select Motion', [range('--select-offset', 'Offset', -24, 0)], {'--select-offset':-2}, {'--select-offset':-18}),
   signature: field('Signature', [
     range('--signature-thickness', 'Thickness', 1, 6), range('--signature-inset', 'Inset', 0, 3, .05, 'em'),
   ], {'--signature-thickness':4, '--signature-inset':.4}, {'--signature-thickness':1, '--signature-inset':1.5}),
-  'check-trace': field('Check Trace', [range('--check-trace-size', 'Size', .8, 3, .05, 'em')], {'--check-trace-size':1.25}, {'--check-trace-size':2}),
   scale: field('Scale', [range('--scale-step', 'Tick spacing', 3, 32)], {'--scale-step':5}, {'--scale-step':18}),
   magnet: field('Magnet', [range('--magnet-strength', 'Strength', 0, 1, .01, '')], {'--magnet-strength':.45}, {'--magnet-strength':.3}),
-  'field-note': field('Field Note', [{name:'message', label:'Field message', type:'text', max:96, literal:true}, color('--rdev-error', 'Error')]),
   receipt: field('Receipt', [color('--rdev-success', 'Success')]),
   'file-drop': field('File Drop'),
   press: {
@@ -990,6 +986,37 @@ Object.assign(panels, {
     controls:[range('--halftone-pitch', 'Dot pitch', 3, 16)],
     presets:[preset('Halftone', '#e4ac65'), preset('Poster', '#f2e9d5', {material:'text', '--halftone-pitch':13}), preset('Fine print', '#90bafb', {photo:'wave', '--halftone-pitch':4})],
   },
+})
+
+// The basics wear the three looks of the site.
+const looks = {
+  Block:[['#ff8fb8', '#2b1036'], {'--rdev-accent':'#2b1036', '--rdev-on-accent':'#ffffff', '--rdev-paper':'#ffffff', '--rdev-ink':'#2b1036', '--rdev-pop':'#ff8fb8', '--rdev-on-pop':'#2b1036', '--rdev-radius':0,
+    '--rdev-success':'#12684a', '--rdev-warning':'#8a4b00', '--rdev-error':'#b3203a', '--rdev-success-soft':'#93e3bd', '--rdev-warning-soft':'#ffb98a', '--rdev-error-soft':'#ffb4c4'}],
+  Soft:[['#f6cdc1', '#14614d'], {'--rdev-accent':'#14614d', '--rdev-on-accent':'#ffffff', '--rdev-paper':'#fafaf7', '--rdev-ink':'#17231f', '--rdev-pop':'#f6cdc1', '--rdev-on-pop':'#17231f', '--rdev-radius':12,
+    '--rdev-success':'#12684a', '--rdev-warning':'#8a4b00', '--rdev-error':'#b3203a', '--rdev-success-soft':'#cfe9d9', '--rdev-warning-soft':'#f6e3c4', '--rdev-error-soft':'#f8d9d6'}],
+  Night:[['#c3b8ff', '#1d2130'], {'--rdev-accent':'#8ff0cf', '--rdev-on-accent':'#0b1a17', '--rdev-paper':'#1d2130', '--rdev-ink':'#f1f3fb', '--rdev-pop':'#c3b8ff', '--rdev-on-pop':'#14121f', '--rdev-radius':6,
+    '--rdev-success':'#8ff0cf', '--rdev-warning':'#ffc46b', '--rdev-error':'#ff8d9c', '--rdev-success-soft':'#2f4a4d', '--rdev-warning-soft':'#4a4339', '--rdev-error-soft':'#403240'}],
+}
+const lookNames = {'--rdev-accent':'Accent', '--rdev-on-accent':'Text on accent', '--rdev-paper':'Paper', '--rdev-ink':'Ink', '--rdev-pop':'Sliding block', '--rdev-on-pop':'Text on the block', '--rdev-success':'Good', '--rdev-warning':'Warning', '--rdev-error':'Wrong', '--rdev-success-soft':'Good, background', '--rdev-warning-soft':'Warning, background', '--rdev-error-soft':'Bad, background', '--rdev-radius':'Corners'}
+function basic(names, controls = [], values = {}) {
+  const colors = names.map(name => '--rdev-' + name)
+  return {
+    controls:[...controls, ...colors.map(name => ({...(name === '--rdev-radius' ? range(name, lookNames[name], 0, 26) : color(name, lookNames[name])), group:'Look'}))],
+    presets:Object.entries(looks).map(([name, [tint, look]]) => ({name, tint, values:{...values, ...Object.fromEntries(colors.map(key => [key, look[key]]))}})),
+  }
+}
+const base = ['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius']
+const states = ['success', 'warning', 'error', 'success-soft', 'warning-soft', 'error-soft', 'accent', 'on-accent', 'paper', 'ink', 'radius']
+const slide = range('--rdev-duration', 'Duration', 0, 900, 10, 'ms')
+const tone = {...choice('tone', 'Tone', {none:'Neutral', accent:'Accent', good:'Good', warning:'Warning', bad:'Bad'}), omitDefault:true}
+Object.assign(panels, {
+  button:basic(['error', ...base], [{...choice('kind', 'Kind', {none:'Strong', quiet:'Quiet', text:'Text', danger:'Danger'}), omitDefault:true}, {...choice('size', 'Size', {none:'Medium', small:'Small', large:'Large'}), omitDefault:true}, slide], {size:'large'}),
+  field:basic(['error', ...base], [slide]),
+  choice:basic(['error', ...base], [toggle('card', 'As cards'), slide], {card:true}),
+  card:basic(base, [choice('--card-photo', 'Photo', {'4 / 3':'4 : 3', '1':'Square', '16 / 9':'16 : 9', '3 / 4':'Tall'}), range('--card-space', 'Space', 12, 40), slide]),
+  label:basic(states, [tone], {tone:'good'}),
+  alert:basic(states, [tone], {tone:'warning'}),
+  avatar:basic(['pop', 'on-pop'], [range('--avatar-size', 'Size', 28, 120), choice('--avatar-radius', 'Shape', {'50%':'Circle', '28%':'Rounded', '0px':'Square'})], {'--avatar-size':64}),
 })
 
 const fan = hero => [

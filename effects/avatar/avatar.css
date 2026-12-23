@@ -1,0 +1,6 @@
+/* One face or several: photos, or elements with initials. */
+rdev-avatar { --size: var(--avatar-size, 46px); display: inline-flex; vertical-align: middle; }
+rdev-avatar > * { flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); overflow: hidden; border-radius: var(--avatar-radius, 50%); background: var(--pop); color: var(--on-pop); font-size: calc(var(--size) * .36); font-weight: 650; line-height: 1; object-fit: cover; }
+rdev-avatar > * + * { margin-left: calc(var(--size) * -.22); }
+rdev-avatar > :not(:only-child) { box-shadow: 0 0 0 3px var(--avatar-ring, var(--paper)); }
+@media (forced-colors: active) { rdev-avatar > * { border: 1px solid; } }

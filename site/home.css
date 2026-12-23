@@ -113,6 +113,7 @@
 .shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .big-word { font: 650 clamp(3.4rem, 8vw, 8rem)/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.04em; }
 .kind-live rdev-arc { width: 100%; }
+.kind-live rdev-choice { --rdev-accent: #2b1036; --rdev-ink: #2b1036; --rdev-pop: #ff8fb8; --rdev-on-pop: #2b1036; --rdev-radius: 0px; }
 .kind-live rdev-arc img { width: min(40cqw, 250px); aspect-ratio: 3 / 4; border-radius: 14px; object-fit: cover; }
 .kind-live rdev-stack { width: 210px; aspect-ratio: 4 / 5; }
 .kind-live rdev-stack img { border-radius: 14px; object-fit: cover; }

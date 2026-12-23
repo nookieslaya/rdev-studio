@@ -1,0 +1,25 @@
+rdev-button { display: inline-flex; vertical-align: middle; }
+rdev-button > :is(button, a) {
+  --base: var(--accent); --text: var(--on-accent); --fill: var(--pop); --over: var(--on-pop);
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin: 0; padding: 8px 22px; border: 0; border-radius: var(--round);
+  background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat var(--base); color: var(--text); font: inherit; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: background-size var(--slide), color .12s .04s, translate .12s;
+}
+rdev-button[kind=quiet] > :is(button, a) { --base: transparent; --text: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+rdev-button[kind=text] > :is(button, a) { --base: transparent; --text: var(--ink); --fill: var(--soft); --over: var(--ink); padding-inline: 14px; }
+rdev-button[kind=danger] > :is(button, a) { --base: var(--bad); --text: var(--paper); --fill: var(--ink); --over: var(--paper); }
+rdev-button[size=small] > :is(button, a) { min-height: 38px; padding: 6px 15px; font-size: .9375em; }
+rdev-button[size=large] > :is(button, a) { min-height: 60px; padding: 10px 30px; font-size: 1.125em; }
+rdev-button[icon] > :is(button, a) { flex: none; width: 48px; padding: 0; }
+rdev-button[icon][size=small] > :is(button, a) { width: 38px; }
+rdev-button[icon][size=large] > :is(button, a) { width: 60px; }
+rdev-button svg { flex: none; width: 1.25em; height: 1.25em; }
+rdev-button > :is(button, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+rdev-button > :is(:disabled, [aria-disabled=true]) { opacity: .45; cursor: not-allowed; }
+rdev-button > :is(button, a)[aria-busy=true] { cursor: progress; }
+rdev-button > [aria-busy=true]::before { content: ''; width: 1em; height: 1em; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: rdev-button-turn .8s linear infinite; }
+@keyframes rdev-button-turn { to { rotate: 1turn; } }
+@media (hover: hover) { rdev-button > :is(button, a):not(:disabled, [aria-disabled=true], [aria-busy=true]):hover { background-size: 100% 100%; color: var(--over); } }
+rdev-button > :is(button, a):not(:disabled, [aria-disabled=true], [aria-busy=true]):active { translate: 0 1px; background-size: 100% 100%; color: var(--over); }
+@media (prefers-reduced-motion: reduce) { rdev-button > [aria-busy=true]::before { animation: none; } }
+@media (forced-colors: active) { rdev-button > :is(button, a) { border: 1px solid; } }

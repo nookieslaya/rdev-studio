@@ -17,10 +17,13 @@ import letters from '../../effects/letters.js?raw'
 import button from '../../effects/button.js?raw'
 import parts from '../../effects/parts.js?raw'
 import partsCss from '../../effects/parts.css?raw'
+import basicsCss from '../../effects/basics.css?raw'
+import errorCss from '../../effects/error.css?raw'
+import toneCss from '../../effects/tone.css?raw'
 import dates from '../../effects/calendar/dates.js?raw'
 import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,select-motion,signature,check-trace,scale,field-note,receipt,file-drop,magnet,press,bevel,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -49,13 +52,10 @@ const details = {
   prism: ['Seven glass facets shift the lines of the photo and split the light behind the pointer.', 'Move over the photo with a finger, the pointer or the arrow keys', 'prism-stage'],
   slats: ['Strips of the photo line up into a full picture, starting from the edge the pointer crosses.', 'Enter from any side, or touch the photo near an edge', 'slats-stage'],
   halftone: ['The image turns into dot print. Ink forms larger dots in the shadows, and paper shows through in the highlights.', 'Hover, hold a finger on it or focus it with Tab.', 'material-stage'],
-  'select-motion': ['The list slides out gently and the arrow turns as it opens.', 'Open the list and choose a file format'],
   'file-drop': ['The edge of the field lights up under a dragged file. Once dropped, its name appears next to the file button.', 'Drag a file onto the field, or press Enter to choose one'],
   'receipt': ['After a successful save, a check mark draws itself beside the message.', 'Name the preset and save it in this tab'],
-  'field-note': ['When a field needs attention, a hint with a vertical bar appears below it. Once the value is corrected, the hint disappears.', 'Leave the empty field with Tab, then enter an email address'],
   'scale': ['Highlighted tick marks reach up to the handle. As you drag it or use the arrow keys, the highlight follows.', 'Drag the handle or change the value with the arrow keys'],
   'signature': ['The line unrolls from where you click. When you enter with Tab, it starts in the middle of the field.', 'Click near the edge of the field, or move to it with Tab'],
-  'check-trace': ['The check mark is drawn in one stroke. Clearing the box reverses it.', 'Click the option or toggle it with Space'],
   'magnet': ['The highlight follows your choice and adapts to the width of the next option.', 'Choose a size or change it with the arrow keys'],
   'bevel': ['A narrow strip of the photo refracts along the cut edge. The reflection turns the corner with the pointer.', 'Guide the pointer or a finger along the edge and around a corner.'],
   'press': ['The surface of the photo gives way where you hold it. Let go and the image springs back.', 'Hold the photo with a finger or the mouse. On a keyboard, hold Space.'],
@@ -189,6 +189,11 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   if (files[name + '.js']?.includes('../photo-rect.js')) files['photo-rect.js'] = rect
   if (details[name]) return files
+  if (category === 'basics') {
+    if (['label', 'alert'].includes(name)) files['tone.css'] = toneCss
+    if (['field', 'choice'].includes(name)) Object.assign(files, {'field.js':sources['../../effects/field/field.js'], 'error.css':errorCss})
+    return Object.assign(files, {'basics.css':basicsCss})
+  }
   if (files[name + '.js']?.includes('../parts.js')) Object.assign(files, {'parts.js':parts, 'parts.css':partsCss, 'interface.js':sharedInterface})
   if (name === 'calendar') files['dates.js'] = dates
   if (['tabs','menu','drawer','dialog','tooltip','toast','range','color','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface

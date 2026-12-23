@@ -5,6 +5,7 @@ import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
 import {readFileSync} from 'node:fs'
 import {test, expect, go, effects, openCode} from './helpers.js'
+import {retired} from '../site/catalog.js'
 
 const {version} = JSON.parse(readFileSync('package.json'))
 
@@ -97,7 +98,7 @@ test('templates offer complete projects and omit shadcn', async ({page}) => {
 
 test('registry lists standalone components for every effect', async ({request}) => {
   const {items} = await (await request.get('/r/registry.json')).json()
-  const names = effects.map(effect => effect.slug).filter(name => !['hero', 'preset'].includes(name))
+  const names = [...effects.map(effect => effect.slug).filter(name => !['hero', 'preset'].includes(name)), ...Object.keys(retired)]
   const theme = items.pop()
   expect(theme).toMatchObject({name:'riftroom', type:'registry:file'})
   const result = await (await request.get('/r/riftroom.json')).json()
@@ -119,6 +120,11 @@ test('registry lists standalone components for every effect', async ({request}) 
     if (['bubble','split','sidebar','bento'].includes(name)) expect(wrapper).toContain("addEventListener('change'")
     if (name === 'badge') expect(wrapper).toContain('strap-text')
     if (name === 'dock') expect(wrapper).toContain('--dock-item-radius')
+    // Everything the React file calls and names is in it.
+    for (const helper of ['words', 'flag']) if (wrapper.includes(helper + '(')) expect(wrapper).toContain('const ' + helper + ':')
+    for (const [, type] of wrapper.matchAll(/\b([A-Z]\w+(?:Element|Change|Run|Complete|Confirm))\b/g)) if (type !== 'HTMLElement' && !type.startsWith('on')) expect(wrapper, name).toMatch(new RegExp('type ' + type + ' =|import type.*' + type))
+    if (name === 'command') expect(wrapper).toContain("addEventListener('run'")
+    if (name === 'passcode') expect(wrapper).toContain("addEventListener('complete'")
     expect(element).toContain(version)
     expect(wrapper.startsWith("'use client'")).toBe(true)
     expect(wrapper).toContain("import('./element.js')")
@@ -215,7 +221,6 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
     if (slug === 'halftone') await page.locator('.settings [name=material]').selectOption({label:'Text'})
     if (slug === 'glow') await page.locator('.settings [name=each]').uncheck()
     if (slug === 'bubble' || slug === 'dock') await stage.locator('button').nth(1).evaluate(el => el.click())
-    if (slug === 'select-motion') await stage.locator('select').selectOption('png')
     await stage.scrollIntoViewIfNeeded()
     await stage.evaluate(async el => {
       await Promise.all([...el.querySelectorAll('img')].map(img => img.decode()))
@@ -276,7 +281,6 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
         expect(behavior).toBe(posts[0].get('project[files][behavior.js]'))
         if (i) expect(code).toContain('useEffect(() => connect(stage.current), [])')
       }
-      if (slug === 'select-motion') expect(code).toContain(i ? 'defaultValue="png"' : 'value="png" selected')
       if (slug === 'rotor' && i) expect(code).toContain('engage\\ntell stories\\nsell\\nstay with you')
       if (i) {
         for (const path of ['src/main.jsx','src/Example.jsx']) await transformWithOxc(file(path), path)

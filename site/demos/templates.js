@@ -23,7 +23,7 @@ export function templateFiles(name, values) {
   if (name === 'hero') return heroFiles(values)
   const themedCSS = () => styles.replace('#ff7a4d', values.get('--rdev-accent') ?? '#ff7a4d')
   const logic = behavior.replace('export function connectPreset', 'function connectPreset')
-  const components = {signature:'Signature', 'field-note':'FieldNote', scale:'Scale', 'file-drop':'FileDrop', receipt:'Receipt'}
+  const components = {signature:'Signature', field:'Field', scale:'Scale', 'file-drop':'FileDrop', receipt:'Receipt'}
   const jsx = markup.replace(/rdev-([\w-]+)/g, (_, tag) => components[tag])
     .replace('class=', 'className=').replaceAll(' for=', ' htmlFor=').replace('maxlength=', 'maxLength=')
     .replace(' value="60"', ' defaultValue="60"').replaceAll(/<input([^>]+)>/g, '<input$1 />')

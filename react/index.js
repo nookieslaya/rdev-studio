@@ -38,6 +38,13 @@ const register = {
   passcode: () => import('@rdev-studio/styles/passcode'),
   stepper: () => import('@rdev-studio/styles/stepper'),
   tags: () => import('@rdev-studio/styles/tags'),
+  button: () => import('@rdev-studio/styles/button'),
+  field: () => import('@rdev-studio/styles/field'),
+  choice: () => import('@rdev-studio/styles/choice'),
+  card: () => import('@rdev-studio/styles/card'),
+  label: () => import('@rdev-studio/styles/label'),
+  alert: () => import('@rdev-studio/styles/alert'),
+  avatar: () => import('@rdev-studio/styles/avatar'),
   switch: () => import('@rdev-studio/styles/switch'),
   progress: () => import('@rdev-studio/styles/progress'),
   transition: () => import('@rdev-studio/styles/transition'),
@@ -304,6 +311,13 @@ export const Combobox = effectComponent('combobox', attributes.Combobox)
 export const Calendar = effectComponent('calendar', attributes.Calendar)
 export const Stepper = effectComponent('stepper', attributes.Stepper)
 export const Tags = effectComponent('tags', attributes.Tags)
+export const Button = effectComponent('button', attributes.Button)
+export const Field = effectComponent('field')
+export const Choice = effectComponent('choice', attributes.Choice)
+export const Card = effectComponent('card')
+export const Label = effectComponent('label')
+export const Alert = effectComponent('alert')
+export const Avatar = effectComponent('avatar')
 
 const CommandElement = effectComponent('command', attributes.Command)
 

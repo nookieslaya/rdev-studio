@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {build} from 'vite'
-import {effects} from './site/catalog.js'
+import {effects, retired} from './site/catalog.js'
 import {origin, effectUrl} from './site/routes.js'
 import {componentName} from './site/example.js'
 import * as attributes from './react/attributes.js'
@@ -8,7 +8,7 @@ import * as attributes from './react/attributes.js'
 const {version} = JSON.parse(readFileSync('package.json'))
 const types = readFileSync('react/index.d.ts', 'utf8')
 const type = 'registry:component'
-const items = effects.filter(({slug}) => !['hero', 'preset'].includes(slug))
+const items = [...effects.filter(({slug}) => !['hero', 'preset'].includes(slug)), ...Object.entries(retired).map(([slug, effect]) => ({slug, ...effect}))]
   .map(({slug:name, title, blurb:description}) => ({
     name, title, description, type, dependencies:[],
     files:['element.js', 'index.tsx'].map(file => {
@@ -23,48 +23,57 @@ const theme = {
 }
 items.push(theme)
 
+// Events that the adapter passes on: [prop, name of the event].
+const events = {hold:['onConfirm', 'confirm'], command:['onRun', 'run'], passcode:['onComplete', 'complete']}
+for (const name of ['bubble', 'split', 'sidebar', 'bento', 'segment', 'tabs']) events[name] = ['onChange', 'change']
+
+// The type of one component, with the types it names.
+function typed(component) {
+  const start = types.indexOf(`export const ${component}: Effect<`) + `export const ${component}: Effect<`.length
+  const declaration = types.slice(start, types.indexOf('\n', types.indexOf('>', start))).replace(/>\s*$/, '')
+  const node = declaration.match(/,\s*(\w+)$/)?.[1]
+  const own = types.split('\n').filter(line => { const name = line.match(/^type (\w+) =/)?.[1]; return name && new RegExp(`\\b${name}\\b`).test(declaration) })
+  return {props:node ? declaration.slice(0, declaration.lastIndexOf(',')) : declaration, node:node ?? 'HTMLElement', own}
+}
+
 function adapter(name) {
   const component = componentName(name)
-  const declaration = types.split(`export const ${component}: Effect<`)[1].split('>')[0]
-  const bubble = ['bubble','split','sidebar','bento','hold','segment','tabs'].includes(name)
-  const rotating = declaration.endsWith(', Rotating')
-  const playable = /,\s*Playable$/.test(declaration)
-  const squish = name === 'squish'
-  const props = declaration.replace(/,\s*(RangeElement|ColorElement|Playable|Rotating|Squishable|WakeElement|SubmitElement|ToastElement|DialogElement)$/, '')
+  const {props, node, own} = typed(component)
+  const [prop, event] = events[name] ?? []
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
-  const map = attributes[component]
-  const extra = name === "range" || name === "color" ? component + "Element" : name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : bubble ? component + 'Change' : playable ? 'Playable' : null
-  const definition = extra ? types.split('\n').find(line => line.startsWith('type ' + extra + ' =')) : ''
+  const map = attributes[component]?.toString()
+  // Small helpers of react/attributes.js that this map calls.
+  const helpers = map ? ['words', 'flag'].filter(helper => map.includes(helper + '(') || attributes[component] === attributes[helper]) : []
+  const types_ = {words:'(props: Record<string, any>) => Record<string, any>', flag:'(value?: boolean) => string | undefined'}
   return `'use client'
 
-import {createElement, forwardRef, useEffect${bubble ? ', useImperativeHandle, useRef' : ''}} from 'react'
-${base}${definition}
-type Props = Omit<HTMLAttributes<HTMLElement>, 'style'${bubble ? " | 'onChange'" : ''}> & {style?: Style} & ${props}
+import {createElement, forwardRef, useEffect${prop ? ', useImperativeHandle, useRef' : ''}} from 'react'
+${base}${own.join('\n')}
+type Props = Omit<HTMLAttributes<HTMLElement>, 'style'${prop === 'onChange' ? " | 'onChange'" : ''}> & {style?: Style} & ${props}
 
-${map ? 'const attributes: (props: Props) => object = ' + map.toString() + '\n\n' : ''}export const ${component} = forwardRef<${name === "range" || name === "color" ? component + "Element" : name === "toast" ? "ToastElement" : name === "dialog" ? "DialogElement" : name === "submit" ? "SubmitElement" : name === "wake" ? "WakeElement" : squish ? "Squishable" : rotating ? 'Rotating' : playable ? 'Playable' : 'HTMLElement'}, Props>(
-  function ${component}({children, className, ${bubble ? 'onChange, ' : ''}...props}, ref) {
+${helpers.map(helper => `const ${helper}: ${types_[helper]} = ${attributes[helper].toString()}\n\n`).join('')}${map ? 'const attributes: (props: Props) => object = ' + (attributes[component] === attributes.words ? 'words' : map) + '\n\n' : ''}export const ${component} = forwardRef<${node}, Props>(
+  function ${component}({children, className, ${prop ? prop + ', ' : ''}...props}, ref) {
     useEffect(() => {
       // @ts-ignore The bundled JavaScript registers the element as a side effect.
       void import('./element.js')
     }, [])
-${bubble ? `    const host = useRef<HTMLElement>(null)
+${prop ? `    const host = useRef<${node}>(null)
     useImperativeHandle(ref, () => host.current!, [])
     useEffect(() => {
-      if (!onChange) return
+      if (!${prop}) return
       const node = host.current!
-      const listener = ${name === 'tabs' ? '(event: Event) => { if (event.target === node) onChange(event as CustomEvent<{selected: number}>) }' : 'onChange as EventListener'}
-      node.addEventListener('change', listener)
-      return () => node.removeEventListener('change', listener)
-    }, [onChange])
+      const listener = ${name === 'tabs' ? '(event: Event) => { if (event.target === node) onChange(event as CustomEvent<{selected: number}>) }' : `${prop} as unknown as EventListener`}
+      node.addEventListener('${event}', listener)
+      return () => node.removeEventListener('${event}', listener)
+    }, [${prop}])
 ` : ''}    return createElement('rdev-${name}', {
       ...${map ? 'attributes(props)' : 'props'},
       class: className,
-      ref${bubble ? ': host' : ''}
+      ref${prop ? ': host' : ''}
     }, children)
   }
 )
-`.replaceAll('onChange', name === 'hold' ? 'onConfirm' : 'onChange')
-    .replaceAll("'change'", name === 'hold' ? "'confirm'" : "'change'")
+`
 }
 
 async function source(item) {

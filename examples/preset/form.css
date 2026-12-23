@@ -1,5 +1,10 @@
 .preset-form {
   --rdev-accent: #ff7a4d;
+  --rdev-on-accent: #101827;
+  --rdev-paper: #0e1521;
+  --rdev-ink: #e6ebf5;
+  --rdev-error: #ff8d9c;
+  --rdev-radius: .4rem;
   display: grid;
   gap: .55rem;
   width: min(100%, 22rem);
@@ -11,8 +16,8 @@
   font: 400 1rem/1.4 system-ui, sans-serif;
 }
 .preset-form, .preset-form * { box-sizing: border-box; }
-.preset-form label { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .9rem; }
-.preset-form label:not(:first-child) { margin-block-start: .75rem; }
+.preset-form > label { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.preset-form > label { margin-block-start: .75rem; }
 .preset-form small { color: #afbace; }
 .preset-form [data-value] { font-variant-numeric: tabular-nums; color: var(--rdev-accent); }
 .preset-form input { width: 100%; min-width: 0; color: inherit; font: inherit; }

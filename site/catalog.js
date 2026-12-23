@@ -2,7 +2,7 @@ import { gift, heart } from './button-icons.js'
 import {holoCard} from './holo-card.js'
 import {glowCards, glowCard} from './glow-cards.js'
 
-export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Cards', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', cursor:'Cursor', buttons:'Buttons', interface:'Interface', forms:'Forms', templates:'Templates'}
+export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Card effects', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', cursor:'Cursor', basics:'Basics', buttons:'Button effects', interface:'Interface', forms:'Forms', templates:'Templates'}
 export const triggers = {hover:'Hover', move:'Pointer movement', click:'Click and type', auto:'Plays by itself'}
 
 const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
@@ -11,6 +11,13 @@ const cabin = photo('cabin-2x', 'Cabin under the northern lights', 'width="600" 
 const fanOf = names => `<rdev-card-fan>${names.map((name, index) => `<rdev-holo pattern="${index % 2 ? 'rainbow' : 'cosmos'}">${photo(name, '')}</rdev-holo>`).join('')}</rdev-card-fan>`
 
 export const deck = photo('balloons','Hot air balloons') + photo('jellyfish','Jellyfish') + photo('eruption','Volcanic eruption') + photo('lorikeet','Lorikeet') + photo('cabin-2x','Cabin under the northern lights')
+
+// Elements that left the gallery. They stay in the package, and their old addresses lead to the new one.
+export const retired = {
+  'field-note':{title:'Field Note', blurb:'A hint appears below an invalid field', now:'field'},
+  'select-motion':{title:'Select Motion', blurb:'A select list that slides out softly', now:'field'},
+  'check-trace':{title:'Check Trace', blurb:'The check mark is drawn in one stroke', now:'choice'}
+}
 
 // Newest first. Add a new effect at the top, its demo in detail.js and its guide in effect-guide.js.
 // `terms` holds words people may search for that are missing from the title and blurb.
@@ -30,6 +37,13 @@ export const dockLinks = url => shortcuts.map(([,path],i) => {
 }).join('')
 
 export const effects = [
+  {slug:'button', title:'Button', category:'basics', trigger:'hover', blurb:'Four kinds and three sizes, filled by a sliding block', terms:'link action primary secondary danger loading', stage:'#ff7a52', tile:`<div class="ui-mini part-mini" inert><rdev-button size="large"><button type="button">Book the trip</button></rdev-button></div>`},
+  {slug:'field', title:'Field', category:'basics', trigger:'click', blurb:'Name, hint and error around an input, a list or a text area', terms:'input select textarea dropdown note motion validation error label form text', stage:'#3b4cc0', tile:`<div class="ui-mini part-mini" inert><rdev-field><label>Email</label><input type="email" value="ola@example.com"></rdev-field></div>`},
+  {slug:'choice', title:'Choice', category:'basics', trigger:'click', blurb:'Checkboxes and radio buttons, plain or as cards', terms:'checkbox radio tick option', stage:'#1f6b57', tile:`<div class="ui-mini part-mini" inert><rdev-choice card><label><input type="radio" name="mini-choice" checked>My own camera</label><label><input type="radio" name="mini-choice">Lend me one</label></rdev-choice></div>`},
+  {slug:'card', title:'Card', category:'basics', trigger:'hover', blurb:'A photo with text that works as one link', terms:'tile article product teaser', stage:'#ffd9b8', tile:`<div class="ui-mini part-mini" inert><rdev-card><img src="/photos/aurora.webp" alt=""><div><h3><a href="#">Northern lights</a></h3></div></rdev-card></div>`},
+  {slug:'label', title:'Label', category:'basics', trigger:'auto', blurb:'A short state such as Paid or Waiting', terms:'tag badge pill status chip', stage:'#9fd0ff', tile:`<div class="ui-mini part-mini" inert><rdev-label tone="accent">New</rdev-label><rdev-label tone="good">Paid</rdev-label><rdev-label tone="warning">Waiting</rdev-label><rdev-label tone="bad">Cancelled</rdev-label></div>`},
+  {slug:'alert', title:'Alert', category:'basics', trigger:'auto', blurb:'A message in five tones with its own sign', terms:'notice banner callout info warning success error', stage:'#5a2a52', tile:`<div class="ui-mini part-mini" inert><rdev-alert tone="good"><strong>Clear sky tonight</strong><p>We go as planned.</p></rdev-alert></div>`},
+  {slug:'avatar', title:'Avatar', category:'basics', trigger:'auto', blurb:'A photo or initials, alone or in a row', terms:'user profile face person group', stage:'#d8e86a', tile:`<div class="ui-mini part-mini" inert><rdev-avatar><img src="/photos/lorikeet.webp" alt=""><span>IM</span><img src="/photos/tiger.webp" alt=""><span>+4</span></rdev-avatar></div>`},
   {slug:'combobox', title:'Combobox', category:'forms', trigger:'click', blurb:'Search a long list by name, place or note', terms:'select autocomplete search dropdown', stage:'#c7b5ff', tile:`<div class="ui-mini part-mini" inert><rdev-combobox placeholder="Place or country"><select aria-label="Where to?"><option value=""></option><option value="bromo" data-image="/photos/volcano-morning.webp" selected>Mount Bromo</option><option value="acores" data-image="/photos/wave.webp">Açores</option><option value="tromso" data-image="/photos/aurora.webp">Tromsø</option></select></rdev-combobox></div>`},
   {slug:'calendar', title:'Calendar', category:'forms', trigger:'click', blurb:'Pick a range of days or type it in words', terms:'date picker range datepicker', stage:'#93e3bd', tile:`<div class="ui-mini part-mini calendar-mini" inert><rdev-calendar presets=""><input type="date" aria-label="From"><input type="date" aria-label="To"></rdev-calendar></div>`},
   {slug:'command', title:'Command', category:'interface', trigger:'click', blurb:'Find and run any command from the keyboard', terms:'palette search shortcut menu cmdk', stage:'#3a1a48', tile:`<div class="ui-mini part-mini command-mini" inert><rdev-command inline><dialog aria-label="Commands"><div><section aria-label="Trip"><button type="button">Go next weekend</button><button type="button">Change the place</button><button type="button">Copy the link</button></section></div></dialog></rdev-command></div>`},
@@ -115,12 +129,9 @@ export const effects = [
   {slug:'file-drop', title:'File Drop', category:'forms', trigger:'click', blurb:'The file field glows under a dragged file', terms:'upload attachment drag', stage:'#0f3f3b', tile:'<label>Attach a file<rdev-file-drop><input type="file"></rdev-file-drop></label>'},
   {slug:'preset', title:'Create Preset', category:'forms', trigger:'click', blurb:'A ready-made form built from several effects', terms:'pattern save example', stage:'#54203a', tile:'<label>Preset name<rdev-signature><input type="search" placeholder="e.g. Soft light"></rdev-signature></label><label>Intensity<rdev-scale><input type="range" value="60"></rdev-scale></label>'},
   {slug:'receipt', title:'Receipt', category:'forms', trigger:'click', blurb:'A check mark draws itself beside the message', terms:'success saved confirmation', stage:'#1d3768', tile:'<button type="button" data-save>Save changes</button><rdev-receipt></rdev-receipt>'},
-  {slug:'field-note', title:'Field Note', category:'forms', trigger:'click', blurb:'A hint appears below an invalid field', terms:'error validation message', stage:'#472d16', tile:'<label>Email address<rdev-field-note message="Enter an email address, e.g. name@example.com."><input type="email" required placeholder="Click, then leave the field"></rdev-field-note></label>'},
   {slug:'scale', title:'Scale', category:'forms', trigger:'click', blurb:'Tick marks light up behind the slider', terms:'range ruler', stage:'#123a4d', tile:'<label>Intensity<rdev-scale><input type="range" value="60"></rdev-scale></label>'},
   {slug:'signature', title:'Signature', category:'forms', trigger:'click', blurb:'A line unrolls from where you click', terms:'input text field underline', stage:'#2f2a63', tile:'<label>Search the library<rdev-signature><input type="search" placeholder="Effect name"></rdev-signature></label>'},
-  {slug:'check-trace', title:'Check Trace', category:'forms', trigger:'click', blurb:'The check mark is drawn in one stroke', terms:'checkbox tick', stage:'#24402a', tile:'<label class="tile-check"><rdev-check-trace><input type="checkbox"></rdev-check-trace>Show grid</label><label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Snap to lines</label>'},
   {slug:'magnet', title:'Magnet', category:'forms', trigger:'click', blurb:'The highlight slides to your choice', terms:'radio segmented switch', stage:'#4d1f2a', tile:'<fieldset><legend>Size</legend><rdev-magnet><label><input type="radio" name="tile-size"> S</label><label><input type="radio" name="tile-size" checked> M</label><label><input type="radio" name="tile-size"> L</label></rdev-magnet></fieldset>'},
-  {slug:'select-motion', title:'Select Motion', category:'forms', trigger:'click', blurb:'A select list that slides out softly', terms:'dropdown menu options', stage:'#173357', tile:'<label>File format<rdev-select-motion><select><option>WebP</option><option>AVIF</option><option>PNG</option><option>JPEG</option></select></rdev-select-motion></label>'},
   {slug:'raster', title:'Raster', category:'photo', trigger:'move', blurb:'The pointer leaves a trail of pixels', terms:'pixelate mosaic', full:true, tile:`<rdev-raster>${photo('lorikeet', 'Rainbow lorikeet')}</rdev-raster>`},
   {slug:'diorama', title:'Diorama', category:'photo', trigger:'move', blurb:'A flat photo gains depth', terms:'3d tilt relief parallax', stage:'#1b2c4a', tile:`<rdev-diorama>${photo('eruption', 'Ash cloud above a volcano')}</rdev-diorama>`},
   {slug:'ripple', title:'Ripple', category:'text', trigger:'move', blurb:'Rings travel through letters as if on water', terms:'wave type heading', stage:'#132226', tile:'<rdev-ripple class="ripple-sample" style="color:#cde8e8">High tide.</rdev-ripple>'},

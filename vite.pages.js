@@ -2,7 +2,7 @@ import {cpSync, readFileSync} from 'node:fs'
 import {basename, extname, resolve} from 'node:path'
 import {installCommand} from './site/command.js'
 import {properties} from './site/props.js'
-import {categories, effects} from './site/catalog.js'
+import {categories, effects, retired} from './site/catalog.js'
 import {origin, homeUrl, galleryUrl, effectUrl} from './site/routes.js'
 
 const {name:packageName, version, description} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)))
@@ -88,6 +88,11 @@ function servePages(server, dev) {
       return res.end()
     }
     if (pathname === '/themes/riftroom/') return next()
+    const moved = retired[pathname.match(/^\/effects\/([\w-]+)\/?$/)?.[1]]
+    if (moved) {
+      res.writeHead(308, {Location:effectUrl(moved.now)})
+      return res.end()
+    }
     if (files.has(pathname)) {
       const type = pathname.endsWith('.xml') ? 'application/xml' : 'text/plain'
       res.setHeader('Content-Type', type + '; charset=utf-8')
@@ -154,6 +159,12 @@ export function pages() {
         const html = String(bundle['index.html'].source)
         for (const [path, source] of files) this.emitFile({type:'asset', fileName:path.slice(1), source})
         this.emitFile({type:'asset', fileName:'404.html', source:html.replace(metadata(home), metadata(missing))})
+        // The host has no redirect rules of ours for these, so a small page leads on.
+        for (const [slug, {now}] of Object.entries(retired)) {
+          const url = effectUrl(now)
+          this.emitFile({type:'asset', fileName:effectUrl(slug).slice(1) + 'index.html',
+            source:`<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Moved · rdev/studio</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${origin}${url}">\n<meta http-equiv="refresh" content="0; url=${url}">\n<p>This effect has a newer version: <a href="${url}">${origin}${url}</a></p>\n</html>\n`})
+        }
         for (const page of nested) {
           this.emitFile({type:'asset', fileName:page.path.slice(1) + 'index.html',
             source:html.replace(metadata(home), () => metadata(page))})

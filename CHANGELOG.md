@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Seven basics for forms and pages: Button, Field, Choice, Card, Label, Alert and Avatar. They wrap ordinary HTML and share the look of Combobox and Calendar. Two new variables, `--rdev-pop` and `--rdev-on-pop`, color the block that slides in.
+
+- Field replaces Field Note and Select Motion, and Choice replaces Check Trace. The three older elements stay in the package and work as before. Their pages lead to the new ones.
+
+- Copying Combobox, Calendar, Command, Passcode, Stepper or Tags with shadcn works again. The React file lacked two helpers, and `onRun` and `onComplete` were not connected.
+
+- The gallery sections Buttons and Cards are now called Button effects and Card effects. Their addresses stay the same.
+
 ## 0.42.1
 
 - Version 0.42.0 was not published. Its changes arrive with this one.

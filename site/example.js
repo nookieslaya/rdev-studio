@@ -18,7 +18,7 @@ const samples = {
 export const isFlag = row => row[2] === 'attribute present'
 export const isSlot = row => row[0].startsWith('slot')
 const isCss = row => row[0].startsWith('--') || row[2] === 'CSS property'
-export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? (row[0] === 'placeholder' && row[3] === 'none' ? 'Place or country' : row[3])
+export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? (row[3] !== 'none' ? row[3] : row[0] === 'placeholder' ? 'Place or country' : row[2].includes(' | ') ? row[2].split(' | ')[0] : row[3])
 
 export const componentName = key => key === 'fragment' ? 'FragmentCard' : key.replace(/(^|-)(\w)/g, (_, dash, letter) => letter.toUpperCase())
 
@@ -85,6 +85,9 @@ function shortExample(key, technology, values, settings, look) {
   const pad = (depth, lines) => lines.map(([text, name]) => [text && ' '.repeat(depth) + text, name])
   const plain = lines => lines.map(line => [line])
   const host = parts.host && (react ? parts.host.replace(/tabindex="(\d)"/, 'tabIndex={$1}') : parts.host)
+  // A color set around the element is not repeated on it.
+  settings = settings.filter(([, name]) => !name?.startsWith('--rdev-') || !parts.css.includes(`\n  ${name}:`))
+  if (settings.some(([text]) => /^  style=("|\{\{)$/.test(text)) && !settings.some(([, name]) => name?.startsWith('--'))) settings = settings.slice(0, settings.findIndex(([text]) => /^  style=/.test(text)))
   const open = [...[...attributes, host].filter(Boolean).map(line => ['  ' + line]), ...settings]
   const body = [
     ...plain(markup.before.map(write)),
@@ -95,7 +98,7 @@ function shortExample(key, technology, values, settings, look) {
   ]
   const element = parts.wrap ? [[write(markup.wrap)], ...pad(2, body), [`</${parts.wrap.match(/\w+/)[0]}>`]] : body
   // Svelte drops styles for attributes that are not in the markup, such as those the element adds itself.
-  const css = pad(2, plain((technology === 'Svelte' ? parts.css.replace(/&(\[data-[\w-]+\])/g, '&:global($1)') : parts.css).split('\n')))
+  const css = pad(2, ((technology === 'Svelte' ? parts.css.replace(/&(\[data-[\w-]+\])/g, '&:global($1)') : parts.css).split('\n').map(line => [line, line.match(/^  (--rdev-[\w-]+):/)?.[1]])))
   const load = [key, ...uses].map(name => `import '@rdev-studio/styles/${name}'`)
   if (react) return [
     ...plain([...(ref ? ["import { useRef } from 'react'"] : []), `import { ${[key, ...uses].map(componentName).join(', ')} } from '@rdev-studio/styles/react'`, '', 'export default function Example() {']),

@@ -1,8 +1,9 @@
 <form class="preset-form" aria-label="Create preset">
-  <label for="preset-name">Preset name</label>
-  <rdev-field-note message="Enter a preset name.">
+  <rdev-field>
+    <label for="preset-name">Preset name</label>
     <rdev-signature><input id="preset-name" name="title" required pattern=".*\S.*" maxlength="100" placeholder="e.g. Soft light"></rdev-signature>
-  </rdev-field-note>
+    <p data-error>Enter a preset name.</p>
+  </rdev-field>
   <label for="preset-power">Intensity <span data-value aria-hidden="true">60%</span></label>
   <rdev-scale><input id="preset-power" type="range" name="power" min="0" max="100" value="60" aria-valuetext="60%"></rdev-scale>
   <label for="preset-image">Thumbnail <small>optional</small></label>

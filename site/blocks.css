@@ -115,6 +115,7 @@
 .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .title-row h1 { margin-left: -3px; padding-top: 4px; font-size: 3.75rem; }
 .title-row .star { margin-right: -10px; }
+.intro .related a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .intro p { margin: 12px 0 0; font-size: var(--text-17); line-height: 1.4; text-wrap: pretty; }
 .neighbours { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; --spill-color: var(--on-key); --spill-ink: var(--key); }
 .neighbours a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--round); background-color: var(--key); color: var(--on-key); font-weight: 600; }

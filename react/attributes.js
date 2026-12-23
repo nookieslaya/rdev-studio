@@ -233,8 +233,8 @@ export const Toss = props => props
 export const Roam = props => props
 
 // clearLabel becomes clear-label, and true flags become empty attributes.
-const words = props => Object.fromEntries(Object.entries(props).map(([key, value]) => [/^\w+Label$|^noPast$/.test(key) ? key.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()) : key, value]))
-const flag = value => value ? '' : undefined
+export const words = props => Object.fromEntries(Object.entries(props).map(([key, value]) => [/^\w+Label$|^noPast$/.test(key) ? key.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()) : key, value]))
+export const flag = value => value ? '' : undefined
 
 export const Combobox = words
 
@@ -247,5 +247,9 @@ export const Passcode = ({letters, ...props}) => ({...props, letters: flag(lette
 export const Stepper = words
 
 export const Tags = words
+
+export const Button = ({icon, ...props}) => ({...props, icon: flag(icon)})
+
+export const Choice = ({card, ...props}) => ({...props, card: flag(card)})
 
 export const Color = ({popup, ...props}) => ({...props, popup: popup ? '' : undefined})

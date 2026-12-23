@@ -1,0 +1,7 @@
+/* The tones of Label and Alert. */
+rdev-basic { --tone: var(--soft); --tone-ink: var(--ink); }
+rdev-basic[tone=accent] { --tone: var(--accent); --tone-ink: var(--on-accent); }
+rdev-basic[tone=good] { --tone: var(--rdev-success-soft, color-mix(in srgb, var(--good) 18%, var(--paper))); --tone-ink: color-mix(in srgb, var(--good) 72%, var(--ink)); }
+rdev-basic[tone=warning] { --tone: var(--rdev-warning-soft, color-mix(in srgb, var(--warn) 20%, var(--paper))); --tone-ink: color-mix(in srgb, var(--warn) 60%, var(--ink)); }
+rdev-basic[tone=bad] { --tone: var(--rdev-error-soft, color-mix(in srgb, var(--bad) 15%, var(--paper))); --tone-ink: color-mix(in srgb, var(--bad) 72%, var(--ink)); }
+@media (forced-colors: active) { rdev-basic { border: 1px solid; } }

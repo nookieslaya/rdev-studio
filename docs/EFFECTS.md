@@ -9,7 +9,7 @@ Check Trace uses `--check-trace-fill` (transparent) for the checked background a
 
 How to add and tune every effect. The [gallery](https://effects.rdev.website/gallery/) has a live preview, code and a settings table for each one.
 
-[Photos](#photos) · [Cards](#cards) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
+[Photos](#photos) · [Card effects](#card-effects) · [Basics](#basics) · [Button effects](#button-effects) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
 
 Import all effects with `import '@rdev-studio/styles'`, in code that runs in the browser. With shadcn, use any [registry name](https://effects.rdev.website/r/registry.json).
 
@@ -243,7 +243,9 @@ Place decorative images before the foreground content as direct children. Give t
 
 `--trail-focus` (currentColor) — Keyboard focus outline color.
 
-## Cards
+<a id="cards"></a>
+
+## Card effects
 
 ### Badge
 
@@ -433,6 +435,83 @@ Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for o
 ### Bubble
 
 Place buttons or links in `<rdev-bubble>`. Use `aria-pressed` or `aria-current` for selection. Arrow keys move focus. The `change` event carries `detail.value` and `detail.item`. Select an item by `value` or label. Set `goo` from 0 to 1 and `duration` in milliseconds. Use `--bubble-color` for the highlight, `--bubble-ink` for its text and `--bubble-background` for the track. In React, read the same event in `onChange`. Import `Bubble` from `@rdev-studio/styles/react`.
+
+## Basics
+
+Seven parts for forms and pages: Button, Field, Choice, Card, Label, Alert and Avatar. They wrap ordinary HTML, so everything stays readable and usable without JavaScript. A block of color slides in when something is chosen, focused, pointed at or wrong.
+
+They share `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink` and `--rdev-radius` with the elements from [Shared look](#shared-look). Two more belong to them: `--rdev-pop` (#b9e3c9), the block that slides in, and `--rdev-on-pop` (#1c2420), the text on it. `--rdev-duration` (320ms) sets its time. `--rdev-success` (#12684a), `--rdev-warning` (#8a4b00) and `--rdev-error` (#b3203a) color the states.
+
+### Button
+
+```html
+<rdev-button size="large"><button type="submit">Book the trip</button></rdev-button>
+<rdev-button kind="quiet"><a href="/trips">All trips</a></rdev-button>
+```
+
+`kind`: `quiet`, `text` or `danger`. `size`: `small` or `large`. `icon` makes a square button for an icon alone; name it with `aria-label`. `aria-busy="true"` on the button shows a spinner. Block clicks yourself while it is busy.
+
+### Field
+
+```html
+<rdev-field>
+  <label>Email</label>
+  <input type="email" name="email" required>
+  <p data-hint>Only for this booking.</p>
+  <p data-error>Enter an address like you@example.com.</p>
+</rdev-field>
+```
+
+Works with an `<input>`, a `<select>` or a `<textarea>`. The error shows after someone leaves the field with a mistake or sends the form. The element connects the label, the hint and the error for assistive technology and sets `aria-invalid`. For an error from your server set `aria-invalid="true"` on the field and remove it when it is fixed. Browsers with styleable selects draw the list in the same look; the others show their own.
+
+### Choice
+
+```html
+<rdev-choice card>
+  <fieldset>
+    <legend>Camera</legend>
+    <label><input type="radio" name="camera" value="own" checked><span>I bring my own</span></label>
+    <label><input type="radio" name="camera" value="rent"><span>Lend me one</span><small>With a tripod</small></label>
+  </fieldset>
+</rdev-choice>
+```
+
+Checkboxes and radio buttons. `card` makes the whole label the choice. `<small>` adds a note and `<p data-error>` a message, as in Field.
+
+### Card
+
+```html
+<rdev-card>
+  <img src="aurora.webp" alt="Northern lights">
+  <div><h3><a href="/trips/aurora">Northern lights</a></h3><p>Three nights by the fjord.</p><footer>February</footer></div>
+</rdev-card>
+```
+
+A link in the heading makes the whole card one link. A footer keeps to the bottom. `--card-photo` (4 / 3) sets the proportions of the photo and `--card-space` (22px) the padding.
+
+### Label
+
+```html
+<rdev-label tone="good">Paid</rdev-label>
+```
+
+`tone`: `accent`, `good`, `warning` or `bad`. `--rdev-success-soft`, `--rdev-warning-soft` and `--rdev-error-soft` replace the mixed backgrounds.
+
+### Alert
+
+```html
+<rdev-alert tone="bad"><strong>The payment did not go through</strong><p>Your place is held until midnight.</p></rdev-alert>
+```
+
+The tones and colors of Label, each with its own sign. A button or link at the end stands on the right. Keep a message that appears later in an element with `role="status"`.
+
+### Avatar
+
+```html
+<rdev-avatar><img src="pip.webp" alt="Pip"><span role="img" aria-label="Ida Moen">IM</span></rdev-avatar>
+```
+
+One face or several in a row. `--avatar-size` (46px), `--avatar-radius` (50%), `--avatar-ring` (`--rdev-paper`).
 
 ## Interface
 
@@ -718,6 +797,8 @@ Label the native checkbox. Use checked for its initial state and listen for chan
 
 ### Select Motion
 
+Replaced by [Field](#field). It stays in the package and works as before.
+
 Import `@rdev-studio/styles/select-motion` and put your single `<select>` directly inside `<rdev-select-motion>`. In React, use `<SelectMotion>` and pass `value`, `onChange`, `name` and other properties directly to the field. The form and the label stay plain HTML.
 
 The customizable select centers the selected text or `selectedcontent` and a `0.75em` chevron in one row. The chevron inherits the text color and rotates on open when motion is enabled. Override `gap` on the select (default `0.625em`) or style `select::picker-icon` directly.
@@ -749,8 +830,8 @@ form {
 ```
 
 - **Signature** (`@rdev-studio/styles/signature`, React: `Signature`) — put one text input or textarea inside `<rdev-signature>`. `--signature-thickness` controls the thickness of the line, and `--signature-inset` its distance from the sides of the field. Match the width of the wrapper to the field.
-- **Check Trace** (`@rdev-studio/styles/check-trace`, React: `CheckTrace`) — put a native checkbox directly inside `<rdev-check-trace>` and connect it to a label. The effect draws its own mark; you can set the shape, background and border of the checkbox in CSS.
-- **Field Note** (`@rdev-studio/styles/field-note`, React: `FieldNote`) — wrap one input, select or textarea in `<rdev-field-note>`. Set rules such as `required` on the field. The `message` attribute replaces the default browser message. Set the color of the bar with `--rdev-error`.
+- **Check Trace**, replaced by [Choice](#choice) (`@rdev-studio/styles/check-trace`, React: `CheckTrace`) — put a native checkbox directly inside `<rdev-check-trace>` and connect it to a label. The effect draws its own mark; you can set the shape, background and border of the checkbox in CSS.
+- **Field Note**, replaced by [Field](#field) (`@rdev-studio/styles/field-note`, React: `FieldNote`) — wrap one input, select or textarea in `<rdev-field-note>`. Set rules such as `required` on the field. The `message` attribute replaces the default browser message. Set the color of the bar with `--rdev-error`.
 - **Receipt** (`@rdev-studio/styles/receipt`, React: `Receipt`) — put an empty `<rdev-receipt></rdev-receipt>` in the form. After a successful save, set its `textContent`, or in React pass the text as a child. Empty text removes the message. `--rdev-success` controls the color of the mark.
 - **File Drop** (`@rdev-studio/styles/file-drop`, React: `FileDrop`) — wrap one labeled `input[type="file"]`. Dropping a file inside the wrapper updates the native field and fires `input` and `change`. With `multiple`, all dropped files are accepted; without it, only the first. Shape the wrapper with `border-radius`.
 - **Scale** (`@rdev-studio/styles/scale`, React: `Scale`) — wrap a horizontal `input[type="range"]` in `<rdev-scale>`. Set the distance between the tick marks with `--scale-step`.
@@ -785,6 +866,9 @@ export function Photo({horizontal = false}) {
 | CardFan | Any number of cards | track, fit |
 | FragmentCard | One photo | gap, rotation, speed, glow, lightning, paused, color |
 | Spotlight | Text or headings | radius (px), softness (%), color, ink |
+| Button | One button or link | kind, size, icon |
+| Choice | Labels with checkboxes or radio buttons | card |
+| Label, Alert | Text | tone |
 | SelectMotion | A native select with options | duration (ms), offset (px) |
 | Raster | One photo | cell (px), radius (px) |
 | Diorama | One photo | tilt (degrees), depth (px) |
@@ -795,7 +879,9 @@ export function Photo({horizontal = false}) {
 
 React is an optional dependency. In HTML apps, keep importing `@rdev-studio/styles` or a single effect.
 
-## Buttons
+<a id="buttons"></a>
+
+## Button effects
 
 Wrap a native button or link in light DOM. Use buttons for form actions and groups. Settings are read on connection. Keep the accessible name on the control. Press uses `rdev-press-button` and React `PressButton` to coexist with the photo effect.
 

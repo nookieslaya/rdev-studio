@@ -1,5 +1,5 @@
 import {rememberStage} from './stackblitz.js'
-import {effectUrl, galleryBack, readRoute} from './routes.js'
+import {effectUrl, galleryBack, galleryUrl, readRoute} from './routes.js'
 import {renderGuide} from './effect-guide.js'
 import {connectSettings} from './settings.js'
 import {initVariantDemo} from './demos/variants.js'
@@ -18,6 +18,21 @@ rememberStage($('.stage'), behaviors[path] && path)
 await import('../elements/index.js')
 behaviors[path]?.connect($('.stage'))
 connectSide($('.side'), current)
+
+// The plain Button and Card point to the ones with an effect, and those point back.
+const [text, title, url] = {
+  button:['Want one with an effect?', 'Button effects', galleryUrl({category:'buttons'})],
+  card:['Want one with an effect?', 'Card effects', galleryUrl({category:'cards'})]
+}[selected] ?? {
+  buttons:['Need a plain button?', 'Button', effectUrl('button')],
+  cards:['Need a plain card?', 'Card', effectUrl('card')]
+}[current.category] ?? []
+if (text) {
+  const related = document.createElement('p')
+  related.className = 'related'
+  related.innerHTML = `${text} <a href="${url}">See ${title}</a>`
+  $('#detail .intro > p').after(related)
+}
 
 // A long name such as Combobox gets smaller letters instead of a break inside the word.
 const name = $('.title-row h1')
