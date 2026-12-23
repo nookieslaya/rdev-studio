@@ -1,6 +1,6 @@
 # Photo credits
 
-All photos in this folder come from StockSnap and are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required, we give it anyway.
+All photos in this folder are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required, we give it anyway.
 
 | File | Author | Source |
 | --- | --- | --- |
@@ -20,3 +20,20 @@ All photos in this folder come from StockSnap and are released under [CC0 1.0](h
 | `night-seat.webp` | rawpixel | https://www.rawpixel.com/image/6071829/free-public-domain-cc0-photo |
 | `night-bunk.webp` | Kalegin Michail kalegin | https://commons.wikimedia.org/wiki/File:Platzkart_(Unsplash).jpg |
 | `night-cabin.webp` | Olegushka | https://commons.wikimedia.org/wiki/File:Lux_UZ03505773_20130813.jpg |
+
+The photos of the ready sections were published on Unsplash in 2014 and 2015, when every photo there was released under CC0 1.0. The sky of `peak.webp` is cut out.
+
+| File | Author | Source |
+| --- | --- | --- |
+| `wall.webp` | Rodion Kutsaev | https://unsplash.com/photos/IJ25m7fXqtk |
+| `peak.webp` | Andras Toth | https://unsplash.com/photos/E9CrQou9K0Y |
+| `canoe.webp` | Roberto Nickson | https://unsplash.com/photos/7BjmDICVloE |
+| `fjord-lights.webp` | Marcelo Quinan | https://unsplash.com/photos/R3pUGn5YiTg |
+| `red-aurora.webp` | Nelly Volkovich | https://unsplash.com/photos/ZSMgNjYrHRM |
+| `camp.webp` | Wolfgang Lutz | https://unsplash.com/photos/yOujaSETXlo |
+| `fire.webp` | Joshua Earle | https://unsplash.com/photos/YMVCseSYVXI |
+| `husky.webp` | Alexander Dimitrov | https://unsplash.com/photos/KGy1GFeKBu4 |
+| `snow.webp` | Caleb George | https://unsplash.com/photos/BrXiun04yr4 |
+| `mug.webp` | Padurariu Alexandru | https://unsplash.com/photos/k0SwnevO_wk |
+| `galaxy.webp` | Greg Rakozy | https://unsplash.com/photos/oMpAz-DN-9I |
+| `trails.webp` | Anna Anikina | https://unsplash.com/photos/AtH9GMAkfPE |
