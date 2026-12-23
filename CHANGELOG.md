@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Version 0.44.0 was not published. Its changes arrive with this one.
+
+- In Safari, the effects menu no longer jumps to the category under a resting mouse while you use the keyboard.
+
 ## 0.44.0
 
 - Nine page parts: Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, adapt to the space they get and share the look of the basics.

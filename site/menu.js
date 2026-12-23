@@ -136,11 +136,14 @@ export function connectMenu(loadPreview) {
     part.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && wide.matches && !event.demo) later(() => toggle(false), 260) })
   }
   // Keep the category while the pointer travels right toward its links.
-  let lastX
+  let lastX, lastY
   groups.addEventListener('pointermove', event => {
     if (!wide.matches || event.pointerType !== 'mouse' || event.demo) return
+    // Safari also reports a move when the list scrolls under a resting pointer.
+    if (event.clientX === lastX && event.clientY === lastY) return
     const towardLinks = event.clientX > lastX
     lastX = event.clientX
+    lastY = event.clientY
     const tab = event.target.closest('[data-group]')
     if (!tab) return
     clearTimeout(intent)
