@@ -24,7 +24,11 @@ const name = $('.title-row h1')
 function fitName() {
   name.style.cssText = 'overflow-wrap:normal; min-width:0'
   const room = name.clientWidth, width = name.scrollWidth
-  if (width > room) name.style.fontSize = Math.floor(parseFloat(getComputedStyle(name).fontSize) * room / width) + 'px'
+  if (width <= room) return
+  let size = Math.floor(parseFloat(getComputedStyle(name).fontSize) * room / width)
+  // Letters do not shrink evenly in every system, so the first guess can be a little too wide.
+  do name.style.fontSize = size + 'px'
+  while (name.scrollWidth > name.clientWidth && --size > 20)
 }
 document.fonts.load(getComputedStyle(name).font, name.textContent).then(fitName, fitName)
 // The page is still hidden here, so the first width arrives later.

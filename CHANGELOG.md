@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Version 0.42.0 was not published. Its changes arrive with this one.
+
+- Long effect names fit beside the star also where the system draws letters a little wider.
+
 ## 0.42.0
 
 - Six new elements. Combobox makes a select searchable, with photos and notes. Calendar picks a range of days by clicks, keys or words such as “next weekend”. Passcode takes a code and shows waiting, success and failure. Stepper changes a number by click, hold, typing or dragging. Tags edits a list separated by commas. Command finds and runs any command from the keyboard.

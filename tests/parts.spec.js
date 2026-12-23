@@ -321,6 +321,12 @@ test('the names of effects fit beside the star', async ({ page }) => {
     const [title, star] = [page.locator('.title-row h1'), page.locator('.title-row .star')]
     await expect.poll(() => title.evaluate((el) => el.scrollWidth <= el.clientWidth && el.clientHeight < 90)).toBe(true)
     await expect(star).toBeInViewport({ ratio: 1 })
+    // Some systems do not shrink letters evenly. A fixed space between them does the same.
+    await title.evaluate((el) => {
+      document.head.append(Object.assign(document.createElement('style'), { textContent: '.title-row h1 { letter-spacing: 3px !important }' }))
+      el.parentElement.style.width = '280px'
+    })
+    await expect.poll(() => title.evaluate((el) => el.style.fontSize !== '' && el.scrollWidth <= el.clientWidth)).toBe(true)
   }
 })
 
