@@ -1,0 +1,168 @@
+<div class="section site">
+  <rdev-sidebar>
+    <nav aria-label="Desk">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
+        <span>Tonight</span>
+      </a>
+      <a href="bookings.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>
+        <span>Bookings</span>
+      </a>
+      <a href="settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <main class="desk">
+      <header class="top"><h1>Bookings</h1></header>
+      <form class="find">
+        <rdev-field>
+          <label for="q">Find a guest</label>
+          <input id="q" type="search" autocomplete="off">
+        </rdev-field>
+        <rdev-segment role="group" aria-label="State">
+          <button type="button" value="All" aria-pressed="true">All</button>
+          <button type="button" value="Confirmed" aria-pressed="false">Confirmed</button>
+          <button type="button" value="Waiting" aria-pressed="false">Waiting</button>
+          <button type="button" value="Cancelled" aria-pressed="false">Cancelled</button>
+        </rdev-segment>
+      </form>
+      <rdev-table sortable stack>
+        <table>
+          <caption>February and March</caption>
+          <thead>
+            <tr>
+              <th scope="col">Guest</th>
+              <th scope="col">Trip</th>
+              <th scope="col">Leaves</th>
+              <th scope="col" data-number>People</th>
+              <th scope="col" data-number>Price</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Maja Lind</button></th>
+              <td>Northern lights</td>
+              <td data-value="2027-02-12">Feb 12</td>
+              <td data-number>1</td>
+              <td data-number>€840</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Waiting">
+              <th scope="row"><button type="button" class="guest">Tom Baker</button></th>
+              <td>Cabin weekend</td>
+              <td data-value="2027-02-13">Feb 13</td>
+              <td data-number>2</td>
+              <td data-number>€620</td>
+              <td><rdev-label tone="warning">Waiting</rdev-label></td>
+            </tr>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Ines Duarte</button></th>
+              <td>Long winter</td>
+              <td data-value="2027-02-14">Feb 14</td>
+              <td data-number>3</td>
+              <td data-number>€3,870</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Cancelled">
+              <th scope="row"><button type="button" class="guest">Leo Marsh</button></th>
+              <td>Northern lights</td>
+              <td data-value="2027-02-15">Feb 15</td>
+              <td data-number>4</td>
+              <td data-number>€3,360</td>
+              <td><rdev-label tone="bad">Cancelled</rdev-label></td>
+            </tr>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Ola Nygård</button></th>
+              <td>Cabin weekend</td>
+              <td data-value="2027-02-16">Feb 16</td>
+              <td data-number>1</td>
+              <td data-number>€310</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Waiting">
+              <th scope="row"><button type="button" class="guest">Ada Kowal</button></th>
+              <td>Long winter</td>
+              <td data-value="2027-02-17">Feb 17</td>
+              <td data-number>2</td>
+              <td data-number>€2,580</td>
+              <td><rdev-label tone="warning">Waiting</rdev-label></td>
+            </tr>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Noor Haddad</button></th>
+              <td>Northern lights</td>
+              <td data-value="2027-02-18">Feb 18</td>
+              <td data-number>3</td>
+              <td data-number>€2,520</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Cancelled">
+              <th scope="row"><button type="button" class="guest">Felix Braun</button></th>
+              <td>Cabin weekend</td>
+              <td data-value="2027-02-19">Feb 19</td>
+              <td data-number>4</td>
+              <td data-number>€1,240</td>
+              <td><rdev-label tone="bad">Cancelled</rdev-label></td>
+            </tr>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Rosa Vidal</button></th>
+              <td>Long winter</td>
+              <td data-value="2027-02-20">Feb 20</td>
+              <td data-number>1</td>
+              <td data-number>€1,290</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Waiting">
+              <th scope="row"><button type="button" class="guest">Emil Strand</button></th>
+              <td>Northern lights</td>
+              <td data-value="2027-02-21">Feb 21</td>
+              <td data-number>2</td>
+              <td data-number>€1,680</td>
+              <td><rdev-label tone="warning">Waiting</rdev-label></td>
+            </tr>
+            <tr data-state="Confirmed">
+              <th scope="row"><button type="button" class="guest">Yuki Mori</button></th>
+              <td>Cabin weekend</td>
+              <td data-value="2027-02-22">Feb 22</td>
+              <td data-number>3</td>
+              <td data-number>€930</td>
+              <td><rdev-label tone="good">Confirmed</rdev-label></td>
+            </tr>
+            <tr data-state="Cancelled">
+              <th scope="row"><button type="button" class="guest">Clara Dunn</button></th>
+              <td>Long winter</td>
+              <td data-value="2027-02-23">Feb 23</td>
+              <td data-number>4</td>
+              <td data-number>€5,160</td>
+              <td><rdev-label tone="bad">Cancelled</rdev-label></td>
+            </tr>
+          </tbody>
+        </table>
+      </rdev-table>
+      <rdev-empty kind="search" hidden>
+        <h2>No such booking</h2>
+        <p>Check the spelling or show all bookings.</p>
+        <rdev-button><button type="button" class="reset">Show all</button></rdev-button>
+      </rdev-empty>
+      <rdev-drawer class="booking">
+        <button type="button" data-open-drawer hidden>Open</button>
+        <dialog aria-labelledby="who">
+          <h2 id="who"></h2>
+          <dl></dl>
+          <rdev-field>
+            <label for="note">Note for the guide</label>
+            <textarea id="note" rows="3"></textarea>
+          </rdev-field>
+          <div class="row">
+            <rdev-button><button type="button" class="confirm">Confirm</button></rdev-button>
+            <rdev-button kind="danger"><button type="button" class="cancel">Cancel booking</button></rdev-button>
+          </div>
+          <rdev-button kind="text"><button type="button" data-close>Close</button></rdev-button>
+        </dialog>
+      </rdev-drawer>
+    </main>
+  </rdev-sidebar>
+  <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+</div>

@@ -1,0 +1,51 @@
+<div class="section site">
+  <rdev-sidebar>
+    <nav aria-label="Desk">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
+        <span>Tonight</span>
+      </a>
+      <a href="bookings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>
+        <span>Bookings</span>
+      </a>
+      <a href="settings.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <main class="desk">
+      <header class="top"><h1>Settings</h1></header>
+      <form class="settings">
+        <section>
+          <h2>Your desk</h2>
+          <rdev-field>
+            <label for="desk">Name guests see</label>
+            <input id="desk" name="desk" value="Nordlys" required>
+            <p data-error>Guests need a name to look for.</p>
+          </rdev-field>
+          <rdev-field>
+            <label for="mail">Email for bookings</label>
+            <input id="mail" type="email" name="mail" value="hello@nordlys.example" required>
+            <p data-error>Enter an address like you@example.com.</p>
+          </rdev-field>
+        </section>
+        <section>
+          <h2>Going out</h2>
+          <label class="line" for="clouds"><span>Do not go when clouds cover more than</span></label>
+          <rdev-range chip unit="%"><input id="clouds" type="range" min="20" max="100" step="5" value="70"></rdev-range>
+          <rdev-choice>
+            <fieldset>
+              <legend>Tell guests</legend>
+              <label><input type="checkbox" checked><span>When the plan changes</span></label>
+              <label><input type="checkbox" checked><span>One day before they leave</span></label>
+              <label><input type="checkbox"><span>When a place opens on a full trip</span></label>
+            </fieldset>
+          </rdev-choice>
+        </section>
+        <rdev-button size="large"><button type="submit">Save settings</button></rdev-button>
+      </form>
+    </main>
+  </rdev-sidebar>
+  <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+</div>

@@ -74,8 +74,9 @@ test('interface tiles play by themselves and rest with reduced motion', async ({
   await page.reload()
   await page.locator('.tile[data-slug=range]').scrollIntoViewIfNeeded()
   await expect(range).toHaveValue('65')
-  const grounds = await page.locator('.tile-stage').evaluateAll((all) => all.slice(0, 11).map((e) => e.style.background))
-  expect(new Set(grounds).size).toBe(11)
+  await page.locator('.tile').first().scrollIntoViewIfNeeded()
+  const grounds = () => page.locator('.tile-stage').evaluateAll((all) => new Set(all.slice(0, 11).map((e) => e.style.background)).size)
+  await expect.poll(grounds).toBe(11)
 })
 
 test('the logo waves once on hover and focus, and only changes color with reduced motion', async ({ page }) => {

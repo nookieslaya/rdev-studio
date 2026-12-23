@@ -8,7 +8,7 @@ import {chromium, webkit, firefox} from '@playwright/test'
 import {example, componentName, isSlot, sample} from '../site/example.js'
 import {properties} from '../site/props.js'
 import {firefoxOptions} from './firefox-home.mjs'
-import {sections} from '../site/sections.js'
+import {sections, sectionParts} from '../site/sections.js'
 import {sectionCode} from '../site/section-code.js'
 
 const root = new URL('..', import.meta.url).pathname
@@ -41,17 +41,17 @@ for (const key of keys) {
     names.push([name, key])
   }
 }
-// The ready sections, one component for each layout.
+// The ready sections and pages, one component for each layout.
 const sectionFile = path => {
-  const file = join(root, 'examples/sections', path)
+  const file = join(root, 'examples', path)
   return existsSync(file) ? readFileSync(file, 'utf8') : undefined
 }
 let layouts = 0
 for (const [kind, {layouts: list}] of Object.entries(sections)) for (const layout of Object.keys(list)) {
-  const parts = {base: sectionFile('base.css'), ...Object.fromEntries(['html', 'css', 'js'].map(type => [type, sectionFile(`${kind}/${layout}.${type}`)]))}
+  const parts = sectionParts(kind, layout, sectionFile)
   const name = `Section${++layouts}Example`
-  writeFileSync(join(dir, 'src/examples', name + '.tsx'), sectionCode(parts, 'React')
-    .replace('export default function Section()', `export default function ${name}()`)
+  writeFileSync(join(dir, 'src/examples', name + '.tsx'), (parts.site ? '// @ts-nocheck: the scripts of whole pages are plain JavaScript.\n' : '') + sectionCode(parts, 'React')
+    .replace(/export default function (Section|Page)\(\)/, `export default function ${name}()`)
     .replace('useRef(null)', 'useRef<any>(null)')
     .replace('function connect(section)', 'function connect(section: any)')
     .replace(/= (event|value) =>/g, '= ($1: any) =>'))
@@ -106,6 +106,7 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('section[data-key]')].every(section =>
       [...section.querySelectorAll('*')].filter(el => el.localName.startsWith('rdev-')).every(el => customElements.get(el.localName))), null, {timeout: 20000})
       .catch(() => {})
+    if (!await page.locator('#riftroom').count()) throw new Error(`${type.name()}: the page did not render\n  ` + errors.join('\n  '))
     // Receipt stays empty until its form is saved.
     for (const form of await page.locator('section[data-key=receipt] form').all()) {
       await form.locator('input').fill('Evening')

@@ -1,7 +1,7 @@
 import {artArea} from '../holo-card.js'
 import {addContent} from './content.js'
 import {properties} from '../props.js'
-import {sections, firstLayout} from '../sections.js'
+import {sections, siteColors, firstLayout} from '../sections.js'
 
 export const panels = {
   "tabs": {
@@ -1017,6 +1017,7 @@ Object.assign(panels, {
   grid:{controls:[range('--grid-min', 'Smallest column', 120, 360, 10), range('--grid-gap', 'Space between', 0, 48)], presets:[shape('Even', '#ffd35c', 200, 20), shape('Tight', '#ff8fb8', 160, 4), shape('Large', '#93e3bd', 320, 28)]},
   carousel:basic(base, [range('--carousel-size', 'Slide width', 160, 420, 10), range('--carousel-gap', 'Space between', 0, 48), slide], {'--carousel-size':240}),
   table:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [toggle('sortable', 'Sorting'), toggle('stack', 'Cards on phones'), range('--table-space', 'Space', 8, 28), slide], {sortable:true, stack:true}),
+  chart:basic(['accent', 'paper', 'ink', 'radius'], [{...choice('type', 'Kind', {bars:'Bars', line:'Lines'}), omitDefault:true}, range('--chart-height', 'Height', 140, 420, 10)]),
   breadcrumbs:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [slide]),
   pagination:basic(base, [range('page', 'Current page', 1, 24), range('pages', 'Pages', 1, 60), slide], {page:5, pages:24}),
   skeleton:basic(['accent', 'on-accent', 'paper', 'ink', 'radius'], [toggle('loading', 'Loading'), range('--skeleton-duration', 'Pulse', 300, 2400, 50, 'ms')], {loading:true}),
@@ -1080,9 +1081,16 @@ Object.assign(panels, {
 })
 
 // The switch above the preview picks the layout. Presets and Shuffle leave it alone.
-for (const [kind, {layouts}] of Object.entries(sections)) {
+for (const [kind, {layouts, site}] of Object.entries(sections)) {
   const forms = ['contact', 'call-to-action'].includes(kind)
-  panels[kind] = basic(forms ? [...base, 'error', 'error-soft'] : base, [{...choice('layout', 'Layout', layouts), content:true, keep:true, default:firstLayout(kind)}])
+  const pick = {...choice('layout', site ? 'Page' : 'Layout', layouts), content:true, keep:true, default:firstLayout(kind)}
+  if (site) {
+    const names = [...base, 'error', 'error-soft', ...(kind === 'app' ? ['success', 'success-soft', 'warning', 'warning-soft'] : [])]
+    const values = look => Object.fromEntries(names.map(name => ['--rdev-' + name, name === 'radius' ? parseFloat(look[name]) : look[name]]))
+    panels[kind] = {...basic(names, [pick]), presets:Object.entries(siteColors[kind]).map(([name, look]) => ({name, tint:[look.pop, look.accent], values:values(look)}))}
+    continue
+  }
+  panels[kind] = basic(forms ? [...base, 'error', 'error-soft'] : base, [pick])
 }
 
 addContent(panels)

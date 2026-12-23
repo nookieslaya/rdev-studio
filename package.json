@@ -122,6 +122,7 @@
     "./table": "./lib/table.js",
     "./breadcrumbs": "./lib/breadcrumbs.js",
     "./pagination": "./lib/pagination.js",
+    "./chart": "./lib/chart.js",
     "./skeleton": "./lib/skeleton.js",
     "./empty": "./lib/empty.js",
     "./button": "./lib/button.js",

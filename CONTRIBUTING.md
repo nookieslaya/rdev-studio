@@ -8,7 +8,7 @@ Run `npm install` and `npm run dev`. Open the local address Vite prints.
 
 - `elements/`, `effects/` and `react/`: the library, published to npm.
 - `site/`: the website. The preview of every effect is in `site/demos/`.
-- `examples/`: ready sections built from the library's elements.
+- `examples/`: ready sections and pages built from the library's elements.
 - `public/`: photos, fonts and other files served as they are.
 - `tests/` and `scripts/`: browser tests, share images and deployment.
 
@@ -28,7 +28,7 @@ Run `npm install` and `npm run dev`. Open the local address Vite prints.
 
    Older effects still use `content` and `sceneStyles` in `site/example.js` and export their preview. Move them to `site/examples.js` when you change them.
 
-Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/sections/<kind>/<layout>` as an HTML and a CSS file, plus a small JavaScript file that exports `connect(section)` only when the elements cannot do the work alone. Add the layout to `site/sections.js`. The page writes the code for React, Vue and Svelte from these files, so keep one tag on a line and use classes instead of inline styles. The shared colors and type are in `examples/sections/base.css`.
+Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/sections/<kind>/<layout>` as an HTML and a CSS file, plus a small JavaScript file that exports `connect(section)` only when the elements cannot do the work alone. Add the layout to `site/sections.js`. Whole sites work the same way in `examples/pages/<kind>/<page>`; their `connect(page, address)` also gets the query of the address. The page writes the code for React, Vue and Svelte from these files, so keep one tag on a line and use classes instead of inline styles. The shared colors and type are in `examples/sections/base.css`.
 
 All photos are CC0. Their authors and sources are listed in [CREDITS.md](public/photos/CREDITS.md).
 

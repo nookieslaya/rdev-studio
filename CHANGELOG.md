@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Three whole sites in a new gallery category, Pages: Company Site, Shop and App Panel, ten pages together. Click through them in the preview, pick colors and copy each page for HTML, React, Vue or Svelte.
+
+- Chart draws bars or lines from an ordinary table, with one or two series, negative values and gaps. Arrow keys read the values, and a button shows the table.
+
+- Counter shows its `prefix` in Vue too.
+
+- Sidebar no longer changes a Dialog or a Drawer placed inside its page.
+
+- The Features and FAQ sections now promise the same thing for a night without lights.
+
 ## 0.45.0
 
 - Twenty-four ready sections: Heroes, Features, Pricing, Testimonials, Galleries, FAQ, Contact and Call to Action, each with two to four layouts. They are built from the elements of the library. Pick a layout and colors on the page, then copy the whole section for HTML, React, Vue or Svelte.

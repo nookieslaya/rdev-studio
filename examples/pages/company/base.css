@@ -1,0 +1,40 @@
+@font-face { font-family: "Funnel Display"; font-weight: 300 800; font-display: swap; src: url("/fonts/funnel-display-latin.woff2") format("woff2"); }
+@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url("/fonts/onest-latin.woff2") format("woff2"); }
+
+body { margin: 0; }
+
+/* Colors, corners and type of the whole page. The elements inside use them too. */
+.section {
+  --rdev-accent: #143b45;
+  --rdev-on-accent: #ffffff;
+  --rdev-paper: #ffffff;
+  --rdev-ink: #12282f;
+  --rdev-pop: #ffb65c;
+  --rdev-on-pop: #12282f;
+  --rdev-radius: 4px;
+  --rdev-error: #a81f36;
+  --rdev-error-soft: #f7d5d6;
+  --line: color-mix(in srgb, var(--rdev-ink) 22%, var(--rdev-paper));
+  --quiet: color-mix(in srgb, var(--rdev-ink) 76%, var(--rdev-paper));
+  --side: clamp(20px, 5vw, 72px);
+  --room: clamp(56px, 9vw, 120px);
+  box-sizing: border-box;
+  background: var(--rdev-paper);
+  color: var(--rdev-ink);
+  font: 17px/1.5 Onest, system-ui, sans-serif;
+}
+:where(.section) :is(h1, h2, h3, p, figure, blockquote, dl, dd, ul, ol) { margin: 0; padding: 0; }
+:where(.section) :is(h1, h2, h3, blockquote) { font-family: "Funnel Display", system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+:where(.section) h1 { font-size: clamp(46px, 8vw, 96px); }
+:where(.section) h2 { font-size: clamp(36px, 5.2vw, 68px); }
+:where(.section) h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+:where(.section) p { max-width: 60ch; text-wrap: pretty; }
+:where(.section) a { color: inherit; }
+:where(.section) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.site [hidden] { display: none !important; }
+rdev-header, rdev-footer { --header-width: calc(100% - 2 * var(--side) + 40px); --footer-width: calc(100% - 2 * var(--side) + 40px); }
+/* What has to stay in view when a photo is cut. */
+.at-house { object-position: 62% 88%; }
+.at-lamp { object-position: 50% 100%; }
+.at-tents { object-position: 85% 70%; }
+.at-dog { object-position: 62% 50%; }

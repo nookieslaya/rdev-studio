@@ -45,6 +45,7 @@ const register = {
   table: () => import('@rdev-studio/styles/table'),
   breadcrumbs: () => import('@rdev-studio/styles/breadcrumbs'),
   pagination: () => import('@rdev-studio/styles/pagination'),
+  chart: () => import('@rdev-studio/styles/chart'),
   skeleton: () => import('@rdev-studio/styles/skeleton'),
   empty: () => import('@rdev-studio/styles/empty'),
   button: () => import('@rdev-studio/styles/button'),
@@ -353,6 +354,7 @@ export const Pagination = forwardRef(function Pagination({onChange, ...props}, r
   return createElement(PaginationElement, {...props, ref: host})
 })
 
+export const Chart = effectComponent('chart', attributes.Chart)
 export const Skeleton = effectComponent('skeleton', attributes.Skeleton)
 export const Empty = effectComponent('empty')
 export const Button = effectComponent('button', attributes.Button)

@@ -1,3 +1,4 @@
+import {siteColors} from './sections.js'
 // Public settings of every element, keyed by its name without the rdev- prefix.
 // Row: [name in HTML or CSS, React prop, accepted values, default, description].
 // A null React prop means the CSS variable is passed through `style`.
@@ -44,6 +45,15 @@ const sectionLook = [
   ['--rdev-on-pop', null, 'color', '#2b1036', 'Text on the bright color.'],
   ['--rdev-radius', null, 'length', '0px', 'Corner radius of cards, photos and fields.'],
 ]
+// Whole sites start with colors of their own, taken from their photos.
+const siteLook = (values, names = []) => [
+  ...sectionLook.map(([name, prop, type, , text]) => [name, prop, type, values[name.slice(7)], text.replace('section', 'page')]),
+  ...['error', 'error-soft', ...names].map(name => ['--rdev-' + name, null, 'color', values[name], stateWords[name]])
+]
+const stateWords = {
+  error:'Color of an error.', 'error-soft':'Background of an error.', success:'Color of good news.', 'success-soft':'Background of good news.',
+  warning:'Color of a warning.', 'warning-soft':'Background of a warning.'
+}
 const sectionForm = [...sectionLook,
   ['--rdev-error', null, 'color', '#b3203a', 'Color of an error.'],
   ['--rdev-error-soft', null, 'color', '#ffb4c4', 'Background of an error.']
@@ -100,6 +110,16 @@ export const properties = {
     says('previous-label', 'Previous page', 'Name of the back button.'),
     says('next-label', 'Next page', 'Name of the forward button.'),
     slide, ...basic
+  ],
+  chart: [
+    ['type','type','bars | line','bars','Bars or lines.'],
+    says('table-label', 'Show table', 'Text of the button under the chart.'),
+    says('chart-label', 'Show chart', 'Text of the button under the table.'),
+    says('hint-label', 'Use the arrow keys to read the values.', 'Read out when the chart gets focus.'),
+    ['--chart-height',null,'length','260px','Height of the chart.'],
+    ['--chart-main',null,'color','var(--rdev-accent)','Color of the first series.'],
+    ['--chart-other',null,'color','color-mix(in srgb, var(--rdev-ink) 48%, var(--rdev-paper))','Color of the second series.'],
+    ...only('accent', 'paper', 'ink', 'radius')
   ],
   skeleton: [
     ['loading','loading','attribute present','absent','Draws the content as bars. Remove it when the content is ready.'],
@@ -535,6 +555,7 @@ export const properties = {
   ],
   heroes:sectionLook, features:sectionLook, pricing:sectionLook, testimonials:sectionLook, galleries:sectionLook, faq:sectionLook,
   contact:sectionForm, 'call-to-action':sectionForm,
+  company:siteLook(siteColors.company.Cabin), shop:siteLook(siteColors.shop.Tent), app:siteLook(siteColors.app.Ice, ['success', 'success-soft', 'warning', 'warning-soft']),
   hero: [
     ['--hero-background', null, 'color', '#0b1220', 'Background of the section.'],
     ['--hero-text', null, 'color', '#eef3fb', 'Color of the text.'],

@@ -1,0 +1,117 @@
+<div class="section site">
+  <rdev-header>
+    <header>
+      <a href="index.html">Nordlys</a>
+      <nav aria-label="Main">
+        <a href="lights.html">Trips</a>
+        <a href="index.html#prices">Prices</a>
+        <a href="contact.html#questions">Questions</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <rdev-button size="small"><a href="lights.html#book">Book</a></rdev-button>
+    </header>
+  </rdev-header>
+  <main>
+    <section class="section address">
+      <h1>A person will answer</h1>
+      <a class="mail" href="mailto:hello@nordlys.example">hello@nordlys.example</a>
+      <div>
+        <p>Storgata 12<br>Tromsø</p>
+        <p>Monday to Friday<br>9:00 to 16:00</p>
+        <p><rdev-avatar><span role="img" aria-label="Ida Moen">IM</span></rdev-avatar> Ida plans the trips and picks up the phone.</p>
+        <rdev-button size="large"><a href="#phone">Ask Ida to call you</a></rdev-button>
+      </div>
+    </section>
+    <section class="section reach">
+      <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 800px) 100vw, 70vw">
+      <form>
+        <h2>Tell us when you are free</h2>
+        <rdev-field>
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <p data-error>Enter your name.</p>
+        </rdev-field>
+        <rdev-field>
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" autocomplete="email" required>
+          <p data-hint>Only for this trip.</p>
+          <p data-error>Enter an address like you@example.com.</p>
+        </rdev-field>
+        <rdev-field>
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" name="phone" autocomplete="tel">
+          <p data-hint>Only if you want Ida to call you.</p>
+        </rdev-field>
+        <rdev-choice>
+          <fieldset>
+            <legend>I am free in</legend>
+            <label><input type="radio" name="month" value="January"><span>January</span></label>
+            <label><input type="radio" name="month" value="February" checked><span>February</span></label>
+            <label><input type="radio" name="month" value="March"><span>March</span></label>
+            <label><input type="radio" name="month" value="I do not know yet"><span>I do not know yet</span></label>
+          </fieldset>
+        </rdev-choice>
+        <rdev-field>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </rdev-field>
+        <rdev-button size="large"><button type="submit">Send the message</button></rdev-button>
+      </form>
+    </section>
+    <section class="section beside" id="questions">
+      <div>
+        <h2>Good to know</h2>
+        <p>Something else? <a href="mailto:hello@nordlys.example">Write to Ida</a>, she answers the same day.</p>
+      </div>
+      <rdev-fold>
+        <details open>
+          <summary>What if we see no lights?</summary>
+          <div><p class="answer">It happens. You come back free the same winter.</p></div>
+        </details>
+        <details>
+          <summary>How cold does it get?</summary>
+          <div><p class="answer">Between −5 and −25 °C. We lend you a down jacket, boots and mittens.</p></div>
+        </details>
+        <details>
+          <summary>Can I come alone?</summary>
+          <div><p class="answer">Yes, about half of our guests do.</p></div>
+        </details>
+        <details>
+          <summary>When do I pay?</summary>
+          <div><p class="answer">A fifth when you book, the rest a month before the trip.</p></div>
+        </details>
+        <details>
+          <summary>Can I change the date?</summary>
+          <div><p class="answer">Yes, free of charge until 30 days before.</p></div>
+        </details>
+      </rdev-fold>
+    </section>
+  </main>
+  <rdev-footer>
+    <footer>
+      <div>
+        <strong>Nordlys</strong>
+        <p>Small groups, warm boots and a sky without street lamps.</p>
+      </div>
+      <nav aria-label="Trips">
+        <h2>Trips</h2>
+        <ul>
+          <li><a href="lights.html">Northern lights</a></li>
+          <li><a href="weekend.html">Cabin weekend</a></li>
+          <li><a href="winter.html">Long winter</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="contact.html#questions">Questions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <small>
+        <span>Storgata 12, Tromsø</span>
+        <a href="#">Privacy</a>
+      </small>
+    </footer>
+  </rdev-footer>
+</div>

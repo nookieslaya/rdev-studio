@@ -1,0 +1,159 @@
+<div class="section site">
+  <rdev-header sticky>
+    <header>
+      <a href="index.html">Nordlys <span>Supply</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">All seven</a>
+        <a href="#">Repairs</a>
+        <a href="#">Help</a>
+      </nav>
+      <rdev-drawer class="cart">
+        <rdev-button kind="quiet" size="small">
+          <button type="button" data-open-drawer>Bag <span class="count">0</span></button>
+        </rdev-button>
+        <dialog aria-labelledby="bag">
+          <h2 id="bag">Your bag</h2>
+          <div class="lines"></div>
+          <rdev-empty class="nothing">
+            <h3>Your bag is empty</h3>
+            <p>All seven things fit in one car.</p>
+          </rdev-empty>
+          <div class="total" hidden>
+            <p>
+              <span>Together</span>
+              <output>€0</output>
+            </p>
+            <rdev-button size="large"><button type="button">Go to payment</button></rdev-button>
+          </div>
+          <rdev-button kind="text"><button type="button" data-close>Keep looking</button></rdev-button>
+        </dialog>
+      </rdev-drawer>
+    </header>
+  </rdev-header>
+  <main class="section product">
+    <div class="look">
+      <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="high" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-width: 900px) 120vw, 60vw">
+    </div>
+    <div class="buy">
+      <h1>Snowfield tent</h1>
+      <p class="line">Stands up in a storm and packs down to the size of a loaf.</p>
+      <rdev-counter class="cost" prefix="€" duration="400" value="420">€420</rdev-counter>
+      <form>
+        <rdev-choice>
+          <fieldset>
+            <legend>Choose one</legend>
+            <div class="kinds">
+              <label><input type="radio" name="kind" value="Two people" checked><span>Two people</span></label>
+              <label><input type="radio" name="kind" value="Three people"><span>Three people</span></label>
+            </div>
+          </fieldset>
+        </rdev-choice>
+        <div class="add">
+          <rdev-stepper><input name="count" aria-label="How many" type="number" min="1" max="9" value="1"></rdev-stepper>
+          <rdev-button size="large"><button type="submit">Put in the bag</button></rdev-button>
+        </div>
+      </form>
+      <dl class="facts">
+        <div>
+          <dt>Weight</dt>
+          <dd>2.9 kg</dd>
+        </div>
+        <div>
+          <dt>Coldest night</dt>
+          <dd>−28 °C</dd>
+        </div>
+        <div>
+          <dt>Poles</dt>
+          <dd>Aluminium, six</dd>
+        </div>
+      </dl>
+      <rdev-fold>
+        <details>
+          <summary>Sending and returns</summary>
+          <div><p>Sent on Tuesdays and Fridays. Send it back within 60 days, also when you have used it.</p></div>
+        </details>
+        <details>
+          <summary>When it breaks</summary>
+          <div><p>We mend it. Send a photo first, so we can tell you what it will cost.</p></div>
+        </details>
+      </rdev-fold>
+    </div>
+  </main>
+  <section class="section more">
+    <h2>Goes well with it</h2>
+    <ul class="goods">
+      <li>
+        <a href="product.html?p=canoe">
+          <span class="shot">
+            <img src="/photos/canoe.webp" alt="A woman paddling a canoe on a turquoise lake" srcset="/photos/canoe-960.webp 960w, /photos/canoe.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Lake canoe</strong>
+            <b>€1,180</b>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="product.html?p=coat">
+          <span class="shot">
+            <img src="/photos/parka.webp" alt="A person in a blue parka among tall pines" srcset="/photos/parka-960.webp 960w, /photos/parka.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Forest parka</strong>
+            <b>€260</b>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="product.html?p=gloves">
+          <span class="shot">
+            <img src="/photos/mug.webp" alt="Hands in wool gloves holding hot coffee" srcset="/photos/mug.webp 1500w, /photos/mug-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Knitted gloves</strong>
+            <b>€38</b>
+          </span>
+        </a>
+      </li>
+      <li hidden>
+        <a href="product.html?p=tent">
+          <span class="shot">
+            <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Snowfield tent</strong>
+            <b>€420</b>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <rdev-footer>
+    <footer>
+      <div>
+        <strong>Nordlys Supply</strong>
+        <p>Seven things we use ourselves. Sent from Tromsø on Tuesdays and Fridays.</p>
+      </div>
+      <nav aria-label="Shop">
+        <h2>Shop</h2>
+        <ul>
+          <li><a href="index.html">All seven things</a></li>
+          <li><a href="product.html?p=tent">Snowfield tent</a></li>
+          <li><a href="product.html?p=night">Gift cards</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="#">Sending and returns</a></li>
+          <li><a href="#">Repairs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <small>
+        <span>Storgata 12, Tromsø</span>
+        <a href="#">Privacy</a>
+      </small>
+    </footer>
+  </rdev-footer>
+</div>

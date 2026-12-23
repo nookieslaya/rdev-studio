@@ -1,21 +1,21 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { test, expect, go, openCode } from './helpers.js'
-import { sections } from '../site/sections.js'
+import { sections, sectionParts } from '../site/sections.js'
 import { sectionCode } from '../site/section-code.js'
 
 const read = (path) => {
-  const file = new URL('../examples/sections/' + path, import.meta.url)
+  const file = new URL('../examples/' + path, import.meta.url)
   return existsSync(file) ? readFileSync(file, 'utf8') : undefined
 }
-const parts = (kind, layout) => ({ base: read('base.css'), ...Object.fromEntries(['html', 'css', 'js'].map((type) => [type, read(`${kind}/${layout}.${type}`)])) })
+const parts = (kind, layout) => sectionParts(kind, layout, read)
 const layouts = Object.entries(sections).flatMap(([kind, { layouts }]) => Object.keys(layouts).map((layout) => [kind, layout]))
 const drawn = async (page, kind, layout) => {
   await page.goto(`/frame/?section=${kind}&layout=${layout}`)
-  await expect(page.locator('main > .section')).toBeVisible()
+  await expect(page.locator('body > :is(main, div) > .section')).toBeVisible()
 }
 
 test('every layout has complete code for each technology', () => {
-  expect(layouts).toHaveLength(24)
+  expect(layouts).toHaveLength(34)
   for (const [kind, layout] of layouts) {
     const files = parts(kind, layout)
     const tags = [...new Set(Array.from(files.html.matchAll(/<rdev-([\w-]+)/g), ([, name]) => name))]
@@ -34,7 +34,10 @@ test('every layout has complete code for each technology', () => {
 
 // The photos come from the repository, so they have to be there before a release.
 test('every photo and font of a section has a working address', async ({ request }) => {
-  const found = new Set(layouts.flatMap(([kind, layout]) => sectionCode(parts(kind, layout), 'HTML').match(/https:\/\/cdn[^"') ]+/g)))
+  const found = new Set(layouts.flatMap(([kind, layout]) => sectionCode(parts(kind, layout), 'HTML').match(/https:\/\/cdn[^"') ]+/g)).filter((url) => !url.includes('${')))
+  // The product page writes these addresses in its script.
+  const photos = [...found].find((url) => url.includes('/photos/')).replace(/[^/]+$/, '')
+  for (const [, photo, other] of parts('shop', 'product').js.matchAll(/photo:'([\w-]+)', sizes:\[\d+, '([\w-]+)'/g)) for (const name of [photo, other]) found.add(photos + name + '.webp')
   expect(found.size).toBeGreaterThan(15)
   const answers = await Promise.all([...found].map(async (url) => [url, (await request.head(url)).status()]))
   expect(answers.filter(([, status]) => status !== 200)).toEqual([])
@@ -45,7 +48,7 @@ for (const [kind, layout] of layouts)
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 850 })
       await drawn(page, kind, layout)
-      expect(await page.evaluate(() => [...document.querySelectorAll('main *')].filter((el) => el.localName.startsWith('rdev-') && !customElements.get(el.localName)).map((el) => el.localName))).toEqual([])
+      expect(await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => el.localName.startsWith('rdev-') && !customElements.get(el.localName)).map((el) => el.localName))).toEqual([])
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
     }
   })

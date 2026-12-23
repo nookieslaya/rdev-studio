@@ -20,10 +20,11 @@ const components = html => [...new Set(Array.from(html.matchAll(/<rdev-([\w-]+)/
 export function sectionCode(parts, technology, values = new Map()) {
   const html = assetUrls(parts.html.trim(), sectionTag), css = assetUrls(sectionCss(parts, values), sectionTag).trim()
   const names = components(html)
-  const logic = parts.js?.trim().replace('export function connect', 'function connect')
+  const logic = parts.js && assetUrls(parts.js.trim().replace('export function connect', 'function connect'), sectionTag)
+  const what = parts.site ? 'page' : 'section'
   const load = names.map(name => `import '@rdev-studio/styles/${name}'`).join('\n')
-  // The first tag is the section itself.
-  const root = (text, attribute) => logic ? text.replace(/^<section/, '<section ' + attribute) : text
+  // The first tag is the section or the page itself.
+  const root = (text, attribute) => logic ? text.replace(/^<\w+/, '$& ' + attribute) : text
 
   if (technology === 'React') {
     const markup = names.reduce((text, name) => text.replace(new RegExp(`(</?)rdev-${name}(?![\\w-])([^>]*)`, 'g'),
@@ -32,14 +33,14 @@ export function sectionCode(parts, technology, values = new Map()) {
       .replace(/ rows="(\d+)"/g, ' rows={$1}')
     return `${logic ? "import { useEffect, useRef } from 'react'\n" : ''}import { ${names.map(componentName).join(', ')} } from '@rdev-studio/styles/react'
 
-${logic ? logic + '\n\n' : ''}export default function Section() {
-${logic ? '  const section = useRef(null)\n  useEffect(() => connect(section.current), [])\n\n' : ''}  return (
+${logic ? logic + '\n\n' : ''}export default function ${parts.site ? 'Page' : 'Section'}() {
+${logic ? `  const ${what} = useRef(null)\n  useEffect(() => connect(${what}.current), [])\n\n` : ''}  return (
     <>
       <style>{\`
 ${indent(css, 8)}
       \`}</style>
 
-${indent(root(markup, 'ref={section}'), 6)}
+${indent(root(markup, `ref={${what}}`), 6)}
     </>
   )
 }`
@@ -47,14 +48,14 @@ ${indent(root(markup, 'ref={section}'), 6)}
   if (technology === 'Vue') return `<script setup>
 ${indent([logic && "import { onBeforeUnmount, onMounted, ref } from 'vue'", load, logic && '\n' + logic + `
 
-const section = ref(null)
+const ${what} = ref(null)
 let disconnect
-onMounted(() => { disconnect = connect(section.value) })
+onMounted(() => { disconnect = connect(${what}.value) })
 onBeforeUnmount(() => disconnect())`].filter(Boolean).join('\n'), 2)}
 </script>
 
 <template>
-${indent(root(html, 'ref="section"'), 2)}
+${indent(root(html, `ref="${what}"`), 2)}
 </template>
 
 <style>
@@ -65,11 +66,11 @@ ${indent(css, 2)}
     return `<script>
 ${indent([logic && "import { onMount } from 'svelte'", load, logic && '\n' + logic + `
 
-let section
-onMount(() => connect(section))`].filter(Boolean).join('\n'), 2)}
+let ${what}
+onMount(() => connect(${what}))`].filter(Boolean).join('\n'), 2)}
 </script>
 
-${root(html, 'bind:this={section}')}
+${root(html, `bind:this={${what}}`)}
 
 <style>
 ${indent(fonts, 2)}
@@ -81,7 +82,7 @@ ${indent(rules, 4)}
 </style>`
   }
   return `<script type="module">
-${indent(load + (logic ? '\n\n' + logic + `\n\nconnect(document.querySelector('.section'))` : ''), 2)}
+${indent(load + (logic ? '\n\n' + logic + `\n\nconnect(document.querySelector('.${parts.site ? 'site' : 'section'}'))` : ''), 2)}
 </script>
 
 <style>

@@ -191,7 +191,7 @@ test('category tabs, preview, panel bounds and responsive semantics', async ({ p
   await page.locator('#tab-cards').click()
   await expect(panel.getByRole('tabpanel')).toHaveId('list-cards')
   await page.locator('#tab-cards').focus()
-  for (const [key, id] of [['ArrowUp', 'photos'], ['Home', 'photo'], ['End', 'templates'], ['ArrowDown', 'photo']]) {
+  for (const [key, id] of [['ArrowUp', 'photos'], ['Home', 'photo'], ['End', 'pages'], ['ArrowDown', 'photo']]) {
     await page.keyboard.press(key)
     await expect(panel.getByRole('tab', { selected: true })).toHaveId('tab-' + id)
     await expect(page.locator('#tab-' + id)).toBeFocused()
@@ -229,7 +229,7 @@ for (const width of [360, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await go(page)
     const buttons = page.locator('.kinds ul button')
-    expect((await buttons.evaluateAll(nodes => nodes.map(n => n.value))).sort()).toEqual(Object.keys(categories).filter(id => id !== 'templates').sort())
+    expect((await buttons.evaluateAll(nodes => nodes.map(n => n.value))).sort()).toEqual(Object.keys(categories).filter(id => !['templates', 'pages'].includes(id)).sort())
     const live = page.locator('.kind-live')
     for (const button of await buttons.all()) {
       await button.click()

@@ -1032,7 +1032,7 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
   .answer { padding: 14px 16px; border-radius: 14px; background: #b9d4f2; }
 }`,
     wrap:'<section class="questions">', before:['<h2>Good to know</h2>'],
-    children:[['What if we see no lights?', 'It happens. You can join another group that winter and pay only for the cabin.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
+    children:[['What if we see no lights?', 'It happens. You come back free the same winter.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
       .flatMap(([question, answer], i) => [`<details${i ? '' : ' open'}>`, `  <summary>${question}</summary>`, `  <div><div class="answer">${answer}</div></div>`, '</details>'])
   }),
   header:get => ({
@@ -1058,6 +1058,12 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
       '    <!-- data-value sorts a date by time, not by its letters. -->',
       ...[['Northern lights', '2027-02-12', 'February 12', 6, '€840'], ['Cabin weekend', '2027-03-05', 'March 5', 2, '€310'], ['Desert stars', '2027-04-09', 'April 9', 11, '€990'], ['Blue ice', '2027-01-22', 'January 22', 4, '€520']]
         .flatMap(([name, day, leaves, places, price]) => ['    <tr>', `      <th scope="row">${name}</th>`, `      <td data-value="${day}">${leaves}</td>`, `      <td data-number>${places}</td>`, `      <td data-number>${price}</td>`, '    </tr>']), '  </tbody>', '</table>']
+  }),
+  chart:get => ({
+    css:card(get, wears(get)).replace('440px', '680px'), wrap:'<div class="trip">',
+    children:['<table>', '  <caption>Nights sold</caption>', '  <thead>', '    <tr>', '      <th scope="col">Month</th>', '      <th scope="col">This winter</th>', '      <th scope="col">Last winter</th>', '    </tr>', '  </thead>', '  <tbody>',
+      ...[['Oct', 58, 49], ['Nov', 96, 72], ['Dec', 141, 118], ['Jan', 163, 127], ['Feb', 187, 139], ['Mar', 122, 131]]
+        .flatMap(([month, now, before]) => ['    <tr>', `      <th scope="row">${month}</th>`, `      <td>${now}</td>`, `      <td>${before}</td>`, '    </tr>']), '  </tbody>', '</table>']
   }),
   breadcrumbs:get => ({
     css:card(get, wears(get)).replace('440px', '680px'), wrap:'<div class="trip">',

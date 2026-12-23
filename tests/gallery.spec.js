@@ -4,7 +4,7 @@ test('sorted neighbours and back link', async ({ page: p }) => {
   await go(p, '/gallery/')
   const names = () => p.locator('.tile:visible h2').allTextContents()
   const slugs = await p.$$eval('.tile', (e) => e.map((x) => x.dataset.slug))
-  expect(effectCount).toBe(107)
+  expect(effectCount).toBe(108)
   check('catalog tiles', slugs.length === effects.length)
   check('all selected', await p.locator('[name=category][value=""]').isChecked())
   await p.selectOption('[name=sort]', 'name')
@@ -96,7 +96,7 @@ test('text tiles play again when pointed at or focused', async ({ page }) => {
   }
 })
 // The ticker tile reacts to the whole tile instead, and a template has no element of its own.
-const following = effects.filter((effect) => effect.trigger === 'move' && effect.slug !== 'ticker' && effect.category !== 'templates')
+const following = effects.filter((effect) => effect.trigger === 'move' && effect.slug !== 'ticker' && !['templates', 'pages'].includes(effect.category))
 // In three parts, because heavy neighbours such as Fluid make this slow without a graphics card.
 for (const part of [0, 1, 2]) test(`tiles that follow the pointer receive it, part ${part + 1}`, async ({ page }) => {
   await go(page, '/gallery/')

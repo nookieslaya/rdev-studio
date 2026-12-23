@@ -924,6 +924,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .part-card.bare { width:min(94%,600px); padding:0; background:none; color:white; }
 .part-card.fit { width:fit-content; max-width:94%; }
 .part-card.fit rdev-passcode { width:min(400px,72cqw); }
+.part-card.page:has(> rdev-chart) { padding:24px; }
 .part-card.row { display:flex; justify-content:center; flex-wrap:wrap; align-items:center; gap:8px 18px; font-size:22px; }
 .part-card > strong { font-size:20px; font-weight:650; }
 .part-card > p { margin:0; min-height:1.5em; }
@@ -948,7 +949,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .tile-stage .part-mini > * { width:100%; }
 .tile-stage .part-mini > :is(rdev-button, rdev-label, rdev-avatar) { width:auto; }
 .tile-stage .part-mini { --rdev-pop:#ff8fb8; --rdev-on-pop:#2b1036; --rdev-success-soft:#93e3bd; --rdev-warning-soft:#ffb98a; --rdev-error-soft:#ffb4c4; }
-.tile-stage .part-mini:has(> rdev-label) { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; font-size:19px; }
+.tile-stage .part-mini:has(> rdev-label):not(.mini-app) { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; font-size:19px; }
 .tile-stage .part-mini:has(> :is(rdev-button, rdev-avatar)) { text-align:center; }
 .tile-stage .part-mini > rdev-avatar { --avatar-size:20cqw; }
 .tile-stage .part-mini > rdev-card { --card-photo:2; --card-space:14px; }
@@ -971,6 +972,8 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .tile-stage .part-mini > rdev-carousel img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
 .tile-stage .part-mini > rdev-table { --table-space:11px; }
 .tile-stage .sheet-mini { box-sizing:border-box; padding:16px 12px; background:var(--rdev-paper); }
+.tile-stage .part-mini > rdev-chart { --chart-height:34cqw; box-sizing:border-box; padding:4cqw; background:var(--rdev-paper); }
+.tile-stage .part-mini .chart-toggle { display:none; }
 .tile-stage .part-mini > rdev-skeleton rdev-card { --card-photo:2.2; --card-space:14px; }
 .tile-stage .part-mini > rdev-empty { --empty-space:10px; box-sizing:border-box; gap:4px; font-size:14px; }
 .tile-stage .calendar-mini rdev-calendar { padding:3cqw 4cqw 4cqw; background:white; font-size:max(11px,4cqw); }
@@ -1004,6 +1007,16 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .mini-voice { display: grid; align-content: center; gap: 5cqw; padding: 8cqw; box-sizing: border-box; color: #fff; }
 .mini-voice p { margin: 0; font: 700 11cqw/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.035em; }
 .section-mini small { font-size: max(13px, 4cqw); }
+.mini-site { color: #fff; }
+.mini-site img { width: 100%; height: 100%; }
+.mini-site strong { position: absolute; bottom: 7cqw; left: 7cqw; width: 80cqw; font-size: 15cqw; }
+.mini-shop { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4cqw; padding: 6cqw; box-sizing: border-box; }
+.mini-shop strong { font-size: 14.5cqw; }
+.mini-shop div { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1.5cqw; min-height: 0; }
+.mini-shop img { width: 100%; height: 100%; min-height: 0; border-radius: 1.5cqw; }
+.tile-stage .mini-app { --rdev-accent: #1c5a7a; --rdev-ink: #16242e; --rdev-paper: #fbfcfd; --rdev-radius: 10px; }
+.tile-stage .part-mini.mini-app { display: grid; justify-items: start; gap: 10px; }
+.tile-stage .mini-app > rdev-chart { --chart-height: 28cqw; border-radius: 10px; }
 .mini-rows { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.2cqw; padding: 1.2cqw; box-sizing: border-box; background: #fff; }
 .mini-rows > div { display: flex; min-width: 0; gap: 1.2cqw; min-height: 0; }
 .mini-rows img { flex: 1.5 1 0; min-width: 0; height: 100%; }

@@ -35,7 +35,7 @@ function reactProp(row, value) {
 export const jsx = line => line.replace(/<!--(.*?)-->/g, '{/*$1*/}').replace(/<[^!>][^>]*>/g, tag => tag
   .replace(' class=', ' className=').replace(' for=', ' htmlFor=').replace(' srcset=', ' srcSet=').replace(/ tabindex="(\d)"/, ' tabIndex={$1}').replace(' crossorigin=', ' crossOrigin=').replace(' commandfor=', ' commandFor=').replace(/ autofocus(?=[ >])/, ' autoFocus')
   .replace(/ stroke-(width|linecap|linejoin)=/g, (_, name) => ' stroke' + name[0].toUpperCase() + name.slice(1) + '=')
-  .replace(' autocomplete=', ' autoComplete=').replace(/ maxlength="(\d+)"/, ' maxLength={$1}').replace(' inputmode=', ' inputMode=').replace(/^(<input\b.* type="(?:range|color|number|text)".*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')
+  .replace(' autocomplete=', ' autoComplete=').replace(/ maxlength="(\d+)"/, ' maxLength={$1}').replace(' inputmode=', ' inputMode=').replace(/^(<input\b(?![^>]* type="(?:radio|checkbox|hidden|submit)").*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')
   .replace(/^<(img|br|hr|input)\b([^>]*?) ?\/?>$/, '<$1$2 />'))
 
 // `element` in a script stands for the custom element. Each technology reaches it in its own way.

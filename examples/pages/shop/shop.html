@@ -1,0 +1,165 @@
+<div class="section site">
+  <rdev-header sticky>
+    <header>
+      <a href="index.html">Nordlys <span>Supply</span></a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">All seven</a>
+        <a href="#">Repairs</a>
+        <a href="#">Help</a>
+      </nav>
+      <rdev-drawer class="cart">
+        <rdev-button kind="quiet" size="small">
+          <button type="button" data-open-drawer>Bag <span class="count">0</span></button>
+        </rdev-button>
+        <dialog aria-labelledby="bag">
+          <h2 id="bag">Your bag</h2>
+          <div class="lines"></div>
+          <rdev-empty class="nothing">
+            <h3>Your bag is empty</h3>
+            <p>All seven things fit in one car.</p>
+          </rdev-empty>
+          <div class="total" hidden>
+            <p>
+              <span>Together</span>
+              <output>€0</output>
+            </p>
+            <rdev-button size="large"><button type="button">Go to payment</button></rdev-button>
+          </div>
+          <rdev-button kind="text"><button type="button" data-close>Keep looking</button></rdev-button>
+        </dialog>
+      </rdev-drawer>
+    </header>
+  </rdev-header>
+  <main class="section shop">
+    <div class="open">
+      <h1>Seven things. That is the whole shop.</h1>
+      <p>We take them all on our own trips. When one of them stops being good, we stop selling it.</p>
+    </div>
+    <form class="filters">
+      <rdev-segment role="group" aria-label="Where you will use it">
+        <button type="button" value="all" aria-pressed="true">Everything</button>
+        <button type="button" value="snow" aria-pressed="false">On snow</button>
+        <button type="button" value="water" aria-pressed="false">On water</button>
+        <button type="button" value="fire" aria-pressed="false">By the fire</button>
+      </rdev-segment>
+      <div class="limit">
+        <label for="limit">Up to €</label>
+        <rdev-range chip><input id="limit" type="range" min="10" max="1200" step="10" value="1200"></rdev-range>
+      </div>
+      <output aria-live="polite">7 things</output>
+    </form>
+    <ul class="goods">
+      <li data-use="snow" data-price="420">
+        <a href="product.html?p=tent">
+          <span class="shot">
+            <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-width: 900px) 100vw, 50vw">
+          </span>
+          <span class="tag">
+            <strong>Snowfield tent</strong>
+            <b>€420</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="water" data-price="1180">
+        <a href="product.html?p=canoe">
+          <span class="shot">
+            <img src="/photos/canoe.webp" alt="A woman paddling a canoe on a turquoise lake" srcset="/photos/canoe-960.webp 960w, /photos/canoe.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw">
+          </span>
+          <span class="tag">
+            <strong>Lake canoe</strong>
+            <b>€1,180</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="snow" data-price="260">
+        <a href="product.html?p=coat">
+          <span class="shot">
+            <img src="/photos/parka.webp" alt="A person in a blue parka among tall pines" srcset="/photos/parka-960.webp 960w, /photos/parka.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Forest parka</strong>
+            <b>€260</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="fire" data-price="38">
+        <a href="product.html?p=gloves">
+          <span class="shot">
+            <img src="/photos/mug.webp" alt="Hands in wool gloves holding hot coffee" srcset="/photos/mug.webp 1500w, /photos/mug-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Knitted gloves</strong>
+            <b>€38</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="snow" data-price="54">
+        <a href="product.html?p=harness">
+          <span class="shot">
+            <img src="/photos/husky.webp" alt="A husky in a harness" class="at-dog" srcset="/photos/husky.webp 1500w, /photos/husky-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Trail harness</strong>
+            <b>€54</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="fire" data-price="12">
+        <a href="product.html?p=wood">
+          <span class="shot">
+            <img src="/photos/fire.webp" alt="A woman by a large campfire" srcset="/photos/fire.webp 1500w, /photos/fire-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>Birch firewood</strong>
+            <b>€12</b>
+          </span>
+        </a>
+      </li>
+      <li data-use="fire" data-price="155">
+        <a href="product.html?p=night">
+          <span class="shot">
+            <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 900px) 100vw, 50vw" loading="lazy">
+          </span>
+          <span class="tag">
+            <strong>A night in the cabin</strong>
+            <b>€155</b>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <rdev-empty kind="search" hidden>
+      <h2>Nothing that cheap here</h2>
+      <p>Raise the price or look at everything.</p>
+      <rdev-button><button type="button" class="reset">Show everything</button></rdev-button>
+    </rdev-empty>
+  </main>
+  <rdev-footer>
+    <footer>
+      <div>
+        <strong>Nordlys Supply</strong>
+        <p>Seven things we use ourselves. Sent from Tromsø on Tuesdays and Fridays.</p>
+      </div>
+      <nav aria-label="Shop">
+        <h2>Shop</h2>
+        <ul>
+          <li><a href="index.html">All seven things</a></li>
+          <li><a href="product.html?p=tent">Snowfield tent</a></li>
+          <li><a href="product.html?p=night">Gift cards</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="#">Sending and returns</a></li>
+          <li><a href="#">Repairs</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <small>
+        <span>Storgata 12, Tromsø</span>
+        <a href="#">Privacy</a>
+      </small>
+    </footer>
+  </rdev-footer>
+  <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+</div>

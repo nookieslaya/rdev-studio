@@ -466,6 +466,9 @@ export const Breadcrumbs: Effect<{moreLabel?: string}>
 /** With `href` the pages are links. Call `event.preventDefault()` in `onChange` to change the page without leaving. */
 export const Pagination: Effect<{page?: number, pages?: number, href?: string, label?: string, pageLabel?: string, previousLabel?: string, nextLabel?: string, onChange?: PageChange}>
 
+/** Wrap a table: names in the first column, then one or two columns of numbers. */
+export const Chart: Effect<{type?: 'bars' | 'line', tableLabel?: string, chartLabel?: string, hintLabel?: string}>
+
 /** Wrap the content itself. `--skeleton-lines` sets the lines of an empty paragraph. */
 export const Skeleton: Effect<{loading?: boolean, label?: string, doneLabel?: string}>
 

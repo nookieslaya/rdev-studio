@@ -1,0 +1,160 @@
+<div class="section site">
+  <rdev-header>
+    <header>
+      <a href="index.html">Nordlys</a>
+      <nav aria-label="Main">
+        <a href="lights.html" aria-current="page">Trips</a>
+        <a href="index.html#prices">Prices</a>
+        <a href="contact.html#questions">Questions</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <rdev-button size="small"><a href="lights.html#book">Book</a></rdev-button>
+    </header>
+  </rdev-header>
+  <main class="trip">
+    <div class="cover">
+      <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="high" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
+      <h1>Five nights, two places</h1>
+    </div>
+    <div class="quick">
+      <p><strong>€1,290</strong> for five nights</p>
+      <rdev-button><a href="#book">Pick your dates</a></rdev-button>
+    </div>
+    <div class="plan">
+      <div class="days">
+        <rdev-breadcrumbs>
+          <nav aria-label="Breadcrumbs">
+            <ol>
+              <li><a href="index.html">Nordlys</a></li>
+              <li><a href="index.html#prices">Trips</a></li>
+              <li><a href="#" aria-current="page">Long winter</a></li>
+            </ol>
+          </nav>
+        </rdev-breadcrumbs>
+        <p class="lead">Three nights in the cabin, two in a heated tent further north.</p>
+        <article>
+          <h2>Friday</h2>
+          <div>
+            <h3>Settle in</h3>
+            <p>We pick you up in Tromsø at three. The cabin is warm and so is the soup.</p>
+            <rdev-drift>
+              <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+        <article>
+          <h2>Saturday</h2>
+          <div>
+            <h3>Meet the dogs</h3>
+            <p>Eleven of them, all louder than you expect. They pull, you steer.</p>
+            <rdev-drift>
+              <img src="/photos/husky.webp" alt="A husky in a harness" loading="lazy" class="at-dog" srcset="/photos/husky.webp 1500w, /photos/husky-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+        <article>
+          <h2>Sunday</h2>
+          <div>
+            <h3>Wait on the lake</h3>
+            <p>Forty minutes on snowshoes to the darkest place we know.</p>
+            <rdev-drift>
+              <img src="/photos/fjord-lights.webp" alt="Green lights over snowy hills" loading="lazy" srcset="/photos/fjord-lights.webp 1400w, /photos/fjord-lights-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+        <article>
+          <h2>Monday</h2>
+          <div>
+            <h3>Walk into the ice</h3>
+            <p>A frozen canyon by lamp light, then north to the tents.</p>
+            <rdev-drift>
+              <img src="/photos/canyon.webp" alt="A person with a lamp between snowy cliffs at night" loading="lazy" class="at-lamp" srcset="/photos/canyon-960.webp 960w, /photos/canyon.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+        <article>
+          <h2>Tuesday</h2>
+          <div>
+            <h3>Under the ridge</h3>
+            <p>A day with no plan and the best sky of the trip.</p>
+            <rdev-drift>
+              <img src="/photos/tromso.webp" alt="A green light rising behind a snowy ridge" loading="lazy" srcset="/photos/tromso-960.webp 960w, /photos/tromso.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+        <article>
+          <h2>Wednesday</h2>
+          <div>
+            <h3>Home by lunch</h3>
+            <p>We drive you back. If you saw no lights, you come back free the same winter.</p>
+            <rdev-drift>
+              <img src="/photos/snow.webp" alt="A person in a red coat in falling snow" loading="lazy" srcset="/photos/snow.webp 1500w, /photos/snow-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+            </rdev-drift>
+          </div>
+        </article>
+      </div>
+      <form class="book" id="book" data-cost="1290" data-nights="5">
+        <h2>Book this trip</h2>
+        <rdev-calendar>
+          <input type="date" name="from" aria-label="From" value="2027-02-12">
+          <input type="date" name="to" aria-label="To" value="2027-02-17">
+        </rdev-calendar>
+        <div class="people">
+          <rdev-stepper><input id="people" name="people" type="number" min="1" max="8" value="2"></rdev-stepper>
+          <label for="people">people</label>
+        </div>
+        <rdev-choice>
+          <fieldset>
+            <legend>Room</legend>
+            <label><input type="radio" name="room" value="0" checked><span>Shared room</span></label>
+            <label><input type="radio" name="room" value="230"><span>Own room, €230 more each</span></label>
+          </fieldset>
+        </rdev-choice>
+        <p class="sum">
+          <rdev-counter prefix="€" duration="500" value="2580">€2,580</rdev-counter>
+          <span aria-live="polite">for 2 people, 5 nights</span>
+        </p>
+        <rdev-button size="large"><button type="submit">Hold these places</button></rdev-button>
+        <p class="small">Five nights are in the price, every extra night is €180 each. Held free for seven days.</p>
+      </form>
+    </div>
+    <section class="others">
+      <h2>Other ways to spend a winter night</h2>
+      <a href="lights.html">
+        <strong>Northern lights</strong>
+        <span>Three nights, €840</span>
+      </a>
+      <a href="weekend.html">
+        <strong>Cabin weekend</strong>
+        <span>Two nights, €310</span>
+      </a>
+    </section>
+  </main>
+  <rdev-footer>
+    <footer>
+      <div>
+        <strong>Nordlys</strong>
+        <p>Small groups, warm boots and a sky without street lamps.</p>
+      </div>
+      <nav aria-label="Trips">
+        <h2>Trips</h2>
+        <ul>
+          <li><a href="lights.html">Northern lights</a></li>
+          <li><a href="weekend.html">Cabin weekend</a></li>
+          <li><a href="winter.html">Long winter</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="contact.html#questions">Questions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <small>
+        <span>Storgata 12, Tromsø</span>
+        <a href="#">Privacy</a>
+      </small>
+    </footer>
+  </rdev-footer>
+</div>

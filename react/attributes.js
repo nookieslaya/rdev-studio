@@ -254,6 +254,7 @@ export const Carousel = words
 export const Table = ({sortable, stack, ...props}) => ({...words(props), sortable: flag(sortable), stack: flag(stack)})
 export const Breadcrumbs = words
 export const Pagination = words
+export const Chart = words
 export const Skeleton = ({loading, ...props}) => ({...words(props), loading: flag(loading)})
 export const Button = ({icon, ...props}) => ({...props, icon: flag(icon)})
 

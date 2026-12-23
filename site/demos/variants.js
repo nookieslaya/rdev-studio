@@ -24,7 +24,7 @@ import toneCss from '../../effects/tone.css?raw'
 import dates from '../../effects/calendar/dates.js?raw'
 import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,header,footer,grid,carousel,table,breadcrumbs,pagination,skeleton,empty,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,header,footer,grid,carousel,table,chart,breadcrumbs,pagination,skeleton,empty,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -32,6 +32,9 @@ const sources = import.meta.glob(
   },
 )
 const details = {
+  company: ['The site of a small travel company: a home page, three trips with booking, and a contact page. The room and the price follow the visitor from page to page.', 'Pick a page above or click the links inside the preview.'],
+  shop: ['A shop that shows its things in use instead of on a white wall. Filters, a page for each thing and a bag that remembers what is in it.', 'Click a thing in the preview, choose a kind and put it in the bag.'],
+  app: ['The panel of a small office: what needs doing tonight, a table of bookings, and settings. Every decision can be undone.', 'Solve a problem, then press Undo. Bookings open when you click a guest.'],
   heroes: ['Four openings, each built on one strong photo and one idea: a peak in front of the headline, a wall as the page, a photo that grows as you scroll, and a choice of nights.', 'Pick a layout above, then scroll or click inside the preview.'],
   features: ['Three ways to say what people get: a mosaic of cards, a story told hour by hour, and a plain list with large words.', 'Pick a layout above. Night by the hour moves as you scroll the preview.'],
   pricing: ['Three price lists: joined columns with a switch, a calculator that adds up the trip, and a table that turns into cards on phones.', 'Pick a layout above, then change the room, the nights or the extras.'],

@@ -1,0 +1,183 @@
+<div class="section site">
+  <rdev-sidebar>
+    <nav aria-label="Desk">
+      <a href="index.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>
+        <span>Tonight</span>
+      </a>
+      <a href="bookings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>
+        <span>Bookings</span>
+      </a>
+      <a href="settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <main class="desk">
+      <header class="top">
+        <h1>Friday, February 12</h1>
+        <p>Four groups go out tonight. The sky clears after nine.</p>
+      </header>
+      <div class="todo">
+        <rdev-alert tone="warning">
+          <strong>Lake group has no driver</strong>
+          <p>Jonas called in sick. They leave at 20:30.</p>
+          <rdev-button size="small">
+            <button type="button" class="solve" data-group="Lake" data-done="Erik drives the Lake group">Give it to Erik</button>
+          </rdev-button>
+        </rdev-alert>
+        <rdev-alert tone="warning">
+          <strong>Fjord group is two pairs of boots short</strong>
+          <p>Sizes 39 and 44. They leave at 22:00.</p>
+          <rdev-button size="small">
+            <button type="button" class="solve" data-group="Fjord" data-done="Two pairs set aside for the Fjord group">Take from the shop</button>
+          </rdev-button>
+        </rdev-alert>
+      </div>
+      <div class="split">
+        <section aria-labelledby="out">
+          <h2 id="out">Going out</h2>
+          <ol class="groups">
+            <li>
+              <time>20:30</time>
+              <strong>Lake</strong>
+              <span>8 of 8 places</span>
+              <rdev-label tone="warning">No driver</rdev-label>
+              <span class="guide"><rdev-avatar><span aria-hidden="true">I</span></rdev-avatar>Ida</span>
+            </li>
+            <li>
+              <time>21:00</time>
+              <strong>Ridge</strong>
+              <span>6 of 8 places</span>
+              <rdev-label tone="good">Ready</rdev-label>
+              <span class="guide"><rdev-avatar><span aria-hidden="true">S</span></rdev-avatar>Sara</span>
+            </li>
+            <li>
+              <time>21:15</time>
+              <strong>Forest</strong>
+              <span>11 of 12 places</span>
+              <rdev-label tone="good">Ready</rdev-label>
+              <span class="guide"><rdev-avatar><span aria-hidden="true">J</span></rdev-avatar>Jan</span>
+            </li>
+            <li>
+              <time>22:00</time>
+              <strong>Fjord</strong>
+              <span>6 of 8 places</span>
+              <rdev-label tone="warning">Boots missing</rdev-label>
+              <span class="guide"><rdev-avatar><span aria-hidden="true">N</span></rdev-avatar>Nils</span>
+            </li>
+          </ol>
+        </section>
+        <section class="sky" aria-labelledby="sky">
+          <h2 id="sky">Clear sky</h2>
+          <rdev-chart>
+            <table>
+              <caption>Clear sky by hour</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Hour</th>
+                  <th scope="col">Clear sky</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">19:00</th>
+                  <td>10%</td>
+                </tr>
+                <tr>
+                  <th scope="row">20:00</th>
+                  <td>25%</td>
+                </tr>
+                <tr>
+                  <th scope="row">21:00</th>
+                  <td>60%</td>
+                </tr>
+                <tr>
+                  <th scope="row">22:00</th>
+                  <td>85%</td>
+                </tr>
+                <tr>
+                  <th scope="row">23:00</th>
+                  <td>90%</td>
+                </tr>
+                <tr>
+                  <th scope="row">00:00</th>
+                  <td>70%</td>
+                </tr>
+                <tr>
+                  <th scope="row">01:00</th>
+                  <td>40%</td>
+                </tr>
+              </tbody>
+            </table>
+          </rdev-chart>
+        </section>
+      </div>
+      <section class="nights" aria-labelledby="nights">
+        <div class="row">
+          <h2 id="nights">Nights sold</h2>
+          <rdev-segment role="group" aria-label="Show">
+            <button type="button" value="nights" aria-pressed="true">Nights</button>
+            <button type="button" value="money" aria-pressed="false">Income</button>
+          </rdev-segment>
+        </div>
+        <rdev-chart type="bars">
+          <table>
+            <caption>Nights sold by month</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">This winter</th>
+                <th scope="col">Last winter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Sep</th>
+                <td>34</td>
+                <td>21</td>
+              </tr>
+              <tr>
+                <th scope="row">Oct</th>
+                <td>58</td>
+                <td>49</td>
+              </tr>
+              <tr>
+                <th scope="row">Nov</th>
+                <td>96</td>
+                <td>72</td>
+              </tr>
+              <tr>
+                <th scope="row">Dec</th>
+                <td>141</td>
+                <td>118</td>
+              </tr>
+              <tr>
+                <th scope="row">Jan</th>
+                <td>163</td>
+                <td>127</td>
+              </tr>
+              <tr>
+                <th scope="row">Feb</th>
+                <td>187</td>
+                <td>139</td>
+              </tr>
+              <tr>
+                <th scope="row">Mar</th>
+                <td>122</td>
+                <td>131</td>
+              </tr>
+              <tr>
+                <th scope="row">Apr</th>
+                <td>41</td>
+                <td>38</td>
+              </tr>
+            </tbody>
+          </table>
+        </rdev-chart>
+      </section>
+    </main>
+  </rdev-sidebar>
+  <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
+</div>

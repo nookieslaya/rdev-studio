@@ -1,21 +1,18 @@
 import {sectionCode, sectionCss} from '../section-code.js'
-import {sections, firstLayout} from '../sections.js'
+import {sections, sectionParts, firstLayout} from '../sections.js'
 
-const files = import.meta.glob('../../examples/sections/**/*.{html,css,js}', {query:'?raw', import:'default', eager:true})
-const read = path => files['../../examples/sections/' + path]
+const files = import.meta.glob('../../examples/{sections,pages}/**/*.{html,css,js}', {query:'?raw', import:'default', eager:true})
+const read = path => files['../../examples/' + path]
 export const isSection = kind => kind in sections
 
-const parts = (kind, layout) => ({
-  base:read('base.css'),
-  ...Object.fromEntries(['html', 'css', 'js'].map(type => [type, read(`${kind}/${layout}.${type}`)]))
-})
+const parts = (kind, layout) => sectionParts(kind, layout, read)
 const chosen = (kind, values) => values.get('layout') in sections[kind].layouts ? values.get('layout') : firstLayout(kind)
 export const writeSection = (kind, technology, values) => sectionCode(parts(kind, chosen(kind, values)), technology, values)
 
 export const sectionFiles = kind => ({
   ...Object.fromEntries(Object.keys(sections[kind].layouts).flatMap(layout =>
-    ['html', 'css', 'js'].map(type => [`${layout}.${type}`, read(`${kind}/${layout}.${type}`)]).filter(([, text]) => text))),
-  'base.css':read('base.css')
+    ['html', 'css', 'js'].map(type => [`${layout}.${type}`, parts(kind, layout)[type]]).filter(([, text]) => text))),
+  'base.css':parts(kind, firstLayout(kind)).base
 })
 
 export const frameUrl = (kind, values) => '/frame/?' + new URLSearchParams([['section', kind], ...values])
@@ -42,15 +39,19 @@ export function mountSection(kind, title) {
     frame.style.scale = width / wide
   }).observe(stage)
 
-  const {layouts} = sections[kind]
+  const {layouts, site} = sections[kind]
   const bar = document.createElement('div')
   bar.className = 'layouts'
-  bar.innerHTML = `<rdev-segment role="group" aria-label="Layout">${Object.entries(layouts).map(([id, name], index) =>
+  bar.innerHTML = `<rdev-segment role="group" aria-label="${site ? 'Page' : 'Layout'}">${Object.entries(layouts).map(([id, name], index) =>
     `<button type="button" value="${id}" aria-pressed="${!index}">${name}</button>`).join('')}</rdev-segment><a target="_blank" rel="noopener">Full size<span class="visually-hidden"> (opens in a new tab)</span></a>`
   stage.before(bar)
 
   let current
-  frame.addEventListener('load', () => { if (current) frame.contentWindow.draw?.(kind, current) })
+  frame.addEventListener('load', () => {
+    // A link inside the preview of a site turns the switch, so the code follows.
+    frame.contentWindow.turn = layout => bar.querySelector(`[value=${layout}]`).click()
+    if (current) frame.contentWindow.draw?.(kind, current)
+  })
   return {
     bar,
     apply(values) {

@@ -515,7 +515,7 @@ One face or several in a row. `--avatar-size` (46px), `--avatar-radius` (50%), `
 
 ## Page parts
 
-Nine parts that hold a page together: Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, measure their own space and follow the same variables as the [Basics](#basics).
+Ten parts that hold a page together: Header, Footer, Grid, Carousel, Table, Chart, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, measure their own space and follow the same variables as the [Basics](#basics).
 
 ### Header
 
@@ -590,6 +590,14 @@ When the path does not fit, the middle steps hide behind a button that shows the
 ```
 
 With `href` the numbers are links, without it buttons. A `change` event (React `onChange`) carries `detail.page`; cancel it to stay on the page. Your own children show only without JavaScript. `label` (Pages), `page-label` (Page {page}), `previous-label` (Previous page), `next-label` (Next page).
+
+### Chart
+
+```html
+<rdev-chart><table><caption>Nights sold</caption><thead><tr><th scope="col">Month</th><th scope="col">This winter</th><th scope="col">Last winter</th></tr></thead><tbody><tr><th scope="row">Jan</th><td>163</td><td>127</td></tr><tr><th scope="row">Feb</th><td>187</td><td>139</td></tr></tbody></table></rdev-chart>
+```
+
+Draws one or two columns of a table as bars, or as lines with `type="line"`. It reads `1,290`, `1.290,50`, units and minus signs; put anything else in `data-value`. An empty cell leaves a gap. Changes in the table redraw the chart. Pointer, touch and arrow keys show the values, and a button shows the table. `table-label` (Show table), `chart-label` (Show chart), `hint-label` (Use the arrow keys to read the values.). `--chart-height` (260px), `--chart-main`, `--chart-other`.
 
 ### Skeleton
 
@@ -1071,3 +1079,15 @@ Whole parts of a page, built from the elements above. They are not elements of t
 Every section reads the same variables at the top of its CSS: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink`, `--rdev-pop`, `--rdev-on-pop` and `--rdev-radius`. Contact and Call to Action also read `--rdev-error` and `--rdev-error-soft`. Give all sections of a page the same values and they match.
 
 The forms check themselves in the browser. Sending and checking on the server is your part.
+
+## Ready pages
+
+Three whole sites built from the same elements. Copy the code page by page from the site or from `examples/pages`.
+
+| Site | Pages |
+| --- | --- |
+| [Company Site](https://effects.rdev.website/effects/company/) | Home, Northern lights, Cabin weekend, Long winter, Contact |
+| [Shop](https://effects.rdev.website/effects/shop/) | All things, One thing |
+| [App Panel](https://effects.rdev.website/effects/app/) | Tonight, Bookings, Settings |
+
+The pages link to each other as `index.html`, `lights.html`, `product.html` and so on. Save them under these names or change the links to your own addresses. They read the variables of the sections; the app panel also reads `--rdev-success`, `--rdev-warning` and their `-soft` colors. Prices, the bag and changes in the panel live in the browser only: saving and checking them on the server is your part.

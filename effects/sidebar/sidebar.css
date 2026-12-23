@@ -6,8 +6,8 @@ rdev-sidebar :is(nav,[role=navigation]) :is(a,button,summary),rdev-sidebar>butto
 rdev-sidebar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
 rdev-sidebar :is(nav,[role=navigation])>i:first-child{position:absolute;left:12px;right:12px;top:0;height:44px;background:var(--sidebar-highlight,#dbeafe);border-radius:8px}
 rdev-sidebar>button,rdev-sidebar:not(:defined) :is(nav,[role=navigation]) button{display:none}
-rdev-sidebar dialog{padding:0;margin:0;border:none;max-height:100dvh;height:100dvh;background:white;color:inherit}
-rdev-sidebar dialog::backdrop{background:#10182788}
+rdev-sidebar>dialog{padding:0;margin:0;border:none;max-height:100dvh;height:100dvh;background:white;color:inherit}
+rdev-sidebar>dialog::backdrop{background:#10182788}
 
  rdev-sidebar:not([data-drawer])[rail]>:is(nav,[role=navigation]){width:var(--sidebar-rail-width,68px);z-index:3}
  rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) span{position:absolute;inset-inline-start:100%;padding:8px;background:#172439;color:white;white-space:nowrap;clip-path:inset(50%);pointer-events:none}
@@ -30,19 +30,19 @@ rdev-sidebar>:is(nav,[role=navigation]){transition:width var(--menu-duration) ea
  rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) button span{display:block}
  rdev-sidebar:not([data-drawer])[rail] :is(nav,[role=navigation]) span{inset-inline-start:52px;border-radius:6px;line-height:20px;font-size:14px}
 @media(prefers-reduced-motion:no-preference){
- rdev-sidebar dialog{
+ rdev-sidebar>dialog{
    translate:var(--slide,-100%) 0;
    transition:translate var(--menu-duration)
  }
- rdev-sidebar dialog[open]:not([closing]){translate:0}
- rdev-sidebar dialog::backdrop{
+ rdev-sidebar>dialog[open]:not([closing]){translate:0}
+ rdev-sidebar>dialog::backdrop{
    opacity:0;
    transition:opacity var(--menu-duration)
  }
- rdev-sidebar dialog[open]:not([closing])::backdrop{opacity:1}
+ rdev-sidebar>dialog[open]:not([closing])::backdrop{opacity:1}
  @starting-style{
-   rdev-sidebar dialog[open]:not([closing]){translate:var(--slide,-100%) 0}
-   rdev-sidebar dialog[open]:not([closing])::backdrop{opacity:0}
+   rdev-sidebar>dialog[open]:not([closing]){translate:var(--slide,-100%) 0}
+   rdev-sidebar>dialog[open]:not([closing])::backdrop{opacity:0}
  }
 }
 @media(prefers-reduced-motion:reduce){rdev-sidebar>:is(nav,[role=navigation]){transition:none}}

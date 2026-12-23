@@ -14,6 +14,13 @@ if (globalThis.customElements && !customElements.get('rdev-counter')) {
       play() {
         this.#effect?.play()
       }
+      // Every element has a read-only `prefix`. Vue sets properties, so here it writes the attribute.
+      get prefix() {
+        return this.getAttribute('prefix')
+      }
+      set prefix(value) {
+        value == null ? this.removeAttribute('prefix') : this.setAttribute('prefix', value)
+      }
       connectedCallback() {
         this.#effect = connectCounter(this)
       }

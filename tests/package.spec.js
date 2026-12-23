@@ -162,6 +162,7 @@ const look = {
   grid: { box: 'rdev-grid', height: 500, photos: 4 },
   carousel: { box: 'rdev-carousel', height: 300, styled: '.page', photos: 5 },
   table: { box: 'rdev-table', height: 250, styled: 'rdev-table' },
+  chart: { box: 'rdev-chart', height: 330, styled: '.trip' },
   breadcrumbs: { box: 'rdev-breadcrumbs', height: 24, styled: '.trip' },
   pagination: { box: 'rdev-pagination', height: 44, styled: '.trip' },
   skeleton: { box: 'rdev-skeleton', height: 250, photos: 3 },
