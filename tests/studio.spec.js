@@ -116,6 +116,8 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
   )
 })
 test('copy current flow', async ({ page: p }) => {
+  // Without motion the sliders keep their values between the click and the check.
+  await p.emulateMedia({ reducedMotion: 'reduce' })
   await open(p)
   await clipboard(p)
   await p.click('.studio .copy-example')

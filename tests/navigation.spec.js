@@ -78,6 +78,20 @@ test('the opening shows five effects and keeps the words', async ({ page }) => {
     await expect(page.locator('.dial [role=status]')).not.toBeEmpty()
   }
 })
+for (const [graphics, first] of [[true, 'fluid'], [false, 'trail']]) {
+  test(`the opening starts with ${first} ${graphics ? 'on' : 'without'} a graphics card`, async ({ page }) => {
+    await page.addInitScript((graphics) => {
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (type, options) {
+        if (!options?.failIfMajorPerformanceCaveat) return get.call(this, type, options)
+        return { getExtension: () => null, getParameter: () => graphics ? 'Apple GPU' : 'Google SwiftShader' }
+      }
+    }, graphics)
+    await go(page)
+    await expect(page.locator('.opening-live rdev-' + first)).toBeVisible()
+    await expect(page.locator('.dial [aria-pressed=true]')).toHaveText(first, { ignoreCase: true })
+  })
+}
 test('Peek in the opening turns over with Enter and with a click', async ({ page }) => {
   await go(page)
   await page.locator('.dial button', { hasText: 'Peek' }).click()
@@ -149,9 +163,9 @@ test.describe('phone', () => {
     const q = p
     await go(q)
     await q.waitForSelector('#home:not([hidden])')
-    // Nothing moves by itself, and the first word stays.
+    // Nothing moves by itself, once the colors of the page have settled.
     await expect(q.locator('.words rdev-rotor')).toBeVisible()
-    expect(await q.evaluate(() => document.getAnimations().length)).toBe(0)
+    await expect.poll(() => q.evaluate(() => document.getAnimations().length)).toBe(0)
     expect(await q.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     await go(p, '/effects/holo/')
     await p.locator('.stage rdev-holo').hover()

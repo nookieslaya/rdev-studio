@@ -58,6 +58,8 @@ try {
   }
 
   await open(homeUrl())
+  // This browser may have no graphics card, but the picture still shows Fluid.
+  await page.evaluate(() => document.querySelector('.dial [value=Fluid]').click())
   await save('home', 'Interactive HTML effects')
   await open(galleryUrl())
   await page.waitForSelector('.tile-stage > *')

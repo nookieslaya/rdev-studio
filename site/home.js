@@ -19,6 +19,15 @@ const scenes = {
   Aurora:['Move to light up the sky, click for a flare', '<rdev-aurora level=".45"></rdev-aurora>', 'light shade'],
   Trail:['Move to leave photographs behind', `<rdev-trail tabindex="0" role="group" aria-label="Trail of photographs">${['tiger', 'wave', 'lorikeet', 'aurora', 'fox', 'balloons'].map(name => photo(name)).join('')}</rdev-trail>`, 'light shade']
 }
+// Fluid is too slow without a graphics card, so such computers start with Trail.
+function hasGraphics() {
+  const gl = document.createElement('canvas').getContext('webgl2', {failIfMajorPerformanceCaveat:true})
+  if (!gl) return false
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+  gl.getExtension('WEBGL_lose_context')?.loseContext()
+  return !/swiftshader|llvmpipe|software|basic render/i.test(name)
+}
 function connectScenes() {
   const live = find('.opening-live')
   const words = find('.words')
@@ -33,11 +42,13 @@ function connectScenes() {
     // Peek turns over on Enter. Here a mouse click does the same.
     if (name === 'Peek') scene.addEventListener('click', event => { if (event.detail && !reduced.matches) scene.click() })
   }
+  const first = hasGraphics() ? 'Fluid' : 'Trail'
+  find(`[value=${first}]`, dial).click()
+  show(first)
   dial.addEventListener('change', event => {
     const change = () => show(event.detail.value)
     document.startViewTransition && !reduced.matches ? document.startViewTransition(change) : change()
   })
-  show('Fluid')
 }
 
 // The same photo in five elements. They take turns on screen until a visitor joins in.
