@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { check, test, expect, go, clipboard } from './helpers.js'
 
 async function open(p) {
@@ -46,7 +47,7 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
         let worst = 0
         const base = V()
         ;(function f() {
-          const i = document.querySelector('.studio input'),
+          const i = document.querySelector('.studio input[type=range]'),
             b = i.getBoundingClientRect(),
             m = P().getBoundingClientRect(),
             x = b.left + 6 + ((b.width - 12) * (i.value - i.min)) / (i.max - i.min)
@@ -63,7 +64,7 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
     await p.evaluate(() => V() === A() && V() === C()),
     await p.evaluate(() => [V(), A(), C()]),
   )
-  const r = await p.locator('.studio input').nth(1).boundingBox()
+  const r = await p.locator('.studio input[type=range]').nth(1).boundingBox()
   await p.mouse.move(r.x + 20, r.y + r.height / 2)
   await p.waitForFunction(() => P().hidden)
   const v = await p.evaluate(() => V())
@@ -75,7 +76,7 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
   check(
     'manual drag updates all',
     await p.evaluate(
-      () => V() === A() && V() === C() && +document.querySelectorAll('.studio input')[1].value > 0.8,
+      () => V() === A() && V() === C() && +document.querySelectorAll('.studio input[type=range]')[1].value > 0.8,
     ),
   )
   await p.mouse.move(40, 500)
@@ -84,7 +85,7 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
   await p.waitForFunction(() => !P().hidden)
   const back = Date.now() - t0
   check('resumes after a pause', back > 3000 && back < 6000, back)
-  await p.locator('.studio input').nth(2).focus()
+  await p.locator('.studio input[type=range]').nth(2).focus()
   await p.waitForFunction(() => P().hidden)
   const a = await p.evaluate(() => V())
   await p.keyboard.press('ArrowRight')
@@ -102,8 +103,8 @@ test('autoplay, manual drag, keyboard and colors', async ({ page: p }) => {
       const c = document.querySelector('.studio code').textContent
       return (
         document.querySelector('.studio rdev-flow').style.getPropertyValue('--flow-to') === '#00ff88' &&
-        c.includes('style="--flow-from: #ff7a4d;') &&
-        c.includes('--flow-to: #00ff88"')
+        c.includes('--flow-from: #ff8fb8;') &&
+        c.includes('--flow-to: #00ff88;')
       )
     }),
   )
@@ -194,12 +195,56 @@ test('studio text stays clear of controls', async ({ page: p }) => {
     await p.setViewportSize({ width: x, height: 900 })
     await go(p)
     const o = await p.evaluate(() => {
-      const h = document.querySelector('.harbor h3').getBoundingClientRect(),
-        z = document.querySelector('.harbor b').getBoundingClientRect(),
-        a = document.querySelector('.studio rdev-autoplay').getBoundingClientRect()
+      const h = document.querySelector('.studio-live h2').getBoundingClientRect(),
+        z = document.querySelector('.studio-live p').getBoundingClientRect(),
+        a = document.querySelector('.studio .panel').getBoundingClientRect()
       const hit = (q) => q.right > a.left && q.bottom > a.top && q.left < a.right && q.top < a.bottom
       return [document.documentElement.scrollWidth, hit(h), hit(z)]
     })
     check('layout at ' + x, o[0] <= x && !o[1] && !o[2], o)
+  }
+})
+
+test('copied code gives the preview', async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  await clipboard(page)
+  await page.locator('.studio input[name=twist]').fill('2.6')
+  await page.locator('.studio .copy-example').click()
+  const code = await page.evaluate(() => window.copied)
+  expect(code).toContain('twist="2.6"')
+  const look = (target) => target.locator('rdev-flow').evaluate((flow) => {
+    const pick = (el, names) => names.map((name) => getComputedStyle(el)[name])
+    const size = (el) => [Math.round(el.getBoundingClientRect().width), Math.round(el.getBoundingClientRect().height)]
+    const text = ['fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'marginTop', 'marginBottom', 'color']
+    return [size(flow), pick(flow, ['backgroundColor', 'paddingLeft', 'paddingBottom']),
+      ...[...flow.querySelectorAll('h2, p')].map((el) => [size(el), el.textContent, ...pick(el, text)]),
+      ...['twist', 'wave', 'spread', 'angle', 'speed'].map((name) => flow.getAttribute(name))]
+  })
+  const expected = await look(page.locator('.studio-live'))
+  const [width, height] = expected[0]
+  const copy = await context.newPage()
+  await copy.route('**/copied/**', async (route) => {
+    const file = new URL(route.request().url()).pathname.slice('/copied/'.length)
+    if (file) return route.fulfill({ contentType: 'text/javascript', body: await readFile('lib/' + file) })
+    route.fulfill({ contentType: 'text/html', body: `<!doctype html><script type="importmap">{"imports":{"@rdev-studio/styles/flow":"/copied/flow.js"}}</script>
+      <body style="margin:0"><div style="display:grid;width:${width}px;height:${height}px">${code}</div>` })
+  })
+  await copy.setViewportSize(page.viewportSize())
+  await copy.goto('/copied/')
+  await expect(copy.locator('rdev-flow')).toHaveJSProperty('shadowRoot.nodeType', 11)
+  expect(await look(copy)).toEqual(expected)
+})
+test('code in every technology follows the sliders', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  const code = page.locator('.studio code')
+  for (const [name, text, load] of [['React', 'twist={3}', "from '@rdev-studio/styles/react'"], ['Vue', 'twist="3"', '<template>'], ['Svelte', 'twist="3"', '<script>'], ['HTML', 'twist="3"', '<script type="module">']]) {
+    await page.locator('.studio-code button', { hasText: name }).click()
+    await page.locator('.studio input[name=twist]').fill('1')
+    await page.locator('.studio input[name=twist]').fill('3')
+    await expect(code).toContainText(text)
+    await expect(code).toContainText(load)
+    await expect(code.locator('.is-editing')).toContainText('twist')
   }
 })

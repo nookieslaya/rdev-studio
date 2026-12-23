@@ -1,146 +1,176 @@
 import {effectUrl, galleryUrl} from './routes.js'
-import {effects, effectCount, categories, dockLinks, colors, deck} from './catalog.js'
-import {highlight, codeLines, languageOf} from './highlight.js'
+import {effects, effectCount, categories, icons, colors, deck} from './catalog.js'
+import {codeLines, languageOf} from './highlight.js'
 import {icon} from './icons.js'
 import {play} from './play.js'
 import {connectCopy} from './copy.js'
+import {example} from './example.js'
 
-const find = selector => document.querySelector(selector)
-const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
+const find = (selector, root = document) => root.querySelector(selector)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const photo = (name, alt = '', attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
+const element = html => document.createRange().createContextualFragment(html).firstElementChild
 
-// The cards of the opening fan, from left to right.
-const fan = [['slats', 'balloons', 'rainbow'], ['prism', 'jellyfish', 'cosmos'], ['diorama', 'eruption', 'cosmos'], ['fragment', 'cabin-2x', 'rainbow'], ['raster', 'lorikeet', 'cosmos']]
-function connectHero() {
-  const card = ([slug, image, foil]) => `<a href="${effectUrl(slug)}"><rdev-holo tabindex="-1" pattern="${foil}"><div class="hero-card">${photo(image, '')}<strong>${effects.find(effect => effect.slug === slug).title}</strong></div></rdev-holo></a>`
-  find('rdev-card-fan').innerHTML = fan.map(card).join('')
+// The opening. Each scene is [instruction, element, class of the words]. Squish holds the words, so its drops avoid them.
+const scenes = {
+  Fluid:['Move to stir the colors', '<rdev-fluid></rdev-fluid>', 'light corner'],
+  Squish:['Press or drag through the drops', '<rdev-squish amount=".3" size="1.25"></rdev-squish>', ''],
+  Peek:['Move to see the night, click or press Enter to stay', `<rdev-peek label="Switch between day and night"><div>${photo('volcano-morning')}</div><div>${photo('aurora')}</div></rdev-peek>`, 'light shade'],
+  Aurora:['Move to light up the sky, click for a flare', '<rdev-aurora level=".45"></rdev-aurora>', 'light shade'],
+  Trail:['Move to leave photographs behind', `<rdev-trail tabindex="0" role="group" aria-label="Trail of photographs">${['tiger', 'wave', 'lorikeet', 'aurora', 'fox', 'balloons'].map(name => photo(name)).join('')}</rdev-trail>`, 'light shade']
 }
-
-const frameworks = {
-  HTML:[`<script type="module" src="./lib/index.js"></script>\n\n<rdev-slats count="9">\n  <img src="balloons.webp" alt="Hot air balloons">\n</rdev-slats>`, 'Copy the lib folder to your server. No bundler needed.'],
-  React:[`import { Slats } from '@rdev-studio/styles/react'\n\nexport default function Photo() {\n  return (\n    <Slats count={9}>\n      <img src="/balloons.webp" alt="Hot air balloons" />\n    </Slats>\n  )\n}`, 'Ready components with TypeScript types for React 18 and 19.'],
-  Vue:[`<script setup>\nimport '@rdev-studio/styles/slats'\n</script>\n\n<template>\n  <rdev-slats count="9">\n    <img src="/balloons.webp" alt="Hot air balloons">\n  </rdev-slats>\n</template>`, 'Mark rdev-* tags as custom elements in your Vue config (isCustomElement).'],
-  Svelte:[`<script>\n  import '@rdev-studio/styles/slats'\n</script>\n\n<rdev-slats count="9">\n  <img src="/balloons.webp" alt="Hot air balloons">\n</rdev-slats>`, 'Works right away, with no extra setup.']
-}
-function connectFrameworks() {
-  const list = find('.frameworks')
-  const names = Object.keys(frameworks)
-  const tabs = names.map((name, index) => {
-    const tab = document.createElement('button')
-    Object.assign(tab, {type:'button', role:'tab', id:'framework-' + name, textContent:name})
-    tab.setAttribute('aria-controls', 'framework-code')
-    tab.addEventListener('click', () => select(index))
-    tab.addEventListener('keydown', event => {
-      const next = {ArrowLeft:index - 1, ArrowRight:index + 1, Home:0, End:names.length - 1}[event.key]
-      if (next === undefined) return
-      event.preventDefault()
-      const target = (next + names.length) % names.length
-      select(target)
-      tabs[target].focus()
-    })
-    list.append(tab)
-    return tab
-  })
-  function select(active) {
-    tabs.forEach((tab, index) => { tab.ariaSelected = String(index === active); tab.tabIndex = index === active ? 0 : -1 })
-    const [code, note] = frameworks[names[active]]
-    const file = {HTML:'index.html', React:'Photo.jsx', Vue:'Photo.vue', Svelte:'Photo.svelte'}[names[active]]
-    find('.native .code-file span').textContent = file
-    highlight(find('#framework-code code'), code, languageOf(file))
-    find('#framework-code').setAttribute('aria-labelledby', tabs[active].id)
-    find('.framework-note').textContent = note
+function connectScenes() {
+  const live = find('.opening-live')
+  const words = find('.words')
+  const dial = find('.dial rdev-segment')
+  function show(name) {
+    const [text, html, look] = scenes[name]
+    const scene = element(html)
+    words.className = 'words ' + look
+    if (name === 'Squish') scene.append(words)
+    live.replaceChildren(scene, ...(name === 'Squish' ? [] : [words]))
+    find('.dial p').textContent = text
+    // Peek turns over on Enter. Here a mouse click does the same.
+    if (name === 'Peek') scene.addEventListener('click', event => { if (event.detail && !reduced.matches) scene.click() })
   }
-  connectCopy(find('.native .copy-example'), find('#framework-code code'))
-  select(0)
-  find('.native-live').innerHTML = `<rdev-slats count="9">${photo('balloons', 'Hot air balloons at sunset')}</rdev-slats>`
+  dial.addEventListener('change', event => {
+    const change = () => show(event.detail.value)
+    document.startViewTransition && !reduced.matches ? document.startViewTransition(change) : change()
+  })
+  show('Fluid')
 }
 
+// The same photo in five elements. They take turns on screen until a visitor joins in.
+function connectSame() {
+  const list = find('.same ul')
+  list.innerHTML = ['slats', 'holo', 'wake', 'halftone', 'raster'].map(name =>
+    `<li><div class="same-live"><rdev-${name}>${photo('lorikeet', 'Rainbow lorikeet')}</rdev-${name}></div><a href="${effectUrl(name)}"><code>&lt;rdev-${name}&gt;</code>${icon('forward')}</a></li>`).join('')
+  let turn = 0
+  let timer
+  let stop
+  const next = () => {
+    if (document.hidden || reduced.matches || list.matches(':hover, :focus-within')) return
+    stop = play(find('.same-live > *', list.children[turn++ % list.children.length]), {duration:4600})
+  }
+  new IntersectionObserver(([entry]) => {
+    clearInterval(timer)
+    if (!entry.isIntersecting) return stop?.()
+    next()
+    timer = setInterval(next, 1500)
+  }, {threshold:.4}).observe(list)
+}
+
+const dials = [['twist', 'Twist', 0, 4, .05, 1.6, '2.8 0.8'], ['wave', 'Wave', 0, 1, .01, .45, '0.76 0.28'], ['spread', 'Spread', 0, 1, .01, .35, '0.72 0.32'], ['angle', 'Angle', -45, 45, 1, -12, '14 -18'], ['speed', 'Speed', 0, 2, .01, .55, '1.3 0.45']]
+const tints = [['--flow-from', 'Start', '#ff8fb8'], ['--flow-to', 'End', '#93e3bd']]
+// The preview uses the same CSS and HTML as the copied code.
+const look = {
+  css:`rdev-flow {
+  display: grid;
+  align-content: end;
+  box-sizing: border-box;
+  min-height: 460px;
+  padding: clamp(24px, 4vw, 56px);
+  background: #16061f;
+  color: white;
+  font: 17px/1.5 system-ui;
+  h2 { max-width: 11ch; margin: 0; font: 650 clamp(42px, 5vw, 74px)/1 system-ui; letter-spacing: -.04em; }
+  p { margin: 16px 0 0; }
+}`,
+  children:['<h2>Calm seas for busy teams</h2>', '<p>Keep projects and plans in one place.</p>']
+}
 function connectStudio() {
-  const flow = find('.studio rdev-flow')
-  const code = find('.studio code')
-  const inputs = [...document.querySelectorAll('.studio input')]
-  const settings = inputs.map(({name, value, type}) => type === 'range' ? `  ${name}="${value}"` : name === '--flow-from' ? `  style="${name}: ${value};` : `         ${name}: ${value}"`)
-  const lines = codeLines(['<script type="module" src="./lib/flow.js"></script>', '', '<rdev-flow', ...settings, '>',
-    '  <h1>Calm seas for busy teams</h1>', '  <p>Keep projects and plans in one place.</p>', '</rdev-flow>'].join('\n'))
-  code.append(...lines)
-  let active
-  inputs.forEach((input, index) => {
-    const line = lines[index + 3]
-    const number = line.querySelector('.code-number')
-    line.classList.add('is-setting')
-    // Only the changed number is written, the rest of the code stays in place.
-    function update() {
-      const {name, value, min, max} = input
-      if (input.type === 'color') {
-        flow.style.setProperty(name, value)
-        number.textContent = value
-        return
-      }
-      flow.setAttribute(name, value)
-      input.closest('label').querySelector('output').value = value
-      number.textContent = `"${value}"`
-      input.style.setProperty('--fill', (value - min) / (max - min) * 100 + '%')
-    }
-    input.addEventListener('input', () => {
-      update()
-      active?.classList.remove('is-editing')
-      line.classList.add('is-editing')
-      active = line
+  const studio = find('.studio')
+  const code = find('code', studio)
+  const technology = find('.studio-code rdev-segment')
+  const values = new Map([...dials.map(dial => [dial[0], String(dial[5])]), ...tints.map(([name,, color]) => [name, color])])
+  find('.studio-live').innerHTML = `<style>@scope (.studio-live) { ${look.css} }</style><rdev-flow>${look.children.join('')}</rdev-flow>`
+  find('rdev-autoplay', studio).innerHTML = dials.map(([name, label, min, max, step, value, go]) =>
+    `<div class="dialrow">${label}<rdev-range chip><input type="range" aria-label="${label}" name="${name}" min="${min}" max="${max}" step="${step}" value="${value}" data-autoplay="${go}"></rdev-range></div>`).join('')
+  find('.colors', studio).innerHTML = tints.map(([name, label, value]) =>
+    `<div>${label}<rdev-color popup swatches="#ff8fb8 #c7b5ff #93e3bd #ffad70 #84c5eb #ffffff"><input type="color" aria-label="${label} color" name="${name}" value="${value}"></rdev-color></div>`).join('')
+  const flow = find('rdev-flow', studio)
+  let active = 'HTML'
+  let texts = []
+  const apply = (name, value) => name.startsWith('--') ? flow.style.setProperty(name, value) : flow.setAttribute(name, value)
+  // Only lines that changed are replaced, so the scroll position and a selection stay in place.
+  function write(edited) {
+    const pairs = example('flow', active, values, look)
+    const lines = codeLines(pairs.map(([line]) => line).join('\n'), languageOf(active))
+    lines.forEach((line, index) => {
+      const name = pairs[index][1]
+      if (name) line.classList.add('is-setting')
+      if (!edited) return
+      const old = code.children[index]
+      if (texts[index] !== pairs[index][0]) old.replaceWith(line)
+      code.children[index].classList.toggle('is-editing', name === edited)
     })
-    update()
-  })
-  connectCopy(find('.studio .copy-example'), code)
-}
-
-const groups = {
-  photo:['Depth, glass, print and foil on a single photo.', `<rdev-diorama>${photo('eruption', 'Ash cloud above a volcano')}</rdev-diorama>`],
-  photos:['Drag a photo carousel or turn a page.', `<rdev-peel>${photo('sun-parrot', 'Sun parakeet')}${photo('fox', '', 'slot="back"')}</rdev-peel>`],
-  cards:['Swipe a stack, spin a ring or flip a badge.', `<rdev-stack spread="9">${deck}</rdev-stack>`],
-  text:['Split letters, rotate words and count up numbers.', '<rdev-echo class="echo-sample">Reverb.</rdev-echo>'],
-  backgrounds:['Stir ink, steer light beams or explore terrain.', '<rdev-aurora>After dark.</rdev-aurora>'],
-  navigation:['Magnify shortcuts or slide a highlight between links.', `<rdev-dock>${dockLinks(effectUrl)}</rdev-dock>`],
-  cursor:['Follow the pointer with photographs and labels.', '<rdev-trail class="cursor-sample"><img src="/photos/tiger.webp" alt=""><img src="/photos/wave.webp" alt=""><img src="/photos/fox.webp" alt=""><img src="/photos/eruption.webp" alt=""></rdev-trail>'],
-  buttons:['Roll a label, confirm a hold or trace an outline.', '<rdev-roll class="norda-action"><button type="button">Browse prints</button></rdev-roll>'],
-  interface:['Scroll through chapters, expand tiles and stack cards.', '<rdev-fold class="interface-sample"><details open><summary>Can I come alone?</summary><p>Yes, about half of our guests do.</p></details></rdev-fold><rdev-spill class="norda-action"><button type="button">Save a place</button></rdev-spill>'],
-  forms:['Trace a checkmark or slide through a scale.', `<div class="tile-form"><label>Gallery title<rdev-signature><input type="search" placeholder="e.g. Sunset over the dunes"></rdev-signature></label>
-    <fieldset><legend>Format</legend><rdev-magnet><label><input type="radio" name="format" checked> WebP</label><label><input type="radio" name="format"> AVIF</label><label><input type="radio" name="format"> PNG</label></rdev-magnet></fieldset>
-    <label>Quality<rdev-scale><input type="range" value="72"></rdev-scale></label>
-    <label class="tile-check"><rdev-check-trace><input type="checkbox" checked></rdev-check-trace>Add captions</label></div>`],
-}
-function connectGroups() {
-  find('.group-grid').innerHTML = Object.entries(groups).map(([id, [text, live]]) => `<article class="group-card" data-group="${id}"><div class="group-live">${live}</div>
-    <a href="${galleryUrl({category:id})}"><h3>${categories[id]}<small>${effects.filter(effect => effect.category === id).length}</small></h3><p>${text}</p>${icon('forward')}</a></article>`).join('')
-  find('.group-grid').querySelectorAll('rdev-dock > a').forEach((link, i) => link.style.setProperty('--dock-item', colors[i]))
-  // Each preview shows its movement once, when most of it is visible.
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) if (isIntersecting) { observer.unobserve(target); play(target) }
-  }, {threshold:.8})
-  document.addEventListener('page-shown', () => {
-    for (const effect of document.querySelectorAll('.group-live > :not(.tile-form)')) observer.observe(effect)
-  }, {once:true})
-}
-
-const accents = {Coral:'#ff7a4d', Sky:'#9cc4ff', Mint:'#7fe0b8', Sun:'#ffd166'}
-function connectTune() {
-  const section = find('.tune')
-  const list = find('.swatches')
-  for (const [name, color] of Object.entries(accents)) list.insertAdjacentHTML('beforeend', `<label style="--swatch:${color}"><input type="radio" name="accent" value="${color}"><span>${name}</span></label>`)
-  list.querySelector('input').checked = true
-  function update() {
-    const color = list.querySelector(':checked').value
-    section.style.setProperty('--rdev-accent', color)
-    highlight(section.querySelector('code'), `form {\n  --rdev-accent: ${color};\n}`, 'css')
+    if (!edited) code.replaceChildren(...lines)
+    texts = pairs.map(([line]) => line)
   }
-  connectCopy(section.querySelector('.copy-example'), section.querySelector('code'))
-  list.addEventListener('change', update)
-  find('.tune-form').addEventListener('submit', event => event.preventDefault())
-  update()
+  for (const [name, value] of values) apply(name, value)
+  write()
+  find('.panel', studio).addEventListener('input', ({target:{name, value}}) => {
+    if (!values.has(name)) return
+    values.set(name, value)
+    apply(name, value)
+    write(name)
+  })
+  technology.addEventListener('change', event => { active = event.detail.value; write() })
+  connectCopy(find('.copy-example', studio), code)
+}
+
+// One live sample for every category: the effect, its background and its content.
+const word = (name, text, look) => `<rdev-${name} class="${look}">${text}</rdev-${name}>`
+const samples = {
+  photo:['slats', '#ffad70', `<rdev-slats class="shot">${photo('balloons', 'Hot air balloons at sunset')}</rdev-slats>`],
+  photos:['arc', '#173932', `<rdev-arc>${deck}</rdev-arc>`],
+  cards:['stack', '#2c4a96', `<rdev-stack spread="9">${deck}</rdev-stack>`],
+  backgrounds:['beams', '#051218', '<rdev-beams class="fill"></rdev-beams>'],
+  text:['swell', '#ff7043', word('swell', 'After dark', 'big-word')],
+  navigation:['dock', '#dfe6f7', `<rdev-dock>${icons.slice(0, 5).join('')}</rdev-dock>`],
+  cursor:['trail', '#ff602a', `<rdev-trail class="fill" tabindex="0" role="group" aria-label="Trail of photographs">${['tiger', 'fox', 'wave', 'eruption', 'lorikeet'].map(name => photo(name)).join('')}</rdev-trail>`],
+  buttons:['burst', '#ffdfcd', '<rdev-burst><button type="button" aria-pressed="false">Save to favorites</button></rdev-burst>'],
+  interface:['fold', '#cfe0ee', '<rdev-fold class="answers"><details open><summary>Can I come alone?</summary><p>Yes, about half of our guests do.</p></details><details><summary>Do I need a good camera?</summary><p>A phone with a night mode is enough.</p></details></rdev-fold>'],
+  forms:['range', '#ffc857', '<div class="fields"><div>Opacity<rdev-range chip unit="%" default="40"><input type="range" aria-label="Opacity" value="65"></rdev-range></div><div class="row">Accent<rdev-color><input type="color" aria-label="Accent" value="#9652ed"></rdev-color></div><label class="row">Include GPS<rdev-switch><input type="checkbox" role="switch" checked></rdev-switch></label></div>']
+}
+function connectKinds() {
+  const section = find('.kinds')
+  const list = find('ul', section)
+  const live = find('.kind-live')
+  const count = id => effects.filter(effect => effect.category === id).length
+  list.innerHTML = Object.keys(samples).map((id, index) => `<li><button type="button" value="${id}" aria-pressed="${!index}">${categories[id]}<small>${count(id)}</small></button></li>`).join('')
+  let open
+  function show(id) {
+    if (open === id) return
+    open = id
+    const [slug, ground, html] = samples[id]
+    for (const button of list.querySelectorAll('button')) button.setAttribute('aria-pressed', button.value === id)
+    live.style.background = ground
+    live.innerHTML = html
+    live.querySelectorAll('rdev-dock > button').forEach((button, index) => button.style.setProperty('--dock-item', colors[index]))
+    find('.kind-name').innerHTML = `Shown here: <a href="${effectUrl(slug)}">${effects.find(effect => effect.slug === slug).title}</a>`
+    const link = find('.kind > .text-link')
+    link.href = galleryUrl({category:id})
+    link.textContent = `See all ${count(id)} in ${categories[id]}`
+    if (id !== 'forms') requestAnimationFrame(() => play(live.firstElementChild))
+  }
+  const pick = event => {
+    const button = event.target.closest('button')
+    if (button && (event.type === 'click' || event.pointerType === 'mouse')) show(button.value)
+  }
+  list.addEventListener('click', pick)
+  list.addEventListener('pointerover', pick)
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { observer.disconnect(); show('photo') }
+  }, {rootMargin:'200px'})
+  observer.observe(section)
 }
 
 export function connectHome() {
   find('[data-total]').textContent = `${effectCount} effects`
-  connectHero()
-  connectFrameworks()
+  find('#install h2').textContent = 'Install once. Use any tag.'
+  connectScenes()
+  connectSame()
   connectStudio()
-  connectGroups()
-  connectTune()
+  connectKinds()
 }

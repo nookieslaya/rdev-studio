@@ -44,6 +44,8 @@ for (const { slug, title, blurb } of [
     if (blurb) expect(description.toLowerCase()).toContain(blurb.toLowerCase())
     const canonical = new URL(await page.locator('link[rel=canonical]').getAttribute('href'))
     expect(canonical.href).toBe('https://effects.rdev.website' + path)
+    const picture = new URL(await page.locator('meta[property="og:image"]').getAttribute('content')).pathname
+    expect((await page.request.get(picture)).headers()['content-type']).toBe('image/jpeg')
     if (!blurb) return
     await expect(page.locator('#detail')).toBeVisible()
     await expect(page.locator('#detail h1').first()).toHaveText(title)

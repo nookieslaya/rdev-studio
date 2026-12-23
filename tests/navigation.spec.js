@@ -67,91 +67,55 @@ test('menu previews and keyboard', async ({ page: p }) => {
   await p.click('.menu-panel [data-slug=raster]')
   await p.waitForURL('**/effects/raster/')
 })
-test('home fan, examples and groups', async ({ page: p, browserName: w }) => {
-  await go(p)
-  const lit = () =>
-    p.evaluate(() =>
-      [...document.querySelectorAll('.fan-hero rdev-holo')].map(
-        (h) => +h.shadowRoot.querySelector('.card').style.getPropertyValue('--x'),
-      ),
-    )
-  check('five cards in the fan', (await p.locator('.fan-hero rdev-card-fan > a').count()) === 5)
-  await p.mouse.move(300, 300)
-  await p.waitForFunction(
-    () =>
-      [...document.querySelectorAll('.fan-hero rdev-holo')]
-        .at(-1)
-        .shadowRoot.querySelector('.card')
-        .style.getPropertyValue('--x') < -0.9,
-  )
-  const L = await lit()
-  await p.mouse.move(1200, 300)
-  await p.waitForFunction(
-    () =>
-      document
-        .querySelector('.fan-hero rdev-holo')
-        .shadowRoot.querySelector('.card')
-        .style.getPropertyValue('--x') > 0.9,
-  )
-  const R = await lit()
-  check(
-    'one light reaches every card from the whole page',
-    L.every((x, i) => R[i] > x),
-  )
-  await p.hover('.fan-hero rdev-card-fan > a:nth-child(3)')
-  await p.waitForFunction(
-    () =>
-      new DOMMatrix(
-        getComputedStyle(document.querySelector('.fan-hero rdev-card-fan > a:nth-child(3)')).transform,
-      ).m42 < -10,
-  )
-  await p.focus('.hero-actions a:last-child')
-  const mac = await p.evaluate(() => navigator.platform.includes('Mac'))
-  await p.keyboard.press(mac && w === 'webkit' ? 'Alt+Tab' : 'Tab')
-  check(
-    'keyboard reaches the first card',
-    await p.evaluate(() => document.activeElement === document.querySelector('.fan-hero rdev-card-fan > a')),
-  )
-  for (const [n, x] of [
-    ['React', '<Slats'],
-    ['Vue', '<template>'],
-    ['Svelte', '<rdev-slats'],
-    ['HTML', './lib/index.js'],
-  ]) {
-    await p.getByRole('tab', { name: n }).click()
-    check('tab ' + n, (await p.locator('#framework-code').textContent()).includes(x))
-  }
-  await p.getByRole('tab', { name: 'HTML' }).press('ArrowRight')
-  check(
-    'tab keyboard',
-    (await p.getByRole('tab', { name: 'React' }).getAttribute('aria-selected')) === 'true',
-  )
-  await p.locator('.swatches label', { hasText: 'Mint' }).click()
-  check(
-    'accent reaches form',
-    await p.evaluate(
-      () =>
-        getComputedStyle(document.querySelector('.tune-form')).getPropertyValue('--rdev-accent').trim() ===
-        '#7fe0b8',
-    ),
-  )
-  const g = await p.$$eval('.group-card>a', (a) =>
-    a.map((x) => [x.href, +x.querySelector('small').textContent]),
-  )
-  expect(g.length).toBeGreaterThan(0)
-  for (const [u, n] of g) {
-    await p.goto(u)
-    await p.waitForSelector('#gallery:not([hidden])')
-    check('group ' + u.split('=').pop() + ' ' + n, (await p.locator('.tile:visible').count()) === n)
+test('the opening shows five effects and keeps the words', async ({ page }) => {
+  await go(page)
+  const live = page.locator('.opening-live')
+  for (const name of ['Peek', 'Aurora', 'Trail', 'Fluid', 'Squish']) {
+    await page.locator('.dial button', { hasText: name }).click()
+    await expect(live.locator('rdev-' + name.toLowerCase())).toBeVisible()
+    await expect(page.locator('#home h1')).toHaveCount(1)
+    await expect(live.getByRole('link', { name: 'Browse effects' })).toBeVisible()
+    await expect(page.locator('.dial [role=status]')).not.toBeEmpty()
   }
 })
-test('home palette and card', async ({ page: p }) => {
+test('Peek in the opening turns over with Enter and with a click', async ({ page }) => {
+  await go(page)
+  await page.locator('.dial button', { hasText: 'Peek' }).click()
+  const peek = page.locator('.opening-live rdev-peek')
+  await expect(peek).toHaveAttribute('aria-pressed', 'false')
+  await peek.press('Enter')
+  await expect(peek).toHaveAttribute('aria-pressed', 'true')
+  await peek.click({ position: { x: 900, y: 120 } })
+  await expect(peek).toHaveAttribute('aria-pressed', 'false')
+})
+test('one photo in five effects', async ({ page }) => {
+  await go(page)
+  const items = page.locator('.same li')
+  await expect(items).toHaveCount(5)
+  for (const item of await items.all()) {
+    const tag = await item.locator('.same-live > *').evaluate((el) => el.localName)
+    await expect(item.locator('a')).toHaveAttribute('href', `/effects/${tag.replace('rdev-', '')}/`)
+  }
+  const heights = await items.locator('.same-live').evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().height)))
+  expect(new Set(heights).size).toBe(1)
+})
+test('home category links open the right number of effects', async ({ page }) => {
+  await go(page)
+  const targets = []
+  for (const button of await page.locator('.kinds ul button').all()) {
+    await button.click()
+    targets.push([await page.locator('.kind > .text-link').getAttribute('href'), Number(await button.locator('small').textContent())])
+  }
+  expect(targets).toHaveLength(10)
+  for (const [url, count] of targets) {
+    await page.goto(url)
+    await expect(page.locator('.tile:visible')).toHaveCount(count)
+  }
+})
+test('home palette', async ({ page: p }) => {
   await go(p)
   await p.keyboard.press('Control+k')
   check('search on home', await p.locator('.palette').isVisible())
-  await p.keyboard.press('Escape')
-  await p.click('.fan-hero rdev-card-fan > a:nth-child(3)')
-  await p.waitForURL('**/effects/diorama/')
 })
 
 test('nested search and menu', async ({ page }) => {
@@ -185,17 +149,10 @@ test.describe('phone', () => {
     const q = p
     await go(q)
     await q.waitForSelector('#home:not([hidden])')
-    check(
-      'reduced motion: fan open, no animation',
-      await q.evaluate(() => {
-        const f = document.querySelector('rdev-card-fan').shadowRoot
-        return (
-          f.querySelectorAll('.place').length === 5 &&
-          f.getAnimations().length === 0 &&
-          document.documentElement.scrollWidth === 390
-        )
-      }),
-    )
+    // Nothing moves by itself, and the first word stays.
+    await expect(q.locator('.words rdev-rotor')).toBeVisible()
+    expect(await q.evaluate(() => document.getAnimations().length)).toBe(0)
+    expect(await q.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     await go(p, '/effects/holo/')
     await p.locator('.stage rdev-holo').hover()
     await expect(p.locator('.stage rdev-holo .card')).toHaveCSS('transform', 'none')
@@ -266,26 +223,20 @@ test.describe('small phone accordion', () => {
 })
 
 for (const width of [360, 820, 1440]) {
-  test('home categories and dock at ' + width, async ({ page }) => {
+  test('home categories at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await go(page)
-    const cards = page.locator('.group-card')
-    const ids = Object.keys(categories).filter(id => id !== 'templates')
-    expect(ids).toHaveLength(10)
-    await expect(cards).toHaveCount(ids.length)
-    expect(await cards.evaluateAll(nodes => nodes.map(n => n.dataset.group).sort())).toEqual(ids.sort())
-    await expect(cards.locator('rdev-stack')).toBeVisible()
-    await expect(cards.locator('rdev-aurora')).toBeVisible()
-    const icons = cards.locator('rdev-dock > a')
-    await expect(icons).toHaveCount(5)
-    expect(await icons.evaluateAll(nodes => nodes.every(node => {
-      const tile = node.getBoundingClientRect()
-      const svg = node.querySelector('svg').getBoundingClientRect()
-      const card = node.closest('.group-card').getBoundingClientRect()
-      return tile.left >= card.left && tile.right <= card.right &&
-        svg.width > 0 && svg.width < tile.width && svg.height > 0 && svg.height < tile.height &&
-        Math.abs(svg.left + svg.right - tile.left - tile.right) < 2 &&
-        Math.abs(svg.top + svg.bottom - tile.top - tile.bottom) < 2
-    }))).toBe(true)
+    const buttons = page.locator('.kinds ul button')
+    expect((await buttons.evaluateAll(nodes => nodes.map(n => n.value))).sort()).toEqual(Object.keys(categories).filter(id => id !== 'templates').sort())
+    const live = page.locator('.kind-live')
+    for (const button of await buttons.all()) {
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('.kinds [aria-pressed=true]')).toHaveCount(1)
+      const slug = (await page.locator('.kind-name a').getAttribute('href')).split('/')[2]
+      expect(effects.find(effect => effect.slug === slug).category).toBe(await button.getAttribute('value'))
+      await expect(live.locator('rdev-' + slug)).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
   })
 }

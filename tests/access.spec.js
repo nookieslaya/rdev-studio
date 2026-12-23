@@ -10,6 +10,7 @@ for (const [width, height, deviceScaleFactor] of [
     test.use({ viewport: { width, height }, deviceScaleFactor })
     for (const path of [
       '/',
+      '/404.html',
       '/gallery/',
       '/effects/flow/',
       '/effects/hero/',
@@ -45,7 +46,7 @@ for (const [width, height, deviceScaleFactor] of [
               !t.currentNode.textContent.trim() ||
               !e.getClientRects().length ||
               /SCRIPT|STYLE|OPTION/.test(e.tagName) ||
-              e.closest('.tile-stage,.stage,.group-live,.hero-card,rdev-holo,rdev-flow,[disabled]')
+              e.closest('.tile-stage,.stage,.kind-live,.hero-card,rdev-holo,rdev-flow,[disabled]')
             )
               continue
             const cs = getComputedStyle(e)
@@ -82,7 +83,7 @@ for (const [width, height, deviceScaleFactor] of [
           }
           const cut = []
           for (const e of document.querySelectorAll('h1,h2,h3,p,button,a,label,td,th')) {
-            if (e.closest('.tile-stage,.stage,.group-live,pre,.visually-hidden,.sr-only,.fan-hero')) continue
+            if (e.closest('.tile-stage,.stage,.kind-live,pre,.visually-hidden,.sr-only,.fan-hero')) continue
             const c = getComputedStyle(e)
             if (
               e.getClientRects().length &&

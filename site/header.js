@@ -14,7 +14,7 @@ function connectLogo(brand) {
 }
 
 export function connectHeader(page) {
-  connectLogo(document.querySelector('.bar .brand'))
+  for (const mark of document.querySelectorAll('.brand > .mark')) connectLogo(mark.parentElement)
   if (page === 'themes') document.querySelector('.site-nav [href="/themes/riftroom/"]').setAttribute('aria-current', 'page')
   connectMenu(page === 'themes' ? () => import('./menu-preview.js') : undefined)
   const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'

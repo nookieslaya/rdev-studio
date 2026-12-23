@@ -71,8 +71,8 @@ const read = (key, values) => examples[key](name =>
 // The HTML inside the element, with default settings.
 export const insides = key => read(key, new Map()).children.join('')
 
-function shortExample(key, technology, values, settings) {
-  const parts = read(key, values)
+function shortExample(key, technology, values, settings, look) {
+  const parts = {...read(key, values), ...look}
   const {markup, script, attributes, ref} = connect(key, technology, parts)
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
@@ -108,12 +108,13 @@ function shortExample(key, technology, values, settings) {
   return vue ? [...head, ['<template>'], ...pad(2, element), ['</template>'], [''], ...style.slice(0, -1)] : [...head, ...style, ...element]
 }
 
-export function example(key, technology, values) {
+// `look` replaces parts of the short example, such as its css and children.
+export function example(key, technology, values, look) {
   // Copied code has to work anywhere, so photos get full addresses.
-  return exampleLines(key, technology, values).map(([line, name]) => [assetUrls(line), name])
+  return exampleLines(key, technology, values, look).map(([line, name]) => [assetUrls(line), name])
 }
 
-function exampleLines(key, technology, values) {
+function exampleLines(key, technology, values, look) {
   const rows = properties[key].filter(row => values.has(row[0]))
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
@@ -127,5 +128,5 @@ function exampleLines(key, technology, values) {
   }
   const lines = attributes.map(([text, name]) => ['  ' + text, name])
   if (styles.length) lines.push([react ? '  style={{' : '  style="'], ...styles.map(([text, name]) => ['    ' + text, name]), [react ? '  }}' : '  "'])
-  return shortExample(key, technology, values, lines)
+  return shortExample(key, technology, values, lines, look)
 }

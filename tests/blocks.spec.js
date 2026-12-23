@@ -81,3 +81,15 @@ test('the logo waves once on hover and focus, and only changes color with reduce
   await expect(brand.locator('.mark')).toHaveCSS('scale', 'none')
   expect(await moves()).toBe(0)
 })
+
+test('the footer logo waves like the one in the header', async ({ page }) => {
+  await go(page, '/gallery/')
+  const brand = page.locator('.site-footer .brand')
+  await brand.scrollIntoViewIfNeeded()
+  await brand.evaluate((e) => e.addEventListener('animationstart', () => (e.dataset.starts = +(e.dataset.starts ?? 0) + 1)))
+  await brand.hover()
+  await expect(brand).toHaveAttribute('data-starts', '3')
+  await expect(brand.locator('path').nth(0)).toHaveCSS('fill', 'rgb(255, 143, 184)')
+  await expect(brand.locator('path').nth(2)).toHaveCSS('fill', 'rgb(147, 227, 189)')
+  await expect(brand).not.toHaveClass(/play/)
+})

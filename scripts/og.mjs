@@ -14,12 +14,14 @@ try {
     await page.goto(new URL(path, base).href)
     await page.waitForSelector('main:not([hidden])')
     await page.addStyleTag({content:`
-      body { background:#0b1220; margin:0 }
+      body { background:#fff6fb; margin:0 }
+      .dial { display:none !important }
+      .opening { height:520px !important; min-height:0 !important }
       header { display:none !important }
       #caption { position:fixed; inset:auto 0 0; z-index:9999; display:flex; align-items:center;
-        justify-content:space-between; padding:24px 54px; background:#0b1220; color:white;
-        font:600 52px/1.2 "Funnel Display" }
-      #caption span { font-size:34px; color:#b3c9ff }
+        justify-content:space-between; padding:24px 54px; background:#2b1036; color:white;
+        font:650 52px/1.2 Onest }
+      #caption span { font-size:34px; color:#ff8fb8 }
     `})
     await page.evaluate(() => {
       const caption = document.createElement('div')
@@ -32,7 +34,12 @@ try {
   async function save(name, title, effect) {
     await page.evaluate(async ({title, effect}) => {
       document.querySelector('#caption strong').textContent = title
-      if (effect) window.mountEffect(document.querySelector('.tile-stage'), effect)
+      if (effect) {
+        const stage = document.querySelector('.tile-stage')
+        window.mountEffect(stage, effect)
+        // The ground of the effect fills the whole picture.
+        document.documentElement.style.background = document.body.style.background = getComputedStyle(stage).backgroundColor
+      }
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
       await document.fonts.ready
       await Promise.all([...document.images].filter(img => img.getClientRects().length).map(img => {

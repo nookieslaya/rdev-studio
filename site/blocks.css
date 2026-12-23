@@ -1,6 +1,6 @@
-/* Gallery and effect pages. Each job has its own flat color, and blocks touch without borders:
+/* Every page. Each job has its own flat color, and blocks touch without borders:
    lilac to find, rose to name, mint to change, plum for code. */
-:is([data-page=gallery], [data-page=detail]) {
+[data-page] {
   --hover: #2b10361f;
   --rule: #2b103633;
   --field: #ffffff8c;
@@ -26,7 +26,7 @@
 }
 
 /* Previews keep the type and colors they are designed with. */
-@scope (:is([data-page=gallery], [data-page=detail]) :is(main, #install)) to (.stage, .tile-stage) {
+@scope ([data-page] :is(main, #install)) to (.stage, .tile-stage, .studio-live, .kind-live) {
   h1, h2, h3 { margin: 0; font-family: inherit; }
   h1 { font-size: clamp(3.4rem, 5vw, 4.5rem); font-weight: 700; line-height: .92; letter-spacing: -.045em; overflow-wrap: anywhere; }
   h2 { font-size: var(--text-28); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; }
@@ -84,7 +84,7 @@
 }
 
 /* Code, on every plum block */
-:is([data-page=gallery], [data-page=detail]) {
+[data-page] {
   & :is(pre, .command code) { color: #fff; }
   & :is(#source, .command, .code-card) :focus-visible { outline-color: var(--mint); }
   & .code-file { color: #dccbe6; }
