@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.46.0
 
 - Three whole sites in a new gallery category, Pages: Company Site, Shop and App Panel, ten pages together. Click through them in the preview, pick colors and copy each page for HTML, React, Vue or Svelte.
 
