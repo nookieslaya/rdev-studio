@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.43.0
 
 - Seven basics for forms and pages: Button, Field, Choice, Card, Label, Alert and Avatar. They wrap ordinary HTML and share the look of Combobox and Calendar. Two new variables, `--rdev-pop` and `--rdev-on-pop`, color the block that slides in.
 
