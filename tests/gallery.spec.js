@@ -95,10 +95,13 @@ test('text tiles play again when pointed at or focused', async ({ page }) => {
     if (name === 'cipher') await expect.poll(() => effect.locator('em').allTextContents().then((t) => t.join(''))).toBe(final)
   }
 })
-test('tiles that follow the pointer receive it', async ({ page }) => {
+// The ticker tile reacts to the whole tile instead, and a template has no element of its own.
+const following = effects.filter((effect) => effect.trigger === 'move' && effect.slug !== 'ticker' && effect.category !== 'templates')
+// In three parts, because heavy neighbours such as Fluid make this slow without a graphics card.
+for (const part of [0, 1, 2]) test(`tiles that follow the pointer receive it, part ${part + 1}`, async ({ page }) => {
   await go(page, '/gallery/')
-  // The ticker tile reacts to the whole tile instead, and a template has no element of its own.
-  for (const { slug } of effects.filter((effect) => effect.trigger === 'move' && effect.slug !== 'ticker' && effect.category !== 'templates')) {
+  const size = Math.ceil(following.length / 3)
+  for (const { slug } of following.slice(part * size, (part + 1) * size)) {
     const stage = page.locator(`.tile[data-slug=${slug}] .tile-stage`)
     await stage.scrollIntoViewIfNeeded()
     const effect = stage.locator('rdev-' + slug).first()

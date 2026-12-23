@@ -35,7 +35,8 @@ test('sending an empty form marks the field and a reset clears it', async ({page
   await page.getByRole('button', {name:'Send'}).click()
   await expect(field).toHaveAttribute('aria-invalid', 'true')
   await expect(field).toBeFocused()
-  await page.getByRole('button', {name:'Clear'}).click()
+  // Closing its own message, Firefox can swallow a click, so the keyboard is used here.
+  await page.getByRole('button', {name:'Clear'}).press('Enter')
   await expect(field).not.toHaveAttribute('aria-invalid')
   await expect(page.locator('[data-error]')).toBeHidden()
 })
@@ -68,7 +69,7 @@ test('moving and removing a field leaves nothing of ours behind', async ({page})
     const form = document.querySelector('form')
     form.insertAdjacentHTML('afterbegin', '<rdev-field><label>City</label><input required><p data-error>Enter a city.</p></rdev-field>')
   })
-  // Closing its own message, Firefox can swallow a click, so this one is sent with the keyboard.
+  // With the keyboard for the same reason as above.
   await page.getByLabel('City').press('Enter')
   await expect(page.locator('[data-error]')).toBeVisible()
 })
