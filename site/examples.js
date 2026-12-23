@@ -140,6 +140,16 @@ const card = (get, extra = '') => `.trip {
 const wears = get => ['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius', 'success', 'warning', 'error', 'success-soft', 'warning-soft', 'error-soft']
   .map(name => ['--rdev-' + name, get('--rdev-' + name)]).filter(([, value]) => /^[#\d]/.test(value)).map(([name, value]) => `${name}: ${value};`).join('\n  ')
 const row = get => card(get, wears(get)).replace('display: grid;', 'display: flex;\n  flex-wrap: wrap;\n  align-items: center;')
+// Parts of a whole page, on paper unless they bring their own.
+const site = (get, paper = true) => `.page {
+  max-width: 960px;
+  margin: 24px auto;${paper ? `
+  background: ${get('--rdev-paper') || '#ffffff'};` : ''}
+  color: ${get('--rdev-ink') || '#1c2420'};
+  font: 16px/1.5 system-ui;${wears(get) && '\n  ' + wears(get)}
+}`
+const winter = [['aurora', 'Green northern lights over a forest', 'Northern lights', 'Three nights by the fjord.'], ['cabin', 'A lit cabin in the mountains at night', 'Cabin weekend', 'Two quiet evenings in the mountains.'], ['milky-way', 'The Milky Way over desert rocks', 'Desert stars', 'Four nights without a street lamp.'], ['ice-cave', 'Blue walls of an ice cave', 'Blue ice', 'A day walk under the glacier.'], ['balloons', 'Hot air balloons at sunrise', 'First balloon', 'Up before the sun, down for breakfast.']]
+const tripCard = (i, extra = '') => { const [photo, alt, title, text] = winter[i]; return [`<rdev-card${extra}>`, '  ' + image(photo, alt), '  <div>', `    <h3><a href="#${photo}">${title}</a></h3>`, `    <p>${text}</p>`, '  </div>', '</rdev-card>'] }
 const offer = ([photo, alt, label, title, text, initials, name, month]) => [image(photo, alt), '<div>', '  ' + label, `  <h3><a href="#${photo}">${title}</a></h3>`, `  <p>${text}</p>`, '  <footer>', `    <rdev-avatar><span role="img" aria-label="${name}">${initials}</span></rdev-avatar>`, `    <span>${month}</span>`, '  </footer>', '</div>']
 
 // One form field on the dark background of the preview. The native control and its label stay yours.
@@ -1024,6 +1034,56 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
     wrap:'<section class="questions">', before:['<h2>Good to know</h2>'],
     children:[['What if we see no lights?', 'It happens. You can join another group that winter and pay only for the cabin.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
       .flatMap(([question, answer], i) => [`<details${i ? '' : ' open'}>`, `  <summary>${question}</summary>`, `  <div><div class="answer">${answer}</div></div>`, '</details>'])
+  }),
+  header:get => ({
+    css:site(get) + '\n.page > section { padding: 56px 20px; }\n.page h1 { max-width: 12ch; margin: 0; font-size: 3rem; line-height: 1; }', wrap:'<div class="page">', uses:['button'],
+    children:['<header>', `  <a href="/">${word(get('caption'))}</a>`, '  <nav aria-label="Main">', '    <a href="#trips" aria-current="page">Trips</a>', '    <a href="#dates">Dates</a>', '    <a href="#prices">Prices</a>', '    <a href="#questions">Questions</a>', '  </nav>', '  <rdev-button size="small"><button type="button">Book</button></rdev-button>', '</header>'],
+    after:['<section>', '  <h1>Nights worth staying up for</h1>', '  <p>Small groups, warm boots and a sky without street lamps.</p>', '</section>']
+  }),
+  footer:get => ({
+    css:site(get), wrap:'<div class="page">',
+    children:['<footer>', '  <div>', `    <strong>${word(get('caption'))}</strong>`, `    <p>${word(get('body'))}</p>`, '  </div>', '  <nav aria-label="Trips">', '    <h2>Trips</h2>', '    <ul>', '      <li><a href="#aurora">Northern lights</a></li>', '      <li><a href="#cabin">Cabin weekend</a></li>', '      <li><a href="#stars">Desert stars</a></li>', '    </ul>', '  </nav>', '  <nav aria-label="Help">', '    <h2>Help</h2>', '    <ul>', '      <li><a href="#pack">What to pack</a></li>', '      <li><a href="#pay">Paying</a></li>', '      <li><a href="#contact">Contact</a></li>', '    </ul>', '  </nav>', '  <small><span>Storgata 12, Tromsø</span><a href="#privacy">Privacy</a></small>', '</footer>']
+  }),
+  grid:get => ({
+    css:site(get, false) + '\n/* The photo of a wide card is as tall as the others. */\n.page [data-wide] { --card-photo: 2.76; }', wrap:'<div class="page">', uses:['card'],
+    children:['<!-- data-wide takes two columns when there is room. -->', ...tripCard(0, ' data-wide'), ...tripCard(1), ...tripCard(2), ...tripCard(3, ' data-wide')]
+  }),
+  carousel:get => ({
+    css:site(get) + '\n.page { padding: 20px; box-sizing: border-box; }', wrap:'<div class="page">', uses:['card'], host:'label="Winter trips"',
+    children:['<ul>', ...[0, 1, 2, 3, 4].flatMap(i => ['  <li>', ...tripCard(i).map(line => '    ' + line), '  </li>']), '</ul>']
+  }),
+  table:get => ({
+    css:site(get), wrap:'<div class="page">',
+    children:['<table>', '  <caption>Winter trips</caption>', '  <thead>', '    <tr>', '      <th scope="col">Trip</th>', '      <th scope="col">Leaves</th>', '      <th scope="col" data-number>Places</th>', '      <th scope="col" data-number>Price</th>', '    </tr>', '  </thead>', '  <tbody>',
+      '    <!-- data-value sorts a date by time, not by its letters. -->',
+      ...[['Northern lights', '2027-02-12', 'February 12', 6, '€840'], ['Cabin weekend', '2027-03-05', 'March 5', 2, '€310'], ['Desert stars', '2027-04-09', 'April 9', 11, '€990'], ['Blue ice', '2027-01-22', 'January 22', 4, '€520']]
+        .flatMap(([name, day, leaves, places, price]) => ['    <tr>', `      <th scope="row">${name}</th>`, `      <td data-value="${day}">${leaves}</td>`, `      <td data-number>${places}</td>`, `      <td data-number>${price}</td>`, '    </tr>']), '  </tbody>', '</table>']
+  }),
+  breadcrumbs:get => ({
+    css:card(get, wears(get)).replace('440px', '680px'), wrap:'<div class="trip">',
+    children:['<nav aria-label="Breadcrumbs">', '  <ol>', '    <li><a href="/">Nordlys</a></li>', '    <li><a href="#trips">Trips</a></li>', '    <li><a href="#norway">Norway</a></li>', '    <li><a href="#winter">Winter 2027</a></li>', '    <li><a href="#aurora" aria-current="page">Northern lights</a></li>', '  </ol>', '</nav>'],
+    after:['<strong>Northern lights</strong>']
+  }),
+  pagination:get => ({
+    css:card(get, wears(get)).replace('440px', '680px'), wrap:'<div class="trip">', on:{change:'turn'},
+    script:['function turn(event) {', '  // Load this page of your list here.', "  console.log('Page ' + event.detail.page)", '}'],
+    children:['<!-- Shown only until the script loads. -->', '<a href="?page=2">Next page</a>']
+  }),
+  skeleton:get => ({
+    css:site(get, false) + `
+.page rdev-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}`, wrap:'<div class="page">', uses:['card', 'button'], host:'label="Loading trips"',
+    script:['function load() {', "  // Set loading before you ask for data and remove it when it comes.", "  element.toggleAttribute('loading')", '}'],
+    children:[...tripCard(0), ...tripCard(1), ...tripCard(2)],
+    after:['<rdev-button><button type="button" class="load" @click="load">Loading or ready</button></rdev-button>']
+  }),
+  empty:get => ({
+    css:site(get, false), wrap:'<div class="page">', uses:['button'],
+    children:[`<h2>${word(get('caption'))}</h2>`, `<p>${word(get('body'))}</p>`, '<rdev-button><button type="button">See September</button></rdev-button>']
   }),
   button:get => ({
     css:row(get), wrap:'<div class="trip">', children:[`<button type="button">${word(get('caption'))}</button>`],

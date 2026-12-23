@@ -32,7 +32,74 @@ const soft = [
 ]
 const says = (name, text, description) => [name, name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()), 'text', text, description]
 
+const only = (...names) => basic.filter(([name]) => names.includes(name.slice(7)))
+
 export const properties = {
+  header: [
+    ['sticky','sticky','attribute present','absent','Keeps the bar at the top while the page scrolls.'],
+    says('menu-label', 'Menu', 'Text of the button on narrow screens.'),
+    ['--header-height',null,'length','72px','Height of the bar.'],
+    ['--header-width',null,'length','1200px','Widest the content gets.'],
+    slide, ...only('accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius')
+  ],
+  footer: [
+    ['quiet','quiet','attribute present','absent','Paper instead of the block color.'],
+    ['--footer-paper',null,'color','var(--rdev-pop)','Background.'],
+    ['--footer-ink',null,'color','var(--rdev-on-pop)','Text.'],
+    ['--footer-width',null,'length','1200px','Widest the content gets.'],
+    ['--footer-word',null,'length','20cqi','Size of an element with data-word.'],
+    slide, ...only('pop', 'on-pop', 'paper', 'ink', 'radius')
+  ],
+  grid: [
+    ['--grid-min',null,'length','240px','Smallest width of a column.'],
+    ['--grid-gap',null,'length','20px','Space between the items.']
+  ],
+  carousel: [
+    says('label', 'Slides', 'Name of the row for screen readers.'),
+    says('previous-label', 'Previous', 'Name of the back button.'),
+    says('next-label', 'Next', 'Name of the forward button.'),
+    says('slide-label', 'Go to slide {index}', 'Name of a place on the line.'),
+    says('status', '{index} of {count}', 'Read out after a move.'),
+    ['--carousel-size',null,'length','300px','Width of a slide, at most the whole row.'],
+    ['--carousel-gap',null,'length','16px','Space between the slides.'],
+    slide, ...basic
+  ],
+  table: [
+    ['sortable','sortable','attribute present','absent','Click a column to sort it.'],
+    ['stack','stack','attribute present','absent','Rows become cards below 560px.'],
+    says('label', 'caption of the table', 'Name for screen readers when it scrolls.'),
+    says('sort-label', 'Sort by {name}', 'Name of a sorting button.'),
+    ['--table-space',null,'length','16px','Space in a cell.'],
+    slide, ...only('accent', 'paper', 'ink', 'pop', 'on-pop', 'radius')
+  ],
+  breadcrumbs: [
+    says('more-label', 'Show {count} more', 'Name of the button that shows the hidden steps.'),
+    slide, ...only('accent', 'paper', 'ink', 'pop', 'on-pop', 'radius')
+  ],
+  pagination: [
+    ['page','page','number','1','Current page.'],
+    ['pages','pages','number','1','How many there are.'],
+    ['href','href','address','none','Address of a page, with {page} for its number. Without it the pages are buttons.'],
+    says('label', 'Pages', 'Name of the navigation.'),
+    says('page-label', 'Page {page}', 'Name of one page.'),
+    says('previous-label', 'Previous page', 'Name of the back button.'),
+    says('next-label', 'Next page', 'Name of the forward button.'),
+    slide, ...basic
+  ],
+  skeleton: [
+    ['loading','loading','attribute present','absent','Draws the content as bars. Remove it when the content is ready.'],
+    says('label', 'Loading', 'Read out when loading starts.'),
+    says('done-label', 'none', 'Read out when the content is ready.'),
+    ['--skeleton-lines',null,'number','2','Lines of an empty paragraph.'],
+    ['--skeleton-color',null,'color','color-mix(in srgb, var(--rdev-ink) 16%, var(--rdev-paper))','Color of the bars.'],
+    ['--skeleton-duration',null,'time','900ms','Time of one pulse.'],
+    ...only('accent', 'on-accent', 'paper', 'ink', 'radius')
+  ],
+  empty: [
+    ['kind','kind','search | error','none','Picture. Without it, a list.'],
+    ['--empty-space',null,'length','40px','Space above and below.'],
+    slide, ...only('accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius')
+  ],
   button: [
     ['kind','kind','quiet | text | danger','none','How strong the button is.'],
     ['size','size','small | large','none','Height and text size.'],

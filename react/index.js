@@ -38,6 +38,15 @@ const register = {
   passcode: () => import('@rdev-studio/styles/passcode'),
   stepper: () => import('@rdev-studio/styles/stepper'),
   tags: () => import('@rdev-studio/styles/tags'),
+  header: () => import('@rdev-studio/styles/header'),
+  footer: () => import('@rdev-studio/styles/footer'),
+  grid: () => import('@rdev-studio/styles/grid'),
+  carousel: () => import('@rdev-studio/styles/carousel'),
+  table: () => import('@rdev-studio/styles/table'),
+  breadcrumbs: () => import('@rdev-studio/styles/breadcrumbs'),
+  pagination: () => import('@rdev-studio/styles/pagination'),
+  skeleton: () => import('@rdev-studio/styles/skeleton'),
+  empty: () => import('@rdev-studio/styles/empty'),
   button: () => import('@rdev-studio/styles/button'),
   field: () => import('@rdev-studio/styles/field'),
   choice: () => import('@rdev-studio/styles/choice'),
@@ -311,6 +320,41 @@ export const Combobox = effectComponent('combobox', attributes.Combobox)
 export const Calendar = effectComponent('calendar', attributes.Calendar)
 export const Stepper = effectComponent('stepper', attributes.Stepper)
 export const Tags = effectComponent('tags', attributes.Tags)
+export const Header = effectComponent('header', attributes.Header)
+export const Footer = effectComponent('footer', attributes.Footer)
+export const Grid = effectComponent('grid')
+export const Carousel = effectComponent('carousel', attributes.Carousel)
+const TableElement = effectComponent('table', attributes.Table)
+
+export const Table = forwardRef(function Table({onSort, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onSort) return
+    const node = host.current
+    node.addEventListener('sort', onSort)
+    return () => node.removeEventListener('sort', onSort)
+  }, [onSort])
+  return createElement(TableElement, {...props, ref: host})
+})
+
+export const Breadcrumbs = effectComponent('breadcrumbs', attributes.Breadcrumbs)
+const PaginationElement = effectComponent('pagination', attributes.Pagination)
+
+export const Pagination = forwardRef(function Pagination({onChange, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onChange) return
+    const node = host.current
+    node.addEventListener('change', onChange)
+    return () => node.removeEventListener('change', onChange)
+  }, [onChange])
+  return createElement(PaginationElement, {...props, ref: host})
+})
+
+export const Skeleton = effectComponent('skeleton', attributes.Skeleton)
+export const Empty = effectComponent('empty')
 export const Button = effectComponent('button', attributes.Button)
 export const Field = effectComponent('field')
 export const Choice = effectComponent('choice', attributes.Choice)

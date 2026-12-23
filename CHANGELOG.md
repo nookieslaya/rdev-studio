@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Nine page parts: Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, adapt to the space they get and share the look of the basics.
+
+- Menu, Dialog, Drawer, Toast, Tooltip and Segment follow `--rdev-accent`, `--rdev-paper`, `--rdev-ink` and `--rdev-radius` when you set them. Hold and Submit follow `--rdev-success` and `--rdev-error`. Without these variables they look as before.
+
 ## 0.43.1
 
 - Version 0.43.0 was not published. Its changes arrive with this one.

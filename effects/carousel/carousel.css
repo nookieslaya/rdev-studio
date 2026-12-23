@@ -1,0 +1,20 @@
+/* The row scrolls natively. The controls and the block that shows the place in it are added on top. */
+rdev-carousel { display: block; color: var(--ink); }
+rdev-carousel > :first-child { display: flex; gap: var(--carousel-gap, 16px); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+rdev-carousel > :first-child > * { flex: 0 0 min(100%, var(--carousel-size, 300px)); min-width: 0; scroll-snap-align: start; }
+rdev-carousel[data-ready] > :first-child { scrollbar-width: none; }
+rdev-carousel[data-ready] > :first-child::-webkit-scrollbar { display: none; }
+rdev-carousel > :first-child:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+rdev-carousel > [data-controls] { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+rdev-carousel > [data-controls][hidden] { display: none; }
+rdev-carousel [data-step] { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--round); background: linear-gradient(var(--pop), var(--pop)) 0 100% / 100% 0 no-repeat, var(--accent); color: var(--on-accent); cursor: pointer; transition: background-size var(--slide), color .12s; }
+rdev-carousel [data-step]::before { content: ''; width: 11px; height: 11px; border: solid; border-width: 2.5px 2.5px 0 0; rotate: 45deg; translate: -2px; }
+rdev-carousel [data-step="-1"]::before { rotate: -135deg; translate: 2px; }
+rdev-carousel:dir(rtl) [data-step] { scale: -1 1; }
+rdev-carousel [data-places] { position: relative; flex: 1; display: flex; min-width: 0; }
+rdev-carousel [data-places] button { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: linear-gradient(var(--line), var(--line)) 50% / calc(100% - 4px) 2px no-repeat; cursor: pointer; }
+rdev-carousel [data-places] i { position: absolute; inset-block: 17px; inset-inline-start: 0; border-radius: min(var(--round), 5px); background: var(--accent); pointer-events: none; }
+rdev-carousel button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+rdev-carousel [role=status] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) { rdev-carousel [data-step]:hover { background-size: 100% 100%, auto; color: var(--on-pop); } rdev-carousel [data-places] button:hover { background-size: calc(100% - 4px) 6px; } }
+@media (forced-colors: active) { rdev-carousel [data-step] { border: 1px solid; } rdev-carousel [data-places] i { background: Highlight; forced-color-adjust: none; } }

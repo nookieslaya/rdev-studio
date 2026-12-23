@@ -1,4 +1,4 @@
-/* Shared by Button, Field, Choice, Card, Label, Alert and Avatar. The name of the element replaces "rdev-basic".
+/* Shared by the elements of Basics and Page parts. The name of the element replaces "rdev-basic".
    They follow the same --rdev- variables as Combobox and Calendar. --rdev-pop is the color that slides in. */
 rdev-basic {
   --paper: var(--rdev-paper, #fff); --ink: var(--rdev-ink, #1c2420); --accent: var(--rdev-accent, #006954); --on-accent: var(--rdev-on-accent, #fff);

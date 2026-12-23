@@ -1,0 +1,19 @@
+/* The way to this page. A long one shortens to its ends, with the rest behind a button. */
+rdev-breadcrumbs { display: block; color: var(--ink); }
+rdev-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; margin-inline-start: -8px; padding: 0; list-style: none; }
+rdev-breadcrumbs li { display: flex; align-items: center; min-width: 0; }
+rdev-breadcrumbs li + li::before { content: ''; flex: none; width: 2px; height: 1em; margin-inline: 6px; background: var(--line); rotate: 18deg; }
+rdev-breadcrumbs :is(a, button) { display: flex; align-items: center; min-height: 36px; padding: 0 8px; border: 0; border-radius: min(var(--round), 8px); background: linear-gradient(var(--pop), var(--pop)) 0 100% / 100% 0 no-repeat; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; transition: background-size var(--slide), color .12s; }
+rdev-breadcrumbs [aria-current] { font-weight: 700; text-decoration: none; }
+rdev-breadcrumbs :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+rdev-breadcrumbs button { min-width: 36px; justify-content: center; background-color: var(--soft); font-weight: 700; text-decoration: none; }
+rdev-breadcrumbs[data-short] [data-tucked] { display: none; }
+rdev-breadcrumbs:not([data-short]) [data-more] { display: none; }
+rdev-breadcrumbs[data-short] ol { flex-wrap: nowrap; }
+rdev-breadcrumbs[data-short] li:not(:last-child) { flex: none; }
+rdev-breadcrumbs[data-measure] ol { flex-wrap: nowrap; }
+rdev-breadcrumbs[data-measure] li { flex: none; }
+rdev-breadcrumbs a { overflow-wrap: break-word; }
+rdev-breadcrumbs[data-measure] a { white-space: nowrap; }
+@media (hover: hover) { rdev-breadcrumbs :is(a, button):hover { background-size: 100% 100%; color: var(--on-pop); } }
+@media (forced-colors: active) { rdev-breadcrumbs li + li::before { background: CanvasText; } rdev-breadcrumbs button { border: 1px solid; } }

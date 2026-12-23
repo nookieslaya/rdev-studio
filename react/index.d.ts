@@ -442,6 +442,36 @@ export const Stepper: Effect<{lessLabel?: string, moreLabel?: string}, StepperEl
 /** Wrap a text input that holds the tags separated by commas. */
 export const Tags: Effect<{max?: number, ideas?: string, placeholder?: string, ideasLabel?: string, removeLabel?: string, removedLabel?: string, undoLabel?: string, sameLabel?: string, fullLabel?: string}>
 
+type TableSort = (event: CustomEvent<{column: number, name: string, direction: 'ascending' | 'descending'}>) => void
+type PageChange = (event: CustomEvent<{page: number}>) => void
+
+/** Wrap a `<header>` with a link, a `<nav>` and an optional button. `--header-height` and `--header-width` set its size. */
+export const Header: Effect<{sticky?: boolean, menuLabel?: string}>
+
+/** Wrap a `<footer>` with a div, navs of links and a small. `--footer-paper` and `--footer-ink` replace its colors, `--footer-word` sizes an element with `data-word`. */
+export const Footer: Effect<{quiet?: boolean}>
+
+/** Equal columns. `--grid-min` is the smallest width of one and `--grid-gap` the space between. */
+export const Grid: Effect<object>
+
+/** Wrap a list. `--carousel-size` sets the width of a slide and `--carousel-gap` the space between. */
+export const Carousel: Effect<{label?: string, previousLabel?: string, nextLabel?: string, slideLabel?: string, status?: string}>
+
+/** Wrap a table. Call `event.preventDefault()` in `onSort` to order the rows yourself. `--table-space` sets the padding. */
+export const Table: Effect<{sortable?: boolean, stack?: boolean, label?: string, sortLabel?: string, onSort?: TableSort}>
+
+/** Wrap a `<nav>` with an ordered list of links. */
+export const Breadcrumbs: Effect<{moreLabel?: string}>
+
+/** With `href` the pages are links. Call `event.preventDefault()` in `onChange` to change the page without leaving. */
+export const Pagination: Effect<{page?: number, pages?: number, href?: string, label?: string, pageLabel?: string, previousLabel?: string, nextLabel?: string, onChange?: PageChange}>
+
+/** Wrap the content itself. `--skeleton-lines` sets the lines of an empty paragraph. */
+export const Skeleton: Effect<{loading?: boolean, label?: string, doneLabel?: string}>
+
+/** Wrap a heading, a paragraph and a button. Your own image replaces the drawn one. */
+export const Empty: Effect<{kind?: 'search' | 'error'}>
+
 /** Wrap one native button or link. Button, Field, Choice, Card, Label, Alert and Avatar share the variables of Combobox plus `--rdev-pop`, the color that slides in, and `--rdev-on-pop`. */
 export const Button: Effect<{kind?: 'quiet' | 'text' | 'danger', size?: 'small' | 'large', icon?: boolean}>
 

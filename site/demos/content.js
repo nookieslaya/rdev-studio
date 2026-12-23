@@ -215,8 +215,11 @@ for (const [id, controls] of Object.entries(fields)) {
     },
   }
 }
-// The basics: [setting, where its text goes in the preview].
+// The basics and the page parts: [setting, where its text goes in the preview].
 const basics = {
+  header:[[t('caption','Name','Nordlys'), 'header > a']],
+  footer:[[t('caption','Name','Nordlys'), 'strong'], [t('body','Text','Small groups, warm boots and a sky without street lamps.', 140), 'p']],
+  empty:[[t('caption','Title','No trips in July'), 'h3'], [t('body','Text','The nights are too short for stars. The season starts again in September.', 140), 'p']],
   button:[[t('caption','Text','Book the trip'), 'button']],
   field:[[t('caption','Name','Email'), 'label'], [t('hint','Hint','Only for this booking.', 96), '[data-hint]'], [t('error','Error','Enter an address like you@example.com.', 96), '[data-error]']],
   choice:[[t('caption','Question','Camera'), 'legend'], [t('option0','Option 1','I bring my own'), 'label:nth-of-type(1) span'], [t('option1','Option 2','Lend me one'), 'label:nth-of-type(2) span']],

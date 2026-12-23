@@ -1009,7 +1009,17 @@ const base = ['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius']
 const states = ['success', 'warning', 'error', 'success-soft', 'warning-soft', 'error-soft', 'accent', 'on-accent', 'paper', 'ink', 'radius']
 const slide = range('--rdev-duration', 'Duration', 0, 900, 10, 'ms')
 const tone = {...choice('tone', 'Tone', {none:'Neutral', accent:'Accent', good:'Good', warning:'Warning', bad:'Bad'}), omitDefault:true}
+const shape = (name, tint, min, gap) => ({name, tint:[tint], values:{'--grid-min':min, '--grid-gap':gap}})
 Object.assign(panels, {
+  header:basic(['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [range('--header-height', 'Height', 56, 120), slide]),
+  footer:basic(['pop', 'on-pop', 'paper', 'ink', 'radius'], [toggle('quiet', 'Quiet'), slide]),
+  grid:{controls:[range('--grid-min', 'Smallest column', 120, 360, 10), range('--grid-gap', 'Space between', 0, 48)], presets:[shape('Even', '#ffd35c', 200, 20), shape('Tight', '#ff8fb8', 160, 4), shape('Large', '#93e3bd', 320, 28)]},
+  carousel:basic(base, [range('--carousel-size', 'Slide width', 160, 420, 10), range('--carousel-gap', 'Space between', 0, 48), slide], {'--carousel-size':240}),
+  table:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [toggle('sortable', 'Sorting'), toggle('stack', 'Cards on phones'), range('--table-space', 'Space', 8, 28), slide], {sortable:true, stack:true}),
+  breadcrumbs:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [slide]),
+  pagination:basic(base, [range('page', 'Current page', 1, 24), range('pages', 'Pages', 1, 60), slide], {page:5, pages:24}),
+  skeleton:basic(['accent', 'on-accent', 'paper', 'ink', 'radius'], [toggle('loading', 'Loading'), range('--skeleton-duration', 'Pulse', 300, 2400, 50, 'ms')], {loading:true}),
+  empty:basic(['accent', 'on-accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [{...choice('kind', 'Picture', {none:'List', search:'Search', error:'Error'}), omitDefault:true}, range('--empty-space', 'Space', 16, 96), slide], {kind:'search'}),
   button:basic(['error', ...base], [{...choice('kind', 'Kind', {none:'Strong', quiet:'Quiet', text:'Text', danger:'Danger'}), omitDefault:true}, {...choice('size', 'Size', {none:'Medium', small:'Small', large:'Large'}), omitDefault:true}, slide], {size:'large'}),
   field:basic(['error', ...base], [slide]),
   choice:basic(['error', ...base], [toggle('card', 'As cards'), slide], {card:true}),

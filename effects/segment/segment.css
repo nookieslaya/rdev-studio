@@ -11,7 +11,7 @@ rdev-segment > :is(button, a) {
 }
 rdev-segment {
   isolation: isolate;
-  border-radius: 40px;
+  border-radius: var(--rdev-radius, 40px);
   padding: 4px;
   background: var(--track, #ddd);
 }
@@ -23,8 +23,8 @@ rdev-segment > button {
   white-space: nowrap;
 }
 rdev-segment > button[aria-pressed='true'] {
-  color: var(--selected, white);
-  background: var(--pill, #222);
+  color: var(--selected, var(--rdev-on-accent, white));
+  background: var(--pill, var(--rdev-accent, #222));
 }
 rdev-segment:defined > button[aria-pressed='true'] {
   background: transparent;
@@ -32,7 +32,7 @@ rdev-segment:defined > button[aria-pressed='true'] {
 rdev-segment .segment-pill {
   position: absolute;
   border-radius: inherit;
-  background: var(--pill, #222);
+  background: var(--pill, var(--rdev-accent, #222));
   z-index: -1;
 }
 @media (prefers-reduced-motion: reduce) {

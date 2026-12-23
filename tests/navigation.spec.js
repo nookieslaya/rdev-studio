@@ -108,7 +108,7 @@ test('home category links open the right number of effects', async ({ page }) =>
     await button.click()
     targets.push([await page.locator('.kind > .text-link').getAttribute('href'), Number(await button.locator('small').textContent())])
   }
-  expect(targets).toHaveLength(11)
+  expect(targets).toHaveLength(12)
   for (const [url, count] of targets) {
     await page.goto(url)
     await expect(page.locator('.tile:visible')).toHaveCount(count)

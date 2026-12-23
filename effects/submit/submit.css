@@ -26,7 +26,7 @@ rdev-submit[data-state] > button:disabled {
   opacity: 1;
 }
 rdev-submit[data-state='error'] > button:disabled {
-  background: var(--error, #a51e39);
+  background: var(--error, var(--rdev-error, #a51e39));
 }
 rdev-submit .submit-mark {
   position: absolute;

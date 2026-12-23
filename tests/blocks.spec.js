@@ -62,7 +62,8 @@ test('interface tiles play by themselves and rest with reduced motion', async ({
   await go(page, '/gallery/')
   const range = page.locator('[data-slug=range] input[type=range]')
   const color = page.locator('[data-slug=color] input[type=color]')
-  await range.scrollIntoViewIfNeeded()
+  // Tiles further down are built once they come close.
+  await page.locator('.tile[data-slug=range]').scrollIntoViewIfNeeded()
   await expect(range).toHaveValue('90')
   await expect(range).toHaveValue('25')
   await expect(color).not.toHaveValue('#52ffc9')
@@ -71,6 +72,7 @@ test('interface tiles play by themselves and rest with reduced motion', async ({
   await expect(menu).toHaveClass(/open/)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
+  await page.locator('.tile[data-slug=range]').scrollIntoViewIfNeeded()
   await expect(range).toHaveValue('65')
   const grounds = await page.locator('.tile-stage').evaluateAll((all) => all.slice(0, 11).map((e) => e.style.background))
   expect(new Set(grounds).size).toBe(11)

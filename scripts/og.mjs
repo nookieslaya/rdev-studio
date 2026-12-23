@@ -20,7 +20,7 @@ try {
       body { background:#fff6fb; margin:0 }
       .dial { display:none !important }
       .opening { height:520px !important; min-height:0 !important }
-      header { display:none !important }
+      body > header { display:none !important }
       #caption { position:fixed; inset:auto 0 0; z-index:9999; display:flex; align-items:center;
         justify-content:space-between; padding:24px 54px; background:#2b1036; color:white;
         font:650 52px/1.2 Onest }

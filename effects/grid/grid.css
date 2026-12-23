@@ -1,0 +1,6 @@
+/* As many equal columns as fit. Give an item data-wide or data-tall for two places. */
+rdev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 240px)), 1fr)); gap: var(--grid-gap, 20px); }
+rdev-grid > * { min-width: 0; }
+rdev-grid[data-spread] > [data-wide] { grid-column: span 2; }
+rdev-grid[data-spread] > [data-tall] { grid-row: span 2; }
+rdev-grid > [data-full] { grid-column: 1 / -1; }

@@ -24,7 +24,7 @@ const theme = {
 items.push(theme)
 
 // Events that the adapter passes on: [prop, name of the event].
-const events = {hold:['onConfirm', 'confirm'], command:['onRun', 'run'], passcode:['onComplete', 'complete']}
+const events = {hold:['onConfirm', 'confirm'], command:['onRun', 'run'], passcode:['onComplete', 'complete'], table:['onSort', 'sort'], pagination:['onChange', 'change']}
 for (const name of ['bubble', 'split', 'sidebar', 'bento', 'segment', 'tabs']) events[name] = ['onChange', 'change']
 
 // The type of one component, with the types it names.

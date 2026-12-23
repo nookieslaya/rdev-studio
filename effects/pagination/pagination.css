@@ -1,0 +1,17 @@
+/* Page numbers. The block of the current page slides to the next one. */
+rdev-pagination { display: block; color: var(--ink); }
+rdev-pagination[data-ready] > :not([data-pages]) { display: none; }
+rdev-pagination > [data-pages] ol { position: relative; display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+rdev-pagination > [data-pages] li { flex: 0 1 44px; min-width: fit-content; }
+rdev-pagination > [data-pages] :is(a, button, span) { position: relative; box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 44px; padding: 0 5px; border: 0; border-radius: min(var(--round), 14px); background: linear-gradient(var(--pop), var(--pop)) 0 100% / 100% 0 no-repeat; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-size var(--slide), color .12s; }
+rdev-pagination > [data-pages] span { font-weight: 500; cursor: default; }
+rdev-pagination > [data-pages] [aria-current] { color: var(--on-accent); cursor: default; }
+rdev-pagination > [data-pages] [aria-disabled] { opacity: .4; cursor: not-allowed; }
+rdev-pagination > [data-pages] :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+rdev-pagination > [data-pages] i { position: absolute; top: 0; left: 0; height: 44px; border-radius: min(var(--round), 14px); background: var(--accent); }
+rdev-pagination[data-moves] > [data-pages] i { transition: translate var(--slide), width var(--slide); }
+rdev-pagination > [data-pages] [data-step]::before { content: ''; width: 9px; height: 9px; border: solid; border-width: 2.5px 2.5px 0 0; rotate: 45deg; translate: -2px; }
+rdev-pagination > [data-pages] [data-step="-1"]::before { rotate: -135deg; translate: 2px; }
+rdev-pagination:dir(rtl) > [data-pages] [data-step] { scale: -1 1; }
+@media (hover: hover) { rdev-pagination > [data-pages] :is(a, button):not([aria-current], [aria-disabled]):hover { background-size: 100% 100%; color: var(--on-pop); } }
+@media (forced-colors: active) { rdev-pagination > [data-pages] [aria-current] { border: 2px solid; } }

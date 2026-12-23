@@ -9,7 +9,7 @@ Check Trace uses `--check-trace-fill` (transparent) for the checked background a
 
 How to add and tune every effect. The [gallery](https://effects.rdev.website/gallery/) has a live preview, code and a settings table for each one.
 
-[Photos](#photos) · [Card effects](#card-effects) · [Basics](#basics) · [Button effects](#button-effects) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
+[Photos](#photos) · [Card effects](#card-effects) · [Basics](#basics) · [Page parts](#page-parts) · [Button effects](#button-effects) · [Backgrounds](#backgrounds) · [Text](#text) · [Navigation](#navigation) · [Interface](#interface) · [Forms](#forms) · [Customization](#customization) · [React and TypeScript](#react-and-typescript)
 
 Import all effects with `import '@rdev-studio/styles'`, in code that runs in the browser. With shadcn, use any [registry name](https://effects.rdev.website/r/registry.json).
 
@@ -513,6 +513,100 @@ The tones and colors of Label, each with its own sign. A button or link at the e
 
 One face or several in a row. `--avatar-size` (46px), `--avatar-radius` (50%), `--avatar-ring` (`--rdev-paper`).
 
+## Page parts
+
+Nine parts that hold a page together: Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, measure their own space and follow the same variables as the [Basics](#basics).
+
+### Header
+
+```html
+<rdev-header sticky>
+  <header>
+    <a href="/">Nordlys</a>
+    <nav aria-label="Main"><a href="/trips" aria-current="page">Trips</a><a href="/dates">Dates</a></nav>
+    <rdev-button size="small"><button type="button">Book</button></rdev-button>
+  </header>
+</rdev-header>
+```
+
+When the links do not fit in the row, they move behind a button. Escape, a click outside or a chosen link closes them. `sticky` keeps the bar at the top; place the element directly in the page, so it has room to stick. `menu-label` (Menu). `--header-height` (72px), `--header-width` (1200px). Without JavaScript the links wrap.
+
+### Footer
+
+```html
+<rdev-footer>
+  <footer>
+    <div><strong>Nordlys</strong><p>Small groups, warm boots.</p></div>
+    <nav aria-label="Trips"><h2>Trips</h2><ul><li><a href="/trips/aurora">Northern lights</a></li></ul></nav>
+    <small><span>Storgata 12, Tromsø</span><a href="/privacy">Privacy</a></small>
+  </footer>
+</rdev-footer>
+```
+
+The columns wrap when there is no room. `quiet` uses paper instead of the block color. `<p data-word aria-hidden="true">` draws a very large word along the bottom. `--footer-paper` (`--rdev-pop`), `--footer-ink` (`--rdev-on-pop`), `--footer-width` (1200px), `--footer-word` (20cqi).
+
+### Grid
+
+```html
+<rdev-grid><article data-wide>…</article><article>…</article><article>…</article></rdev-grid>
+```
+
+As many equal columns as fit. `data-wide` takes two columns, `data-tall` two rows, `data-full` the whole row. `--grid-min` (240px), `--grid-gap` (20px).
+
+### Carousel
+
+```html
+<rdev-carousel label="Winter trips"><ul><li>…</li><li>…</li><li>…</li></ul></rdev-carousel>
+```
+
+A row that scrolls and snaps, with two buttons and a line that shows the place. After the last slide it returns to the first. It never moves on its own. `label` (Slides), `previous-label` (Previous), `next-label` (Next), `slide-label` (Go to slide {index}), `status` ({index} of {count}). `--carousel-size` (300px, at most the whole row), `--carousel-gap` (16px).
+
+### Table
+
+```html
+<rdev-table sortable stack>
+  <table>
+    <caption>Winter trips</caption>
+    <thead><tr><th scope="col">Trip</th><th scope="col">Leaves</th><th scope="col" data-number>Price</th></tr></thead>
+    <tbody><tr><th scope="row">Northern lights</th><td data-value="2027-02-12">February 12</td><td data-number>€840</td></tr></tbody>
+  </table>
+</rdev-table>
+```
+
+`sortable` adds a button to each column; `data-fixed` on a heading leaves it out. Numbers sort as numbers, with a dot for decimals, and text by the language of the page. `data-value` gives a cell another value to sort by, such as a date. A `sort` event (React `onSort`) carries `detail.column`, `name` and `direction`; cancel it to order the rows yourself. `stack` turns rows into cards when the element is narrower than 560px. Without it the table scrolls sideways and the first `<th scope="row">` stays in view. `label`, `sort-label` (Sort by {name}). `--table-space` (16px).
+
+### Breadcrumbs
+
+```html
+<rdev-breadcrumbs><nav aria-label="Breadcrumbs"><ol><li><a href="/">Nordlys</a></li><li><a href="/trips">Trips</a></li><li><a href="/trips/aurora" aria-current="page">Northern lights</a></li></ol></nav></rdev-breadcrumbs>
+```
+
+When the path does not fit, the middle steps hide behind a button that shows them all. `more-label` (Show {count} more).
+
+### Pagination
+
+```html
+<rdev-pagination page="3" pages="24" href="?page={page}"><a href="?page=4">Next page</a></rdev-pagination>
+```
+
+With `href` the numbers are links, without it buttons. A `change` event (React `onChange`) carries `detail.page`; cancel it to stay on the page. Your own children show only without JavaScript. `label` (Pages), `page-label` (Page {page}), `previous-label` (Previous page), `next-label` (Next page).
+
+### Skeleton
+
+```html
+<rdev-skeleton loading label="Loading trips"><rdev-card><img alt=""><div><h3></h3><p></p></div></rdev-card></rdev-skeleton>
+```
+
+Draws your real content as bars, so nothing jumps when the data comes. Remove `loading` when it is ready. While loading, the content cannot be focused or read. `label` (Loading), `done-label` (none). `--skeleton-lines` (2), `--skeleton-color`, `--skeleton-duration` (900ms).
+
+### Empty
+
+```html
+<rdev-empty kind="search"><h2>No trips in July</h2><p>The season starts again in September.</p><rdev-button><button type="button">See September</button></rdev-button></rdev-empty>
+```
+
+`kind`: `search` or `error`; without it, a list. Your own `<img>` or `<svg>` placed first replaces the picture. `--empty-space` (40px).
+
 ## Interface
 
 Tabs, Menu and Drawer use `--rdev-duration` (240ms, 180ms and 280ms respectively) and `--rdev-ease` (ease). All three honor reduced motion. Provide children before connecting each element. Reconnect after replacing the set of items.
@@ -714,6 +808,8 @@ Set progress.value from 0 to 100, or set max and use your own scale. Remove valu
 ### Shared look
 
 Combobox, Calendar, Passcode, Stepper, Tags and Command take their look from the same variables. Set them once on `:root` or on any parent: `--rdev-accent` (#006954), `--rdev-on-accent` (#ffffff), `--rdev-paper` (#ffffff), `--rdev-ink` (#1c2420) and `--rdev-radius` (10px). Every visible word can be replaced with a `-label` attribute, for example in another language.
+
+Menu, Dialog, Drawer, Toast, Tooltip, Tabs and Segment follow these variables too, once you set them. Hold and Submit take `--rdev-success` and `--rdev-error`. Their own variables, such as `--menu-paper`, come first.
 
 ### Combobox
 

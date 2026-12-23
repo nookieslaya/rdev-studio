@@ -23,7 +23,7 @@ import toneCss from '../../effects/tone.css?raw'
 import dates from '../../effects/calendar/dates.js?raw'
 import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,header,footer,grid,carousel,table,breadcrumbs,pagination,skeleton,empty,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -189,7 +189,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   if (files[name + '.js']?.includes('../photo-rect.js')) files['photo-rect.js'] = rect
   if (details[name]) return files
-  if (category === 'basics') {
+  if (['basics', 'page'].includes(category)) {
     if (['label', 'alert'].includes(name)) files['tone.css'] = toneCss
     if (['field', 'choice'].includes(name)) Object.assign(files, {'field.js':sources['../../effects/field/field.js'], 'error.css':errorCss})
     return Object.assign(files, {'basics.css':basicsCss})

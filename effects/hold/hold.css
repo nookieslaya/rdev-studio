@@ -34,7 +34,7 @@ rdev-hold .hold-fill {
 rdev-hold .hold-check:not([hidden]) {
   position: absolute;
   inset: 0;
-  background: var(--confirmed, #155843);
+  background: var(--confirmed, var(--rdev-success, #155843));
   color: white;
   display: grid;
   place-items: center;

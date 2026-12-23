@@ -248,6 +248,13 @@ export const Stepper = words
 
 export const Tags = words
 
+export const Header = ({sticky, ...props}) => ({...words(props), sticky: flag(sticky)})
+export const Footer = ({quiet, ...props}) => ({...props, quiet: flag(quiet)})
+export const Carousel = words
+export const Table = ({sortable, stack, ...props}) => ({...words(props), sortable: flag(sortable), stack: flag(stack)})
+export const Breadcrumbs = words
+export const Pagination = words
+export const Skeleton = ({loading, ...props}) => ({...words(props), loading: flag(loading)})
 export const Button = ({icon, ...props}) => ({...props, icon: flag(icon)})
 
 export const Choice = ({card, ...props}) => ({...props, card: flag(card)})

@@ -1,8 +1,6 @@
-@property --tooltip-paper { syntax:"<color>"; inherits:true; initial-value:#172223 }
-@property --tooltip-ink { syntax:"<color>"; inherits:true; initial-value:white }
 rdev-tooltip [role=tooltip] {
   position: fixed; z-index: 120;
-  background: var(--tooltip-paper,#172223); color: var(--tooltip-ink,white);
-  font: 13px/1.4 system-ui; padding: 6px 10px; border-radius: 7px;
+  background: var(--tooltip-paper,var(--rdev-ink,#172223)); color: var(--tooltip-ink,var(--rdev-paper,white));
+  font: 13px/1.4 system-ui; padding: 6px 10px; border-radius: min(var(--rdev-radius, 7px), 7px);
   max-width: min(17rem, 90vw); overflow-wrap: anywhere; box-sizing: border-box;
 }

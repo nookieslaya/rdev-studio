@@ -26,6 +26,8 @@ function clipped(stages) {
       if (el.parentElement.closest('rdev-ticker,rdev-arc,.rd-reel')) continue
       // Scenes that show scrolling have their own scroll box, and closed answers are not drawn.
       if (el.parentElement.closest('.norda-scroll,.layout-mini') || (el.closest('details:not([open])') && !el.closest('summary'))) continue
+      // The slides outside a Carousel are cut off by its row.
+      if (el.parentElement.closest('rdev-carousel > :first-child')) continue
       const r = el.getBoundingClientRect()
       if (r.width < 3 || r.height < 3) continue
       // The lower edges of hero cards deliberately disappear into the stage.

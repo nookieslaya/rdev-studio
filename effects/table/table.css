@@ -1,0 +1,34 @@
+/* An ordinary table. The first column stays in view when the rest scrolls sideways. */
+rdev-table { display: block; overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--round); background: var(--paper); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper)); container-type: inline-size; }
+rdev-table:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+rdev-table table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+rdev-table caption { padding: 16px var(--table-space, 16px) 10px; font-size: 1.125em; font-weight: 700; text-align: start; }
+rdev-table :is(th, td) { padding: calc(var(--table-space, 16px) * .8) var(--table-space, 16px); text-align: start; vertical-align: middle; }
+rdev-table [data-number] { text-align: end; }
+rdev-table thead th { position: relative; border-bottom: 2px solid var(--ink); background: var(--paper); font-weight: 650; white-space: nowrap; }
+rdev-table tbody :is(th, td) { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, var(--paper)); background: linear-gradient(var(--pop), var(--pop)) 0 100% / 100% 0 no-repeat, var(--paper); transition: background-size var(--slide), color .12s; }
+rdev-table tbody tr:last-child > * { border-bottom: 0; }
+rdev-table tbody th { font-weight: 650; }
+rdev-table tr > th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+rdev-table [data-order] { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+rdev-table th:not([data-number]):has(> [data-order])::after, rdev-table th[data-number]:has(> [data-order])::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-inline: 10px 4px; border: solid; border-width: 0 2px 2px 0; vertical-align: .16em; rotate: 45deg; opacity: .45; transition: rotate var(--slide); }
+rdev-table th[data-number]:has(> [data-order])::before { margin-inline: 0 10px; }
+rdev-table th[aria-sort]:has(> [data-order])::after, rdev-table th[aria-sort]:has(> [data-order])::before { opacity: 1; }
+rdev-table th[aria-sort=ascending]:has(> [data-order])::after, rdev-table th[aria-sort=ascending]:has(> [data-order])::before { rotate: 225deg; vertical-align: -.02em; }
+rdev-table [aria-sort] { box-shadow: inset 0 -4px var(--accent); }
+rdev-table [data-order]:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+@media (hover: hover) { rdev-table tbody tr:hover > * { background-size: 100% 100%, auto; color: var(--on-pop); } rdev-table th:has(> [data-order]:hover) { background: var(--soft); } }
+/* With `stack` every row becomes a card on narrow screens. */
+@container (width < 560px) {
+  rdev-table[stack] :is(table, tbody, tr, th, td, caption) { display: block; }
+  rdev-table[stack] thead { display: none; }
+  rdev-table[stack][sortable] thead { display: block; }
+  rdev-table[stack][sortable] thead tr { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--ink); }
+  rdev-table[stack] thead th { position: relative; border: 0; }
+  rdev-table[stack] thead th:not(:has(> [data-order])) { display: none; }
+  rdev-table[stack] tbody tr { padding-block: 10px; border-bottom: 1px solid var(--line); }
+  rdev-table[stack] tbody tr:last-child { border-bottom: 0; }
+  rdev-table[stack] tbody :is(th, td) { display: flex; justify-content: space-between; gap: 20px; padding-block: 6px; border: 0; text-align: end; }
+  rdev-table[stack] tbody th { position: static; font-size: 1.125em; }
+  rdev-table[stack] tbody td[data-label]::before { content: attr(data-label); color: color-mix(in srgb, currentColor 82%, transparent); text-align: start; }
+}

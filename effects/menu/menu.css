@@ -1,11 +1,11 @@
 rdev-menu{display:inline-flex}
-rdev-menu>[role=menu]{position:fixed;inset:auto;margin:0;z-index:99;box-sizing:border-box;width:min(210px,95vw);max-height:85dvh;overflow:auto;background:var(--menu-paper,Canvas);color:var(--menu-ink,CanvasText);padding:5px;border:1px solid var(--menu-edge,#8885);border-radius:14px;box-shadow:0 12px 36px #0002}
+rdev-menu>[role=menu]{position:fixed;inset:auto;margin:0;z-index:99;box-sizing:border-box;width:min(210px,95vw);max-height:85dvh;overflow:auto;background:var(--menu-paper,var(--rdev-paper,Canvas));color:var(--menu-ink,var(--rdev-ink,CanvasText));padding:5px;border:1px solid var(--menu-edge,#8885);border-radius:var(--rdev-radius,14px);box-shadow:0 12px 36px #0002}
 rdev-menu>[data-anchor]{position-area:bottom span-left;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;margin-block:6px}
 rdev-menu[align=start]>[data-anchor]{position-area:bottom span-right}
 rdev-menu [role=menu] rdev-press-button{display:flex}
-rdev-menu [role=menuitem]{display:flex;align-items:center;box-sizing:border-box;justify-content:flex-start;text-align:start;min-height:36px;gap:10px;width:100%;padding:9px 10px;text-decoration:none;font:inherit;cursor:pointer;background:none;color:inherit;border:none;border-radius:9px}
+rdev-menu [role=menuitem]{display:flex;align-items:center;box-sizing:border-box;justify-content:flex-start;text-align:start;min-height:36px;gap:10px;width:100%;padding:9px 10px;text-decoration:none;font:inherit;cursor:pointer;background:none;color:inherit;border:none;border-radius:min(var(--rdev-radius,9px),9px)}
 rdev-menu [role=menuitem]:is(:hover,:focus){background:color-mix(in srgb,currentColor 10%,transparent)}
-rdev-menu [data-danger]{color:var(--menu-danger,#c43c27)}
+rdev-menu [data-danger]{color:var(--menu-danger,var(--rdev-error,#c43c27))}
 rdev-menu kbd{margin-left:auto;font:12px system-ui}
 rdev-menu hr{border:0;border-top:1px solid var(--menu-edge,#8885);margin:4px}
 @media(prefers-reduced-motion:no-preference){rdev-menu>[role=menu]:not([hidden]){animation:menu-in var(--rdev-duration,180ms) var(--rdev-ease,ease)}}

@@ -88,7 +88,9 @@ function shortExample(key, technology, values, settings, look) {
   // A color set around the element is not repeated on it.
   settings = settings.filter(([, name]) => !name?.startsWith('--rdev-') || !parts.css.includes(`\n  ${name}:`))
   if (settings.some(([text]) => /^  style=("|\{\{)$/.test(text)) && !settings.some(([, name]) => name?.startsWith('--'))) settings = settings.slice(0, settings.findIndex(([text]) => /^  style=/.test(text)))
-  const open = [...[...attributes, host].filter(Boolean).map(line => ['  ' + line]), ...settings]
+  // A chosen setting replaces the one the example starts with.
+  const set = host && settings.some(([text]) => text.trim().startsWith(host.split('=')[0] + '='))
+  const open = [...[...attributes, !set && host].filter(Boolean).map(line => ['  ' + line]), ...settings]
   const body = [
     ...plain(markup.before.map(write)),
     ...(open.length ? [['<' + tag], ...open] : []),

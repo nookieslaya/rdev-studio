@@ -1,0 +1,21 @@
+/* Your own HTML drawn as bars while `loading` is set, so nothing jumps when the content arrives. */
+rdev-skeleton { --bar: var(--skeleton-color, color-mix(in srgb, var(--ink) 16%, var(--paper))); display: block; }
+rdev-skeleton > [role=status] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+rdev-skeleton[loading] { cursor: progress; }
+rdev-skeleton[loading] :is(h1, h2, h3, h4, h5, h6, p, dt, dd, figcaption, blockquote), rdev-skeleton[loading] :is(a, b, em, i, small, span, strong, time, label, rdev-label):not(:has(*), [role=status]) {
+  color: transparent !important; text-decoration-color: transparent !important; user-select: none;
+  background: linear-gradient(transparent 16%, var(--bar) 16% 84%, transparent 84%) 0 0 / 100% 1lh repeat-y !important;
+}
+rdev-skeleton[loading] :is(h1, h2, h3, h4, h5, h6, p, blockquote) * { color: transparent !important; background: none !important; }
+rdev-skeleton[loading] :is(h1, h2, h3, h4, h5, h6) { min-height: 1lh; mask: linear-gradient(#000 0 0) 0 0 / 72% no-repeat; }
+rdev-skeleton[loading] :is(p, blockquote) { min-width: 60%; min-height: calc(var(--skeleton-lines, 2) * 1lh); mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1lh) no-repeat, linear-gradient(#000 0 0) 0 100% / 62% 1lh no-repeat; }
+rdev-skeleton[loading] :is(a, b, em, i, small, span, strong, time, label):empty { display: inline-block; min-width: 5em; min-height: 1lh; }
+rdev-skeleton[loading] :is(button, input, select, textarea), rdev-skeleton[loading] :is(rdev-avatar, rdev-button) > * { border-color: transparent !important; background: var(--bar) !important; box-shadow: none !important; color: transparent !important; }
+rdev-skeleton[loading] :is(img, video, canvas, svg) { background: var(--bar) !important; object-position: -200vw 0; color: transparent !important; }
+rdev-skeleton[loading] svg * { visibility: hidden; }
+rdev-skeleton[loading][data-moves] :is(h1, h2, h3, h4, h5, h6, p, dt, dd, figcaption, blockquote, img, video, canvas, svg, button, input, rdev-label, rdev-avatar > *) { animation: rdev-skeleton var(--skeleton-duration, 900ms) var(--wait, 0ms) ease-in-out infinite alternate; }
+rdev-skeleton > :nth-child(3n + 2) { --wait: calc(var(--skeleton-duration, 900ms) * -.35); }
+rdev-skeleton > :nth-child(3n) { --wait: calc(var(--skeleton-duration, 900ms) * -.7); }
+@keyframes rdev-skeleton { to { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { rdev-skeleton[loading] * { animation: none !important; } }
+@media (forced-colors: active) { rdev-skeleton[loading] { --bar: GrayText; } rdev-skeleton[loading] :is(h1, h2, h3, h4, p, a, span, small, img, button) { forced-color-adjust: none; } }

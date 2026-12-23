@@ -1,0 +1,14 @@
+/* What to say when there is nothing to show, and what to do next. */
+rdev-empty { display: grid; justify-items: center; align-content: center; gap: 10px; padding: var(--empty-space, 40px) 20px; border: 2px dashed var(--line); border-radius: calc(var(--round) * 1.4); background: var(--paper); color: var(--ink); text-align: center; }
+rdev-empty:not(:has(> :is(svg, img)))::before {
+  content: ''; width: 92px; height: 62px; margin: 22px 26px 10px 0; border-radius: min(var(--round), 10px);
+  background: linear-gradient(var(--on-pop), var(--on-pop)) 14px 18px / 38px 4px no-repeat, linear-gradient(var(--on-pop), var(--on-pop)) 14px 30px / 62px 4px no-repeat, linear-gradient(var(--on-pop), var(--on-pop)) 14px 42px / 50px 4px no-repeat, var(--pop);
+  box-shadow: 11px -11px 0 -1px var(--paper), 11px -11px 0 1px var(--line), 22px -22px 0 -1px var(--paper), 22px -22px 0 1px var(--line); transition: box-shadow var(--slide), translate var(--slide);
+}
+rdev-empty[kind=search]:not(:has(> :is(svg, img)))::before { background: radial-gradient(circle at 42px 27px, transparent 11px, var(--on-pop) 11.5px 15px, transparent 15.5px), linear-gradient(45deg, transparent 40%, var(--on-pop) 41% 59%, transparent 60%) 51px 36px / 14px 14px no-repeat, var(--pop); }
+rdev-empty[kind=error]:not(:has(> :is(svg, img)))::before { background: linear-gradient(var(--on-pop), var(--on-pop)) 50% 14px / 5px 21px no-repeat, linear-gradient(var(--on-pop), var(--on-pop)) 50% 42px / 5px 5px no-repeat, var(--pop); }
+rdev-empty > :is(svg, img) { max-width: 160px; height: auto; margin-bottom: 8px; }
+rdev-empty > :is(h2, h3, h4, strong) { margin: 0; font-size: 1.375em; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+rdev-empty > p { max-width: 38ch; margin: 0; color: var(--quiet); text-wrap: pretty; }
+rdev-empty > :is(rdev-button, a, button, div) { margin-top: 8px; }
+@media (hover: hover) { rdev-empty:not(:has(> :is(svg, img))):hover::before { translate: -5px 5px; box-shadow: 15px -15px 0 -1px var(--paper), 15px -15px 0 1px var(--line), 30px -30px 0 -1px var(--paper), 30px -30px 0 1px var(--line); } }
