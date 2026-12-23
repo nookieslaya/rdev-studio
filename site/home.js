@@ -13,20 +13,11 @@ const element = html => document.createRange().createContextualFragment(html).fi
 
 // The opening. Each scene is [instruction, element, class of the words]. Squish holds the words, so its drops avoid them.
 const scenes = {
+  Trail:['Move to leave photographs behind', `<rdev-trail tabindex="0" role="group" aria-label="Trail of photographs">${['tiger', 'wave', 'lorikeet', 'aurora', 'fox', 'balloons'].map(name => photo(name)).join('')}</rdev-trail>`, 'light shade'],
   Fluid:['Move to stir the colors', '<rdev-fluid></rdev-fluid>', 'light corner'],
   Squish:['Press or drag through the drops', '<rdev-squish amount=".3" size="1.25"></rdev-squish>', ''],
   Peek:['Move to see the night, click or press Enter to stay', `<rdev-peek label="Switch between day and night"><div>${photo('volcano-morning')}</div><div>${photo('aurora')}</div></rdev-peek>`, 'light shade'],
-  Aurora:['Move to light up the sky, click for a flare', '<rdev-aurora level=".45"></rdev-aurora>', 'light shade'],
-  Trail:['Move to leave photographs behind', `<rdev-trail tabindex="0" role="group" aria-label="Trail of photographs">${['tiger', 'wave', 'lorikeet', 'aurora', 'fox', 'balloons'].map(name => photo(name)).join('')}</rdev-trail>`, 'light shade']
-}
-// Fluid is too slow without a graphics card, so such computers start with Trail.
-function hasGraphics() {
-  const gl = document.createElement('canvas').getContext('webgl2', {failIfMajorPerformanceCaveat:true})
-  if (!gl) return false
-  const info = gl.getExtension('WEBGL_debug_renderer_info')
-  const name = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
-  gl.getExtension('WEBGL_lose_context')?.loseContext()
-  return !/swiftshader|llvmpipe|software|basic render/i.test(name)
+  Aurora:['Move to light up the sky, click for a flare', '<rdev-aurora level=".45"></rdev-aurora>', 'light shade']
 }
 function connectScenes() {
   const live = find('.opening-live')
@@ -42,13 +33,11 @@ function connectScenes() {
     // Peek turns over on Enter. Here a mouse click does the same.
     if (name === 'Peek') scene.addEventListener('click', event => { if (event.detail && !reduced.matches) scene.click() })
   }
-  const first = hasGraphics() ? 'Fluid' : 'Trail'
-  find(`[value=${first}]`, dial).click()
-  show(first)
   dial.addEventListener('change', event => {
     const change = () => show(event.detail.value)
     document.startViewTransition && !reduced.matches ? document.startViewTransition(change) : change()
   })
+  show('Trail')
 }
 
 // The same photo in five elements. They take turns on screen until a visitor joins in.

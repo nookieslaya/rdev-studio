@@ -70,7 +70,9 @@ test('menu previews and keyboard', async ({ page: p }) => {
 test('the opening shows five effects and keeps the words', async ({ page }) => {
   await go(page)
   const live = page.locator('.opening-live')
-  for (const name of ['Peek', 'Aurora', 'Trail', 'Fluid', 'Squish']) {
+  await expect(live.locator('rdev-trail')).toBeVisible()
+  await expect(live.locator('rdev-trail > img:visible')).toHaveCount(5)
+  for (const name of ['Fluid', 'Squish', 'Peek', 'Aurora', 'Trail']) {
     await page.locator('.dial button', { hasText: name }).click()
     await expect(live.locator('rdev-' + name.toLowerCase())).toBeVisible()
     await expect(page.locator('#home h1')).toHaveCount(1)
@@ -78,20 +80,6 @@ test('the opening shows five effects and keeps the words', async ({ page }) => {
     await expect(page.locator('.dial [role=status]')).not.toBeEmpty()
   }
 })
-for (const [graphics, first] of [[true, 'fluid'], [false, 'trail']]) {
-  test(`the opening starts with ${first} ${graphics ? 'on' : 'without'} a graphics card`, async ({ page }) => {
-    await page.addInitScript((graphics) => {
-      const get = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (type, options) {
-        if (!options?.failIfMajorPerformanceCaveat) return get.call(this, type, options)
-        return { getExtension: () => null, getParameter: () => graphics ? 'Apple GPU' : 'Google SwiftShader' }
-      }
-    }, graphics)
-    await go(page)
-    await expect(page.locator('.opening-live rdev-' + first)).toBeVisible()
-    await expect(page.locator('.dial [aria-pressed=true]')).toHaveText(first, { ignoreCase: true })
-  })
-}
 test('Peek in the opening turns over with Enter and with a click', async ({ page }) => {
   await go(page)
   await page.locator('.dial button', { hasText: 'Peek' }).click()

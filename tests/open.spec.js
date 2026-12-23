@@ -301,6 +301,8 @@ for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect
 
 for (const slug of Object.keys(examples)) {
   test('Open in StackBlitz holds the shown code of ' + slug, async ({page}) => {
+    // Only the code matters here. Moving effects are slow on machines without a graphics card.
+    await page.emulateMedia({reducedMotion:'reduce'})
     const posts = []
     await page.context().route('https://stackblitz.com/**', route => {
       posts.push(route.request())

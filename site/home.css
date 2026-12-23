@@ -5,7 +5,8 @@
   & ul { margin: 0; padding: 0; list-style: none; }
   & h2 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
   & .studio-live h2 { font-size: clamp(42px, 5vw, 74px); font-weight: 650; }
-  & img { display: block; }
+  /* Trail hides its spare photographs itself. */
+  & :not(rdev-trail) > img { display: block; }
 }
 .lead { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 16px 48px; margin-bottom: clamp(28px, 4vw, 52px); }
 .lead p { max-width: 44ch; margin: 0; font-size: 1.125rem; text-wrap: pretty; }
@@ -28,7 +29,7 @@
 
 /* Opening */
 .opening { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100dvh - 64px); min-height: 560px; max-height: 1000px; }
-.opening-live { position: relative; display: grid; min-height: 0; overflow: hidden; background: #1a0730; }
+.opening-live { position: relative; display: grid; min-height: 0; overflow: hidden; background: #14343a; }
 .opening-live > * { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; }
 .opening-live rdev-squish { --squish-oil: #ffe6f0; --squish-a: #7b5cff; --squish-b: #ff5c93; --squish-c: #28c08b; }
 .opening-live rdev-aurora { background: #0a1024; }
