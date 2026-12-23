@@ -1,5 +1,6 @@
 import {effectUrl, readRoute} from './routes.js'
 import {effects, categories, matches} from './catalog.js'
+import {looks, setLook} from './look.js'
 
 export function connectPalette() {
   const dialog = document.querySelector('.palette')
@@ -11,7 +12,11 @@ export function connectPalette() {
   let active = 0
   opener.hidden = false
 
-  const options = effects.map(effect => {
+  // Looks show up only when somebody asks for one.
+  const lookWords = 'look theme mode color colour'
+  const commands = Object.entries(looks).map(([look, blurb]) => ({look, slug:'look-' + look, title:look[0].toUpperCase() + look.slice(1), blurb}))
+  const entries = [...commands, ...effects]
+  const options = entries.map(effect => {
     const option = document.createElement('li')
     option.id = 'option-' + effect.slug
     option.role = 'option'
@@ -20,7 +25,7 @@ export function connectPalette() {
     const blurb = document.createElement('span')
     blurb.textContent = effect.blurb
     const category = document.createElement('small')
-    category.textContent = effect.slug === current ? 'Open now' : categories[effect.category]
+    category.textContent = effect.look ? 'Look of the site' : effect.slug === current ? 'Open now' : categories[effect.category]
     option.append(title, blurb, category)
     option.addEventListener('click', () => open(effect))
     option.addEventListener('pointermove', () => mark(shown().indexOf(option)))
@@ -28,7 +33,14 @@ export function connectPalette() {
     return option
   })
   const shown = () => options.filter(option => !option.hidden)
-  const open = effect => { location.href = effectUrl(effect.slug) }
+  function open(entry) {
+    if (!entry.look) { location.href = effectUrl(entry.slug); return }
+    dialog.close()
+    setLook(entry.look)
+  }
+  const fits = (entry, text) => entry.look
+    ? text.length > 1 && [...lookWords.split(' '), entry.look, ...entry.blurb.toLowerCase().split(/\W+/)].some(word => word.startsWith(text.toLowerCase()))
+    : matches(entry, text)
   function mark(position, scroll) {
     const visible = shown()
     active = visible.length ? (position + visible.length) % visible.length : 0
@@ -38,7 +50,7 @@ export function connectPalette() {
     if (scroll) visible[active]?.scrollIntoView({block:'nearest'})
   }
   function filter() {
-    effects.forEach((effect, i) => { options[i].hidden = !matches(effect, input.value.trim()) })
+    entries.forEach((entry, i) => { options[i].hidden = !fits(entry, input.value.trim()) })
     empty.textContent = shown().length ? '' : `No effect for “${input.value.trim()}”. Try another word.`
     mark(0, true)
   }
@@ -56,7 +68,7 @@ export function connectPalette() {
     } else if (event.key === 'Enter') {
       event.preventDefault()
       const option = shown()[active]
-      if (option) open(effects[options.indexOf(option)])
+      if (option) open(entries[options.indexOf(option)])
     }
   })
   // Safari does not support closedby yet.

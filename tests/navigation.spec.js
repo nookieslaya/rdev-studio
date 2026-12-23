@@ -143,7 +143,7 @@ test.describe('phone', () => {
     await m.tap('.menu-button')
     await m.locator('.menu-panel').waitFor({ state: 'visible' })
     check('mobile width', (await m.evaluate(() => document.documentElement.scrollWidth)) === 390)
-    await m.tap('.menu-links a:last-child')
+    await m.tap('.menu-links a:last-of-type')
     check('mobile: install link closes menu', await m.locator('.menu-panel').isHidden())
   })
   test('reduced motion', async ({ page: p }) => {

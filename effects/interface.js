@@ -51,7 +51,8 @@ export function linkedField(type, attributes, build, assign) {
       const {paint, configure, dispose} = build(this, field, editor, label, on, emit)
       this.refresh = paint
       for (const event of ['input','change']) on(field, event, paint)
-      if (field.form) on(field.form, 'reset', () => queueMicrotask(() => this.refresh?.()))
+      // After a click, the form resets its fields only once this event is over.
+      if (field.form) on(field.form, 'reset', () => setTimeout(() => this.refresh?.()))
       const update = () => {
         editor.disabled = field.disabled
         configure()

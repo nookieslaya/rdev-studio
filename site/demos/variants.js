@@ -15,9 +15,12 @@ import sharedInterface from '../../effects/interface.js?raw'
 import motion from '../../effects/motion.js?raw'
 import letters from '../../effects/letters.js?raw'
 import button from '../../effects/button.js?raw'
+import parts from '../../effects/parts.js?raw'
+import partsCss from '../../effects/parts.css?raw'
+import dates from '../../effects/calendar/dates.js?raw'
 import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,select-motion,signature,check-trace,scale,field-note,receipt,file-drop,magnet,press,bevel,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,select-motion,signature,check-trace,scale,field-note,receipt,file-drop,magnet,press,bevel,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -101,6 +104,9 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
       const field = current.get(`--${name}-field`)
       el.style.setProperty('--field-ink', field ? ink(field, '#20251f') : '')
     }
+    // The card around the element wears the same look.
+    const card = el.closest('.part-card')
+    if (card) for (const [key, value] of current) if (key.startsWith('--rdev-')) card.style.setProperty(key, value)
     if (name === 'dock') {
       const on = current.has('colorful')
       el.toggleAttribute('data-colorful', on)
@@ -183,6 +189,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   if (files[name + '.js']?.includes('../photo-rect.js')) files['photo-rect.js'] = rect
   if (details[name]) return files
+  if (files[name + '.js']?.includes('../parts.js')) Object.assign(files, {'parts.js':parts, 'parts.css':partsCss, 'interface.js':sharedInterface})
+  if (name === 'calendar') files['dates.js'] = dates
   if (['tabs','menu','drawer','dialog','tooltip','toast','range','color','switch','progress','transition'].includes(name)) files['interface.js'] = sharedInterface
   if (category === 'buttons') files['button.js'] = button
   if (name === 'squish') files['simulation.js'] = sources['../../effects/squish/simulation.js']

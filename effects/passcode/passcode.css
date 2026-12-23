@@ -1,0 +1,24 @@
+rdev-passcode { display: grid; width: 100%; container-type: inline-size; }
+rdev-passcode .rd-slots, rdev-passcode > input { grid-area: 1 / 1; }
+rdev-passcode .rd-slots { position: relative; --slot: min(60px, (100cqi - 26px - 6px * (var(--count) - 1)) / var(--count)); display: flex; gap: 6px; width: fit-content; height: calc(var(--slot) * 1.25); transition: gap .4s var(--ease); }
+rdev-passcode .rd-slot { display: grid; place-items: center; width: var(--slot); height: 100%; overflow: hidden; border-radius: var(--round); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-size: min(28px, var(--slot) * .7); font-variant-numeric: tabular-nums; transition: margin .4s var(--ease), background .3s, color .3s, box-shadow .15s, border-radius .4s; }
+rdev-passcode .rd-slot[data-gap] { margin-right: 10px; }
+rdev-passcode .rd-slot[data-here] { box-shadow: inset 0 0 0 3px var(--accent); }
+rdev-passcode:defined > input { z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; outline: 0; color: transparent; caret-color: transparent; font-size: 28px; cursor: text; }
+rdev-passcode > input::selection { background: none; color: transparent; }
+rdev-passcode[data-disabled] .rd-slots { opacity: .5; }
+rdev-passcode .rd-done { position: absolute; inset: 0; display: grid; place-items: center; color: var(--paper); pointer-events: none; opacity: 0; }
+rdev-passcode .rd-done svg { width: 40px; height: 40px; }
+rdev-passcode .rd-done path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+rdev-passcode .rd-status { font-weight: 550; }
+rdev-passcode .rd-status:not(:empty) { margin-top: 12px; }
+rdev-passcode[data-state=wrong] .rd-slot { box-shadow: inset 0 0 0 2px var(--bad); }
+/* The fields join into one bar with a check. */
+rdev-passcode[data-state=done] .rd-slots { gap: 0; }
+rdev-passcode[data-state=done] .rd-slot { margin: 0; border-radius: 0; background: var(--good); color: transparent; box-shadow: none; }
+rdev-passcode[data-state=done] .rd-slot:first-child { border-radius: var(--round) 0 0 var(--round); }
+rdev-passcode[data-state=done] .rd-slot:nth-last-child(2) { border-radius: 0 var(--round) var(--round) 0; }
+rdev-passcode[data-state=done] .rd-done { opacity: 1; }
+rdev-passcode[data-state=done] .rd-done path { stroke-dashoffset: 0; transition: stroke-dashoffset .4s .3s ease-out; }
+rdev-passcode[data-state=busy]:not([data-away]) .rd-slot b { animation: rdev-passcode-wait .9s infinite alternate ease-in-out; }
+@keyframes rdev-passcode-wait { to { opacity: .35; } }

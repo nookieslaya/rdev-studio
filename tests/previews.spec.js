@@ -22,8 +22,8 @@ function clipped(stages) {
       const scrolls = list && getComputedStyle(list).overflowY === 'auto' && list.scrollHeight > list.clientHeight
       // The light of Shine is clipped by its own button.
       if (el.matches('.shine-light')) continue
-      // Ticker and Arc clip their own continuous tracks.
-      if (el.parentElement.closest('rdev-ticker,rdev-arc')) continue
+      // Ticker, Arc and the digits of Stepper clip their own continuous tracks.
+      if (el.parentElement.closest('rdev-ticker,rdev-arc,.rd-reel')) continue
       // Scenes that show scrolling have their own scroll box, and closed answers are not drawn.
       if (el.parentElement.closest('.norda-scroll,.layout-mini') || (el.closest('details:not([open])') && !el.closest('summary'))) continue
       const r = el.getBoundingClientRect()
@@ -66,7 +66,8 @@ for (const { slug } of [...effects, { slug: 'gallery' }]) {
             await expect(stage.locator(':scope > *').first()).toBeAttached()
           }
         }
-        await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())))
+        // Photos in a closed list load when it opens.
+        await page.evaluate(() => Promise.all([...document.images].filter((img) => img.getClientRects().length).map((img) => img.decode())))
         await expect.poll(() => stages.evaluateAll(clipped)).toEqual([])
         if (slug === 'hero') {
           const titles = page.locator('.stage rdev-holo strong')

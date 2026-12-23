@@ -1,0 +1,36 @@
+rdev-calendar { width: 100%; container: rdev-calendar / inline-size; }
+rdev-calendar .rd-hint { flex: none; max-width: 52%; color: var(--quiet); font-size: .9375em; line-height: 1.25; text-align: right; }
+rdev-calendar .rd-field > input { font-weight: 600; text-overflow: ellipsis; }
+rdev-calendar .rd-field > input::placeholder { font-weight: 400; }
+rdev-calendar .rd-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+rdev-calendar .rd-presets button { min-height: 36px; padding: 0 14px; border-radius: var(--round); box-shadow: inset 0 0 0 1px var(--line); font-weight: 550; }
+rdev-calendar .rd-presets button:hover { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+rdev-calendar .rd-pages { position: relative; margin-top: 20px; }
+rdev-calendar .rd-turn { position: absolute; z-index: 1; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--round); }
+rdev-calendar .rd-turn:first-child { left: 0; }
+rdev-calendar .rd-turn:last-child { right: 0; }
+rdev-calendar .rd-turn:hover { background: var(--soft); }
+rdev-calendar :is([aria-disabled=true], button:disabled) { opacity: .45; cursor: default; }
+rdev-calendar .rd-turn[aria-disabled=true]:hover { background: none; }
+rdev-calendar .rd-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 5cqi, 56px); align-items: start; }
+rdev-calendar table { width: 100%; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+rdev-calendar caption { height: 44px; padding: 0; font-size: 1.125em; font-weight: 650; line-height: 44px; }
+rdev-calendar caption::first-letter { text-transform: uppercase; }
+rdev-calendar th { height: 30px; padding: 0; border: 0; overflow: hidden; font-size: .8125em; font-weight: 500; text-align: center; }
+rdev-calendar tr { position: relative; }
+rdev-calendar td { height: 46px; padding: 3px 0; border: 0; }
+rdev-calendar td button { position: relative; display: block; width: 100%; height: 40px; border-radius: var(--round); font-weight: 550; }
+rdev-calendar td button:not([aria-disabled]):hover { box-shadow: inset 0 0 0 2px var(--accent); }
+rdev-calendar [aria-current=date] { text-decoration: underline 2px; text-underline-offset: 5px; }
+rdev-calendar td button[data-end] { background: var(--accent); color: var(--on-accent); }
+rdev-calendar .rd-ribbon { position: absolute; inset-block: 3px; left: calc(var(--a) / 7 * 100%); right: calc((7 - var(--b)) / 7 * 100%); border-radius: var(--round); background: var(--soft); opacity: 0; transition: left .28s var(--ease), right .28s var(--ease), opacity .12s; }
+rdev-calendar .rd-ribbon[data-on] { opacity: 1; }
+rdev-calendar [data-still] .rd-ribbon { transition: none; }
+@container rdev-calendar (width < 540px) {
+  rdev-calendar .rd-months { grid-template-columns: minmax(0, 1fr); }
+  rdev-calendar table + table { display: none; }
+  rdev-calendar .rd-field { flex-wrap: wrap; gap: 0; }
+  rdev-calendar .rd-field > input { flex-basis: 100%; }
+  rdev-calendar .rd-hint { flex-basis: 100%; max-width: none; padding-bottom: 10px; text-align: left; }
+  rdev-calendar .rd-hint:empty { display: none; }
+}

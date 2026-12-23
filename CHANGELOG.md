@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Six new elements. Combobox makes a select searchable, with photos and notes. Calendar picks a range of days by clicks, keys or words such as “next weekend”. Passcode takes a code and shows waiting, success and failure. Stepper changes a number by click, hold, typing or dragging. Tags edits a list separated by commas. Command finds and runs any command from the keyboard.
+
+- The six share one look: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink` and `--rdev-radius`. Set them once and all follow.
+
+- Long effect names no longer break inside a word on effect pages.
+
+- The number beside Range and the hex field in Color now follow a clicked reset button.
+
+- The site has three looks: Block, the current one, Soft with pale colors and round corners, and Night. The switch is in the header, in the phone menu and in the search, and the browser remembers the choice. Previews keep their own colors; in Soft and Night the gallery shows them calmer until you point at them.
+
+- Links to the Riftroom theme are hidden for now. The theme stays in the package and at its address.
+
 ## 0.41.2
 
 - The home page opens with Trail, which stays smooth on computers without a graphics card. Fluid comes second.

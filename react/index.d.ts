@@ -418,6 +418,30 @@ type RangeElement = HTMLElement & {value: number}
 export const Range: Effect<{default?: number, chip?: boolean, unit?: string}, RangeElement>
 export const Switch: Effect<{duration?: number}>
 
+/** Wrap a select. `data-image` and `data-note` on an option add a photo and a note. Combobox, Calendar, Command, Passcode, Stepper and Tags share `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink` and `--rdev-radius`. */
+export const Combobox: Effect<{placeholder?: string, clearLabel?: string, resultsLabel?: string, emptyLabel?: string}>
+
+type CalendarElement = HTMLElement & {pick(text: string): boolean, clear(): void}
+/** Wrap two date inputs for a range or one for a single day. Typed words such as "next weekend" are English. */
+export const Calendar: Effect<{locale?: string, count?: 'nights' | 'days', presets?: string, placeholder?: string, noPast?: boolean, sunday?: boolean, fieldLabel?: string, backLabel?: string, nextLabel?: string, hintLabel?: string}, CalendarElement>
+
+type CommandElement = HTMLElement & {show(opener?: Element): void}
+type CommandRun = (event: CustomEvent<{value: string, title: string}>) => void
+/** Wrap a labelled dialog with one div of sections. `data-page` on a button opens the sections with the same `data-page`. `--command-veil` colors the backdrop. */
+export const Command: Effect<{placeholder?: string, inline?: boolean, shortcut?: string, emptyLabel?: string, backLabel?: string, moveLabel?: string, runLabel?: string, closeLabel?: string, onRun?: CommandRun}, CommandElement>
+
+type PasscodeElement = HTMLElement & {wait(message?: string): void, done(message?: string): void, fail(message?: string): void, reset(): void}
+type PasscodeComplete = (event: CustomEvent<{code: string}>) => void
+/** Wrap one input with maxLength. Answer onComplete with wait(), done() or fail() via the ref. `--rdev-success` and `--rdev-error` color the answers. */
+export const Passcode: Effect<{letters?: boolean, onComplete?: PasscodeComplete}, PasscodeElement>
+
+type StepperElement = HTMLElement & {add(amount: number): boolean}
+/** Wrap a number input with min, max and step. `--stepper-size` sets the size of the digits. */
+export const Stepper: Effect<{lessLabel?: string, moreLabel?: string}, StepperElement>
+
+/** Wrap a text input that holds the tags separated by commas. */
+export const Tags: Effect<{max?: number, ideas?: string, placeholder?: string, ideasLabel?: string, removeLabel?: string, removedLabel?: string, undoLabel?: string, sameLabel?: string, fullLabel?: string}>
+
 /** `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished. */
 export const Progress: Effect<{duration?: number}>
 

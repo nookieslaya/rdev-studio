@@ -1,0 +1,18 @@
+rdev-stepper { display: inline-grid; grid-template-columns: 1.15em minmax(1.7em, auto) 1.15em; align-items: stretch; border-radius: var(--round); background: var(--paper); font-size: var(--stepper-size, 48px); font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; letter-spacing: -.04em; user-select: none; -webkit-user-select: none; }
+rdev-stepper button { display: grid; grid-row: 1; place-items: center; min-width: 0; min-height: 44px; border-radius: var(--round); }
+rdev-stepper button:last-of-type { grid-column: 3; }
+rdev-stepper button .rd-icon { width: 20px; }
+rdev-stepper button:hover { background: var(--accent); color: var(--on-accent); }
+rdev-stepper button:active .rd-icon { scale: .8; }
+rdev-stepper button:is([aria-disabled=true], :disabled) { opacity: .4; background: none; color: inherit; cursor: default; }
+rdev-stepper > input { grid-area: 1 / 2; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: var(--round); background: none; box-shadow: none; text-align: center; cursor: ew-resize; touch-action: pan-y; appearance: textfield; -moz-appearance: textfield; }
+rdev-stepper:defined > input { color: transparent; caret-color: transparent; }
+rdev-stepper:defined > input:is(:focus, :focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+rdev-stepper > input::-webkit-inner-spin-button, rdev-stepper > input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+rdev-stepper:not([data-typing]) > input::selection { background: none; color: transparent; }
+rdev-stepper[data-typing] > input { color: var(--ink); caret-color: var(--ink); }
+rdev-stepper[data-typing] .rd-reel { visibility: hidden; }
+rdev-stepper .rd-reel { display: flex; grid-area: 1 / 2; align-self: center; justify-content: center; height: 1.35em; padding-inline: .15em; overflow: hidden; pointer-events: none; mask: linear-gradient(transparent, #000 18% 82%, transparent); }
+rdev-stepper .rd-digit { display: block; height: 1.35em; }
+rdev-stepper .rd-digit > span { display: block; transition: translate .5s var(--ease); }
+rdev-stepper .rd-digit i { display: block; height: 1.35em; font-style: normal; }

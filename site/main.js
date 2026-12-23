@@ -1,3 +1,4 @@
+import './look.css'
 import './header.css'
 import './fonts.css'
 import './style.css'

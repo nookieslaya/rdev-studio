@@ -1,0 +1,61 @@
+/* The looks of the site. Colors are named by their job, so a look only changes this list.
+   Previews of effects always keep the Block colors they are designed with. */
+:root, .opening-live, .studio-live, .kind-live {
+  --ink: #2b1036; --ink-quiet: #5b4366; --ink-faint: #74607d;
+  --paper: #fff6fb; --popup: #fff; --field: #ffffff8c;
+  --rule: #2b103633; --hover: #2b10361f; --edge: #2b103673; --track-line: #2b103640; --scroll: #2b103655;
+  /* Fields of the page: to find, to name, to change. */
+  --find: #c7b5ff; --find-hover: #b7a2fa; --name: #ff8fb8; --name-hover: #ffb0cd; --change: #93e3bd; --off: #56786a; --fold: #7a5fd0;
+  /* Filled buttons and chosen options. */
+  --key: #2b1036; --key-hover: #452652; --on-key: #fff; --key-find: #c7b5ff; --key-name: #ff8fb8; --key-change: #93e3bd;
+  --lift: #2b1036;
+  /* Dark blocks: the header, the search and the code. */
+  --deep: #2b1036; --deep-soft: #452652; --deep-hover: #57346a; --on-deep: #fff; --on-deep-quiet: #dccbe6; --code-quiet: #cdb9da;
+  --tint-find: #c7b5ff; --tint-name: #ff8fb8; --tint-change: #93e3bd; --on-tint: #2b1036;
+}
+:root {
+  --round: 0px; --calm: none;
+  /* The heading and the button over the opening scene. */
+  --opening-tint: var(--tint-name);
+}
+:root[data-look=soft] {
+  --round: 10px; --calm: saturate(.62);
+  --ink: #17231f; --ink-quiet: #46564f; --ink-faint: #586760;
+  --paper: #fafaf7; --field: #ffffffb3;
+  --rule: #17231f2b; --hover: #17231f17; --edge: #17231f8c; --track-line: #17231f40; --scroll: #17231f55;
+  --find: #e3e9f5; --find-hover: #cfd9ec; --name: #f8e2dc; --name-hover: #f2cfc5; --change: #dcefe3; --off: #5f7268; --fold: #8b9cc0;
+  --key: #14614d; --key-hover: #0f4c3c; --key-find: #fff; --key-name: #fff; --key-change: #fff;
+  --lift: #14614d;
+  --deep: #173a33; --deep-soft: #24514a; --deep-hover: #2f6158; --on-deep-quiet: #cbded7; --code-quiet: #b5cbc3;
+  --tint-find: #cdd9f2; --tint-name: #f6cdc1; --tint-change: #b9e3c9; --on-tint: #17231f;
+}
+:root[data-look=night] {
+  --round: 6px; --calm: saturate(.75) brightness(.82);
+  --ink: #f1f3fb; --ink-quiet: #bcc3d8; --ink-faint: #9aa3bf;
+  --paper: #131622; --popup: #1d2130; --field: #0a0c1466;
+  --rule: #ffffff2b; --hover: #ffffff1c; --edge: #ffffff80; --track-line: #ffffff4d; --scroll: #ffffff55;
+  --find: #252a45; --find-hover: #363d61; --name: #40233b; --name-hover: #57314f; --change: #17363a; --off: #6d8584; --fold: #0b0d16;
+  --key: #8ff0cf; --key-hover: #b9f7e2; --on-key: #0b1a17; --key-find: #0b1a17; --key-name: #0b1a17; --key-change: #0b1a17;
+  --lift: #2f3657;
+  --deep: #0b0d16; --deep-soft: #232840; --deep-hover: #323960; --on-deep-quiet: #c3cadf; --code-quiet: #aab3cd;
+  --tint-find: #c3b8ff; --tint-name: #ffa9c8; --tint-change: #8ff0cf; --on-tint: #14121f;
+}
+:root[data-look=night] [data-page] { color-scheme: dark; }
+:is(.opening-live, .studio-live, .kind-live) { color: var(--ink); color-scheme: light; }
+
+/* Calm previews in the gallery. The full color comes back under the pointer or focus. */
+:root[data-look] .grid .tile-stage { filter: var(--calm); }
+:root[data-look] .grid .tile:is(:hover, :focus-within) .tile-stage { filter: none; }
+@media (prefers-reduced-motion: no-preference) { :root[data-look] .grid .tile-stage { transition: filter .3s; } }
+
+/* The switch */
+.look { flex: none; display: flex; align-items: center; gap: 10px; }
+.look rdev-segment { --track: var(--deep-soft); --pill: var(--tint-find); --selected: var(--on-tint); --rdev-button-height: 32px; --rdev-button-width: 0px; }
+.look rdev-segment button { padding: 0 12px; font: 550 var(--text-14) Onest, system-ui, sans-serif; }
+.menu-links .look { margin-left: auto; padding: 0 20px; font-size: var(--text-15); font-weight: 600; }
+.menu-links .look rdev-segment { --rdev-button-height: 40px; }
+@media (min-width: 1240px) { .menu-links .look { display: none; } }
+@media (max-width: 1239.98px) { .bar > .look { display: none; } }
+/* In the long phone menu the links and the switch stay in sight. */
+@media (max-width: 1000px) { .menu-links { position: sticky; bottom: 0; z-index: 1; } }
+@media (max-width: 700px) { .menu-links .look { width: 100%; margin: 0; padding-block: 8px; justify-content: space-between; } .menu-links .look rdev-segment { --rdev-button-height: 44px; } }

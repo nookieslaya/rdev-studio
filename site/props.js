@@ -6,6 +6,15 @@ const duration = (text, fallback = '240ms') => ['--rdev-duration', null, 'time',
 const ease = ['--rdev-ease', null, 'CSS easing', 'cubic-bezier(.22,.75,.3,1)', 'Easing of the motion.']
 const back = ['slot="back"', 'slot="back"', 'photo', 'required', 'Marks the second photo.']
 
+const shared = [
+  ['--rdev-accent',null,'color','#006954','Buttons, marks and focus.'],
+  ['--rdev-on-accent',null,'color','#ffffff','Text on the accent.'],
+  ['--rdev-paper',null,'color','#ffffff','Background of the field and its list.'],
+  ['--rdev-ink',null,'color','#1c2420','Text.'],
+  ['--rdev-radius',null,'length','10px','Corners.']
+]
+const says = (name, text, description) => [name, name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()), 'text', text, description]
+
 export const properties = {
   tabs: [["selected", "selected", "zero-based index", "0", "Initial tab."], ["--tabs-gap", null, "length", "20px", "Gap."], ["--tabs-edge", null, "color", "#8885", "Edge."], ["--tabs-color", null, "color", "var(--rdev-accent,currentColor)", "Color."]],
   menu: [["align", "align", "start | end", "end", "Trigger edge."], ["--menu-paper", null, "color", "Canvas", "Paper."], ["--menu-ink", null, "color", "CanvasText", "Ink."], ["--menu-edge", null, "color", "#8885", "Edge."], ["--menu-danger", null, "color", "#c43c27", "Danger."]],
@@ -25,6 +34,62 @@ export const properties = {
     ['--color-ring',null,'color','currentColor','Ring color.'],
     ['--color-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
     ['--color-popup',null,'color','Canvas','Popup background.'],
+  ],
+  combobox: [
+    ['placeholder','placeholder','text','none','Text of the empty field.'],
+    says('clear-label','Clear','Name of the clear button.'),
+    says('results-label','{count} results','Read out while you type.'),
+    says('empty-label','Nothing matches “{text}”.','Shown when nothing fits.'),
+    ...shared
+  ],
+  calendar: [
+    ['no-past','noPast','attribute present','absent','Block the days before today.'],
+    ['sunday','sunday','attribute present','absent','Start the week on Sunday.'],
+    ['count','count','nights | days','nights','What the length of a range counts.'],
+    ['presets','presets','text','This weekend, Next weekend, Next week','Quick dates, separated by commas. Empty hides them.'],
+    ['locale','locale','text','language of the page','Language of months, weekdays and dates.'],
+    ['placeholder','placeholder','text','Type “next weekend” or “12–18 Jan”','Text of the empty field.'],
+    says('field-label','Dates','Name of the text field.'),
+    says('hint-label','Now choose the last day','Shown after the first day.'),
+    says('back-label','Earlier','Name of the left arrow.'),
+    says('next-label','Later','Name of the right arrow.'),
+    ...shared
+  ],
+  command: [
+    ['inline','inline','attribute present','absent','Keep the list open on the page.'],
+    ['placeholder','placeholder','text','Type a command','Text of the empty field.'],
+    ['shortcut','shortcut','one letter','none','Letter that opens the window with ⌘ or Ctrl.'],
+    says('empty-label','No command matches “{text}”.','Shown when nothing fits.'),
+    says('back-label','Back','Name of the back button.'),
+    says('move-label','Move','Hint next to the arrow keys.'),
+    says('run-label','Run','Hint next to Enter.'),
+    says('close-label','Close','Hint next to Escape.'),
+    ['--command-veil',null,'color','#14061c8c','Backdrop of the window.'],
+    ...shared
+  ],
+  passcode: [
+    ['letters','letters','attribute present','absent','Accept letters as well as digits.'],
+    ['--rdev-success',null,'color','#12684a','Accepted code.'],
+    ['--rdev-error',null,'color','#b3203a','Wrong code.'],
+    ...shared
+  ],
+  stepper: [
+    ['--stepper-size',null,'length','48px','Size of the digits.'],
+    says('less-label','Less','Name of the minus button.'),
+    says('more-label','More','Name of the plus button.'),
+    ...shared
+  ],
+  tags: [
+    ['max','max','number','none','Most tags allowed.'],
+    ['ideas','ideas','text','none','Suggestions, separated by commas.'],
+    ['placeholder','placeholder','text','Add your own','Text of the empty field.'],
+    says('ideas-label','Ideas','Name of the suggestions.'),
+    says('remove-label','Remove','Name of the remove buttons, before the tag.'),
+    says('removed-label','{tag} removed.','Shown after a removal.'),
+    says('undo-label','Undo','Button that brings the tag back.'),
+    says('same-label','{tag} is already on the list.','Shown for a repeated tag.'),
+    says('full-label','That is all {max}. Remove one to add another.','Shown when the list is full.'),
+    ...shared
   ],
   range: [
     ['default','default','number','none','Marker position within the native bounds.'],

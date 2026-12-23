@@ -1,6 +1,7 @@
   <header><div class="bar">
     <a class="brand" href="{{home}}" aria-label="rdev/studio home"><svg class="mark" viewBox="0 0 27 25" aria-hidden="true"><path d="M0 20.75 9.45 4h5.13L5.13 20.75Z"/><path d="M7.83 20.75 17.28 4h5.13L12.96 20.75Z"/><path d="M15.66 20.75 23.22 7.5 27 11l-5.67 9.75Z"/></svg><strong>rdev</strong><em>/</em>studio</a>
-    <nav class="site-nav" aria-label="Main"><button class="menu-button" aria-label="Effects" type="button" aria-expanded="false" aria-controls="menu-panel"><i class="menu-icon" data-icon="menu"></i><span>Effects</span><i class="menu-chevron" data-icon="chevron"></i></button><a href="{{gallery}}">Gallery</a><a href="/themes/riftroom/">Themes</a><a href="{{install}}">Install</a></nav>
+    <nav class="site-nav" aria-label="Main"><button class="menu-button" aria-label="Effects" type="button" aria-expanded="false" aria-controls="menu-panel"><i class="menu-icon" data-icon="menu"></i><span>Effects</span><i class="menu-chevron" data-icon="chevron"></i></button><a href="{{gallery}}">Gallery</a><a href="{{install}}">Install</a></nav>
+    <div class="look"><span id="look-bar" class="visually-hidden">Look</span><rdev-segment role="group" aria-labelledby="look-bar"><button type="button" value="block" aria-pressed="true">Block</button><button type="button" value="soft" aria-pressed="false">Soft</button><button type="button" value="night" aria-pressed="false">Night</button></rdev-segment></div>
     <label class="search gallery-search" hidden><i data-icon="search"></i><input type="search" aria-label="Search effects" placeholder="Search effects" autocomplete="off" spellcheck="false"><kbd></kbd></label>
     <button class="search open-search" type="button" aria-haspopup="dialog" hidden><i data-icon="search"></i><span>Search effects</span><kbd></kbd></button>
     <rdev-spill class="get"><a class="download" download href="/{{archive}}"><i data-icon="download"></i><span>Download package</span></a></rdev-spill>
@@ -8,7 +9,7 @@
     <div class="menu-panel" id="menu-panel" hidden>
       <div class="menu-groups"><div class="menu-tabs"></div></div>
       <div class="menu-preview" inert><div class="tile-stage"></div><strong></strong><p></p></div>
-      <div class="menu-links"><a href="{{gallery}}">Full gallery<i data-icon="forward"></i></a><a href="{{install}}">Install<i data-icon="forward"></i></a></div>
+      <div class="menu-links"><a href="{{gallery}}">Full gallery<i data-icon="forward"></i></a><a href="{{install}}">Install<i data-icon="forward"></i></a><div class="look"><span id="look-menu">Look</span><rdev-segment role="group" aria-labelledby="look-menu"><button type="button" value="block" aria-pressed="true">Block</button><button type="button" value="soft" aria-pressed="false">Soft</button><button type="button" value="night" aria-pressed="false">Night</button></rdev-segment></div></div>
     </div>
   </header>
   <dialog class="palette" aria-label="Search effects" closedby="any">

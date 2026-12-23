@@ -6,7 +6,7 @@ import {onShortcut} from './palette.js'
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 // These tiles open and close by themselves while they are on screen.
-const looping = new Set(['range','color','tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'])
+const looping = new Set(['combobox','calendar','command','passcode','stepper','tags','range','color','tabs','menu','drawer','dialog','tooltip','toast','switch','progress','transition'])
 
 function slide(range, end) {
   const start = range.value, began = performance.now()
@@ -286,6 +286,33 @@ function createTile(effect) {
       }
       const range = stage.querySelector('rdev-range')
       if (range) slide(range, active ? 90 : 25)
+      const list = stage.querySelector('rdev-combobox select')
+      if (list) {
+        list.selectedIndex = list.selectedIndex % (list.options.length - 1) + 1
+        list.dispatchEvent(new Event('change'))
+      }
+      stage.querySelector('rdev-calendar')?.pick?.(active ? 'next week' : 'next weekend')
+      stage.querySelector('rdev-stepper')?.add?.(active ? 7 : -7)
+      const command = stage.querySelector('rdev-command dialog input')
+      if (command) {
+        command.value = active ? 'co' : ''
+        command.dispatchEvent(new Event('input'))
+      }
+      const tags = stage.querySelector('rdev-tags > input')
+      if (tags) {
+        tags.value = active ? 'Sunrise, Hiking, Drone' : 'Sunrise, Hiking'
+        tags.dispatchEvent(new Event('change'))
+      }
+      const code = stage.querySelector('rdev-passcode')
+      if (code?.reset) {
+        code.reset()
+        if (active) {
+          const field = code.querySelector('input')
+          field.value = '246810'
+          field.dispatchEvent(new Event('input'))
+          code.done()
+        }
+      }
       const color = stage.querySelector('rdev-color')
       if (color) {
         const swatches = [...color.querySelectorAll('button[value]')].map(button => button.value)

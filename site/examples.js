@@ -122,6 +122,20 @@ const line = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const fieldInk = (selector, field) => field && ink(field, '#20251f') === '#ffffff' ? `\n${selector} { color: #ffffff; }` : ''
 const strokes = size => `svg { width: ${size}px; height: ${size}px; fill: none; stroke: currentColor; stroke-width: 1.8; }`
 
+// A card in the colors of the element inside it.
+const card = (get, extra = '') => `.trip {
+  display: grid;
+  gap: 14px;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  margin: 24px auto;
+  padding: 24px;
+  border-radius: ${get('--rdev-radius') || '10px'};
+  background: ${get('--rdev-paper') || '#ffffff'};
+  color: ${get('--rdev-ink') || '#1c2420'};
+  font: 16px/1.45 system-ui;${extra && '\n  ' + extra}
+}`
+
 // One form field on the dark background of the preview. The native control and its label stay yours.
 const field = (extra = '') => `.field {
   display: grid;
@@ -1004,6 +1018,37 @@ ${icons.map((_, i) => `  > :nth-child(${i + 1}) { --dock-item: ${colors[i]}; }`)
     wrap:'<section class="questions">', before:['<h2>Good to know</h2>'],
     children:[['What if we see no lights?', 'It happens. You can join another group that winter and pay only for the cabin.'], ['How cold does it get?', 'Between −5 and −25 °C. We lend you a down jacket, boots and mittens.'], ['Can I come alone?', 'Yes, about half of our guests do. You get your own room at no extra cost.']]
       .flatMap(([question, answer], i) => [`<details${i ? '' : ' open'}>`, `  <summary>${question}</summary>`, `  <div><div class="answer">${answer}</div></div>`, '</details>'])
+  }),
+  combobox:get => ({
+    css:card(get), wrap:'<form class="trip">', before:['<label for="place">Where to?</label>'],
+    children:['<select id="place" name="place">', '  <!-- An empty option lets people clear the field. -->', '  <option value=""></option>',
+      ...[['Mountains', ['bromo', 'Mount Bromo', 'Indonesia', 'volcano-morning'], ['etna', 'Etna', 'Italy', 'eruption']], ['Islands', ['acores', 'Açores', 'Portugal', 'wave'], ['vatnajokull', 'Vatnajökull', 'Iceland', 'ice-cave']]]
+        .flatMap(([group, ...rows]) => [`  <optgroup label="${group}">`, ...rows.map(([value, name, note, photo]) => `    <option value="${value}" data-note="${note}" data-image="/photos/${photo}.webp">${name}</option>`), '  </optgroup>']), '</select>']
+  }),
+  calendar:get => ({
+    css:card(get, 'width: min(100%, 680px);'), wrap:'<form class="trip">',
+    children:['<input type="date" name="from" aria-label="From">', '<input type="date" name="to" aria-label="To">']
+  }),
+  command:get => ({
+    css:card(get, 'width: min(100%, 600px);\n  [data-open-command] { min-height: 44px; margin-bottom: 12px; padding: 0 18px; border: 1px solid; font-weight: 600; }'), wrap:'<div class="trip">', on:{run:'run'},
+    script:['function run(event) {', '  console.log(event.detail.value) // for example "weekend"', '}'],
+    children:['<button type="button" data-open-command>Open as a window</button>', '<dialog aria-label="Commands" closedby="any">', '  <div>',
+      '    <section aria-label="Trip">', '      <button type="button" value="weekend" data-words="dates book">Go next weekend <small>Fills in the calendar</small></button>', '      <!-- Opens the section with the same data-page. -->', '      <button type="button" data-page="place">Change the place <small>Bromo, Tromsø</small></button>', '    </section>',
+      '    <section aria-label="Page">', '      <button type="button" value="link">Copy the link <small>Send it to a friend</small></button>', '    </section>',
+      '    <section aria-label="Place" data-page="place">', '      <button type="button" value="bromo">Mount Bromo <small>Indonesia</small></button>', '      <button type="button" value="tromso">Tromsø <small>Norway</small></button>', '    </section>', '  </div>', '</dialog>']
+  }),
+  passcode:get => ({
+    css:card(get), wrap:'<form class="trip">', before:['<label for="code">Enter the code</label>'], on:{complete:'check'},
+    script:['function check(event) {', "  element.wait('Checking the code')", '  // Ask your server here instead.', '  setTimeout(() => {', "    if (event.detail.code === '246810') element.done('Code accepted')", "    else element.fail('That code is not right. Type it again.')", '  }, 900)', '}'],
+    children:['<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">']
+  }),
+  stepper:get => ({
+    css:card(get, 'display: flex;\n  align-items: center;\n  font-size: 22px;'), wrap:'<form class="trip">',
+    children:['<input id="people" name="people" type="number" min="1" max="24" value="2">'], after:['<label for="people">people</label>']
+  }),
+  tags:get => ({
+    css:card(get), wrap:'<form class="trip">', before:['<label for="topics">Topics</label>'],
+    children:['<input id="topics" name="topics" type="text" value="Sunrise, Hiking">']
   }),
   range:get => ({
     css:desk('\nrdev-range { width: 100%; }\n.desk label { justify-self: start; font-weight: 600; }' + fieldInk('.desk rdev-range label > *', get('--range-field'))),

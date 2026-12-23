@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2b1036">
+  <script>try { const look = localStorage.getItem('rdev-look'); if (look === 'soft' || look === 'night') document.documentElement.dataset.look = look } catch {}</script>
   <!-- page metadata -->
 </head>
 <body>
@@ -41,10 +42,6 @@
     <section class="kinds-section">
       <div class="lead"><h2>What do you want to bring to life?</h2><p>Pick a part of your page. The preview is the real effect, so try it.</p></div>
       <div class="kinds"><ul></ul><div class="kind"><div class="kind-live"></div><p class="kind-name" role="status"></p><a class="text-link"></a></div></div>
-    </section>
-    <section class="theme">
-      <div><h2>Need the whole look? Take a theme.</h2><p>Riftroom gives buttons, fields, cards and screens one warm style, in light and dark.</p><rdev-spill class="action"><a href="/themes/riftroom/">Open Riftroom</a></rdev-spill></div>
-      <img src="/assets/riftroom.webp" alt="Project list in the Riftroom theme" width="1200" height="800" loading="lazy">
     </section>
   </main>
   <main id="missing" hidden>
@@ -95,7 +92,7 @@
   </main>
   <section id="install">
     <h2>Install</h2>
-    <ul class="facts"><li><strong>No runtime dependencies</strong></li><li><strong>Up to 7 kB</strong> per effect, compressed</li><li><strong>87 kB</strong> for all effects together</li></ul>
+    <ul class="facts"><li><strong>No runtime dependencies</strong></li><li><strong>Up to 7 kB</strong> per effect, compressed</li><li><strong>110 kB</strong> for all effects together</li></ul>
     <ul class="steps">
       <li><h3>With npm</h3><p>For React, Vue, Svelte or any project with a build tool.</p>
         <div class="command"><span aria-hidden="true">$</span><code id="install-command"></code><button id="copy-command" aria-label="Copy the install command" title="Copy command"><i data-icon="copy"></i></button></div>
@@ -108,7 +105,7 @@
 &lt;/rdev-slats&gt;</code></pre></div></li>
     </ul>
   </section>
-  <footer class="site-footer"><a class="brand" href="{{home}}"><svg class="mark" viewBox="0 0 27 25" aria-hidden="true"><path d="M0 20.75 9.45 4h5.13L5.13 20.75Z"/><path d="M7.83 20.75 17.28 4h5.13L12.96 20.75Z"/><path d="M15.66 20.75 23.22 7.5 27 11l-5.67 9.75Z"/></svg><strong>rdev</strong><em>/</em>studio</a><p>Interactive effects as native HTML elements</p><nav aria-label="Footer"><a href="{{gallery}}">Gallery</a><a href="/themes/riftroom/">Themes</a><a href="#install">Install</a><a download href="/{{archive}}">Package {{version}}</a></nav></footer>
+  <footer class="site-footer"><a class="brand" href="{{home}}"><svg class="mark" viewBox="0 0 27 25" aria-hidden="true"><path d="M0 20.75 9.45 4h5.13L5.13 20.75Z"/><path d="M7.83 20.75 17.28 4h5.13L12.96 20.75Z"/><path d="M15.66 20.75 23.22 7.5 27 11l-5.67 9.75Z"/></svg><strong>rdev</strong><em>/</em>studio</a><p>Interactive effects as native HTML elements</p><nav aria-label="Footer"><a href="{{gallery}}">Gallery</a><a href="#install">Install</a><a download href="/{{archive}}">Package {{version}}</a></nav></footer>
   <script type="module" src="/site/main.js"></script>
 </body>
 </html>

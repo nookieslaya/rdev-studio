@@ -1,12 +1,16 @@
 import { test, expect, go } from './helpers.js'
 
 test.use({ reducedMotion: 'reduce' })
-for (const [width, height, deviceScaleFactor] of [
+for (const [width, height, deviceScaleFactor, look = 'block'] of [
   [1440, 900, 1],
   [720, 450, 2],
   [390, 844, 2],
+  [1440, 900, 1, 'soft'],
+  [390, 844, 2, 'soft'],
+  [1440, 900, 1, 'night'],
+  [390, 844, 2, 'night'],
 ]) {
-  test.describe(width === 720 ? '200% zoom' : String(width), () => {
+  test.describe((width === 720 ? '200% zoom' : width) + ' ' + look, () => {
     test.use({ viewport: { width, height }, deviceScaleFactor })
     for (const path of [
       '/',
@@ -18,6 +22,7 @@ for (const [width, height, deviceScaleFactor] of [
       '/effects/preset/',
     ]) {
       test(path, async ({ page: p }) => {
+        await p.addInitScript(name => localStorage.setItem('rdev-look', name), look)
         await go(p, path)
         const r = await p.evaluate(() => {
           const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })

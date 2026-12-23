@@ -32,6 +32,12 @@ const register = {
   toast: () => import('@rdev-studio/styles/toast'),
   color: () => import('@rdev-studio/styles/color'),
   range: () => import('@rdev-studio/styles/range'),
+  combobox: () => import('@rdev-studio/styles/combobox'),
+  calendar: () => import('@rdev-studio/styles/calendar'),
+  command: () => import('@rdev-studio/styles/command'),
+  passcode: () => import('@rdev-studio/styles/passcode'),
+  stepper: () => import('@rdev-studio/styles/stepper'),
+  tags: () => import('@rdev-studio/styles/tags'),
   switch: () => import('@rdev-studio/styles/switch'),
   progress: () => import('@rdev-studio/styles/progress'),
   transition: () => import('@rdev-studio/styles/transition'),
@@ -294,6 +300,38 @@ export const Tooltip = effectComponent('tooltip')
 export const Toast = effectComponent('toast')
 export const Color = effectComponent('color', attributes.Color)
 export const Range = effectComponent('range')
+export const Combobox = effectComponent('combobox', attributes.Combobox)
+export const Calendar = effectComponent('calendar', attributes.Calendar)
+export const Stepper = effectComponent('stepper', attributes.Stepper)
+export const Tags = effectComponent('tags', attributes.Tags)
+
+const CommandElement = effectComponent('command', attributes.Command)
+
+export const Command = forwardRef(function Command({onRun, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onRun) return
+    const node = host.current
+    node.addEventListener('run', onRun)
+    return () => node.removeEventListener('run', onRun)
+  }, [onRun])
+  return createElement(CommandElement, {...props, ref: host})
+})
+
+const PasscodeElement = effectComponent('passcode', attributes.Passcode)
+
+export const Passcode = forwardRef(function Passcode({onComplete, ...props}, ref) {
+  const host = useRef(null)
+  useImperativeHandle(ref, () => host.current, [])
+  useEffect(() => {
+    if (!onComplete) return
+    const node = host.current
+    node.addEventListener('complete', onComplete)
+    return () => node.removeEventListener('complete', onComplete)
+  }, [onComplete])
+  return createElement(PasscodeElement, {...props, ref: host})
+})
 export const Switch = effectComponent('switch')
 export const Progress = effectComponent('progress')
 export const Transition = effectComponent('transition')

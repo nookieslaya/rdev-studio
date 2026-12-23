@@ -464,6 +464,16 @@ Tabs, Menu and Drawer use `--rdev-duration` (240ms, 180ms and 280ms respectively
 </rdev-menu>
 ```
 
+### Command
+
+Put a labelled dialog inside with one `<div>` of sections. Each command is a button or a link, with an optional `<small>` note. `data-words` adds words to search for. A button with `data-page` opens the sections with the same `data-page`. A chosen command sends `run` with `event.detail.value` and `title`. Open the window with a `data-open-command` button, `show(opener)` or `shortcut`.
+
+```html
+<rdev-command shortcut="k"><button type="button" data-open-command>Commands</button><dialog aria-label="Commands" closedby="any"><div><section aria-label="Page"><button type="button" value="copy">Copy the link <small>Send it to a friend</small></button></section></div></dialog></rdev-command>
+```
+
+`inline` keeps the list open on the page. `shortcut` (none) — a letter used with ⌘ or Ctrl. `placeholder` (Type a command). `empty-label` (No command matches “{text}”.), `back-label` (Back), `move-label` (Move), `run-label` (Run), `close-label` (Close). `--command-veil` (#14061c8c). Shares the variables described in [Shared look](#shared-look).
+
 ### Tabs
 
 `rdev-tabs` emits `change` with `detail.selected` (React `onChange`) when selection changes. It takes a named first child with buttons followed by one sibling per panel. Leave panels visible in HTML. The zero-based `selected` attribute sets the initial tab, falling back to the first enabled button. Focus selects automatically. Left/Right wrap, Home/End jump, disabled buttons are skipped. The line follows size changes. CSS defaults are `--tabs-gap: 20px`, `--tabs-edge: #8885` and `--tabs-color: var(--rdev-accent,currentColor)`.
@@ -621,6 +631,60 @@ Set progress.value from 0 to 100, or set max and use your own scale. Remove valu
 ```
 
 `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished.
+
+### Shared look
+
+Combobox, Calendar, Passcode, Stepper, Tags and Command take their look from the same variables. Set them once on `:root` or on any parent: `--rdev-accent` (#006954), `--rdev-on-accent` (#ffffff), `--rdev-paper` (#ffffff), `--rdev-ink` (#1c2420) and `--rdev-radius` (10px). Every visible word can be replaced with a `-label` attribute, for example in another language.
+
+### Combobox
+
+Put a labelled select inside. Options and groups become a list that can be searched by name, `data-note` or group, without case or accents. Add `data-image` for a photo. An empty option adds a clear button. The form sends the select, and native input and change events come from it. Options added later appear in the list. After you change the select from code, dispatch `change`.
+
+```html
+<rdev-combobox placeholder="Place or country"><select name="place" aria-label="Where to?"><option value=""></option><optgroup label="Mountains"><option value="etna" data-note="Italy" data-image="/photos/eruption.webp">Etna</option></optgroup></select></rdev-combobox>
+```
+
+`placeholder`. `clear-label` (Clear). `results-label` ({count} results). `empty-label` (Nothing matches “{text}”.). Shares the variables described in [Shared look](#shared-look).
+
+### Calendar
+
+Put two date inputs inside for a range, or one for a single day. Set `min` and `max` on the inputs or add `no-past`. People click, use the arrow keys, Page Up and Page Down, or type words such as “next weekend”, “12–18 Jan” and “3 nights from Friday”. The words are English, months and weekdays follow `locale`. `pick(text)` chooses dates from the same words and returns whether they fit. `clear()` empties both inputs.
+
+```html
+<rdev-calendar no-past><input type="date" name="from" aria-label="From"><input type="date" name="to" aria-label="To"></rdev-calendar>
+```
+
+`count` (nights) — `nights` or `days`. `sunday` starts the week on Sunday. `presets` (This weekend, Next weekend, Next week) — empty hides them. `locale` (language of the page). `placeholder`, `field-label` (Dates), `hint-label` (Now choose the last day), `back-label` (Earlier), `next-label` (Later). Shares the variables described in [Shared look](#shared-look).
+
+### Passcode
+
+Put one input with `maxlength` inside. Spaces and dashes in a pasted code are dropped. A full code sends `complete` with `event.detail.code`. Answer with `wait(message)`, `done(message)` or `fail(message)`, and empty it with `reset()`.
+
+```html
+<rdev-passcode><input name="code" aria-label="Six digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></rdev-passcode>
+```
+
+`letters` also accepts letters. `--rdev-success` (#12684a). `--rdev-error` (#b3203a). Shares the variables described in [Shared look](#shared-look).
+
+### Stepper
+
+Put a labelled number input inside with min, max and step. Click, hold, type, drag the number sideways, or use the arrow keys and Page Up and Page Down. `add(amount)` changes the number and returns whether it moved.
+
+```html
+<rdev-stepper><input type="number" name="people" aria-label="People" min="1" max="24" value="2"></rdev-stepper>
+```
+
+`--stepper-size` (48px). `less-label` (Less). `more-label` (More). Shares the variables described in [Shared look](#shared-look).
+
+### Tags
+
+Put a labelled text input inside. Its value is the list, separated by commas. Enter or a comma adds a tag, a pasted list is split, Backspace removes. A removed tag can be brought back.
+
+```html
+<rdev-tags max="7" ideas="Wildlife, Drone, Macro"><input type="text" name="topics" aria-label="Topics" value="Sunrise, Hiking"></rdev-tags>
+```
+
+`max`, `ideas`. `placeholder` (Add your own). `ideas-label` (Ideas), `remove-label` (Remove), `removed-label` ({tag} removed.), `undo-label` (Undo), `same-label` ({tag} is already on the list.), `full-label` (That is all {max}. Remove one to add another.). Shares the variables described in [Shared look](#shared-look).
 
 ### Color
 

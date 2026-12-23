@@ -97,6 +97,102 @@ export const panels = {
       {name: "Clay", tint: ["#c9b7a6", "#b4532a"], values: {"swatches": "#52ffc9 #9652ed #2962dc #ff6163", "--color-edge": "#c9b7a6", "--color-ring": "#b4532a", "--color-field": "#fff8f1"}},
     ],
   },
+  "combobox": {
+    controls: [
+      {name: "placeholder", label: "Placeholder", type: "text", max: 40},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"placeholder": "Place or country", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"placeholder": "Place or country", "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"placeholder": "Place or country", "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
+  "calendar": {
+    controls: [
+      {name: "count", label: "Count", type: "choice", options: {nights: "Nights", days: "Days"}, group: "Behavior"},
+      {name: "sunday", label: "Start on Sunday", type: "toggle", group: "Behavior"},
+      {name: "no-past", label: "Block past days", type: "toggle", group: "Behavior"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"count": "nights", "sunday": false, "no-past": true, "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"count": "nights", "sunday": false, "no-past": true, "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"count": "nights", "sunday": false, "no-past": true, "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
+  "command": {
+    controls: [
+      {name: "inline", label: "Always open", type: "toggle", group: "Behavior"},
+      {name: "placeholder", label: "Placeholder", type: "text", max: 40, group: "Behavior"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"inline": true, "placeholder": "What do you want to do?", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"inline": true, "placeholder": "What do you want to do?", "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"inline": true, "placeholder": "What do you want to do?", "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
+  "passcode": {
+    controls: [
+      {name: "letters", label: "Letters", type: "toggle"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-success", label: "Accepted", type: "color", group: "Look"},
+      {name: "--rdev-error", label: "Wrong", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"letters": false, "--rdev-success": "#12684a", "--rdev-error": "#b3203a", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"letters": false, "--rdev-success": "#12684a", "--rdev-error": "#b3203a", "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"letters": false, "--rdev-success": "#8ff0cf", "--rdev-error": "#ff8d9c", "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
+  "stepper": {
+    controls: [
+      {name: "--stepper-size", label: "Size", type: "range", min: 24, max: 96, step: 2, unit: "px"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"--stepper-size": 64, "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"--stepper-size": 64, "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"--stepper-size": 64, "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
+  "tags": {
+    controls: [
+      {name: "max", label: "Limit", type: "range", min: 2, max: 12, step: 1, unit: "", group: "Behavior"},
+      {name: "ideas", label: "Ideas", type: "text", max: 120, group: "Behavior"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+    ],
+    presets: [
+      {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"max": 7, "ideas": "Wildlife, Long exposure, Drone, Street, Portraits, Macro", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
+      {name: "Soft", tint: ["#14614d", "#e9f0ea"], values: {"max": 7, "ideas": "Wildlife, Long exposure, Drone, Street, Portraits, Macro", "--rdev-accent": "#14614d", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#fafaf7", "--rdev-ink": "#17231f", "--rdev-radius": 14}},
+      {name: "Night", tint: ["#8ff0cf", "#1d2130"], values: {"max": 7, "ideas": "Wildlife, Long exposure, Drone, Street, Portraits, Macro", "--rdev-accent": "#8ff0cf", "--rdev-on-accent": "#0b1a17", "--rdev-paper": "#1d2130", "--rdev-ink": "#f1f3fb", "--rdev-radius": 6}},
+    ],
+  },
   "range": {
     controls: [
       {name: "default", label: "Marker", type: "range", min: 0, max: 100, step: 5, unit: "", group: "Behavior"},

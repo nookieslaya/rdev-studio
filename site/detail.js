@@ -19,6 +19,22 @@ await import('../elements/index.js')
 behaviors[path]?.connect($('.stage'))
 connectSide($('.side'), current)
 
+// A long name such as Combobox gets smaller letters instead of a break inside the word.
+const name = $('.title-row h1')
+function fitName() {
+  name.style.cssText = 'overflow-wrap:normal; min-width:0'
+  const room = name.clientWidth, width = name.scrollWidth
+  if (width > room) name.style.fontSize = Math.floor(parseFloat(getComputedStyle(name).fontSize) * room / width) + 'px'
+}
+document.fonts.load(getComputedStyle(name).font, name.textContent).then(fitName, fitName)
+// The page is still hidden here, so the first width arrives later.
+let room
+new ResizeObserver(([{contentRect}]) => {
+  if (contentRect.width === room) return
+  room = contentRect.width
+  requestAnimationFrame(fitName)
+}).observe(name.parentElement)
+
 // Follow the order the visitor last saw in the gallery.
 const order = readOrder(selected)
 const at = order.indexOf(selected)

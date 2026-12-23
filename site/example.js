@@ -10,6 +10,7 @@ export const tossWords = 'Lemon, Ginger, Sea salt, Lime, Pink grapefruit, Mint, 
 const samples = {
   default:'40', unit:'%', swatches:'#52ffc9 #9652ed #2962dc',
   'strap-text':'STUDIO',
+  max:'7', ideas:'Wildlife, Drone, Macro', shortcut:'k',
   '--holo-image':'linear-gradient(gold, violet)',
   '--rdev-accent':'#ff7a4d', '--rdev-error':'#ff8f8f', '--rdev-success':'#7fe0b8',
   'aria-label':'Switch the photo', angle:'30', message:'Enter a valid email address.'
@@ -17,7 +18,7 @@ const samples = {
 export const isFlag = row => row[2] === 'attribute present'
 export const isSlot = row => row[0].startsWith('slot')
 const isCss = row => row[0].startsWith('--') || row[2] === 'CSS property'
-export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? row[3]
+export const sample = row => isFlag(row) ? '' : samples[row[0]] ?? (row[0] === 'placeholder' && row[3] === 'none' ? 'Place or country' : row[3])
 
 export const componentName = key => key === 'fragment' ? 'FragmentCard' : key.replace(/(^|-)(\w)/g, (_, dash, letter) => letter.toUpperCase())
 
@@ -34,7 +35,7 @@ function reactProp(row, value) {
 const jsx = line => line.replace(/<!--(.*?)-->/g, '{/*$1*/}').replace(/<[^!>][^>]*>/g, tag => tag
   .replace(' class=', ' className=').replace(' for=', ' htmlFor=').replace(' srcset=', ' srcSet=').replace(/ tabindex="(\d)"/, ' tabIndex={$1}').replace(' crossorigin=', ' crossOrigin=').replace(' commandfor=', ' commandFor=').replace(/ autofocus(?=[ >])/, ' autoFocus')
   .replace(/ stroke-(width|linecap|linejoin)=/g, (_, name) => ' stroke' + name[0].toUpperCase() + name.slice(1) + '=')
-  .replace(' autocomplete=', ' autoComplete=').replace(/^(<input\b.* type="(?:range|color)".*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')
+  .replace(' autocomplete=', ' autoComplete=').replace(/ maxlength="(\d+)"/, ' maxLength={$1}').replace(' inputmode=', ' inputMode=').replace(/^(<input\b.* type="(?:range|color|number|text)".*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')
   .replace(/^<(img|br|hr|input)\b([^>]*?) ?\/?>$/, '<$1$2 />'))
 
 // `element` in a script stands for the custom element. Each technology reaches it in its own way.

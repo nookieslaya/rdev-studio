@@ -61,6 +61,20 @@ const content = {
 }
 
 const scenes = {
+  combobox: ['Type a name, a country or “sky”', `<div class="part-card"><strong>Where to?</strong><rdev-combobox placeholder="Place or country"><select name="place" aria-label="Where to?"><option value=""></option>
+      <optgroup label="Mountains"><option value="bromo" data-note="Indonesia" data-image="/photos/volcano-morning.webp">Mount Bromo</option><option value="etna" data-note="Italy" data-image="/photos/eruption.webp">Etna</option><option value="tatry" data-note="Poland" data-image="/photos/cabin.webp">Tatry, Zakopane</option></optgroup>
+      <optgroup label="Islands"><option value="acores" data-note="Portugal" data-image="/photos/wave.webp">Açores</option><option value="vatnajokull" data-note="Iceland" data-image="/photos/ice-cave.webp">Vatnajökull</option></optgroup>
+      <optgroup label="Night sky"><option value="tromso" data-note="Norway" data-image="/photos/aurora.webp">Tromsø</option><option value="atacama" data-note="Chile" data-image="/photos/milky-way.webp">Atacama</option><option value="kapadokya" data-note="Türkiye" data-image="/photos/balloons.webp">Kapadokya</option></optgroup>
+    </select></rdev-combobox></div>`],
+  calendar: ['Click two days or type “next weekend”', `<div class="part-card wide"><rdev-calendar><input type="date" name="from" aria-label="From"><input type="date" name="to" aria-label="To"></rdev-calendar></div>`],
+  command: ['Type, use the arrow keys and press Enter', `<div class="part-card bare"><rdev-command><button type="button" data-open-command>Open as a window</button><dialog aria-label="Commands" closedby="any"><div>
+      <section aria-label="Trip"><button type="button" value="weekend" data-words="dates book">Go next weekend <small>Fills in the calendar</small></button><button type="button" value="person">Add one more person <small>Up to 24</small></button><button type="button" data-page="place" data-words="destination where">Change the place <small>Bromo, Açores, Tromsø</small></button></section>
+      <section aria-label="Page"><button type="button" value="link" data-words="share url">Copy the link <small>Send it to a friend</small></button><button type="button" value="reset">Start over <small>Back to an empty plan</small></button></section>
+      <section aria-label="Place" data-page="place"><button type="button" value="bromo">Mount Bromo <small>Indonesia</small></button><button type="button" value="acores">Açores <small>Portugal</small></button><button type="button" value="tromso">Tromsø <small>Norway</small></button></section>
+    </div></dialog></rdev-command><p role="status"></p></div>`],
+  passcode: ['Type 246 810 for the right code, anything else is wrong', `<div class="part-card fit"><strong>Enter the code</strong><rdev-passcode><input name="code" aria-label="Six digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></rdev-passcode></div>`],
+  stepper: ['Click, hold, type or drag the number sideways', `<div class="part-card fit row"><rdev-stepper><input type="number" name="people" aria-label="People" min="1" max="24" value="2"></rdev-stepper><span>people</span></div>`],
+  tags: ['Pick an idea or type your own and press Enter', `<div class="part-card"><strong>Topics</strong><rdev-tags><input type="text" name="topics" aria-label="Topics" value="Sunrise, Hiking"></rdev-tags></div>`],
   tabs: ["Switch panels with Left and Right", `<div class="ui-demo"><rdev-tabs>${content.tabs.join("")}</rdev-tabs></div>`],
   menu: ["Open Actions with Down and dismiss with Escape", `<div class="ui-demo"><rdev-menu>${content.menu.join("")}</rdev-menu></div>`],
   drawer: ["Open Details and press Escape to return", `<div class="ui-demo"><rdev-drawer>${content.drawer.join("")}</rdev-drawer></div>`],
@@ -283,7 +297,8 @@ export function mountScene(name, el) {
   const scene = scenes[name]
   if (!scene) return
   const wrapper = document.createElement('div')
-  wrapper.className = 'scene ' + (name === 'tabs' ? 'studio-tabs' : name)
+  // The shared fields bring their own buttons, so they stay out of the common scene styles.
+  wrapper.className = scene[1].startsWith('<div class="part-card') ? 'part-scene' : 'scene ' + (name === 'tabs' ? 'studio-tabs' : name)
   wrapper.innerHTML = scene[1]
   document.querySelector('.hint span').textContent = scene[0]
   // Scenes with a slot get the element there; another one may already be part of the scene.

@@ -917,3 +917,29 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
   .tile-stage :is(.tabs-row i, .tabs-panel b, .mini-pill svg) { transition:translate .26s cubic-bezier(.22,.72,.2,1), width .26s, rotate .2s; }
   .tile-stage :is(.menu-mini, .drawer-mini) .ui-sheet { transition:translate .28s cubic-bezier(.22,.72,.2,1), opacity .2s; }
 }
+
+/* Combobox, Calendar, Command, Passcode, Stepper and Tags */
+.part-card { box-sizing:border-box; display:grid; gap:14px; width:min(92%,440px); margin:auto; padding:24px; border-radius:var(--rdev-radius); background:var(--rdev-paper); color:var(--rdev-ink); font:16px/1.45 Onest,system-ui; text-align:left; }
+.part-card.wide { width:min(94%,680px); }
+.part-card.bare { width:min(94%,600px); padding:0; background:none; color:white; }
+.part-card.fit { width:fit-content; max-width:94%; }
+.part-card.fit rdev-passcode { width:min(400px,72cqw); }
+.part-card.row { display:flex; justify-content:center; flex-wrap:wrap; align-items:center; gap:8px 18px; font-size:22px; }
+.part-card > strong { font-size:20px; font-weight:650; }
+.part-card > p { margin:0; min-height:1.5em; }
+.part-card [data-open-command] { min-height:44px; margin-bottom:12px; padding:0 18px; border-radius:var(--rdev-radius); background:var(--rdev-paper); color:var(--rdev-ink); font-weight:600; }
+.part-scene { display:grid; width:100%; min-height:100%; padding:24px 0; box-sizing:border-box; container-type:inline-size; }
+.tile-stage .part-mini { width:76cqw; --rdev-accent:#2b1036; --rdev-ink:#2b1036; --rdev-paper:#fff; --rdev-radius:0px; font:500 16px/1.35 Onest,system-ui; text-align:left; }
+.tile-stage .part-mini > * { width:100%; }
+.tile-stage .part-mini > rdev-stepper { width:auto; --stepper-size:17cqw; padding-inline:2cqw; }
+.tile-stage .calendar-mini rdev-calendar { padding:3cqw 4cqw 4cqw; background:white; font-size:max(11px,4cqw); }
+.tile-stage .calendar-mini :is(.rd-field,thead,.rd-turn) { display:none; }
+.tile-stage .calendar-mini .rd-pages { margin:0; }
+.tile-stage .calendar-mini caption { height:9cqw; line-height:9cqw; text-align:left; }
+.tile-stage .calendar-mini td { height:7.4cqw; padding:.4cqw 0; }
+.tile-stage .calendar-mini td button { height:6.6cqw; }
+.tile-stage .calendar-mini .rd-ribbon { inset-block:.4cqw; }
+.tile-stage .command-mini .rd-keys { display:none; }
+.tile-stage .command-mini section::before { display:none; }
+.tile-stage .command-mini .rd-field > input { height:48px; font-size:16px; }
+.tile-stage .command-mini .rd-field, .tile-stage .command-mini [role=option] { min-height:42px; }

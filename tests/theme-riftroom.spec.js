@@ -118,7 +118,8 @@ test('Riftroom shares the home logo, links, Effects menu and search', async ({pa
   await expect(page.locator('.open-search')).toBeVisible()
   const home = await header()
   await page.goto(url)
-  await expect(page.locator('.site-nav [aria-current]')).toHaveText('Themes')
+  // The theme is hidden for now, so nothing links to it.
+  await expect(page.locator('.site-header a[href*=themes], .site-nav a[href*=themes]')).toHaveCount(0)
   expect(await header()).toEqual(home)
   await page.locator('.menu-button').click()
   await expect(page.locator('#menu-panel')).toBeVisible()
