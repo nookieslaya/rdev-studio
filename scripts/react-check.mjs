@@ -1,13 +1,15 @@
 // Check the React code the site offers for copying, in a blank Vite + React project.
 // Run before a release: npm run test:react. It installs React and Vite in a temp folder only.
 import {execFileSync, spawn} from 'node:child_process'
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {chromium, webkit, firefox} from '@playwright/test'
 import {example, componentName, isSlot, sample} from '../site/example.js'
 import {properties} from '../site/props.js'
 import {firefoxOptions} from './firefox-home.mjs'
+import {sections} from '../site/sections.js'
+import {sectionCode} from '../site/section-code.js'
 
 const root = new URL('..', import.meta.url).pathname
 const dir = mkdtempSync(join(tmpdir(), 'rdev-react-'))
@@ -38,6 +40,23 @@ for (const key of keys) {
     writeFileSync(join(dir, 'src/examples', name + '.tsx'), code)
     names.push([name, key])
   }
+}
+// The ready sections, one component for each layout.
+const sectionFile = path => {
+  const file = join(root, 'examples/sections', path)
+  return existsSync(file) ? readFileSync(file, 'utf8') : undefined
+}
+let layouts = 0
+for (const [kind, {layouts: list}] of Object.entries(sections)) for (const layout of Object.keys(list)) {
+  const parts = {base: sectionFile('base.css'), ...Object.fromEntries(['html', 'css', 'js'].map(type => [type, sectionFile(`${kind}/${layout}.${type}`)]))}
+  const name = `Section${++layouts}Example`
+  writeFileSync(join(dir, 'src/examples', name + '.tsx'), sectionCode(parts, 'React')
+    .replace('export default function Section()', `export default function ${name}()`)
+    .replace('useRef(null)', 'useRef<any>(null)')
+    .replace('function connect(section)', 'function connect(section: any)')
+    .replace(/= (event|value) =>/g, '= ($1: any) =>'))
+  // Checked by the first element of the section.
+  names.push([name, parts.html.match(/<rdev-([\w-]+)/)[1]])
 }
 // The Riftroom "Get code" React tab, taken from its source.
 const files = readFileSync(join(root, 'site/riftroom-files.js'), 'utf8')
@@ -133,4 +152,4 @@ if (failures.length) {
   process.exit(1)
 }
 rmSync(dir, {recursive: true, force: true})
-console.log(`React check passed: ${keys.length} effects (plain and with every setting) and the Riftroom example, in Chromium, WebKit and Firefox.`)
+console.log(`React check passed: ${keys.length} effects (plain and with every setting), ${layouts} sections and the Riftroom example, in Chromium, WebKit and Firefox.`)

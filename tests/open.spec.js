@@ -5,7 +5,7 @@ import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
 import {readFileSync} from 'node:fs'
 import {test, expect, go, effects, openCode} from './helpers.js'
-import {retired} from '../site/catalog.js'
+import {isExample, retired} from '../site/catalog.js'
 
 const {version} = JSON.parse(readFileSync('package.json'))
 
@@ -98,7 +98,7 @@ test('templates offer complete projects and omit shadcn', async ({page}) => {
 
 test('registry lists standalone components for every effect', async ({request}) => {
   const {items} = await (await request.get('/r/registry.json')).json()
-  const names = [...effects.map(effect => effect.slug).filter(name => !['hero', 'preset'].includes(name)), ...Object.keys(retired)]
+  const names = [...effects.filter(effect => !isExample(effect)).map(effect => effect.slug), ...Object.keys(retired)]
   const theme = items.pop()
   expect(theme).toMatchObject({name:'riftroom', type:'registry:file'})
   const result = await (await request.get('/r/riftroom.json')).json()
@@ -188,7 +188,7 @@ function appearance(stage, slug) {
   })
 }
 
-for (const {slug} of effects.filter(effect => !['hero','preset'].includes(effect.slug) && !(effect.slug in examples))) {
+for (const {slug} of effects.filter(effect => !isExample(effect) && !(effect.slug in examples))) {
   test('export the live ' + slug + ' stage in both formats', async ({page}) => {
     await page.emulateMedia({reducedMotion:'reduce'})
     const posts = []

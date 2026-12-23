@@ -1,6 +1,7 @@
 import {artArea} from '../holo-card.js'
 import {addContent} from './content.js'
 import {properties} from '../props.js'
+import {sections, firstLayout} from '../sections.js'
 
 export const panels = {
   "tabs": {
@@ -1078,6 +1079,12 @@ Object.assign(panels, {
   },
 })
 
+// The switch above the preview picks the layout. Presets and Shuffle leave it alone.
+for (const [kind, {layouts}] of Object.entries(sections)) {
+  const forms = ['contact', 'call-to-action'].includes(kind)
+  panels[kind] = basic(forms ? [...base, 'error', 'error-soft'] : base, [{...choice('layout', 'Layout', layouts), content:true, keep:true, default:firstLayout(kind)}])
+}
+
 addContent(panels)
 
 // Presets keep library defaults for settings they do not name.
@@ -1088,7 +1095,7 @@ for (const [id, panel] of Object.entries(panels))
 // Scenes that fill the whole view: a different page background would not show.
 // Photo effects stand on the color of their preset. Seam and Fragment draw lines in that color.
 export const grounded = new Set('slats prism raster diorama halftone press bevel lenticular aperture peel holo card-fan stack'.split(' '))
-export const covered = new Set('roll shine hold burst press-button morph segment submit trace pointer tug glimpse trail roam toss wake peek sideways expand sidebar bento chapters curtain spill canopy squish reveal fold split pile beams drift badge fluid bubble contour warp aurora'.split(' '))
+export const covered = new Set('roll shine hold burst press-button morph segment submit trace pointer tug glimpse trail roam toss wake peek sideways expand sidebar bento chapters curtain spill canopy squish reveal fold split pile beams drift badge fluid bubble contour warp aurora'.split(' ').concat(Object.keys(sections)))
 
 export function settingsFor(id) {
   return panels[id].controls.map(control => {

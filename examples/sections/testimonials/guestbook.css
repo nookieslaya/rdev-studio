@@ -1,0 +1,8 @@
+.guestbook { columns: 3 260px; column-gap: 14px; padding: var(--room) max(var(--side), 50vw - 568px); }
+.guestbook h2 { break-inside: avoid; padding-bottom: 18px; }
+.guestbook figure { break-inside: avoid; margin-bottom: 14px; padding: 26px; border: 1px solid var(--line); border-radius: var(--rdev-radius); }
+.guestbook .pop { border-color: transparent; background: var(--rdev-pop); color: var(--rdev-on-pop); }
+.guestbook .dark { border-color: transparent; background: var(--rdev-accent); color: var(--rdev-on-accent); }
+.guestbook blockquote { font-size: clamp(22px, 2.2vw, 30px); font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
+.guestbook figcaption { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+.guestbook .pop rdev-avatar { --rdev-pop: var(--rdev-accent); --rdev-on-pop: var(--rdev-on-accent); }

@@ -1,0 +1,5 @@
+.postcards { padding: var(--room) max(var(--side), 50vw - 568px); }
+.postcards h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+.postcards rdev-carousel { --carousel-size: min(86%, 440px); }
+.postcards li, .postcards rdev-card { height: 100%; }
+.postcards blockquote { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }

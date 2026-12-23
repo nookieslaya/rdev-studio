@@ -1,0 +1,13 @@
+/* The width of a photo follows its proportions, so every row fills the page and no photo is cut. */
+.rows { display: grid; gap: 10px; padding: 10px; }
+.rows > div { display: flex; gap: 10px; }
+.rows rdev-drift { --ratio: 1.5; flex: var(--ratio) 1 0; min-width: 0; aspect-ratio: var(--ratio); border-radius: var(--rdev-radius); overflow: hidden; }
+.rows .wide { --ratio: 1.777; }
+.rows .broad { --ratio: 1.316; }
+.rows .square { --ratio: 1; }
+.rows .portrait { --ratio: .84; }
+@media (max-width: 800px) {
+  .rows > div { flex-wrap: wrap; }
+  .rows rdev-drift { flex-basis: calc(var(--ratio) * 110px); }
+  .rows rdev-drift:first-child { flex-basis: 100%; }
+}

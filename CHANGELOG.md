@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Twenty-four ready sections: Heroes, Features, Pricing, Testimonials, Galleries, FAQ, Contact and Call to Action, each with two to four layouts. They are built from the elements of the library. Pick a layout and colors on the page, then copy the whole section for HTML, React, Vue or Svelte.
+
+- The gallery section Templates is now called Sections. Its address stays the same.
+
 ## 0.44.1
 
 - Version 0.44.0 was not published. Its changes arrive with this one.

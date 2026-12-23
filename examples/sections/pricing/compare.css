@@ -1,0 +1,4 @@
+.compare { padding: var(--room) max(var(--side), 50vw - 568px); }
+.compare h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+.compare rdev-table { --table-space: 20px; }
+.compare caption { font-weight: 500; }

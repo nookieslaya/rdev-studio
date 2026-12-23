@@ -120,7 +120,7 @@
 .neighbours { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; --spill-color: var(--on-key); --spill-ink: var(--key); }
 .neighbours a { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--round); background-color: var(--key); color: var(--on-key); font-weight: 600; }
 
-#view { grid-area: view; position: relative; display: grid; grid-template: "stage stage" 1fr "hint tools" auto / minmax(0, 1fr) auto; min-width: 0; background: var(--paper); }
+#view { grid-area: view; position: relative; display: grid; grid-template: "layouts layouts" auto "stage stage" 1fr "hint tools" auto / minmax(0, 1fr) auto; min-width: 0; background: var(--paper); }
 #detail .stage { grid-area: stage; width: 100%; margin-inline: auto; height: auto; min-height: var(--stage-height); max-height: none; }
 #detail .stage::before, #detail .stage::after { content: none; }
 #detail .stage.flow-stage:not(:has(.scene:is(.arc, .bubble, .badge, .rotor, .fluid, .beams))) { height: 100%; }
@@ -311,7 +311,7 @@
   .tile-info h2 { font-size: var(--text-20); }
   .tile-info p { font-size: var(--text-14); }
   .tools { --rdev-button-width: 0px; }
-  #view { grid-template: "stage" 1fr "tools" auto "hint" auto / minmax(0, 1fr); }
+  #view { grid-template: "layouts" auto "stage" 1fr "tools" auto "hint" auto / minmax(0, 1fr); }
   .tools { justify-content: space-between; padding: 6px 8px; }
   .hint { padding: 0 16px 12px; }
   .stackblitz { width: 44px; justify-content: center; padding: 0; }
@@ -330,3 +330,17 @@
 
 /* Text that stays readable on the field color chosen in the panel. */
 .stage :is(rdev-color input[type=text], rdev-range label > *) { color: var(--field-ink, inherit); }
+
+/* Ready sections: a switch with the layouts above a page of its own. */
+.layouts { grid-area: layouts; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 10px 14px; }
+.layouts rdev-segment { --track: var(--hover); --pill: var(--key); --selected: var(--on-key); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.layouts rdev-segment button { flex: none; min-height: 40px; padding: 0 16px; font: 600 var(--text-15) Onest, system-ui, sans-serif; white-space: nowrap; }
+.layouts a { flex: none; color: inherit; font-size: var(--text-15); }
+#detail .stage.section-stage { position: relative; height: calc(var(--stage-height) + 60px); padding: 0; overflow: hidden; background: #fff; }
+.section-frame { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+#set-layout { display: none; }
+@media (max-width: 959.98px) {
+  #detail .stage.section-stage { height: min(640px, 78dvh); }
+  .layouts { flex-wrap: wrap; }
+}
+#detail .stage.section-stage.mini { position: fixed; }

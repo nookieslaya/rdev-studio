@@ -2,7 +2,7 @@ import { gift, heart } from './button-icons.js'
 import {holoCard} from './holo-card.js'
 import {glowCards, glowCard} from './glow-cards.js'
 
-export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Card effects', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', cursor:'Cursor', basics:'Basics', page:'Page parts', buttons:'Button effects', interface:'Interface', forms:'Forms', templates:'Templates'}
+export const categories = {photo:'Single photo', photos:'Multiple photos', cards:'Card effects', backgrounds:'Backgrounds', text:'Text', navigation:'Navigation', cursor:'Cursor', basics:'Basics', page:'Page parts', buttons:'Button effects', interface:'Interface', forms:'Forms', templates:'Sections'}
 export const triggers = {hover:'Hover', move:'Pointer movement', click:'Click and type', auto:'Plays by itself'}
 
 const photo = (name, alt, attributes = '') => `<img src="/photos/${name}.webp" alt="${alt}" ${attributes}>`
@@ -37,6 +37,14 @@ export const dockLinks = url => shortcuts.map(([,path],i) => {
 }).join('')
 
 export const effects = [
+  {slug:'heroes', title:'Heroes', category:'templates', trigger:'move', blurb:'Four openings, each built on one photo', terms:'landing page header section banner template', stage:'#ff8fb8', tile:`<div class="section-mini mini-peak" inert><strong>Higher</strong>${photo('peak','')}</div>`},
+  {slug:'features', title:'Features', category:'templates', trigger:'hover', blurb:'What people get, in three layouts', terms:'benefits services bento grid list section template', stage:'#7fd6c2', tile:`<div class="ui-mini part-mini mini-mosaic" inert><rdev-grid><article data-wide>${photo('cabin-2x','')}</article><article>We watch the sky</article><article>Boots in your size</article><article data-wide>People who live here</article></rdev-grid></div>`},
+  {slug:'pricing', title:'Pricing', category:'templates', trigger:'click', blurb:'Columns, a calculator and a comparison', terms:'plans price table tiers subscription section template', stage:'#3b55d9', tile:`<div class="ui-mini part-mini mini-plans" inert><article>Weekend<b>€310</b></article><article>Northern lights<b>€840</b></article><article>Long winter<b>€1,290</b></article></div>`},
+  {slug:'testimonials', title:'Testimonials', category:'templates', trigger:'click', blurb:'One big voice, postcards and a guest book', terms:'reviews quotes customers opinions section template', stage:'#2b1036', tile:`<div class="section-mini mini-voice" inert><p>You hear the glacier before you see it.</p><small>Leo, Blue ice</small></div>`},
+  {slug:'galleries', title:'Galleries', category:'templates', trigger:'move', blurb:'Even rows, a sideways walk and a pile', terms:'photos masonry album section template', stage:'#ffffff', tile:`<div class="section-mini mini-rows" inert><div>${photo('camp','')}${photo('fjord-lights','')}</div><div>${photo('husky','')}${photo('fire','')}</div><div>${photo('snow','')}${photo('canoe','')}${photo('ice-cave','')}</div></div>`},
+  {slug:'faq', title:'FAQ', category:'templates', trigger:'click', blurb:'Questions beside a heading, by topic or all open', terms:'questions answers accordion help section template', stage:'#9fd0ff', tile:`<div class="section-mini mini-faq" inert><strong>Good to know</strong><p>What if we see no lights?<i>×</i></p><p>Come back free that winter.</p><p>How cold does it get?<i>+</i></p><p>Can I come alone?<i>+</i></p></div>`},
+  {slug:'contact', title:'Contact', category:'templates', trigger:'click', blurb:'A form with a photo, or one very large address', terms:'form email address section template', stage:'#ffb98a', tile:`<div class="section-mini mini-mail" inert><small>A person will answer</small><strong>hello@<br>nordlys<br>.example</strong></div>`},
+  {slug:'call-to-action', title:'Call to Action', category:'templates', trigger:'hover', blurb:'Three endings that ask for one thing', terms:'cta banner newsletter sign up section template', stage:'#0c162a', tile:`<div class="section-mini mini-lights" inert><rdev-aurora level="0.45"></rdev-aurora><strong>Come and<br>look up</strong></div>`},
   {slug:'header', title:'Header', category:'page', trigger:'hover', blurb:'Links that move behind a Menu button when they do not fit', terms:'navbar navigation bar menu hamburger top sticky mobile', stage:'#c7b5ff', tile:`<div class="ui-mini part-mini header-mini" inert><rdev-header><header><a href="#">Nordlys</a><nav aria-label="Sample"><a href="#" aria-current="page">Trips</a><a href="#">Dates</a><a href="#">Prices</a></nav></header></rdev-header><strong>Nights worth<br>staying up for</strong></div>`},
   {slug:'footer', title:'Footer', category:'page', trigger:'hover', blurb:'Columns of links that wrap by themselves', terms:'bottom sitemap contact copyright', stage:'#1f6b57', tile:`<div class="ui-mini part-mini" inert><rdev-footer><footer><div><strong>Nordlys</strong></div><nav aria-label="Sample"><ul><li><a href="#">Trips</a></li><li><a href="#">Dates</a></li></ul></nav><small>Tromsø</small></footer></rdev-footer></div>`},
   {slug:'grid', title:'Grid', category:'page', trigger:'auto', blurb:'Equal columns, as many as fit', terms:'layout columns spacing gap bento', stage:'#ffd35c', tile:`<div class="ui-mini part-mini grid-mini" inert><rdev-grid><i data-wide></i><i></i><i></i><i data-wide></i></rdev-grid></div>`},
@@ -151,8 +159,9 @@ export const effects = [
   {slug:'fragment', title:'Fragment', category:'photo', trigger:'hover', blurb:'Scattered pieces snap into a photo', terms:'puzzle shatter lightning', stage:'#12283a', tile:`<rdev-fragment gap="16">${cabin}</rdev-fragment>`}
 ]
 
-// Templates are built from effects, so they do not count as effects.
-export const effectCount = effects.filter(effect => !['hero','preset'].includes(effect.slug)).length
+// Ready sections and forms are built from effects, so they do not count as effects.
+export const isExample = ({category, slug}) => category === 'templates' || slug === 'preset'
+export const effectCount = effects.filter(effect => !isExample(effect)).length
 
 const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const index = new Map(effects.map(effect => [effect, plain([effect.title, effect.blurb, effect.terms, categories[effect.category], 'rdev-' + effect.slug, effect.tile.match(/rdev-[\w-]+/)?.[0]].join(' '))]))

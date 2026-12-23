@@ -2,7 +2,7 @@ import {cpSync, readFileSync} from 'node:fs'
 import {basename, extname, resolve} from 'node:path'
 import {installCommand} from './site/command.js'
 import {properties} from './site/props.js'
-import {categories, effects, retired} from './site/catalog.js'
+import {categories, effects, isExample, retired} from './site/catalog.js'
 import {origin, homeUrl, galleryUrl, effectUrl} from './site/routes.js'
 
 const {name:packageName, version, description} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url)))
@@ -14,7 +14,6 @@ const gallery = {path:galleryUrl(), name:'gallery', title:'Effect gallery · rde
   description:'Browse live effects and filter native HTML elements for React, Vue and Svelte by category or interaction.'}
 
 const missing = {path:'/404.html', title:'Page not found · rdev/studio'}
-const isExample = ({category, slug}) => category === 'templates' || slug === 'preset'
 
 function detail(effect) {
   const {slug, title, blurb} = effect
@@ -87,7 +86,7 @@ function servePages(server, dev) {
       res.writeHead(308, {Location:pathname + '/' + search})
       return res.end()
     }
-    if (pathname === '/themes/riftroom/') return next()
+    if (['/themes/riftroom/', '/frame/'].includes(pathname)) return next()
     const moved = retired[pathname.match(/^\/effects\/([\w-]+)\/?$/)?.[1]]
     if (moved) {
       res.writeHead(308, {Location:effectUrl(moved.now)})

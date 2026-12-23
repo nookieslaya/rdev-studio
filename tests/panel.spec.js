@@ -1,4 +1,5 @@
-import { test, expect, go, clipboard, openCode } from './helpers.js'
+import { test, expect, effects, go, clipboard, openCode } from './helpers.js'
+import { isExample } from '../site/catalog.js'
 import { panels, settingsFor } from '../site/demos/panels.js'
 import { properties } from '../site/props.js'
 import { example } from '../site/example.js'
@@ -33,7 +34,7 @@ test('panel controls match the reference and presets', () => {
 })
 
 test('every element preset has code in each supported format', () => {
-  for (const [id, panel] of Object.entries(panels).filter(([id]) => !['hero','preset'].includes(id)))
+  for (const [id, panel] of Object.entries(panels).filter(([id]) => !isExample(effects.find(({ slug }) => slug === id))))
     for (const { values } of panel.presets)
       for (const format of ['HTML', 'React', 'Vue', 'Svelte']) {
         const set = Object.entries(values).filter(([, v]) => v != null && v !== false)

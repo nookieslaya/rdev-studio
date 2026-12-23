@@ -1,5 +1,6 @@
 import {fitFan} from '../fit-fan.js'
 import {mountTemplate, templateFiles} from './templates.js'
+import {isSection, mountSection, sectionFiles} from './sections.js'
 import {customize} from '../customize.js'
 import {panels} from './panels.js'
 import {content as sceneContent, ink} from './content.js'
@@ -31,6 +32,14 @@ const sources = import.meta.glob(
   },
 )
 const details = {
+  heroes: ['Four openings, each built on one strong photo and one idea: a peak in front of the headline, a wall as the page, a photo that grows as you scroll, and a choice of nights.', 'Pick a layout above, then scroll or click inside the preview.'],
+  features: ['Three ways to say what people get: a mosaic of cards, a story told hour by hour, and a plain list with large words.', 'Pick a layout above. Night by the hour moves as you scroll the preview.'],
+  pricing: ['Three price lists: joined columns with a switch, a calculator that adds up the trip, and a table that turns into cards on phones.', 'Pick a layout above, then change the room, the nights or the extras.'],
+  testimonials: ['Three ways to let guests speak: one large voice at a time, postcards you can swipe, and a full guest book.', 'Pick a layout above, then choose a guest or swipe the postcards.'],
+  galleries: ['Three galleries: rows that keep the shape of every photo, a sideways walk, and a pile of prints.', 'Pick a layout above, then scroll, or click the pile.'],
+  faq: ['Three ways to answer: questions beside a heading, questions sorted by topic, and short answers that are always open.', 'Pick a layout above, then open a question.'],
+  contact: ['Two ways to be reached: a form next to a photo, and one very large address.', 'Pick a layout above. Try to send the form empty to see its messages.'],
+  'call-to-action': ['Three endings for a page: one loud sentence, an invitation under moving northern lights, and a sign-up in one line.', 'Pick a layout above, then move the pointer over the lights.'],
   'flow': ["A ribbon of fine, glowing threads turns slowly behind your content.", "Move the sliders to shape the ribbon.", "flow-stage"],
   'autoplay': ["A drawn pointer moves your sliders to show what they do, and steps aside when someone takes over.", "Watch the pointer, then move a slider yourself.", "autoplay-stage"],
   'card-fan': ["Cards open like a hand. One light runs across all of them, and each foil catches it at its own angle.", "Move the pointer across the cards. On a phone, scroll the page.", "fan-stage card-fan-stage"],
@@ -62,6 +71,21 @@ const details = {
 }
 
 export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
+  if (isSection(name)) {
+    document.title = title + ' · rdev/studio'
+    document.querySelector('h1').textContent = title
+    document.querySelector('.intro p').textContent = details[name][0]
+    document.querySelector('.hint span').textContent = details[name][1]
+    const section = mountSection(name, title)
+    const update = customize(name, new Map(), section.apply)
+    section.bar.addEventListener('change', event => {
+      update({layout:event.detail.value})
+      const url = new URL(location.href)
+      url.searchParams.set('layout', event.detail.value)
+      history.replaceState(history.state, '', url)
+    })
+    return sectionFiles(name)
+  }
   const complete = name === 'hero' || name === 'preset'
   const el = complete ? mountTemplate(name) : document.createElement('rdev-' + name)
   document.title = title + ' · rdev/studio'

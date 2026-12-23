@@ -1,0 +1,6 @@
+.address { padding: var(--room) var(--side); background: var(--rdev-pop); color: var(--rdev-on-pop); }
+.address h2 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.02em; }
+.address .mail { display: block; margin: 18px 0 clamp(44px, 7vw, 96px); font: 700 clamp(26px, 8.4vw, 132px)/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.04em; text-decoration-thickness: .05em; text-underline-offset: .14em; }
+.address > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+.address p { max-width: 26ch; }
+.address rdev-avatar { --rdev-pop: var(--rdev-accent); --rdev-on-pop: var(--rdev-on-accent); display: block; margin-bottom: 10px; }

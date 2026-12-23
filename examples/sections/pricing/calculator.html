@@ -1,0 +1,31 @@
+<section class="section calculator">
+  <form>
+    <div class="choices">
+      <h2>Build your trip</h2>
+      <label for="nights">Nights</label>
+      <rdev-range chip><input id="nights" name="nights" type="range" min="2" max="7" value="3"></rdev-range>
+      <div class="people">
+        <rdev-stepper><input id="people" name="people" type="number" min="1" max="8" value="2"></rdev-stepper>
+        <label for="people">people</label>
+      </div>
+      <rdev-choice card>
+        <fieldset>
+          <legend>Extras</legend>
+          <label><input type="checkbox" name="extra" value="90" checked><span>Ice cave walk</span><small>€90 a person</small></label>
+          <label><input type="checkbox" name="extra" value="45"><span>Camera and tripod</span><small>€45 a person</small></label>
+        </fieldset>
+      </rdev-choice>
+    </div>
+    <div class="bill">
+      <h3>Your trip</h3>
+      <dl>
+        <div><dt class="stay">3 nights, 2 people</dt><dd class="base">€1,140</dd></div>
+        <div><dt>Extras</dt><dd class="extras">€180</dd></div>
+        <div><dt>Clothes and meals</dt><dd>Included</dd></div>
+      </dl>
+      <output><rdev-counter prefix="€" duration="500" value="1320">€1,320</rdev-counter></output>
+      <rdev-button size="large"><button type="submit">Hold these places</button></rdev-button>
+      <p>Nothing to pay today.</p>
+    </div>
+  </form>
+</section>

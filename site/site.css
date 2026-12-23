@@ -984,3 +984,37 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .tile-stage .command-mini section::before { display:none; }
 .tile-stage .command-mini .rd-field > input { height:48px; font-size:16px; }
 .tile-stage .command-mini .rd-field, .tile-stage .command-mini [role=option] { min-height:42px; }
+
+/* Tiles of the ready sections: small still scenes with the same colors. */
+.tile-stage:has(> .section-mini) { container-type: inline-size; }
+.section-mini { position: absolute; inset: 0; overflow: hidden; color: #2b1036; text-align: left; }
+.section-mini strong { display: block; font: 700 1em/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.04em; }
+.section-mini img { object-fit: cover; }
+.mini-peak strong { padding-top: 5cqw; font-size: 29cqw; line-height: .95; text-align: center; }
+.mini-peak img { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+.tile-stage .mini-mosaic rdev-grid { --grid-min: 20cqw; --grid-gap: 2cqw; }
+.tile-stage .mini-mosaic article { display: grid; align-items: end; height: 21cqw; box-sizing: border-box; padding: 2.4cqw; background: var(--rdev-paper); color: var(--rdev-ink); font: 650 max(12px, 3.8cqw)/1.1 "Funnel Display", system-ui, sans-serif; }
+.tile-stage .mini-mosaic article:nth-child(2) { background: var(--rdev-pop); }
+.tile-stage .mini-mosaic article:has(img) { padding: 0; }
+.tile-stage .mini-mosaic img { width: 100%; height: 21cqw; object-fit: cover; }
+.tile-stage .mini-plans { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; width: 84cqw; font-size: max(12px, 3.6cqw); }
+.tile-stage .mini-plans article { display: grid; gap: 3cqw; box-sizing: border-box; min-width: 0; padding: 6cqw 2.5cqw; background: var(--rdev-paper); color: var(--rdev-ink); }
+.tile-stage .mini-plans article:nth-child(2) { padding-block: 11cqw; background: var(--rdev-pop); color: var(--rdev-on-pop); }
+.mini-plans b { font: 700 7cqw/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.04em; }
+.mini-voice { display: grid; align-content: center; gap: 5cqw; padding: 8cqw; box-sizing: border-box; color: #fff; }
+.mini-voice p { margin: 0; font: 700 11cqw/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.035em; }
+.section-mini small { font-size: max(13px, 4cqw); }
+.mini-rows { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.2cqw; padding: 1.2cqw; box-sizing: border-box; background: #fff; }
+.mini-rows > div { display: flex; min-width: 0; gap: 1.2cqw; min-height: 0; }
+.mini-rows img { flex: 1.5 1 0; min-width: 0; height: 100%; }
+.mini-rows div:first-child img:last-child { flex-grow: 1; }
+.mini-mail { display: grid; align-content: center; gap: 4cqw; padding: 8cqw; box-sizing: border-box; }
+.mini-mail strong { font-size: 15.5cqw; }
+.mini-lights { color: #eef3fb; }
+.mini-lights rdev-aurora { position: absolute; inset: 0; }
+.mini-lights strong { position: absolute; bottom: 7cqw; left: 7cqw; font-size: 15cqw; }
+.mini-faq { padding: 6cqw; box-sizing: border-box; }
+.mini-faq strong { margin-bottom: 4cqw; font-size: 11cqw; }
+.mini-faq p { display: flex; justify-content: space-between; margin: 0; padding: 2.2cqw 0; border-top: 1px solid #2b103638; font: 650 max(12px, 4.4cqw)/1.2 Onest, system-ui, sans-serif; }
+.mini-faq p:nth-of-type(2) { margin-bottom: 2.2cqw; padding: 2.4cqw 3cqw; border: 0; background: #fff; font-weight: 500; }
+.mini-faq i { font-style: normal; }

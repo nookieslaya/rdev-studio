@@ -85,6 +85,7 @@ export function customize(id, values, apply, play) {
     dragging = null,
     grouped = false,
     changesOnly = false
+  const kept = (from) => Object.fromEntries(settings.filter((s) => s.keep).map((s) => [s.name, from[s.name]]))
   const snapshot = () => ({ state, origin, baseline })
   function restore(from, to) {
     if (!from.length) return
@@ -165,7 +166,7 @@ export function customize(id, values, apply, play) {
   }
   function render() {
     const preset = presets[comparing ? 0 : origin] ?? presets[0]
-    apply(serialize(comparing ? defaults : state), preset.name)
+    apply(serialize(comparing ? { ...defaults, ...kept(state) } : state), preset.name)
     $('#view').style.setProperty('--ground', preset.tint[0])
   }
   function update(patch, source, record = true, index) {
@@ -179,6 +180,8 @@ export function customize(id, values, apply, play) {
       origin = index
       baseline = next
     }
+    // The layout of a section is a choice of its own, not an edit of a preset.
+    baseline = { ...baseline, ...kept(next) }
     state = next
     $('[data-action=undo]').disabled = !undo.length
     $('[data-action=redo]').disabled = !redo.length
@@ -198,7 +201,7 @@ export function customize(id, values, apply, play) {
         input.parentElement.refresh?.()
       }
     }
-    const changed = settings.some((s) => state[s.name] !== s.default)
+    const changed = settings.some((s) => !s.keep && state[s.name] !== s.default)
     const diff = settings.filter((s) => state[s.name] !== baseline[s.name]).length
     $('#count').textContent =
       (presets[origin]?.name ?? 'Defaults') + (diff ? ' · ' + diff + (diff === 1 ? ' edit' : ' edits') : '')
@@ -309,7 +312,7 @@ export function customize(id, values, apply, play) {
     }
     if (a === 'restore') update(baseline)
     if (a === 'reset') {
-      update(presets[0].values, null, true, 0)
+      update({ ...presets[0].values, ...kept(state) }, null, true, 0)
       stage.querySelector('.preset-form')?.reset()
       const autoplay = stage.querySelector('.autoplay-demo')
       if (autoplay) {
@@ -322,13 +325,13 @@ export function customize(id, values, apply, play) {
       update({ [name]: baseline[name] })
       $('#set-' + name + ' button').focus()
     }
-    if (a.startsWith('preset')) update(presets[+a.slice(6)].values, null, true, +a.slice(6))
+    if (a.startsWith('preset')) update({ ...presets[+a.slice(6)].values, ...kept(state) }, null, true, +a.slice(6))
     if (a === 'play') play()
     if (a === 'shuffle') {
       const pick = (list) => list[Math.floor(Math.random() * list.length)]
       const patch = {}
       for (const s of settings) {
-        if (locks.has(s.name)) continue
+        if (s.keep || locks.has(s.name)) continue
         if (s.type === 'text') patch[s.name] = pick(presets).values[s.name]
         else if (s.type === 'range') {
           const [lo, hi] = s.shuffle || [s.min, s.max]
@@ -437,10 +440,12 @@ export function customize(id, values, apply, play) {
   })
 
   const params = new URLSearchParams(location.search)
-  state = settings.some((s) => params.has(s.name))
-    ? Object.fromEntries(settings.map((s) => [s.name, parse(s, params.get(s.name))]))
-    : presets[0].values
-  origin = presets.findIndex((p) => settings.every((s) => state[s.name] === p.values[s.name]))
+  const given = settings.filter((s) => params.has(s.name))
+  // A layout alone in the address keeps the first preset.
+  state = given.every((s) => s.keep)
+    ? { ...presets[0].values, ...Object.fromEntries(given.map((s) => [s.name, parse(s, params.get(s.name))])) }
+    : Object.fromEntries(settings.map((s) => [s.name, parse(s, params.get(s.name))]))
+  origin = presets.findIndex((p) => settings.every((s) => s.keep || state[s.name] === p.values[s.name]))
   baseline = presets[origin]?.values || defaults
   update({})
   return update

@@ -1,4 +1,5 @@
 import { test, expect, effects, go, openCode } from './helpers.js'
+import { isExample } from '../site/catalog.js'
 import { examples } from '../site/examples.js'
 import { example } from '../site/example.js'
 import { panels, settingsFor } from '../site/demos/panels.js'
@@ -30,7 +31,7 @@ test('every Customize setting of a short example changes its code', () => {
   }
 })
 
-for (const { slug } of effects.filter((e) => !['hero', 'preset'].includes(e.slug))) {
+for (const { slug } of effects.filter((e) => !isExample(e))) {
   test('plain HTML ' + slug, async ({ page }) => {
     await go(page, '/effects/' + slug + '/')
     await openCode(page, 'HTML')

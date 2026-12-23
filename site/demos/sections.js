@@ -1,0 +1,65 @@
+import {sectionCode, sectionCss} from '../section-code.js'
+import {sections, firstLayout} from '../sections.js'
+
+const files = import.meta.glob('../../examples/sections/**/*.{html,css,js}', {query:'?raw', import:'default', eager:true})
+const read = path => files['../../examples/sections/' + path]
+export const isSection = kind => kind in sections
+
+const parts = (kind, layout) => ({
+  base:read('base.css'),
+  ...Object.fromEntries(['html', 'css', 'js'].map(type => [type, read(`${kind}/${layout}.${type}`)]))
+})
+const chosen = (kind, values) => values.get('layout') in sections[kind].layouts ? values.get('layout') : firstLayout(kind)
+export const writeSection = (kind, technology, values) => sectionCode(parts(kind, chosen(kind, values)), technology, values)
+
+export const sectionFiles = kind => ({
+  ...Object.fromEntries(Object.keys(sections[kind].layouts).flatMap(layout =>
+    ['html', 'css', 'js'].map(type => [`${layout}.${type}`, read(`${kind}/${layout}.${type}`)]).filter(([, text]) => text))),
+  'base.css':read('base.css')
+})
+
+export const frameUrl = (kind, values) => '/frame/?' + new URLSearchParams([['section', kind], ...values])
+
+// What the frame draws. The styles come first, so the section never shows without them.
+export function drawSection(kind, values) {
+  const layout = chosen(kind, values), all = parts(kind, layout)
+  return {layout, html:all.html, css:sectionCss(all, values)}
+}
+
+// The preview is a page of its own: sections are made for a whole window, not for a box inside this one.
+export function mountSection(kind, title) {
+  const stage = document.querySelector('.stage')
+  const frame = Object.assign(document.createElement('iframe'), {title:`Preview: ${title}`})
+  frame.className = 'section-frame'
+  stage.classList.add('section-stage')
+  stage.querySelector('#art').replaceWith(frame)
+  // On a wide stage the section is laid out for a desktop window and scaled down.
+  new ResizeObserver(([{contentRect:{width, height}}]) => {
+    if (!width || !height) return
+    const wide = width > 500 ? Math.max(1280, width) : width
+    frame.style.width = wide + 'px'
+    frame.style.height = height * wide / width + 'px'
+    frame.style.scale = width / wide
+  }).observe(stage)
+
+  const {layouts} = sections[kind]
+  const bar = document.createElement('div')
+  bar.className = 'layouts'
+  bar.innerHTML = `<rdev-segment role="group" aria-label="Layout">${Object.entries(layouts).map(([id, name], index) =>
+    `<button type="button" value="${id}" aria-pressed="${!index}">${name}</button>`).join('')}</rdev-segment><a target="_blank" rel="noopener">Full size<span class="visually-hidden"> (opens in a new tab)</span></a>`
+  stage.before(bar)
+
+  let current
+  frame.addEventListener('load', () => { if (current) frame.contentWindow.draw?.(kind, current) })
+  return {
+    bar,
+    apply(values) {
+      current = new Map(values)
+      const layout = chosen(kind, values)
+      for (const button of bar.querySelectorAll('button')) if ((button.value === layout) !== (button.getAttribute('aria-pressed') === 'true')) button.setAttribute('aria-pressed', button.value === layout)
+      bar.querySelector('a').href = frameUrl(kind, current)
+      if (!frame.src) frame.src = frameUrl(kind, current)
+      else frame.contentWindow?.draw?.(kind, current)
+    }
+  }
+}

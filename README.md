@@ -42,6 +42,7 @@ Every effect has a live preview with controls, ready code and a guide. Open any 
 | [Page parts](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#page-parts) | 9 | Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty |
 | [Button effects](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#button-effects) | 9 | Roll, Shine, Press, Burst, Hold, Submit, Segment, Morph and Trace |
 | [Interface](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#interface) | 16 | Command, Tabs, Menu, Drawer, Dialog, Tooltip, Toast, Toss, Sideways, Bento, Chapters, Curtain, Spill, Reveal, Pile and Fold |
+| [Ready sections](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#ready-sections) | 24 layouts | Heroes, features, pricing, testimonials, galleries, questions, contact and calls to action |
 
 - **No runtime dependencies.** Import one effect or all of them.
 - **Made for every visitor.** Mouse, touch and keyboard work, and reduced motion is respected.

@@ -1,0 +1,4 @@
+.hours rdev-chapters { background: var(--rdev-paper); color: var(--rdev-ink); }
+.hours article { padding: 24px var(--side); }
+.hours time { font: 700 clamp(56px, 9vw, 130px)/1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.hours h2 { margin: 20px 0 10px; font-size: clamp(26px, 3vw, 42px); }

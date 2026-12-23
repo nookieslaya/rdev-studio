@@ -34,6 +34,21 @@ const says = (name, text, description) => [name, name.replace(/-(\w)/g, (_, lett
 
 const only = (...names) => basic.filter(([name]) => names.includes(name.slice(7)))
 
+// Every ready section takes its look from the same few variables.
+const sectionLook = [
+  ['--rdev-accent', null, 'color', '#2b1036', 'Strong color: the main button and the dark blocks.'],
+  ['--rdev-on-accent', null, 'color', '#ffffff', 'Text on the strong color.'],
+  ['--rdev-paper', null, 'color', '#ffffff', 'Background of the section.'],
+  ['--rdev-ink', null, 'color', '#2b1036', 'Color of the text and the lines.'],
+  ['--rdev-pop', null, 'color', '#ff8fb8', 'Bright color: the large fields and the block that slides in.'],
+  ['--rdev-on-pop', null, 'color', '#2b1036', 'Text on the bright color.'],
+  ['--rdev-radius', null, 'length', '0px', 'Corner radius of cards, photos and fields.'],
+]
+const sectionForm = [...sectionLook,
+  ['--rdev-error', null, 'color', '#b3203a', 'Color of an error.'],
+  ['--rdev-error-soft', null, 'color', '#ffb4c4', 'Background of an error.']
+]
+
 export const properties = {
   header: [
     ['sticky','sticky','attribute present','absent','Keeps the bar at the top while the page scrolls.'],
@@ -518,6 +533,8 @@ export const properties = {
     ['--fan-glow', null, 'color', 'transparent', 'Color of the light on the background.'],
     ['::part(glow)', 'CSS', '—', '—', 'The light behind the cards.']
   ],
+  heroes:sectionLook, features:sectionLook, pricing:sectionLook, testimonials:sectionLook, galleries:sectionLook, faq:sectionLook,
+  contact:sectionForm, 'call-to-action':sectionForm,
   hero: [
     ['--hero-background', null, 'color', '#0b1220', 'Background of the section.'],
     ['--hero-text', null, 'color', '#eef3fb', 'Color of the text.'],

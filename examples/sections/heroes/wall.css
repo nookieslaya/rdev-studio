@@ -1,0 +1,10 @@
+/* The colors come from the photo. With another photo, change them here. */
+.wall { position: relative; height: clamp(620px, 100svh, 1000px); overflow: clip; background: #fdc700; color: #171200; }
+.wall img { position: absolute; inset: 0; object-position: 100% 100%; }
+.wall > div { position: relative; display: grid; gap: 22px; justify-items: start; padding: clamp(28px, 4vw, 56px) var(--side); }
+.wall h1 { margin-left: -.05em; font-size: clamp(76px, 18.5vw, 330px); line-height: .82; letter-spacing: -.04em; }
+.wall p { max-width: 34ch; font-size: 20px; font-weight: 550; }
+.wall rdev-button { --rdev-accent: #171200; --rdev-on-accent: #fff; --rdev-pop: #fff; --rdev-on-pop: #171200; }
+@media (max-width: 800px) {
+  .wall h1 { font-size: 30vw; }
+}

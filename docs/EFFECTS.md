@@ -1052,3 +1052,22 @@ Supply a direct decorative SVG fallback and a stable aria-label. Menu uses aria-
 Use a uniform corner radius. Pointer entry sets the origin. Keyboard focus draws the outline.
 
 `--trace` (currentColor) — Trace color.
+
+## Ready sections
+
+Whole parts of a page, built from the elements above. They are not elements of the package: copy the code from the site or from `examples/sections` and change it as you like.
+
+| Section | Layouts |
+| --- | --- |
+| [Heroes](https://effects.rdev.website/effects/heroes/) | Peak, Yellow wall, Growing photo, Pick a night |
+| [Features](https://effects.rdev.website/effects/features/) | Mosaic, Night by the hour, Ledger |
+| [Pricing](https://effects.rdev.website/effects/pricing/) | Joined columns, Build your trip, Compare |
+| [Testimonials](https://effects.rdev.website/effects/testimonials/) | One big voice, Postcards, Guest book |
+| [Galleries](https://effects.rdev.website/effects/galleries/) | Even rows, Sideways walk, Pile of prints |
+| [FAQ](https://effects.rdev.website/effects/faq/) | Side by side, By topic, All open |
+| [Contact](https://effects.rdev.website/effects/contact/) | Photo and form, Big address |
+| [Call to Action](https://effects.rdev.website/effects/call-to-action/) | Shout, Under the lights, One line |
+
+Every section reads the same variables at the top of its CSS: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink`, `--rdev-pop`, `--rdev-on-pop` and `--rdev-radius`. Contact and Call to Action also read `--rdev-error` and `--rdev-error-soft`. Give all sections of a page the same values and they match.
+
+The forms check themselves in the browser. Sending and checking on the server is your part.

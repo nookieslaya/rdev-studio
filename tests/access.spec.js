@@ -20,6 +20,11 @@ for (const [width, height, deviceScaleFactor, look = 'block'] of [
       '/effects/hero/',
       '/effects/glow/',
       '/effects/preset/',
+      '/effects/heroes/',
+      '/effects/contact/',
+      '/frame/?section=pricing&layout=plans',
+      '/frame/?section=contact&layout=form',
+      '/frame/?section=faq&layout=beside',
     ]) {
       test(path, async ({ page: p }) => {
         await p.addInitScript(name => localStorage.setItem('rdev-look', name), look)

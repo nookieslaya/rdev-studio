@@ -32,7 +32,7 @@ function reactProp(row, value) {
 }
 
 // Examples are written as HTML. JSX names some attributes differently and closes every tag.
-const jsx = line => line.replace(/<!--(.*?)-->/g, '{/*$1*/}').replace(/<[^!>][^>]*>/g, tag => tag
+export const jsx = line => line.replace(/<!--(.*?)-->/g, '{/*$1*/}').replace(/<[^!>][^>]*>/g, tag => tag
   .replace(' class=', ' className=').replace(' for=', ' htmlFor=').replace(' srcset=', ' srcSet=').replace(/ tabindex="(\d)"/, ' tabIndex={$1}').replace(' crossorigin=', ' crossOrigin=').replace(' commandfor=', ' commandFor=').replace(/ autofocus(?=[ >])/, ' autoFocus')
   .replace(/ stroke-(width|linecap|linejoin)=/g, (_, name) => ' stroke' + name[0].toUpperCase() + name.slice(1) + '=')
   .replace(' autocomplete=', ' autoComplete=').replace(/ maxlength="(\d+)"/, ' maxLength={$1}').replace(' inputmode=', ' inputMode=').replace(/^(<input\b.* type="(?:range|color|number|text)".*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')

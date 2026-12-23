@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {build} from 'vite'
-import {effects, retired} from './site/catalog.js'
+import {effects, isExample, retired} from './site/catalog.js'
 import {origin, effectUrl} from './site/routes.js'
 import {componentName} from './site/example.js'
 import * as attributes from './react/attributes.js'
@@ -8,7 +8,7 @@ import * as attributes from './react/attributes.js'
 const {version} = JSON.parse(readFileSync('package.json'))
 const types = readFileSync('react/index.d.ts', 'utf8')
 const type = 'registry:component'
-const items = [...effects.filter(({slug}) => !['hero', 'preset'].includes(slug)), ...Object.entries(retired).map(([slug, effect]) => ({slug, ...effect}))]
+const items = [...effects.filter(effect => !isExample(effect)), ...Object.entries(retired).map(([slug, effect]) => ({slug, ...effect}))]
   .map(({slug:name, title, blurb:description}) => ({
     name, title, description, type, dependencies:[],
     files:['element.js', 'index.tsx'].map(file => {

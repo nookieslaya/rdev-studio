@@ -1,0 +1,17 @@
+.night { position: relative; height: clamp(640px, 100svh, 1000px); overflow: clip; background: #0b1220; color: #fff; }
+.night rdev-tabs { --tabs-color: var(--rdev-pop); --tabs-edge: #ffffff66; --tabs-gap: 0px; position: absolute; inset: 0; display: block; }
+.night rdev-tabs > div:first-child { position: absolute; inset: auto var(--side) 26px; z-index: 3; display: flex; overflow-x: auto; scrollbar-width: none; }
+.night rdev-tabs button { flex: 1 0 auto; min-height: 64px; padding: 0 18px 0 0; border: 0; background: none; color: #fff; font: 650 clamp(20px, 2vw, 30px)/1.1 "Funnel Display", system-ui, sans-serif; letter-spacing: -.02em; text-align: left; cursor: pointer; }
+.night .place:not([hidden]) { position: absolute; inset: 0; display: block; margin: 0; padding: 0; }
+.night .place::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 35%, #050a14d9), linear-gradient(75deg, #050a14b8, #0000 62%); }
+.night rdev-reveal { display: block; height: 100%; }
+.night p { position: absolute; right: var(--side); bottom: 132px; z-index: 2; text-align: right; }
+.night strong { display: block; font-size: 20px; }
+.night .over { position: absolute; bottom: 132px; left: var(--side); z-index: 2; display: grid; gap: 26px; justify-items: start; pointer-events: none; }
+.night .over rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; pointer-events: auto; }
+.night h1 { max-width: 9ch; }
+@media (max-width: 800px) {
+  .night p { inset: 24px 20px auto; text-align: left; }
+  .night .over { right: 20px; }
+  .night h1 { font-size: 52px; }
+}

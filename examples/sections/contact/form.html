@@ -1,0 +1,29 @@
+<section class="section reach">
+  <img src="/photos/cabin-2x.webp" alt="A lit cabin under the northern lights" loading="lazy">
+  <form>
+    <h2>Tell us when you are free</h2>
+    <rdev-field>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <p data-error>Enter your name.</p>
+    </rdev-field>
+    <rdev-field>
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" autocomplete="email" required>
+      <p data-hint>Only for this trip.</p>
+      <p data-error>Enter an address like you@example.com.</p>
+    </rdev-field>
+    <rdev-choice>
+      <fieldset>
+        <legend>I am thinking of</legend>
+        <label><input type="radio" name="trip" value="weekend" checked><span>A weekend</span></label>
+        <label><input type="radio" name="trip" value="longer"><span>A longer trip</span></label>
+      </fieldset>
+    </rdev-choice>
+    <rdev-field>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="3"></textarea>
+    </rdev-field>
+    <rdev-button size="large"><button type="submit">Send the message</button></rdev-button>
+  </form>
+</section>

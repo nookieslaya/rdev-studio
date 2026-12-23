@@ -1,0 +1,6 @@
+.walk, .walk rdev-sideways { background: var(--rdev-pop); color: var(--rdev-on-pop); }
+.walk h2 { box-sizing: border-box; align-self: center; width: min(80vw, 460px); padding-inline: var(--side); }
+.walk figure { margin-right: 28px; }
+.walk img { width: min(76vw, 780px); height: 64vh; }
+.walk figure:nth-of-type(even) img { width: min(70vw, 420px); }
+.walk figcaption { padding-top: 10px; }
