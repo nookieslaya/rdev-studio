@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.44.0
 
 - Nine page parts: Header, Footer, Grid, Carousel, Table, Breadcrumbs, Pagination, Skeleton and Empty. They wrap ordinary HTML, adapt to the space they get and share the look of the basics.
 
