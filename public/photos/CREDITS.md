@@ -37,3 +37,15 @@ The photos of the ready sections were published on Unsplash in 2014 and 2015, wh
 | `mug.webp` | Padurariu Alexandru | https://unsplash.com/photos/k0SwnevO_wk |
 | `galaxy.webp` | Greg Rakozy | https://unsplash.com/photos/oMpAz-DN-9I |
 | `trails.webp` | Anna Anikina | https://unsplash.com/photos/AtH9GMAkfPE |
+| `parka.webp` | Jordan Sanchez | https://unsplash.com/photos/sLraJyotfeY |
+
+These come from Wikimedia Commons, where their page confirms CC0 1.0.
+
+| File | Author | Source |
+| --- | --- | --- |
+| `houses.webp` | Jonatan Pie | https://commons.wikimedia.org/wiki/File:Something_green_in_the_sky_(Unsplash).jpg |
+| `canyon.webp` | Jonatan Pie | https://commons.wikimedia.org/wiki/File:Enlightened_(Unsplash).jpg |
+| `lights.webp` | Vincent Guth | https://commons.wikimedia.org/wiki/File:Northern_Lights_above_Iceland_(Unsplash).jpg |
+| `tromso.webp` | Adithya Ananth | https://commons.wikimedia.org/wiki/File:Green_Northern_Lights_Tromsø_(Unsplash).jpg |
+
+A number at the end of a name, as in `fire-2400.webp`, is the width of the same photo in another size.
