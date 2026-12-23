@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.42.1
 
 - Version 0.42.0 was not published. Its changes arrive with this one.
 
