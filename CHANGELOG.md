@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.41.2
 
 - The home page opens with Trail, which stays smooth on computers without a graphics card. Fluid comes second.
 
