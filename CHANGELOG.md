@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.45.0
 
 - Twenty-four ready sections: Heroes, Features, Pricing, Testimonials, Galleries, FAQ, Contact and Call to Action, each with two to four layouts. They are built from the elements of the library. Pick a layout and colors on the page, then copy the whole section for HTML, React, Vue or Svelte.
 
