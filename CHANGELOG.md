@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.41.0
 
 - The home page is new. Its opening switches between Fluid, Squish, Peek, Aurora and Trail, one photo shows five effects side by side, and every category has a live preview. Tune it by eye gives complete code for HTML, React, Vue and Svelte that looks exactly like the preview. The page for missing addresses has the same look.
 
