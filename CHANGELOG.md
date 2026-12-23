@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.41.1
 
 - The home page opens with Trail instead of Fluid on computers without a graphics card, where Fluid is slow. Fluid can still be chosen there. Version 0.41.0 was not published, so its changes arrive with this one.
 

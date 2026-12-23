@@ -1,6 +1,6 @@
 {
   "name": "@rdev-studio/styles",
-  "version": "0.41.0",
+  "version": "0.41.1",
   "description": "Interactive effects as native HTML elements.",
   "main": "./lib/index.js",
   "scripts": {
