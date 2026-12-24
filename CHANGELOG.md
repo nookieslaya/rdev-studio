@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.47.0
 
 - Flap, a dark look for 39 elements. Add `import '@rdev-studio/styles/flap'` and `look="flap"` on an element or on any parent: values sit on plates that turn over when they change. Two more color sets, `flap coal` and `flap pine`, and variables for your own. Pick it under Look on the page of an element.
 
