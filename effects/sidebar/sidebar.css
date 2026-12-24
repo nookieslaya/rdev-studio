@@ -1,12 +1,12 @@
 rdev-sidebar{display:flex;align-items:start}
 rdev-sidebar>:not(nav,[role=navigation],button,dialog){flex:1;min-width:0}
-rdev-sidebar :is(nav,[role=navigation]){position:relative;box-sizing:border-box;width:var(--sidebar-width,220px);padding:12px;background:white;min-height:100svh}
+rdev-sidebar :is(nav,[role=navigation]){position:relative;box-sizing:border-box;width:var(--sidebar-width,220px);padding:12px;background:var(--sidebar-paper,white);min-height:100svh}
 rdev-sidebar>:is(nav,[role=navigation]){position:sticky;top:0}
 rdev-sidebar :is(nav,[role=navigation]) :is(a,button,summary),rdev-sidebar>button{display:flex;align-items:center;gap:12px;padding:12px;position:relative;background:none;border:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 rdev-sidebar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
 rdev-sidebar :is(nav,[role=navigation])>i:first-child{position:absolute;left:12px;right:12px;top:0;height:44px;background:var(--sidebar-highlight,#dbeafe);border-radius:8px}
 rdev-sidebar>button,rdev-sidebar:not(:defined) :is(nav,[role=navigation]) button{display:none}
-rdev-sidebar>dialog{padding:0;margin:0;border:none;max-height:100dvh;height:100dvh;background:white;color:inherit}
+rdev-sidebar>dialog{padding:0;margin:0;border:none;max-height:100dvh;height:100dvh;background:var(--sidebar-paper,white);color:inherit}
 rdev-sidebar>dialog::backdrop{background:#10182788}
 
  rdev-sidebar:not([data-drawer])[rail]>:is(nav,[role=navigation]){width:var(--sidebar-rail-width,68px);z-index:3}

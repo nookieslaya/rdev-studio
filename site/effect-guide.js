@@ -1,4 +1,5 @@
 import {connectCopy} from './copy.js'
+import {flapped} from '../effects/flap/flap.js'
 
 export function command(text) {
   const box = document.createElement('div')
@@ -149,7 +150,8 @@ export function prose(target, content) {
 
 // One line per sentence. Texts that only repeat the Settings table (`--name` (default) …) are left out.
 export function renderGuide(list, key) {
-  const lines = guides[key].filter((text, index) => !index || !/^`[^`]+` \(/.test(text))
+  const looks = flapped.includes(key) ? ['For dark plates that turn over, import `@rdev-studio/styles/flap` and set `look="flap"` on this element or on any parent.'] : []
+  const lines = [...guides[key], ...looks].filter((text, index) => !index || !/^`[^`]+` \(/.test(text))
   for (const line of lines.flatMap(text => text.split(/(?<=[^.][.!?]) (?=[A-Z`])/))) {
     list.append(prose(document.createElement('li'), line))
   }

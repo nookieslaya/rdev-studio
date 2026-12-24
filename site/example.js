@@ -74,6 +74,15 @@ export const insides = key => read(key, new Map()).children.join('')
 
 function shortExample(key, technology, values, settings, look) {
   const parts = {...read(key, values), ...look}
+  // Another look goes on the box around the example, so its neighbors wear it too.
+  const worn = values.get('look')
+  if (worn && parts.wrap) {
+    settings = settings.filter(([, name]) => name !== 'look')
+    parts.css += `\n.${parts.wrap.match(/class="([\w-]+)/)[1]} { border-color: transparent; background: var(--rdev-ground); color: var(--rdev-ink); }`
+    // Light blocks of the scene would hide the light text.
+    parts.css = parts.css.replace('  .answer { padding: 14px 16px; border-radius: 14px; background: #b9d4f2; }\n', '').replaceAll('border-radius: 99px; background: #234f42; color: white;', 'border-radius: var(--rdev-radius); background: var(--rdev-accent); color: var(--rdev-on-accent);')
+    parts.wrap = parts.wrap.replace(/>$/, ` look="${worn}">`)
+  }
   const {markup, script, attributes, ref} = connect(key, technology, parts)
   const react = technology === 'React'
   const tag = react ? componentName(key) : `rdev-${key}`
@@ -101,9 +110,9 @@ function shortExample(key, technology, values, settings, look) {
   const element = parts.wrap ? [[write(markup.wrap)], ...pad(2, body), [`</${parts.wrap.match(/\w+/)[0]}>`]] : body
   // Svelte drops styles for attributes that are not in the markup, such as those the element adds itself.
   const css = pad(2, ((technology === 'Svelte' ? parts.css.replace(/&(\[data-[\w-]+\])/g, '&:global($1)') : parts.css).split('\n').map(line => [line, line.match(/^  (--rdev-[\w-]+):/)?.[1]])))
-  const load = [key, ...uses].map(name => `import '@rdev-studio/styles/${name}'`)
+  const load = [key, ...uses, ...(worn ? ['flap'] : [])].map(name => `import '@rdev-studio/styles/${name}'`)
   if (react) return [
-    ...plain([...(ref ? ["import { useRef } from 'react'"] : []), `import { ${[key, ...uses].map(componentName).join(', ')} } from '@rdev-studio/styles/react'`, '', 'export default function Example() {']),
+    ...plain([...(ref ? ["import { useRef } from 'react'"] : []), `import { ${[key, ...uses].map(componentName).join(', ')} } from '@rdev-studio/styles/react'`, ...(worn ? ["import '@rdev-studio/styles/flap'"] : []), '', 'export default function Example() {']),
     ...pad(2, plain(script)), ...(script.length ? [['']] : []),
     ...plain(['  return (', '    <>', '      <style>{`']), ...pad(6, css), ['      `}</style>'], [''],
     ...pad(6, element), ...plain(['    </>', '  )', '}'])

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Flap, a dark look for 39 elements. Add `import '@rdev-studio/styles/flap'` and `look="flap"` on an element or on any parent: values sit on plates that turn over when they change. Two more color sets, `flap coal` and `flap pine`, and variables for your own. Pick it under Look on the page of an element.
+
+- Table sorts also when you click the arrow next to a column name.
+
+- Sidebar takes `--sidebar-paper` for the background of the menu.
+
 ## 0.46.0
 
 - Three whole sites in a new gallery category, Pages: Company Site, Shop and App Panel, ten pages together. Click through them in the preview, pick colors and copy each page for HTML, React, Vue or Svelte.

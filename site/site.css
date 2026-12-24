@@ -881,7 +881,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .ui-demo rdev-drawer dialog p { margin:0 0 20px; color:#5b6158 }
 .scene .ui-demo rdev-drawer>dialog::backdrop {background:var(--drawer-veil)}
 .ui-demo rdev-tabs { --tabs-gap:12px; --tabs-color:#234f42 }
-.ui-demo rdev-tabs > :first-child button { background:none; padding:0 6px; border-radius:6px; color:#53594f }
+.ui-demo rdev-tabs:where(:not([data-flap])) > :first-child button { background:none; padding:0 6px; border-radius:6px; color:#53594f }
 /* Tabs, Menu and Drawer tiles: small Riftroom scenes. */
 .tile-stage .tabs-mini { gap:0; padding:3cqw 5cqw 5cqw; background:#fffef7; border-radius:4cqw; box-shadow:0 2cqw 6cqw #20251f14; }
 .tile-stage .tabs-row { position:relative; display:flex; gap:5cqw; width:100%; padding-bottom:2.4cqw; border-bottom:1px solid #e3e3da; color:#5b6158; font-size:4cqw; }
@@ -1031,3 +1031,14 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .mini-faq p { display: flex; justify-content: space-between; margin: 0; padding: 2.2cqw 0; border-top: 1px solid #2b103638; font: 650 max(12px, 4.4cqw)/1.2 Onest, system-ui, sans-serif; }
 .mini-faq p:nth-of-type(2) { margin-bottom: 2.2cqw; padding: 2.4cqw 3cqw; border: 0; background: #fff; font-weight: 500; }
 .mini-faq i { font-style: normal; }
+
+/* A chosen look brings its own ground. */
+.stage[look], .stage [data-ground] { border-color: transparent !important; background: var(--rdev-ground) !important; color: var(--rdev-ink) !important; }
+.stage[look]::before { content: none; }
+.stage[look] :is(.ui-demo :is(rdev-menu > button, [data-open-drawer], [data-close]), .rift > :not(rdev-toast) > button, .rift > rdev-press-button > button, .rift dialog button) { border-radius: 5px; background: var(--rdev-accent); color: var(--rdev-on-accent); }
+.stage[look] .answer { margin: 0; padding: 0; background: none; }
+.stage[look] .ui-demo rdev-drawer { --drawer-paper: initial; --drawer-ink: initial; }
+.stage[look] .ui-demo rdev-drawer dialog p { color: inherit; }
+.workspace:not(.worn) .looks, .workspace.worn :is(#Background, .presets:not(.looks), .settings section:not(:has(.row:not([hidden]))), details.quiet:not(:has(.row:not([hidden])))) { display: none; }
+.stage[look] .account:is(.button-study, .scene *) :is(aside, .plan, .danger) { border-color: transparent; background: var(--rdev-paper); color: var(--rdev-ink); }
+.stage[look] .button-study aside b { background: var(--rdev-accent); color: var(--rdev-on-accent); }

@@ -16,6 +16,8 @@ rdev-table th[data-number]:has(> [data-order])::before { margin-inline: 0 10px; 
 rdev-table th[aria-sort]:has(> [data-order])::after, rdev-table th[aria-sort]:has(> [data-order])::before { opacity: 1; }
 rdev-table th[aria-sort=ascending]:has(> [data-order])::after, rdev-table th[aria-sort=ascending]:has(> [data-order])::before { rotate: 225deg; vertical-align: -.02em; }
 rdev-table [aria-sort] { box-shadow: inset 0 -4px var(--accent); }
+/* The arrow must not take the click from the button under it. */
+rdev-table thead th::before, rdev-table thead th::after { pointer-events: none; }
 rdev-table [data-order]:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
 @media (hover: hover) { rdev-table tbody tr:hover > * { background-size: 100% 100%, auto; color: var(--on-pop); } rdev-table th:has(> [data-order]:hover) { background: var(--soft); } }
 /* With `stack` every row becomes a card on narrow screens. */

@@ -45,6 +45,8 @@ Every effect has a live preview with controls, ready code and a guide. Open any 
 | [Ready sections](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#ready-sections) | 24 layouts | Heroes, features, pricing, testimonials, galleries, questions, contact and calls to action |
 | [Ready pages](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#ready-pages) | 10 pages | A company site, a shop and an app panel |
 
+Set `look="flap"` on a parent and the basics, page parts and form elements inside turn into the dark plates of a departure board. [How Flap works](https://github.com/nookieslaya/rdev-studio/blob/main/docs/EFFECTS.md#flap).
+
 - **No runtime dependencies.** Import one effect or all of them.
 - **Made for every visitor.** Mouse, touch and keyboard work, and reduced motion is respected.
 - **Light on the page.** Animation stops off screen and in hidden tabs.

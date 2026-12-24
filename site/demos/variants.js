@@ -133,7 +133,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     }
     // The card around the element wears the same look.
     const card = el.closest('.part-card')
-    if (card) for (const [key, value] of current) if (key.startsWith('--rdev-')) card.style.setProperty(key, value)
+    if (card) for (const {name:key} of panels[name].controls) if (key.startsWith('--rdev-')) card.style.setProperty(key, current.get(key) ?? '')
+    wear(current.get('look'))
     if (name === 'dock') {
       const on = current.has('colorful')
       el.toggleAttribute('data-colorful', on)
@@ -155,7 +156,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     for (const target of new Set(targets)) {
       for (const {name:key, content} of panels[name].controls) {
         if (key === 'ink') target.style.color = current.get(key)
-        if (content && !key.startsWith('--')) continue
+        if (key === 'look' || content && !key.startsWith('--')) continue
         const value = current.get(key)
         if (key === '--bevel-color' && value === '#ffffff') target.style.removeProperty(key)
         else if (key.startsWith('--') || (name === 'seam' && key === 'gap')) target.style.setProperty(key, value ?? '')
@@ -174,6 +175,13 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     }
     if (name === 'fragment') el.setAttribute('aria-label', current.get('photo') === 'cabin'
       ? 'Join the photo of a cabin under the northern lights' : 'Join the photo of ' + el.querySelector('img').alt)
+  }
+  // Another look covers the whole scene, so everything around the element gets the ground of the look.
+  function wear(look) {
+    const stage = document.querySelector('.stage')
+    if (look) { import('../../elements/flap.js'); stage.setAttribute('look', look) }
+    else stage.removeAttribute('look')
+    for (let node = el.parentElement; node && stage.contains(node); node = node.parentElement) node.toggleAttribute('data-ground', !!look)
   }
   // Toss rebuilds its scene from the words, headline and shape, and picks a readable ink per pill color.
   let edited

@@ -1,4 +1,4 @@
-import { covered, grounded, panels, settingsFor } from './demos/panels.js'
+import { covered, grounded, flapColors, ownedByLook, panels, settingsFor } from './demos/panels.js'
 
 const paths = {
   Undo: 'M9 4 3 10l6 6M3 10h11q7 0 7 9',
@@ -95,6 +95,8 @@ export function customize(id, values, apply, play) {
     baseline = previous.baseline
     update(previous.state, null, false)
   }
+  const cardRow = (names, action, list) =>
+    `<div class="${names}" role="radiogroup" aria-label="Presets">${list.map((p, i) => button(action + i, p.name, `<span class="mini" aria-hidden="true" style="background:${bands(p.tint)}"></span>` + p.name, true)).join('')}</div>`
   const replayButton = replay ? button('play', 'Replay', icon('Replay') + '<span>Replay</span>') : ''
   const colors = [...new Set(presets.flatMap((p) => p.tint))].join(',')
   function row(s) {
@@ -106,7 +108,7 @@ export function customize(id, values, apply, play) {
         : type === 'color'
           ? `<rdev-color popup swatches="${colors}"><input type="color" ${attrs} ></rdev-color>`
           : type === 'choice'
-            ? `<rdev-select-motion><select ${attrs}>${Object.entries(options)
+            ? `<rdev-select-motion><select ${attrs}>${Object.entries(options).filter(([v]) => !v.startsWith('flap '))
                 .map(([v, o]) => `<option value="${v}">${o}</option>`)
                 .join('')}</select></rdev-select-motion>`
             : type === 'toggle'
@@ -128,7 +130,7 @@ export function customize(id, values, apply, play) {
   )
   $('.controls').innerHTML =
     `<div class="head"><h2>Customize</h2>${actionTip('undo', 'Undo', 'Undo')}${actionTip('redo', 'Redo', 'Redo')}${actionTip('shuffle', 'Shuffle', 'Shuffle')}${actionTip('reset', 'Reset all', 'Reset')}${actionTip('share', 'Copy link', 'Share')}</div>
-<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. <a href="#settings">How to use it</a> shows what to change.</p>`}${presets.length > 1 ? `<div class="presets" role="radiogroup" aria-label="Presets">${presets.map((p, i) => button('preset' + i, p.name, `<span class="mini" aria-hidden="true" style="background:${bands(p.tint)}"></span>` + p.name, true)).join('')}</div>` : ''}
+<div class="body">${visual.length ? '' : `<p class="note">This effect takes its look from your own content and CSS. <a href="#settings">How to use it</a> shows what to change.</p>`}${presets.length > 1 ? cardRow('presets', 'preset', presets) : ''}${settings.some((s) => s.name === 'look') ? cardRow('presets looks', 'look', flapColors) : ''}
 <div class="settings">${groups
       .map(
         (g) =>
@@ -151,6 +153,7 @@ export function customize(id, values, apply, play) {
     for (const s of settings) {
       const v = input[s.name]
       if (s.omitDefault && v === s.default) continue
+      if (input.look?.startsWith('flap') && ownedByLook(s)) continue
       if ((s.name === 'label' && id === 'autoplay' || s.name === 'message' || s.name === 'aria-label') && !v) continue
       if (v == null || v === false || (changes && v === s.default)) continue
       if (s.modes && v === 'colorful') {
@@ -189,6 +192,7 @@ export function customize(id, values, apply, play) {
     for (const s of settings) {
       const v = state[s.name]
       $('#set-' + s.name).classList.toggle('changed', v !== baseline[s.name])
+      $('#set-' + s.name).hidden = !!state.look?.startsWith('flap') && ownedByLook(s)
       for (const mode of s.modes || [])
         $('[data-action=mode-' + mode + ']').setAttribute('aria-pressed', mode === 'auto' ? v == null : v === mode)
       const input = field(s)
@@ -197,14 +201,16 @@ export function customize(id, values, apply, play) {
       if (source === s) continue
       if (s.type === 'toggle') input.checked = v
       else {
-        input.value = s.modes?.includes(v) ? s.default : (v ?? state[s.raw] ?? s.inherited ?? presets[0].values[s.name])
+        // The color sets of Flap are its presets.
+        input.value = s.name === 'look' ? v.split(' ')[0] : s.modes?.includes(v) ? s.default : (v ?? state[s.raw] ?? s.inherited ?? presets[0].values[s.name])
         input.parentElement.refresh?.()
       }
     }
+    $('.workspace').classList.toggle('worn', !!state.look?.startsWith('flap'))
     const changed = settings.some((s) => !s.keep && state[s.name] !== s.default)
     const diff = settings.filter((s) => state[s.name] !== baseline[s.name]).length
     $('#count').textContent =
-      (presets[origin]?.name ?? 'Defaults') + (diff ? ' · ' + diff + (diff === 1 ? ' edit' : ' edits') : '')
+      (flapColors.find((l) => l.value === state.look) ?? presets[origin] ?? { name: 'Defaults' }).name + (diff ? ' · ' + diff + (diff === 1 ? ' edit' : ' edits') : '')
     $('[data-action=restore]').parentElement.hidden = !diff
     compare.disabled = !changed
     if (!changed && comparing) hold(false)
@@ -326,6 +332,7 @@ export function customize(id, values, apply, play) {
       $('#set-' + name + ' button').focus()
     }
     if (a.startsWith('preset')) update({ ...presets[+a.slice(6)].values, ...kept(state) }, null, true, +a.slice(6))
+    if (/^look\d/.test(a)) update({ look: flapColors[+a.slice(4)].value })
     if (a === 'play') play()
     if (a === 'shuffle') {
       const pick = (list) => list[Math.floor(Math.random() * list.length)]
@@ -411,16 +418,22 @@ export function customize(id, values, apply, play) {
     if (!e.detail && !press) hold(!comparing)
   }
 
-  const cards = [...document.querySelectorAll('.controls .presets button[data-action]')]
+  const mainCards = [...document.querySelectorAll('.controls .presets:not(.looks) button[data-action]')]
+  const lookCards = [...document.querySelectorAll('.controls .looks button[data-action]')]
   function paint() {
+    lookCards.forEach((card, i) => {
+      const chosen = flapColors[i].value === state.look
+      card.tabIndex = chosen ? 0 : -1
+      card.setAttribute('aria-checked', chosen)
+    })
     const selected = settings.every((s) => state[s.name] === baseline[s.name]) ? origin : -1
-    cards.forEach((card, i) => {
+    mainCards.forEach((card, i) => {
       card.tabIndex = i === Math.max(0, origin) ? 0 : -1
       card.classList.toggle('modified', i === origin && selected < 0)
       card.setAttribute('aria-checked', i === selected)
     })
   }
-  cards.forEach((card, i) => {
+  for (const cards of [mainCards, lookCards]) cards.forEach((card, i) => {
     card.setAttribute('role', 'radio')
     card.onkeydown = (e) => {
       const delta = {

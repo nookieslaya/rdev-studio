@@ -405,6 +405,7 @@ Place a nav or role="navigation" before the page. Put link labels in spans besid
 - `duration` (290) — Menu motion in milliseconds. Range 0–2000.
 - `--sidebar-width` (220px) — Menu width. Range 140–400.
 - `--sidebar-rail-width` (68px) — Folded width. Range 48–140.
+- `--sidebar-paper` (white) — Menu background.
 - `--sidebar-highlight` (#dbeafe) — Active row color.
 - `--sidebar-highlight-ink` (currentColor) — Text color of the active row. Set it when the highlight is dark.
 - `open-label` (Open menu) — Accessible name for the open button.
@@ -818,6 +819,30 @@ Set progress.value from 0 to 100, or set max and use your own scale. Remove valu
 Combobox, Calendar, Passcode, Stepper, Tags and Command take their look from the same variables. Set them once on `:root` or on any parent: `--rdev-accent` (#006954), `--rdev-on-accent` (#ffffff), `--rdev-paper` (#ffffff), `--rdev-ink` (#1c2420) and `--rdev-radius` (10px). Every visible word can be replaced with a `-label` attribute, for example in another language.
 
 Menu, Dialog, Drawer, Toast, Tooltip, Tabs and Segment follow these variables too, once you set them. Hold and Submit take `--rdev-success` and `--rdev-error`. Their own variables, such as `--menu-paper`, come first.
+
+### Flap
+
+A dark look for the elements you already use. Every value sits on a plate with a hinge, and the plate turns over when the value changes: a sorted row, the next month, one more person. Import it once and name it on an element or on any parent.
+
+```html
+<section look="flap">
+  <rdev-label tone="good">On time</rdev-label>
+  <rdev-button><button type="button">Book the trip</button></rdev-button>
+</section>
+
+<script type="module">
+  import '@rdev-studio/styles/label'
+  import '@rdev-studio/styles/button'
+  import '@rdev-studio/styles/flap'
+</script>
+```
+
+- `look="flap"` is plum. `look="flap coal"` is gray with amber, `look="flap pine"` is green.
+- A parent with the look also gets a dark ground. Your own background wins. An element that wears the look alone needs a dark background around it.
+- `look="plain"` inside turns it off for that part.
+- Colors: `--flap-plate`, `--flap-ink`, `--flap-hinge`, `--flap-ground`, `--flap-dark` (text on a colored plate) and `--flap-1` to `--flap-5` (the colored plates).
+- It dresses the [Basics](#basics), the [Page parts](#page-parts) except Grid, and Combobox, Calendar, Passcode, Stepper, Tags, Command, Range, Color, Switch, Progress, Counter, Menu, Dialog, Drawer, Tooltip, Toast, Tabs, Segment, Submit, Hold, Fold, File Drop and Sidebar. Other effects stay as they are.
+- `import '@rdev-studio/styles'` does not include it. With reduced motion the plates change without turning.
 
 ### Combobox
 

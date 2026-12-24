@@ -14,6 +14,7 @@ for (const name of names) test(name + ' settings and reconnection', async ({page
   await page.setViewportSize({width:390,height:840})
   const host = await open(page,name)
   for (const [key,,type,fallback] of properties[name]) {
+    if (key === 'look') continue // It goes on the whole scene, see flap.spec.js.
     if (key === 'scroller') {
       await expect(host).toHaveAttribute(key,'.norda-scroll')
       continue

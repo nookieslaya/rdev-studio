@@ -18,6 +18,7 @@ for (const name of names) {
     const host = await open(page, name)
     const button = host.locator('button').first()
     for (const [key] of properties[name]) {
+      if (key === 'look') continue // It goes on the whole scene, see flap.spec.js.
       const field = page.locator('.settings [name="' + key + '"]')
       const expected = await field.evaluate(input => {
         if (input.type === 'color') input.value = '#356789'

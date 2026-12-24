@@ -9,6 +9,8 @@ Roll, Shine, Press Button, Hold, Submit, Segment and Trace accept
 // React supports the invoker command attributes that open Dialog, but its types may lag behind.
 declare module 'react' {
   interface ButtonHTMLAttributes<T> {commandFor?: string, command?: string}
+  // `flap`, `flap coal` or `flap pine` on an element or any parent. Import the `flap` module of the package once.
+  interface HTMLAttributes<T> {look?: string}
 }
 
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}

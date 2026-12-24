@@ -57,6 +57,7 @@
     "./diorama": "./lib/diorama.js",
     "./prism": "./lib/prism.js",
     "./slats": "./lib/slats.js",
+    "./flap": "./lib/flap.js",
     "./echo": "./lib/echo.js",
     "./ripple": "./lib/ripple.js",
     "./react": {

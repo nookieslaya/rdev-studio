@@ -1,6 +1,7 @@
 import {artArea} from '../holo-card.js'
 import {addContent} from './content.js'
 import {properties} from '../props.js'
+import {flapped} from '../../effects/flap/flap.js'
 import {sections, siteColors, firstLayout} from '../sections.js'
 
 export const panels = {
@@ -101,11 +102,11 @@ export const panels = {
   "combobox": {
     controls: [
       {name: "placeholder", label: "Placeholder", type: "text", max: 40},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"placeholder": "Place or country", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -118,11 +119,11 @@ export const panels = {
       {name: "count", label: "Count", type: "choice", options: {nights: "Nights", days: "Days"}, group: "Behavior"},
       {name: "sunday", label: "Start on Sunday", type: "toggle", group: "Behavior"},
       {name: "no-past", label: "Block past days", type: "toggle", group: "Behavior"},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"count": "nights", "sunday": false, "no-past": true, "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -134,11 +135,11 @@ export const panels = {
     controls: [
       {name: "inline", label: "Always open", type: "toggle", group: "Behavior"},
       {name: "placeholder", label: "Placeholder", type: "text", max: 40, group: "Behavior"},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"inline": true, "placeholder": "What do you want to do?", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -149,13 +150,13 @@ export const panels = {
   "passcode": {
     controls: [
       {name: "letters", label: "Letters", type: "toggle"},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-success", label: "Accepted", type: "color", group: "Look"},
-      {name: "--rdev-error", label: "Wrong", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-success", label: "Accepted", type: "color", group: "Colors"},
+      {name: "--rdev-error", label: "Wrong", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"letters": false, "--rdev-success": "#12684a", "--rdev-error": "#b3203a", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -166,11 +167,11 @@ export const panels = {
   "stepper": {
     controls: [
       {name: "--stepper-size", label: "Size", type: "range", min: 24, max: 96, step: 2, unit: "px"},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"--stepper-size": 64, "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -182,11 +183,11 @@ export const panels = {
     controls: [
       {name: "max", label: "Limit", type: "range", min: 2, max: 12, step: 1, unit: "", group: "Behavior"},
       {name: "ideas", label: "Ideas", type: "text", max: 120, group: "Behavior"},
-      {name: "--rdev-accent", label: "Accent", type: "color", group: "Look"},
-      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Look"},
-      {name: "--rdev-paper", label: "Paper", type: "color", group: "Look"},
-      {name: "--rdev-ink", label: "Ink", type: "color", group: "Look"},
-      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Look"},
+      {name: "--rdev-accent", label: "Accent", type: "color", group: "Colors"},
+      {name: "--rdev-on-accent", label: "Text on accent", type: "color", group: "Colors"},
+      {name: "--rdev-paper", label: "Paper", type: "color", group: "Colors"},
+      {name: "--rdev-ink", label: "Ink", type: "color", group: "Colors"},
+      {name: "--rdev-radius", label: "Corners", type: "range", min: 0, max: 26, step: 1, unit: "px", group: "Colors"},
     ],
     presets: [
       {name: "Block", tint: ["#2b1036", "#ffffff"], values: {"max": 7, "ideas": "Wildlife, Long exposure, Drone, Street, Portraits, Macro", "--rdev-accent": "#2b1036", "--rdev-on-accent": "#ffffff", "--rdev-paper": "#ffffff", "--rdev-ink": "#2b1036", "--rdev-radius": 0}},
@@ -435,6 +436,7 @@ export const panels = {
       {name: "duration", label: "Duration", type: "range", min: 0, max: 2000, step: 10, unit: "ms"},
       {name: "--sidebar-width", label: "Width", type: "range", min: 140, max: 400, step: 1, unit: "px"},
       {name: "--sidebar-rail-width", label: "Rail width", type: "range", min: 48, max: 140, step: 1, unit: "px"},
+      {name: "--sidebar-paper", label: "Paper", type: "color"},
       {name: "--sidebar-highlight", label: "Highlight", type: "color"},
       {name: "--sidebar-highlight-ink", label: "Highlight text", type: "color"},
       {name: "open-label", label: "Open label", type: "text"},
@@ -1002,7 +1004,7 @@ const lookNames = {'--rdev-accent':'Accent', '--rdev-on-accent':'Text on accent'
 function basic(names, controls = [], values = {}) {
   const colors = names.map(name => '--rdev-' + name)
   return {
-    controls:[...controls, ...colors.map(name => ({...(name === '--rdev-radius' ? range(name, lookNames[name], 0, 26) : color(name, lookNames[name])), group:'Look'}))],
+    controls:[...controls, ...colors.map(name => ({...(name === '--rdev-radius' ? range(name, lookNames[name], 0, 26) : color(name, lookNames[name])), group:'Colors'}))],
     presets:Object.entries(looks).map(([name, [tint, look]]) => ({name, tint, values:{...values, ...Object.fromEntries(colors.map(key => [key, look[key]]))}})),
   }
 }
@@ -1094,6 +1096,16 @@ for (const [kind, {layouts, site}] of Object.entries(sections)) {
 }
 
 addContent(panels)
+
+// Flap has its own colors and corners. The page of Sidebar is drawn for light colors only.
+export const flapColors = [
+  {name:'Plum', value:'flap', tint:['#1d1124', '#c7b5ff']},
+  {name:'Coal', value:'flap coal', tint:['#181a1e', '#ffb454']},
+  {name:'Pine', value:'flap pine', tint:['#10231f', '#b5efc6']},
+]
+export const ownedByLook = control => control.type === 'color' || ['--rdev-radius', '--avatar-radius', '--tabs-gap'].includes(control.name)
+for (const name of flapped) if (name !== 'sidebar')
+  panels[name].controls.unshift({...choice('look', 'Look', {none:'Normal', flap:'Flap', 'flap coal':'Coal', 'flap pine':'Pine'}), omitDefault:true, keep:true, group:panels[name].controls[0]?.group})
 
 // Presets keep library defaults for settings they do not name.
 for (const [id, panel] of Object.entries(panels))

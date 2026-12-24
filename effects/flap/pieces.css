@@ -1,0 +1,21 @@
+/* One turn: the old upper half falls over and becomes the new lower half. Counter gets these rules in its shadow root too. */
+.flap-turn { position: absolute; z-index: 2; inset: 0; perspective: 420px; border-radius: inherit; background: var(--hinge); pointer-events: none; }
+.flap-half { position: absolute; inset: 0 0 auto; height: 50%; overflow: hidden; border-radius: 5px 5px 0 0; }
+.flap-half.low { inset: auto 0 0; border-radius: 0 0 5px 5px; }
+.flap-face { position: absolute; box-sizing: border-box; inset: 0 0 auto; height: 200%; display: flex; align-items: center; white-space: nowrap; }
+.low > .flap-face { inset: auto 0 0; }
+/* One pixel lower, so the old text does not show along the hinge. */
+.flap-turn > .low { height: calc(50% - 1px); }
+.flap-turn > .low > .flap-face { height: calc(200% + 2px); }
+.flap-face, .flap { background: linear-gradient(var(--plate) 50%, color-mix(in srgb, var(--plate) 87%, #000) 0); }
+.flap-leaf { position: absolute; inset: 0 0 auto; height: 50%; transform-style: preserve-3d; transform-origin: 50% 100%; }
+.flap-leaf.up { inset: auto 0 0; transform-origin: 50% 0; }
+/* The clear outline and a back that reaches over the hinge: without them Firefox shows a line of the old plate. */
+.flap-leaf .flap-half { inset: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; }
+.flap-leaf .back { inset-block: 0 -1px; height: auto; transform: rotateX(180deg); transform-origin: 50% calc(50% - .5px); }
+.flap-leaf.up .back { inset-block: -1px 0; transform-origin: 50% calc(50% + .5px); }
+
+/* A row of single letters, each on its own plate. */
+.flaps { display: inline-flex; gap: .07em; }
+.flap { position: relative; display: grid; place-items: center; box-sizing: border-box; width: var(--flap-width, .78em); height: var(--flap-height, 1.24em); border-radius: .08em; color: var(--rdev-ink); font-style: normal; line-height: 1; font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) { .flap { border: 1px solid; } }

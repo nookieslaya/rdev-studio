@@ -1,0 +1,291 @@
+/* Plum, Coal and Pine. Any color can be changed on the element or on a parent. */
+[look~=flap] {
+  --flap-paper: var(--flap-plate, #38243f); --hinge: var(--flap-hinge, #150c1a); --chip-1: var(--flap-1, #c7b5ff); --chip-2: var(--flap-2, #ff8fb8); --chip-3: var(--flap-3, #ffd35c); --chip-4: var(--flap-4, #92e4bd); --chip-5: var(--flap-5, #9ecfff);
+  --rdev-ground: var(--flap-ground, #1d1124); --rdev-ink: var(--flap-ink, #fbf3ff); --rdev-on-accent: var(--flap-dark, #20102a);
+}
+[look~=flap][look~=coal] {
+  --flap-paper: var(--flap-plate, #30343b); --hinge: var(--flap-hinge, #0c0d10); --chip-1: var(--flap-1, #ffb454); --chip-2: var(--flap-2, #ff927c); --chip-3: var(--flap-3, #ffe48c); --chip-4: var(--flap-4, #a3e3b1); --chip-5: var(--flap-5, #a9d3ff);
+  --rdev-ground: var(--flap-ground, #181a1e); --rdev-ink: var(--flap-ink, #f5f6f8); --rdev-on-accent: var(--flap-dark, #1b1508);
+}
+[look~=flap][look~=pine] {
+  --flap-paper: var(--flap-plate, #23453c); --hinge: var(--flap-hinge, #06110e); --chip-1: var(--flap-1, #b5efc6); --chip-2: var(--flap-2, #ffab8f); --chip-3: var(--flap-3, #ffe27a); --chip-4: var(--flap-4, #86dccb); --chip-5: var(--flap-5, #c9d4ff);
+  --rdev-ground: var(--flap-ground, #10231f); --rdev-ink: var(--flap-ink, #eefaf4); --rdev-on-accent: var(--flap-dark, #0b1f1a);
+}
+[look~=flap][look~=flap] {
+  --rdev-paper: var(--flap-paper); --rdev-accent: var(--chip-1); --rdev-pop: var(--chip-3); --rdev-on-pop: var(--rdev-on-accent); --rdev-radius: 5px;
+  --rdev-success: var(--chip-4); --rdev-warning: var(--chip-3); --rdev-error: var(--chip-2);
+}
+/* Another look inside gets the ordinary colors back. */
+[look]:not([look~=flap]) { --rdev-paper: initial; --rdev-ink: initial; --rdev-accent: initial; --rdev-on-accent: initial; --rdev-pop: initial; --rdev-on-pop: initial; --rdev-ground: initial; --rdev-radius: initial; --rdev-success: initial; --rdev-warning: initial; --rdev-error: initial; }
+/* A part of the page gets the dark ground. Your own background wins. */
+:where([look~=flap]:not([data-flap])) { background-color: var(--rdev-ground); color: var(--rdev-ink); color-scheme: dark; }
+
+/* A plate has two halves, the lower one a little darker. `--plate` holds its color. */
+:is(rdev-table[data-flap] tbody :is(th, td), rdev-calendar[data-flap] :is(caption, [data-day]), rdev-label[data-flap], rdev-alert[data-flap], rdev-avatar[data-flap] > :not(img), rdev-tooltip[data-flap] [role=tooltip], rdev-toast[data-flap] > div:not([role]), rdev-tags[data-flap] .rd-chip, rdev-submit[data-flap] > :is(button, a), rdev-hold[data-flap] > :is(button, a)) {
+  background: linear-gradient(var(--plate) 50%, color-mix(in srgb, var(--plate) 87%, #000) 0);
+}
+
+/* The next color falls over the plate under the pointer, or when it is chosen. "rdev-falls" stands for the list in flap.js.
+   `:where` with a small constant weight lets the rules of single elements below win. */
+:where(rdev-falls):not(.a.b) {
+  --base: var(--rdev-paper); --fall: var(--chip-1); --fall-ink: var(--rdev-on-accent); --plate: var(--base);
+  position: relative; isolation: isolate; border-radius: 5px; background: linear-gradient(var(--base) 50%, color-mix(in srgb, var(--base) 87%, #000) 0); box-shadow: none; color: var(--rdev-ink); perspective: 420px; transition: translate .12s;
+}
+:where(rdev-falls):not(.a.b)::after {
+  content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(var(--fall) 50%, color-mix(in srgb, var(--fall) 87%, #000) 0);
+  transform-origin: 50% 0; rotate: x -100deg; opacity: 0; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s .28s;
+}
+:where(rdev-falls):not(.a.b):where([aria-pressed=true], [aria-current], [aria-selected=true]) { --base: var(--chip-1); color: var(--fall-ink); }
+:where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):active { --plate: var(--fall); color: var(--fall-ink); }
+:where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):active::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+@media (hover: hover) {
+  :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):hover { --plate: var(--fall); color: var(--fall-ink); }
+  :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):hover::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+}
+
+/* Button */
+rdev-button[data-flap] > :is(button, a) { --base: var(--chip-1); --fall: var(--chip-3); color: var(--rdev-on-accent); font-weight: 650; }
+rdev-button[data-flap][kind=quiet] > :is(button, a) { --base: var(--rdev-paper); --fall: var(--chip-1); color: var(--rdev-ink); }
+rdev-button[data-flap][kind=text] > :is(button, a) { --base: transparent; --fall: var(--rdev-paper); --fall-ink: var(--rdev-ink); background: none; color: var(--rdev-ink); text-decoration: underline; text-underline-offset: 5px; }
+rdev-button[data-flap][kind=danger] > :is(button, a) { --base: var(--chip-2); --fall: var(--rdev-ink); }
+/* While it works, a small card keeps turning. */
+rdev-button[data-flap] > [aria-busy=true]::before { width: .8em; height: 1.1em; border: 0; border-radius: 2px; background: linear-gradient(currentColor 47%, transparent 0 53%, currentColor 0); animation: rdev-flap-busy .9s infinite cubic-bezier(.5, 0, .3, 1); }
+@keyframes rdev-flap-busy { 0%, 25% { rotate: x 0deg; } 100% { rotate: x -180deg; } }
+
+/* Label and Alert: the tone is the color of the plate. */
+:is(rdev-label, rdev-alert)[data-flap] { --plate: color-mix(in srgb, var(--rdev-paper) 88%, var(--rdev-ink)); --ink: var(--rdev-ink); --tone-ink: var(--ink); color: var(--ink); }
+:is(rdev-label, rdev-alert)[data-flap][tone] { --ink: var(--rdev-on-accent); }
+:is(rdev-label, rdev-alert)[data-flap][tone=accent] { --plate: var(--chip-1); }
+:is(rdev-label, rdev-alert)[data-flap][tone=good] { --plate: var(--chip-4); }
+:is(rdev-label, rdev-alert)[data-flap][tone=warning] { --plate: var(--chip-3); }
+:is(rdev-label, rdev-alert)[data-flap][tone=bad] { --plate: var(--chip-2); }
+rdev-label[data-flap] { position: relative; min-height: 34px; padding: 3px 14px; font-size: 1em; font-weight: 650; white-space: nowrap; }
+
+/* Table: every cell is a plate. */
+rdev-table[data-flap] { border: 0; border-radius: 0; background: none; }
+rdev-table[data-flap] table { border-spacing: 4px; }
+rdev-table[data-flap] tbody :is(th, td) { --plate: var(--rdev-paper); position: relative; height: 54px; padding: 0 18px; border: 0; border-radius: 5px; background-size: auto; color: var(--rdev-ink); font-weight: 600; transition: none; }
+rdev-table[data-flap] tr > th:first-child { position: sticky; }
+rdev-table[data-flap] thead th { height: 44px; padding: 0 18px; border: 0; background: var(--table-ground, var(--rdev-ground)); color: color-mix(in srgb, var(--rdev-ink) 80%, var(--hinge)); }
+rdev-table[data-flap] thead th:has(> [data-order]:hover) { color: var(--rdev-ink); }
+rdev-table[data-flap] thead th[aria-sort] { box-shadow: none; color: var(--chip-3); }
+/* A label alone in a cell takes the whole plate. */
+rdev-table[data-flap] td:has(> rdev-label:only-child), rdev-table[data-flap] td:has(> rdev-label + .flap-turn) { padding: 0; }
+rdev-table[data-flap] td > rdev-label, .flap-face > rdev-label { display: flex; width: 100%; height: 54px; }
+@media (max-width: 560px) { rdev-table[data-flap]:not([stack]) :is(th, td), rdev-table[data-flap] td > rdev-label { padding-inline: 11px; } }
+@container (width < 560px) {
+  rdev-table[data-flap][stack] tbody tr { padding-block: 0 14px; border: 0; }
+  rdev-table[data-flap][stack] tbody :is(th, td) { height: auto; min-height: 46px; align-items: center; margin-bottom: 4px; }
+  rdev-table[data-flap][stack] tbody td:has(> rdev-label) { padding: 0 0 0 18px; }
+  rdev-table[data-flap][stack] td > rdev-label { width: auto; height: 46px; }
+  rdev-table[data-flap][stack][sortable] thead tr { border: 0; }
+}
+
+/* Fields stay calm: a dark slot to write in. Only the name turns. */
+:is(rdev-field[data-flap] :is(input, select, textarea), :is(rdev-combobox, rdev-calendar, rdev-tags)[data-flap] .rd-field, rdev-color[data-flap] input, rdev-range[data-flap] label) { border: 1px solid color-mix(in srgb, var(--rdev-ink) 46%, var(--hinge)); background-color: var(--hinge); box-shadow: none; color: var(--rdev-ink); color-scheme: dark; }
+:is(rdev-combobox, rdev-calendar, rdev-tags)[data-flap] .rd-field:focus-within { border-color: var(--chip-1); box-shadow: inset 0 0 0 1px var(--chip-1); }
+rdev-field[data-flap] > label { padding: 6px 14px 5px; border-radius: 5px 5px 0 0; }
+rdev-field[data-flap]:focus-within > label, rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label { --plate: var(--fall); color: var(--fall-ink); }
+rdev-field[data-flap]:focus-within > label::after, rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label { --fall: var(--chip-2); box-shadow: none; }
+rdev-field[data-flap] :is(input, select, textarea) { min-height: 54px; }
+rdev-field[data-flap] > label + :is(input, select, textarea) { margin-top: 0; }
+rdev-field[data-flap] :is(input, select, textarea):hover { border-color: var(--rdev-ink); }
+rdev-field[data-flap] :is(input, select, textarea):disabled { border-style: dotted; color: color-mix(in srgb, var(--rdev-ink) 62%, var(--hinge)); }
+rdev-field[data-flap] :is(input, select, textarea):is(:user-invalid, [aria-invalid=true]) { border-color: var(--chip-2); outline-color: var(--chip-2); }
+@supports (appearance: base-select) {
+  rdev-field[data-flap] select::picker(select) { padding: 4px; border: 0; background: var(--hinge); box-shadow: 0 18px 44px #0009; }
+  rdev-field[data-flap] select:not([multiple]) option { min-height: 48px; margin-bottom: 4px; padding-inline: 14px; border-radius: 5px; background: linear-gradient(var(--rdev-paper) 50%, color-mix(in srgb, var(--rdev-paper) 87%, #000) 0); font-weight: 600; transition: none; }
+  rdev-field[data-flap] select:not([multiple]) option:is(:hover, :focus-visible) { background: linear-gradient(var(--chip-1) 50%, color-mix(in srgb, var(--chip-1) 87%, #000) 0); background-size: auto; color: var(--rdev-on-accent); }
+}
+
+/* Choice: the chosen color falls over the box, or over the whole card. */
+rdev-choice[data-flap] input:is([type=checkbox], [type=radio]) { --base: var(--hinge); border: 1.5px solid color-mix(in srgb, var(--rdev-ink) 55%, var(--hinge)); perspective: 80px; }
+rdev-choice[data-flap] input[type=radio] { border-radius: 50%; }
+rdev-choice[data-flap] input:is(:checked, :indeterminate) { border-color: var(--chip-1); }
+rdev-choice[data-flap] input:is([type=checkbox], [type=radio]):is(:checked, [type=checkbox]:indeterminate)::after, rdev-choice[data-flap][card] label:has(:checked)::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-choice[data-flap][card] label { --fall: var(--chip-3); }
+rdev-choice[data-flap][card] label:has(:checked) { color: var(--fall-ink); }
+rdev-choice[data-flap][card] label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 1px var(--rdev-ink); }
+
+/* Switch: the thumb turns over to the other side, like a page. */
+rdev-switch[data-flap] { --switch-on: var(--chip-4); --switch-off: var(--hinge); --switch-thumb: var(--rdev-on-accent); }
+rdev-switch[data-flap] input[role=switch] { width: 54px; height: 30px; border-radius: 5px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rdev-ink) 55%, var(--hinge)); }
+rdev-switch[data-flap] input::before { inset: 4px 50% 4px 4px; border-radius: 3px 0 0 3px; background: var(--rdev-ink); clip-path: none; transform-origin: 100% 50%; }
+rdev-switch[data-flap] input:checked::before { inset: 4px 50% 4px 4px; rotate: y 180deg; background: var(--rdev-on-accent); }
+rdev-switch[data-flap] input::after { inset: 4px 50% 4px 4px; }
+rdev-switch[data-flap] input:checked::after { left: 50%; right: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  rdev-switch[data-flap][data-running] input::before, rdev-switch[data-flap][data-running] input:checked::before { transition: rotate .32s cubic-bezier(.3, .2, .3, 1.15), background .1s .14s; }
+  rdev-switch[data-flap][data-running] input::after, rdev-switch[data-flap][data-running] input:checked::after { transition: left 0s .16s, right 0s .16s, clip-path 0s .16s, background 0s .16s; }
+}
+
+/* Range, Color and Progress */
+rdev-range[data-flap] { --range-fill: linear-gradient(var(--chip-1) 50%, color-mix(in srgb, var(--chip-1) 87%, #000) 0); --range-thumb: linear-gradient(var(--rdev-ink) 50%, color-mix(in srgb, var(--rdev-ink) 80%, #000) 0); }
+rdev-range[data-flap] i { height: 8px; border-radius: 2px; background: linear-gradient(var(--chip-1) 0 0) left / var(--position) 100% no-repeat var(--hinge); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rdev-ink) 46%, var(--hinge)); }
+rdev-range[data-flap] i:after { width: 16px; height: 26px; border-radius: 3px; box-shadow: 0 2px 5px #0007; }
+rdev-color[data-flap] > span[popover] { border: 0; border-radius: 5px; background: var(--hinge); color: var(--rdev-ink); }
+rdev-progress[data-flap] { --progress-fill: var(--chip-1); --progress-done: var(--chip-4); border-radius: 3px; background: var(--hinge); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rdev-ink) 46%, var(--hinge)); }
+rdev-progress[data-flap] progress { height: 16px; }
+rdev-progress[data-flap] progress:not(:indeterminate) + span { background: linear-gradient(var(--progress-fill) 50%, color-mix(in srgb, var(--progress-fill) 87%, #000) 0); }
+rdev-progress[data-flap] progress + span.finished { background: linear-gradient(var(--progress-done) 50%, color-mix(in srgb, var(--progress-done) 87%, #000) 0); }
+
+/* Calendar: every day is a plate, chosen days show the color under it. */
+rdev-calendar[data-flap] .rd-ribbon { display: none; }
+rdev-calendar[data-flap] table { border-collapse: separate; border-spacing: 4px; }
+rdev-calendar[data-flap] caption { --plate: var(--rdev-paper); position: relative; left: 50%; width: fit-content; height: 40px; margin: 2px 0; translate: -50%; padding: 0 18px; border-radius: 5px; line-height: 40px; }
+rdev-calendar[data-flap] td { position: relative; height: 44px; padding: 0; border-radius: 5px; background: none; }
+rdev-calendar[data-flap] td:not(:has(button)) { background: color-mix(in srgb, var(--rdev-paper) 26%, transparent); }
+rdev-calendar[data-flap] [data-day] { --plate: var(--rdev-paper); height: 44px; border-radius: 5px; color: var(--rdev-ink); font-weight: 600; }
+rdev-calendar[data-flap] [data-day]:is([aria-pressed=true], [data-in]) { --plate: var(--chip-1); color: var(--rdev-on-accent); }
+rdev-calendar[data-flap] [data-day][data-end] { --plate: var(--chip-3); color: var(--rdev-on-accent); }
+rdev-calendar[data-flap] [data-day][aria-disabled=true] { --plate: color-mix(in srgb, var(--rdev-paper) 60%, var(--hinge)); opacity: 1; color: color-mix(in srgb, var(--rdev-ink) 46%, var(--rdev-paper)); }
+rdev-calendar[data-flap] .rd-turn { position: absolute; }
+rdev-calendar[data-flap] .rd-presets button { min-height: 40px; }
+
+/* Stepper and Passcode: a letter on every plate. */
+rdev-stepper[data-flap] { grid-template-columns: auto auto auto; gap: .09em; align-items: center; background: none; letter-spacing: 0; line-height: 1.24; }
+rdev-stepper[data-flap] .rd-reel { display: none; }
+rdev-stepper[data-flap] .flaps { grid-area: 1 / 2; pointer-events: none; }
+rdev-stepper[data-flap] .flap { --plate: var(--rdev-paper); }
+rdev-stepper[data-flap][data-typing] .flaps { visibility: hidden; }
+rdev-stepper[data-flap]:defined > input { width: 0; min-width: 100%; height: 100%; }
+rdev-stepper[data-flap] > button { --fall: var(--chip-4); width: .78em; height: 1.24em; border-radius: .08em; }
+rdev-stepper[data-flap] > button:first-of-type { --fall: var(--chip-2); }
+rdev-stepper[data-flap] > button:first-of-type::after { transform-origin: 50% 100%; rotate: x 100deg; }
+rdev-stepper[data-flap] > button[aria-disabled=true] { opacity: .45; }
+rdev-passcode[data-flap] .rd-slots { visibility: hidden; height: calc(var(--slot) * 1.5); }
+rdev-passcode[data-flap] > .flaps { --slot: min(76px, (100cqi - 26px - 6px * (var(--count) - 1)) / var(--count)); --flap-width: var(--slot); --flap-height: calc(var(--slot) * 1.5); grid-area: 1 / 1; gap: 6px; font-size: calc(var(--slot) * .86); font-weight: 700; pointer-events: none; }
+rdev-passcode[data-flap] .flap { --plate: var(--rdev-paper); }
+rdev-passcode[data-flap] .flap[data-gap] { margin-right: 10px; }
+rdev-passcode[data-flap]:is([data-state=done], [data-state=wrong]) .flap { --plate: var(--chip-4); color: var(--rdev-on-accent); }
+rdev-passcode[data-flap][data-state=wrong] .flap { --plate: var(--chip-2); }
+rdev-passcode[data-flap][data-disabled] .flaps { opacity: .5; }
+/* The next plate to fill hangs open and shows its color. */
+rdev-passcode[data-flap] .flap[data-open] { background: linear-gradient(var(--plate) 50%, var(--fall) 0); perspective: 420px; }
+rdev-passcode[data-flap] .flap[data-open]::after { content: ''; position: absolute; inset: 50% 0 0; border-radius: 0 0 .08em .08em; background: color-mix(in srgb, var(--plate) 87%, #000); transform-origin: 50% 0; rotate: x 52deg; }
+rdev-passcode[data-flap][data-state=busy]:not([data-away]) .flap { animation: rdev-flap-nod .84s calc(var(--i) * .09s) infinite cubic-bezier(.4, 0, .3, 1); transform-origin: 50% 0; }
+@keyframes rdev-flap-nod { 0%, 55%, 100% { rotate: x 0deg; } 25% { rotate: x 48deg; } }
+rdev-counter[data-flap] { --plate: var(--rdev-paper); }
+
+/* Lists: every row is a plate, the active one shows its color. */
+:is(rdev-command, rdev-combobox)[data-flap] .rd-marker { display: none; }
+rdev-command[data-flap] dialog { border-radius: 10px; background: var(--hinge); color-scheme: dark; }
+rdev-command[data-flap] .rd-field, rdev-command[data-flap] .rd-field:focus-within { border: 0; background: none; }
+rdev-command[data-flap] [role=listbox] { padding: 0 8px; }
+/* The list moves for someone who types, not while the page loads. */
+rdev-command[data-flap]:not(:focus-within) [role=listbox] { transition: none; }
+rdev-command[data-flap] section::before { padding: 14px 8px 8px; }
+rdev-command[data-flap] .rd-keys { border: 0; }
+rdev-combobox[data-flap] [role=listbox] { padding: 0 6px 2px; background: var(--hinge); box-shadow: 0 18px 44px #0009; color-scheme: dark; }
+:is(rdev-command, rdev-combobox)[data-flap] [role=option] { --chip: var(--chip-1); position: relative; isolation: isolate; align-items: center; min-height: 52px; margin-bottom: 4px; border-radius: 5px; background: linear-gradient(var(--rdev-paper) 50%, color-mix(in srgb, var(--rdev-paper) 87%, #000) 0); perspective: 700px; transform-origin: 50% 0; }
+rdev-combobox[data-flap] .rd-group { padding: 12px 10px 8px; }
+rdev-combobox[data-flap] .rd-group:first-child, rdev-combobox[data-flap] .rd-marker + [role=option] { margin-top: 6px; }
+rdev-command[data-flap] [role=option] small { color: inherit; }
+rdev-command[data-flap] [data-everywhere] [data-path]::before { content: ''; }
+:is(rdev-command, rdev-combobox)[data-flap] [role=option]::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(var(--chip) 50%, color-mix(in srgb, var(--chip) 87%, #000) 0); transform-origin: 50% 0; rotate: x -100deg; opacity: 0; transition: rotate .24s cubic-bezier(.3, 0, .2, 1), opacity 0s .24s; }
+:is(rdev-command[data-flap] [role=option][aria-selected=true], rdev-combobox[data-flap] [role=option][data-active]) { color: var(--rdev-on-accent); }
+:is(rdev-command[data-flap] [role=option][aria-selected=true], rdev-combobox[data-flap] [role=option][data-active])::before { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-combobox[data-flap] [role=option][data-active] > span { color: inherit; }
+rdev-command[data-flap] kbd { background: color-mix(in srgb, currentColor 16%, transparent); }
+[data-flap] [role=option]:nth-child(5n + 2) { --chip: var(--chip-2); --row: 1; } [data-flap] [role=option]:nth-child(5n + 3) { --chip: var(--chip-3); --row: 2; }
+[data-flap] [role=option]:nth-child(5n + 4) { --chip: var(--chip-4); --row: 3; } [data-flap] [role=option]:nth-child(5n) { --chip: var(--chip-5); --row: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(rdev-command, rdev-combobox)[data-flap] [role=option] { transition: rotate .34s cubic-bezier(.2, .9, .25, 1) calc(var(--row, 0) * 32ms), opacity .12s calc(var(--row, 0) * 32ms); }
+  @starting-style { :is(rdev-command, rdev-combobox)[data-flap] [role=option]:not([hidden]) { rotate: x -88deg; opacity: 0; } }
+}
+
+/* Menu, Dialog, Drawer, Tooltip and Toast */
+rdev-menu[data-flap] > [role=menu] { padding: 4px; border: 0; border-radius: 7px; background: var(--hinge); color: var(--rdev-ink); box-shadow: 0 18px 44px #0009; color-scheme: dark; }
+rdev-menu[data-flap] [role=menuitem] { min-height: 46px; padding-inline: 14px; font-weight: 600; }
+rdev-menu[data-flap] [role=menuitem]:not(:last-child) { margin-bottom: 4px; }
+rdev-menu[data-flap] [role=menuitem]:is(:focus, :hover) { background: linear-gradient(var(--base) 50%, color-mix(in srgb, var(--base) 87%, #000) 0); color: var(--fall-ink); }
+rdev-menu[data-flap] [role=menuitem]:focus::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-menu[data-flap] [data-danger] { --fall: var(--chip-2); color: var(--chip-2); }
+rdev-menu[data-flap] hr { margin: 0; border: 0; height: 4px; }
+rdev-dialog[data-flap] dialog { border-radius: 8px; background: var(--dialog-paper, var(--rdev-ground)); color-scheme: dark; box-shadow: 0 32px 90px #000a; }
+rdev-dialog[data-flap] { --dialog-veil: color-mix(in srgb, var(--hinge) 72%, transparent); }
+rdev-drawer[data-flap] > dialog { background: var(--drawer-paper, var(--rdev-ground)); color-scheme: dark; }
+rdev-drawer[data-flap] { --drawer-veil: color-mix(in srgb, var(--hinge) 72%, transparent); }
+rdev-tooltip[data-flap] [role=tooltip] { --plate: var(--chip-3); border-radius: 4px; color: var(--rdev-on-accent); font-weight: 600; }
+rdev-toast[data-flap] > div:not([role]) { --plate: color-mix(in srgb, var(--rdev-paper) 88%, var(--rdev-ink)); min-height: 52px; padding-left: 16px; color: var(--rdev-ink); font-weight: 600; box-shadow: 0 10px 26px #0008; }
+
+/* Tags, Segment, Tabs and Pagination: the sliding mark gives way to turning plates. */
+rdev-tags[data-flap] .rd-chip { --plate: var(--chip-1); }
+rdev-tags[data-flap] .rd-tray button { border-radius: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  rdev-tags[data-flap] .rd-chip { transform-origin: 50% 0; transition: rotate .3s cubic-bezier(.2, .9, .25, 1); }
+  @starting-style { rdev-tags[data-flap] .rd-chip { rotate: x -88deg; } }
+}
+rdev-segment[data-flap] { gap: 4px; border-radius: 8px; background: var(--hinge); }
+:is(rdev-segment[data-flap] .segment-pill, rdev-tabs[data-flap] .tabs-line, rdev-pagination[data-flap] > [data-pages] i) { display: none; }
+rdev-segment[data-flap] > button { font-weight: 600; }
+rdev-segment[data-flap] > button[aria-pressed=true] { background: linear-gradient(var(--base) 50%, color-mix(in srgb, var(--base) 87%, #000) 0); }
+rdev-tabs[data-flap] > :first-child { gap: 4px; border: 0; padding: 4px; }
+rdev-tabs[data-flap] [role=tab] { min-height: 44px; padding: 0 18px; font-weight: 600; }
+rdev-tabs[data-flap] [role=tab][aria-selected=true] { color: var(--rdev-on-accent); }
+
+/* Fold: the color stays over an open question. The plus moves to ::before, because ::after is the falling plate. */
+rdev-fold[data-flap] > details { margin-bottom: 4px; border: 0; }
+rdev-fold[data-flap] > details > summary { min-height: 54px; box-sizing: border-box; padding: 12px 18px; border: 0; font-weight: 600; }
+rdev-fold[data-flap] > details > summary::before { content: ''; order: 1; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat; transition: rotate .3s; }
+rdev-fold[data-flap] > details > summary::after { width: auto; height: auto; }
+rdev-fold[data-flap] > details[data-open] > summary { --plate: var(--fall); color: var(--fall-ink); }
+rdev-fold[data-flap] > details[data-open] > summary::before { rotate: 135deg; }
+rdev-fold[data-flap] > details[data-open] > summary::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-fold[data-flap] > details > summary + div > div { box-sizing: border-box; margin-top: 4px; padding: 14px 18px; border-radius: 5px; background: var(--hinge); color: var(--rdev-ink); --fold-shadow: #000; }
+
+/* File Drop: a color falls over the box while a file is above it. */
+:where(rdev-file-drop[data-flap]) { padding: 1.2em 1em; }
+rdev-file-drop[data-flap] { border: 1px dashed color-mix(in srgb, var(--rdev-ink) 55%, var(--hinge)); color-scheme: dark; }
+rdev-file-drop[data-flap]:not([data-file-over], :has(:focus-visible))::after { rotate: x -100deg; opacity: 0; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s .28s; }
+rdev-file-drop[data-flap]::after { border: 0; }
+rdev-file-drop[data-flap][data-file-over] { border-color: transparent; color: var(--fall-ink); }
+rdev-file-drop[data-flap][data-file-over]::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-file-drop[data-flap]:has(input:focus-visible) { outline: 2px solid var(--chip-1); outline-offset: 2px; }
+rdev-file-drop[data-flap] input::file-selector-button { min-height: 40px; margin-inline-end: 12px; padding: 0 16px; border: 0; border-radius: 5px; background: linear-gradient(var(--chip-1) 50%, color-mix(in srgb, var(--chip-1) 87%, #000) 0); color: var(--rdev-on-accent); font: inherit; font-weight: 600; }
+
+/* Header, Footer, Breadcrumbs, Sidebar */
+rdev-header[data-flap], rdev-header[data-flap][data-narrow] > header > nav { background-color: var(--hinge); color: var(--rdev-ink); box-shadow: none; }
+:is(rdev-header[data-flap] nav a, rdev-breadcrumbs[data-flap] a, rdev-footer[data-flap] li > a) { --base: transparent; background: none; }
+rdev-header[data-flap] nav a[aria-current] { --base: var(--chip-1); background: linear-gradient(var(--base) 50%, color-mix(in srgb, var(--base) 87%, #000) 0); }
+rdev-breadcrumbs[data-flap] [aria-current] { --base: transparent; background: none; color: var(--rdev-ink); }
+rdev-footer[data-flap] { --footer-paper: var(--hinge); --footer-ink: var(--rdev-ink); }
+rdev-sidebar[data-flap] { --sidebar-paper: var(--hinge); --sidebar-highlight: var(--chip-1); --sidebar-highlight-ink: var(--rdev-on-accent); }
+rdev-sidebar[data-flap] :is(nav, [role=navigation]) { color: var(--rdev-ink); }
+rdev-sidebar[data-flap] :is(nav, [role=navigation]) > i:first-child { border-radius: 5px; background: linear-gradient(var(--chip-1) 50%, color-mix(in srgb, var(--chip-1) 87%, #000) 0); }
+
+/* Card, Carousel, Empty, Avatar, Skeleton and Chart */
+rdev-card[data-flap] { border-radius: 7px; }
+rdev-card[data-flap] > div { --fall: var(--chip-3); border-radius: 0; perspective: 900px; }
+rdev-card[data-flap]:not(:has(:is(h2, h3, h4) a)) > div { color: var(--rdev-ink); --plate: var(--base); }
+rdev-card[data-flap]:not(:has(:is(h2, h3, h4) a)) > div::after { content: none; }
+rdev-card[data-flap]:has(:is(h2, h3, h4) a:focus-visible) > div { background-size: auto; color: var(--fall-ink); }
+rdev-card[data-flap]:has(:is(h2, h3, h4) a:focus-visible) > div::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+@media (hover: hover) {
+  rdev-card[data-flap]:has(:is(h2, h3, h4) a):hover > div { background-size: auto; color: var(--fall-ink); }
+  rdev-card[data-flap]:has(:is(h2, h3, h4) a):hover > div::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+}
+rdev-carousel[data-flap] [data-step] { --base: var(--chip-1); --fall: var(--chip-3); color: var(--rdev-on-accent); }
+rdev-empty[data-flap] { border: 0; border-radius: 7px; background: linear-gradient(var(--rdev-paper) 50%, color-mix(in srgb, var(--rdev-paper) 87%, #000) 0); }
+rdev-avatar[data-flap] { --avatar-radius: 5px; --avatar-ring: transparent; gap: 3px; }
+rdev-avatar[data-flap] > * + * { margin-left: 0; }
+rdev-avatar[data-flap] > * { --plate: var(--chip-1); color: var(--rdev-on-accent); }
+rdev-avatar[data-flap] > :nth-child(5n + 2) { --plate: var(--chip-3); } rdev-avatar[data-flap] > :nth-child(5n + 3) { --plate: var(--chip-4); }
+rdev-avatar[data-flap] > :nth-child(5n + 4) { --plate: var(--chip-5); } rdev-avatar[data-flap] > :nth-child(5n) { --plate: var(--chip-2); }
+rdev-chart[data-flap] { --chart-other: var(--chip-3); --quiet: color-mix(in srgb, var(--rdev-ink) 82%, var(--rdev-ground)); }
+
+/* Submit keeps its size and turns to the color of its state. Hold fills with the next color. */
+:is(rdev-submit, rdev-hold)[data-flap] > :is(button, a) { --plate: var(--chip-1); border: 0; border-radius: 5px; color: var(--rdev-on-accent); font-weight: 650; }
+rdev-submit[data-flap] { --mark: var(--rdev-on-accent); }
+rdev-submit[data-flap][data-state] > button:disabled { clip-path: none; color: transparent; }
+rdev-submit[data-flap][data-state=success] > button { --plate: var(--chip-4); }
+rdev-submit[data-flap][data-state=error] > button:disabled { --plate: var(--chip-2); background: linear-gradient(var(--plate) 50%, color-mix(in srgb, var(--plate) 87%, #000) 0); }
+rdev-submit[data-flap] .flap-turn .submit-mark { display: none; }
+rdev-hold[data-flap] { --confirmed: var(--chip-4); --fill: var(--chip-3); }
+rdev-hold[data-flap] .hold-fill { z-index: -1; opacity: 1; }
+rdev-hold[data-flap] > :is(button, a) { isolation: isolate; }
+rdev-hold[data-flap] .hold-check { color: var(--rdev-on-accent); }
+
+@media (prefers-reduced-motion: reduce) { [data-flap], [data-flap] *, [data-flap] *::before, [data-flap] *::after { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { rdev-table[data-flap] td, rdev-calendar[data-flap] [data-day] { border: 1px solid; } }

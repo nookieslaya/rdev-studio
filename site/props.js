@@ -1,4 +1,5 @@
 import {siteColors} from './sections.js'
+import {flapped} from '../effects/flap/flap.js'
 // Public settings of every element, keyed by its name without the rdev- prefix.
 // Row: [name in HTML or CSS, React prop, accepted values, default, description].
 // A null React prop means the CSS variable is passed through `style`.
@@ -264,7 +265,7 @@ export const properties = {
   toss: [["--toss-focus", null, "color", "black", "Keyboard focus outline color."]],
   roam: [["--roam-focus", null, "color", "currentColor", "Keyboard focus outline color."]],
   sideways: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."]],
-  sidebar: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."], ["rail", "rail", "attribute present", "false", "Start folded."], ["duration", "duration", "number", "290", "Menu motion in milliseconds. Range 0–2000."], ["--sidebar-width", null, "length", "220px", "Menu width. Range 140–400."], ["--sidebar-rail-width", null, "length", "68px", "Folded width. Range 48–140."], ["--sidebar-highlight", null, "color", "#dbeafe", "Active row color."], ["--sidebar-highlight-ink", null, "color", "currentColor", "Text color of the active row. Set it when the highlight is dark."], ["open-label", "openLabel", "text", "Open menu", "Accessible name for the open button."], ["close-label", "closeLabel", "text", "Close menu", "Accessible name for the close button."], ["collapse-label", "collapseLabel", "text", "Collapse menu", "Accessible name for the collapse button."], ["expand-label", "expandLabel", "text", "Expand menu", "Accessible name for the expand button."]],
+  sidebar: [["breakpoint", "breakpoint", "number", "800", "Window width in pixels for desktop mode. Range 480–1600."], ["rail", "rail", "attribute present", "false", "Start folded."], ["duration", "duration", "number", "290", "Menu motion in milliseconds. Range 0–2000."], ["--sidebar-width", null, "length", "220px", "Menu width. Range 140–400."], ["--sidebar-rail-width", null, "length", "68px", "Folded width. Range 48–140."], ["--sidebar-paper", null, "color", "#ffffff", "Background of the menu."], ["--sidebar-highlight", null, "color", "#dbeafe", "Active row color."], ["--sidebar-highlight-ink", null, "color", "currentColor", "Text color of the active row. Set it when the highlight is dark."], ["open-label", "openLabel", "text", "Open menu", "Accessible name for the open button."], ["close-label", "closeLabel", "text", "Close menu", "Accessible name for the close button."], ["collapse-label", "collapseLabel", "text", "Collapse menu", "Accessible name for the collapse button."], ["expand-label", "expandLabel", "text", "Expand menu", "Accessible name for the expand button."]],
   bento: [["duration", "duration", "number", "480", "Tile motion in milliseconds. Range 0–2000."], ["open", "open", "number", "-1", "Zero-based tile index. Use -1 to close."], ["--bento-span", null, "number", "1", "Columns per closed tile. Range 1–2."], ["--bento-open-span", null, "number", "2", "Columns per expanded tile. Range 1–2."]],
   chapters: [["wipe", "wipe", "number", "0.42", "Scroll distance per wipe in viewport heights. Range 0.1–1."]],
   expand: [["radius", "radius", "number", "32", "Starting corner radius in pixels. Range 0–200."]],
@@ -567,6 +568,9 @@ export const properties = {
   ],
   preset: [accent('Shared color of every field in the form.', '#ff7a4d')]
 }
+
+// Sidebar wears it too, but its preview is a light page.
+for (const name of flapped) if (name !== 'sidebar') properties[name] = [...properties[name], ['look', 'look', 'flap | flap coal | flap pine', 'none', 'Dark plates that turn over when something changes. Works on the element or on any parent, after `import \'@rdev-studio/styles/flap\'`.']]
 
 // Not settings of the element: attributes of its children and ordinary CSS that shape the effect.
 const button = [
