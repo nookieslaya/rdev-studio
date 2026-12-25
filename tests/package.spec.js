@@ -164,6 +164,7 @@ const look = {
   grid: { box: 'rdev-grid', height: 500, photos: 4 },
   carousel: { box: 'rdev-carousel', height: 300, photos: 5 },
   table: { box: 'rdev-table', height: 250, styled: 'rdev-table' },
+  board: { box: 'rdev-board', height: 380, photos: 3 },
   chart: { box: 'rdev-chart', height: 330 },
   breadcrumbs: { box: 'rdev-breadcrumbs', height: 24 },
   pagination: { box: 'rdev-pagination', height: 44 },
@@ -191,6 +192,7 @@ const look = {
   scale: { box: 'rdev-scale', height: 16 },
   signature: { box: 'rdev-signature', height: 44 },
   magnet: { box: 'rdev-magnet', height: 40 },
+  preset: { box: 'rdev-preset', height: 330, styled: 'rdev-preset > form' },
   receipt: { box: 'form', height: 120, styled: 'form button' },
 }
 for (const slug of Object.keys(examples)) {

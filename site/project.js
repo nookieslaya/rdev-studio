@@ -1,4 +1,3 @@
-import preset from '../examples/preset/behavior.js?raw'
 import {library, version} from './cdn.js'
 import {projectStage} from './project-stage.js'
 import {projectCss} from './project-css.js'
@@ -76,12 +75,10 @@ export function openProject(effect, technology, scene, target = '_blank') {
   const {slug, title, blurb} = effect
   const react = technology === 'React'
   const {root, tags} = projectStage(scene)
-  const behavior = slug === 'preset'
-    ? preset + '\nexport function connect(root) { return connectPreset(root.querySelector(".preset-form")) }'
-    : sources[scene.behavior]
+  const behavior = sources[scene.behavior]
   const code = markup(root, tags, react, behavior)
   const css = projectCss(root, scene.sheets, scene.ratio)
-  const cdn = library(tags.length > 1 || slug === 'preset' ? 'index' : slug)
+  const cdn = library(tags.length > 1 ? 'index' : slug)
   const dependencies = {react:'19', 'react-dom':'19', vite:'7', '@rdev-studio/styles':version}
   const files = react ? {
     'package.json':JSON.stringify({private:true, type:'module', scripts:{dev:'vite'}, dependencies}, null, 2),

@@ -291,7 +291,7 @@ for (const [id, title] of Object.entries({
 }
 content.hero = {
   controls:[{...t('headline','Headline','Your headline goes here'), literal:true}],
-  edit(values, root) { text(root.querySelector('.hero-copy h2'), values.get('headline')) },
+  edit(values, root) { text(root.querySelector('rdev-heroes h2'), values.get('headline')) },
 }
 scene('expand', [t('headline','Headline','Rise early'), t('caption','Caption','Above the valley')], get => {
   const [first, ...rest] = get('headline').trim().split(/\s+/)

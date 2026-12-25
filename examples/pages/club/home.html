@@ -1,0 +1,190 @@
+<!-- The headings use the free font Sofia Sans Extra Condensed. Load it on your page or name another one in --club-title. -->
+<rdev-club look="flap" layout="home">
+  <main>
+    <rdev-heroes layout="board">
+      <rdev-board>
+        <div data-tone="1">
+          <img src="/photos/singer.webp" alt="A singer in a blue jacket at the microphone" srcset="/photos/singer-960.webp 960w, /photos/singer.webp 2200w" sizes="100vw" fetchpriority="high" style="object-position: 60% 40%">
+          <h1>Night<br>Swim</h1>
+          <time>21:00</time>
+        </div>
+        <div data-tone="3">
+          <img src="/photos/guitar.webp" alt="A guitar player on stage in a cloud of light" srcset="/photos/guitar-960.webp 960w, /photos/guitar.webp 2200w" sizes="100vw" fetchpriority="low" style="object-position: 20% 60%">
+          <h1>Paper<br>Moth</h1>
+          <time>20:30</time>
+        </div>
+        <div data-tone="2">
+          <img src="/photos/decks.webp" alt="A hand over a turntable in pink light" srcset="/photos/decks-960.webp 960w, /photos/decks.webp 2200w" sizes="100vw" fetchpriority="low" style="object-position: 50% 50%">
+          <h1>Low<br>Orbit</h1>
+          <time>22:00</time>
+        </div>
+      </rdev-board>
+      <div>
+        <div aria-live="polite">
+          <p>Friday, doors at 21:00. Slow guitars and a lot of smoke.</p>
+          <p hidden>Saturday, doors at 20:30. One guitar, one amp, no setlist.</p>
+          <p hidden>Sunday, doors at 22:00. Records only, until the last tram.</p>
+        </div>
+        <rdev-segment role="group" aria-label="Night">
+          <button type="button" value="friday" aria-pressed="true">Fri 8</button>
+          <button type="button" value="saturday" aria-pressed="false">Sat 9</button>
+          <button type="button" value="sunday" aria-pressed="false">Sun 10</button>
+        </rdev-segment>
+        <rdev-button size="large"><a href="#tickets">Get a ticket</a></rdev-button>
+      </div>
+    </rdev-heroes>
+    <rdev-features layout="programme">
+      <div>
+        <h2 id="programme">On the board</h2>
+        <rdev-segment role="group" aria-label="Week">
+          <button type="button" value="this" aria-pressed="true">This week</button>
+          <button type="button" value="next" aria-pressed="false">Next week</button>
+        </rdev-segment>
+      </div>
+      <rdev-table>
+        <table aria-labelledby="programme">
+          <thead>
+            <tr><th scope="col">Night</th><th scope="col">Act</th><th scope="col">Sound</th><th scope="col">Doors</th><th scope="col">Tickets</th></tr>
+          </thead>
+          <!-- One tbody for each week. The switch puts the chosen one in the first. -->
+          <tbody>
+            <tr><th scope="row">Tue 5</th><td>Open Mic</td><td>Anyone</td><td>19:00</td><td><rdev-label tone="good">Free</rdev-label></td></tr>
+            <tr><th scope="row">Wed 6</th><td>Tall Grass</td><td>Folk</td><td>20:00</td><td><rdev-label tone="warning">14 left</rdev-label></td></tr>
+            <tr><th scope="row">Thu 7</th><td>Cold Tea</td><td>Post-punk</td><td>20:30</td><td><rdev-label>On sale</rdev-label></td></tr>
+            <tr><th scope="row">Fri 8</th><td>Night Swim</td><td>Shoegaze</td><td>21:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+            <tr><th scope="row">Sat 9</th><td>Paper Moth</td><td>Blues</td><td>20:30</td><td><rdev-label tone="bad">Sold out</rdev-label></td></tr>
+            <tr><th scope="row">Sun 10</th><td>Low Orbit</td><td>Techno</td><td>22:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+          </tbody>
+          <tbody hidden>
+            <tr><th scope="row">Tue 12</th><td>Quiz</td><td>Anyone</td><td>19:00</td><td><rdev-label tone="good">Free</rdev-label></td></tr>
+            <tr><th scope="row">Wed 13</th><td>Salt Lamp</td><td>Jazz</td><td>20:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+            <tr><th scope="row">Thu 14</th><td>Big Coat</td><td>Hip-hop</td><td>21:00</td><td><rdev-label tone="warning">6 left</rdev-label></td></tr>
+            <tr><th scope="row">Fri 15</th><td>Moss</td><td>Ambient</td><td>21:30</td><td><rdev-label>On sale</rdev-label></td></tr>
+            <tr><th scope="row">Sat 16</th><td>Red Bus</td><td>Funk</td><td>21:00</td><td><rdev-label tone="accent">New date</rdev-label></td></tr>
+            <tr><th scope="row">Sun 17</th><td>Tin Roof</td><td>Country</td><td>20:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+          </tbody>
+        </table>
+      </rdev-table>
+    </rdev-features>
+    <rdev-pricing layout="plans" id="tickets">
+      <header>
+        <h2>Come early, pay less</h2>
+        <rdev-segment role="group" aria-label="When you come">
+          <button type="button" value="early" aria-pressed="true">Before 22:00</button>
+          <button type="button" value="late" aria-pressed="false">Later</button>
+        </rdev-segment>
+      </header>
+      <div>
+        <article>
+          <h3>One night</h3>
+          <p>Any night on the board.</p>
+          <strong><rdev-counter prefix="€" value="12" data-early="12" data-late="18">€12</rdev-counter></strong>
+          <ul>
+            <li>Cloakroom</li>
+            <li>Leave and come back</li>
+          </ul>
+          <rdev-button kind="quiet" size="large"><a href="#">Take one night</a></rdev-button>
+        </article>
+        <article data-best>
+          <h3>Whole weekend</h3>
+          <p>Friday, Saturday and Sunday.</p>
+          <strong><rdev-counter prefix="€" value="28" data-early="28" data-late="42">€28</rdev-counter></strong>
+          <ul>
+            <li>Cloakroom</li>
+            <li>Leave and come back</li>
+            <li>No queue at the door</li>
+          </ul>
+          <rdev-button size="large"><a href="#">Take the weekend</a></rdev-button>
+        </article>
+        <article>
+          <h3>All month</h3>
+          <p>Every night until the end of January.</p>
+          <strong><rdev-counter prefix="€" value="64" data-early="64" data-late="89">€64</rdev-counter></strong>
+          <ul>
+            <li>No queue at the door</li>
+            <li>Bring a friend on Sundays</li>
+          </ul>
+          <rdev-button kind="quiet" size="large"><a href="#">Take the month</a></rdev-button>
+        </article>
+      </div>
+    </rdev-pricing>
+    <rdev-faq layout="answers" id="rules">
+      <div>
+        <h2>House rules</h2>
+        <p>The short answer is on the plates. Open a rule for the rest.</p>
+        <rdev-button kind="quiet"><a href="mailto:door@lowceiling.example">Ask the door</a></rdev-button>
+      </div>
+      <rdev-fold>
+        <details name="rules">
+          <summary><span>Can I take photos?</span> <rdev-board tone="4">Yes</rdev-board></summary>
+          <div><p>Phones and small cameras are fine. No flash, and no filming whole songs over the heads of others.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>Can I go out and come back?</span> <rdev-board tone="4">Yes</rdev-board></summary>
+          <div><p>Until midnight. Show the stamp on your wrist and skip the queue.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>Can I bring a big bag?</span> <rdev-board tone="2">No</rdev-board></summary>
+          <div><p>Nothing larger than a sheet of A4. The cloakroom takes jackets and small backpacks for €2.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>How old do I have to be?</span> <rdev-board tone="3">16+</rdev-board></summary>
+          <div><p>Under 18 you come with an adult who stays all night. We check ID at the door.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>Do you have earplugs?</span> <rdev-board tone="1">Free</rdev-board></summary>
+          <div><p>In the bowl by the bar. The front row is loud, so take a pair before the first band.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>Is crowd surfing allowed?</span> <rdev-board tone="2">No</rdev-board></summary>
+          <div><p>The ceiling is 2.6 metres above the floor. The pit is fine: when someone falls, pick them up.</p></div>
+        </details>
+        <details name="rules">
+          <summary><span>Can I return my ticket?</span> <rdev-board tone="4">Yes</rdev-board></summary>
+          <div><p>Up to 24 hours before the doors open. If we cancel a night, the money comes back by itself.</p></div>
+        </details>
+      </rdev-fold>
+    </rdev-faq>
+    <rdev-call-to-action layout="board">
+      <rdev-board rows="2" play>
+        <div data-tone="0">
+          <img src="/photos/crowd.webp" alt="Raised hands in front of a red stage" loading="lazy" srcset="/photos/crowd-960.webp 960w, /photos/crowd.webp 2200w" sizes="100vw" style="object-position: 50% 82%">
+          <h2>See you<br>down&shy;stairs</h2>
+        </div>
+      </rdev-board>
+    </rdev-call-to-action>
+  </main>
+  <rdev-footer>
+    <footer>
+      <div>
+        <strong>Low Ceiling</strong>
+        <p>A music club in a cellar. 240 people, one stage, no bad place to stand.</p>
+      </div>
+      <nav aria-label="Club">
+        <h2>Club</h2>
+        <ul>
+          <li><a href="#programme">On the board</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#rules">House rules</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Bands">
+        <h2>Bands</h2>
+        <ul>
+          <li><a href="#">Play here</a></li>
+          <li><a href="#">Stage and sound</a></li>
+          <li><a href="#">Load-in</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Find the stairs</h2>
+        <p>Canal Street 4, blue door in the yard.<br>Tuesday to Sunday from 19:00.</p>
+        <p><a href="mailto:door@lowceiling.example">door@lowceiling.example</a></p>
+      </div>
+      <small>
+        <span>© 2027 Low Ceiling</span>
+        <span>Last tram home: <rdev-board tone="0">00:47</rdev-board></span>
+      </small>
+    </footer>
+  </rdev-footer>
+</rdev-club>

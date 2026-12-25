@@ -89,6 +89,8 @@ export const Magnet: Effect<{strength?: number}>
 export const Scale: Effect<object>
 export const FieldNote: Effect<{message?: string}>
 export const Receipt: Effect<object>
+/** A ready form for a name, an intensity and a photo. Set `save` on the element to store them on your server; without it they stay in this browser. */
+export const Preset: Effect<object, HTMLElement & {save?: (preset: {name: string, intensity: number, thumbnail: File | null}) => unknown}>
 export const FileDrop: Effect<object>
 export const Seam: Effect<object>
 export const Peel: Effect<object>
@@ -471,6 +473,9 @@ export const Breadcrumbs: Effect<{moreLabel?: string}>
 /** With `href` the pages are links. Call `event.preventDefault()` in `onChange` to change the page without leaving. */
 export const Pagination: Effect<{page?: number, pages?: number, href?: string, label?: string, pageLabel?: string, previousLabel?: string, nextLabel?: string, onChange?: PageChange}>
 
+/** Wrap one element for each slide: a photo, a heading and a `<time>` for the lower corner. With plain text inside it writes one short word. `index` (0) picks the slide. */
+export const Board: Effect<{index?: number, columns?: number, rows?: number, play?: boolean, tone?: 0 | 1 | 2 | 3 | 4 | 5}, HTMLElement & {index: number}>
+
 /** Wrap a table: names in the first column, then one or two columns of numbers. */
 export const Chart: Effect<{type?: 'bars' | 'line', tableLabel?: string, chartLabel?: string, hintLabel?: string}>
 
@@ -520,19 +525,21 @@ export const Drawer: Effect<{side?: 'left' | 'right' | 'bottom'}>
 /** A ready section: put its markup inside, see the Pricing page. `night` is the price of one night for one person in the calculator. */
 export const Pricing: Effect<{layout?: 'plans' | 'calculator' | 'compare', night?: number}>
 /** A ready section: put its markup inside. */
-export const Heroes: Effect<{layout?: 'peak' | 'wall' | 'grow' | 'night'}>
+export const Heroes: Effect<{layout?: 'peak' | 'wall' | 'grow' | 'night' | 'board' | 'fan'}>
 /** A ready section: put its markup inside. */
-export const Features: Effect<{layout?: 'mosaic' | 'hours' | 'ledger'}>
+export const Features: Effect<{layout?: 'mosaic' | 'hours' | 'ledger' | 'programme'}>
 /** A ready section: put its markup inside. */
 export const Testimonials: Effect<{layout?: 'voice' | 'postcards' | 'guestbook'}>
 /** A ready section: put its markup inside. */
 export const Galleries: Effect<{layout?: 'rows' | 'walk' | 'pile'}>
 /** A ready section: put its markup inside. */
-export const Faq: Effect<{layout?: 'beside' | 'topics' | 'short'}>
+export const Faq: Effect<{layout?: 'beside' | 'topics' | 'short' | 'answers'}>
 /** A ready section: put its markup inside. */
 export const Contact: Effect<{layout?: 'form' | 'address'}>
 /** A ready section: put its markup inside. */
-export const CallToAction: Effect<{layout?: 'shout' | 'lights' | 'signup'}>
+export const CallToAction: Effect<{layout?: 'shout' | 'lights' | 'signup' | 'board'}>
+/** A ready page in the Flap look, which comes with it: put its markup inside. */
+export const Club: Effect<{layout?: 'home'}>
 /** A ready site: put its markup inside. */
 export const Company: Effect<{layout?: 'home' | 'trip' | 'contact'}>
 /** A ready site: put its markup inside. */

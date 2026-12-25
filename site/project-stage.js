@@ -26,11 +26,8 @@ export function projectStage({markup, stage}) {
     if (tag === 'rdev-fragment') host.setAttribute('aria-label', live.getAttribute('aria-label'))
     if (tag === 'rdev-card-fan' && stage.fanValues) {
       // Export the requested width, never the size of the gallery stage.
-      const hero = host.closest('.fan-hero')
-      const target = hero ?? host
-      if (hero) hero.removeAttribute('style')
-      target.style.removeProperty('--fan-card')
-      for (const [key, value] of stage.fanValues) if (key.startsWith('--')) target.style.setProperty(key, value)
+      host.style.removeProperty('--fan-card')
+      for (const [key, value] of stage.fanValues) if (key.startsWith('--')) host.style.setProperty(key, value)
     }
     if (host.matches('rdev-echo,rdev-ripple')) copyStyle(host, live, 'color')
     host.removeAttribute('data-colorful')
@@ -40,9 +37,6 @@ export function projectStage({markup, stage}) {
     const current = stage.querySelectorAll(selector)
     root.querySelectorAll(selector).forEach((el, i) => apply(el, current[i]))
   }
-  sync('form[style]', (el, live) => {
-    for (const key of [...el.style]) copyStyle(el, live, key)
-  })
   sync('rdev-dock button', (el, live) => copyStyle(el, live, '--dock-item'))
   sync('rdev-bubble button', (el, live) => el.setAttribute('aria-pressed', live.getAttribute('aria-pressed')))
   sync('.dock h3,.bubble h3,rdev-receipt,.orbit button,.warp button,.contour button', (el, live) => {
@@ -55,7 +49,6 @@ export function projectStage({markup, stage}) {
   })
   sync('rdev-fold > details', (el, live) => el.toggleAttribute('open', live.hasAttribute('data-open')))
   sync('input', (el, live) => {
-    if (el.closest('.preset-form')) return
     if (el.matches('[type=checkbox],[type=radio]')) el.toggleAttribute('checked', live.checked)
     else if (el.type !== 'file' && (live.value || el.hasAttribute('value'))) el.defaultValue = live.value
   })

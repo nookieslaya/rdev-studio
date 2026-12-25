@@ -58,3 +58,41 @@ rdev-heroes:where([layout=night]) h1 { max-width: 9ch; }
   rdev-heroes:where([layout=night]) > div { right: 20px; }
   rdev-heroes:where([layout=night]) h1 { font-size: 52px; }
 }
+
+/* board */
+rdev-heroes:where([layout=board]) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 20px; min-height: clamp(600px, 100svh, 1100px); padding: var(--section-side, clamp(16px, 3vw, 48px)) var(--section-side, clamp(16px, 3vw, 48px)) 20px; }
+rdev-heroes:where([layout=board]) rdev-board { min-height: 420px; }
+rdev-heroes:where([layout=board]) > div { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+rdev-heroes:where([layout=board]) > div > div { flex: 1 1 280px; font-size: 20px; }
+rdev-heroes:where([layout=board]) rdev-segment button { flex: auto; padding: 0 18px; font: inherit; font-weight: 650; }
+@media (max-width: 800px) {
+  rdev-heroes:where([layout=board]) > div > * { flex-basis: 100%; }
+}
+
+/* Flap: its button has a bright plate, so the text stays dark. */
+rdev-heroes:is([look~=flap], [look~=flap] *):is([layout=wall], [layout=night]) rdev-button { --rdev-on-accent: var(--_on-accent); }
+
+/* fan */
+rdev-heroes:where([layout=fan]) {
+  --_paper: var(--rdev-paper, #0b1220); --_ink: var(--rdev-ink, #eef3fb); --_accent: var(--rdev-accent, #ff7a4d); --_on-accent: var(--rdev-on-accent, #1d0c05);
+  --_pop: var(--rdev-pop, #fff); --_on-pop: var(--rdev-on-pop, #1d0c05); --_radius: var(--rdev-radius, 10px);
+  --fan-card: clamp(210px, 12vw + 140px, 370px); --fan-step: 12deg; --fan-glow: #2b4a96;
+  position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100dvh, 1020px); overflow: hidden; overflow: clip; text-align: center;
+}
+/* The cards sink into the background instead of ending at a hard edge. */
+rdev-heroes:where([layout=fan])::after { content: ''; position: absolute; inset: auto 0 0; height: 130px; background: linear-gradient(transparent, var(--_paper)); pointer-events: none; }
+rdev-heroes:where([layout=fan]) > div { position: relative; z-index: 1; padding: clamp(40px, 8.5vh, 84px) 20px 0; }
+rdev-heroes:where([layout=fan]) :is(h1, h2) { max-width: 14ch; margin: 0 auto; font-size: clamp(2.35rem, 1.4rem + 3vw, 3.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; }
+rdev-heroes:where([layout=fan]) p { max-width: 52ch; margin: 16px auto 0; opacity: .8; }
+rdev-heroes:where([layout=fan]) > div > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+rdev-heroes:where([layout=fan]) rdev-card-fan { margin: auto 0 calc(var(--fan-card) * -.77); }
+rdev-heroes:where([layout=fan]) rdev-card-fan > a { border-radius: calc(var(--fan-card) * .055); color: #fff; text-decoration: none; outline: none; }
+rdev-heroes:where([layout=fan]) rdev-card-fan > a:focus-visible { outline: 3px solid var(--_accent); outline-offset: 4px; }
+rdev-heroes:where([layout=fan]) rdev-holo { --holo-strength: .5; --holo-area: 2.1% 2.9%; display: block; width: 100%; border-radius: inherit; box-shadow: 0 24px 50px -14px #01030ae6; }
+rdev-heroes:where([layout=fan]) rdev-holo > div { position: relative; aspect-ratio: 5 / 7; background: #101a2e; }
+rdev-heroes:where([layout=fan]) rdev-holo > div::after { content: ''; position: absolute; inset: 0; border: calc(var(--fan-card) * .02) solid #cdb98d; border-radius: calc(var(--fan-card) * .055); background: linear-gradient(#050a16e6, #050a1600 36%); }
+rdev-heroes:where([layout=fan]) rdev-holo img { position: absolute; inset: 0; filter: brightness(.82) saturate(1.06); }
+rdev-heroes:where([layout=fan]) rdev-holo strong { position: absolute; z-index: 1; inset: 6.5% 8% auto; font-family: var(--rdev-font-title, inherit); font-size: calc(var(--fan-card) * .088); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-align: left; }
+@media (max-width: 700px) {
+  rdev-heroes:where([layout=fan]) { --fan-card: min(64vw, 270px); --fan-step: 10deg; min-height: min(100dvh, 780px); }
+}

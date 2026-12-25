@@ -1,5 +1,6 @@
 import {changedColors, sectionCode} from '../section-code.js'
-import {sections, sectionParts, firstLayout} from '../sections.js'
+import {sections, sectionParts, templates, firstLayout} from '../sections.js'
+import {escapeField} from './content.js'
 
 const files = import.meta.glob('../../examples/{sections,pages}/**/*.{html,js}', {query:'?raw', import:'default', eager:true})
 // The styles and scripts, for the Source tab.
@@ -9,7 +10,8 @@ export const isSection = kind => kind in sections
 
 const parts = (kind, layout) => sectionParts(kind, layout, read)
 const chosen = (kind, values) => values.get('layout') in sections[kind].layouts ? values.get('layout') : firstLayout(kind)
-export const writeSection = (kind, technology, values) => sectionCode(parts(kind, chosen(kind, values)), technology, values)
+const written = (kind, values) => templates[kind]?.(read, values.has('headline') ? escapeField(values.get('headline')) : undefined) ?? parts(kind, chosen(kind, values))
+export const writeSection = (kind, technology, values) => sectionCode(written(kind, values), technology, values)
 
 export function sectionFiles(kind) {
   const {element = kind} = sections[kind]
@@ -22,8 +24,9 @@ export const frameUrl = (kind, values) => '/frame/?' + new URLSearchParams([['se
 export function drawSection(kind, values) {
   const layout = chosen(kind, values), all = parts(kind, layout)
   // The library brings the styles: here the section only gets the fonts of the page and the chosen colors.
-  const css = `body { font-family: Onest, system-ui, sans-serif; --rdev-font-title: "Funnel Display", system-ui, sans-serif; }\nrdev-${all.name} { ${changedColors(all, values).map(([name, value]) => `${name}: ${value};`).join(' ')} }`
-  return {layout, html:all.html, css}
+  const look = values.get('look') ?? all.look, font = kind === 'club' ? '"Sofia Sans"' : 'Onest'
+  const css = `body { font-family: ${font}, system-ui, sans-serif; --rdev-font-title: "Funnel Display", system-ui, sans-serif; }\nrdev-${all.name} { ${look ? '' : changedColors(all, values).map(([name, value]) => `${name}: ${value};`).join(' ')} }`
+  return {layout, html:all.html, css, look, tag:'rdev-' + all.name}
 }
 
 // The preview is a page of its own: sections are made for a whole window, not for a box inside this one.

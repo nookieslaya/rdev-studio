@@ -15,7 +15,7 @@ const drawn = async (page, kind, layout) => {
 }
 
 test('every layout has complete code for each technology', () => {
-  expect(layouts).toHaveLength(34)
+  expect(layouts).toHaveLength(40)
   for (const [kind, layout] of layouts) {
     const files = parts(kind, layout)
     for (const technology of ['HTML', 'React', 'Vue', 'Svelte']) {
@@ -23,8 +23,12 @@ test('every layout has complete code for each technology', () => {
       const name = `${kind}/${layout} ${technology}`
       expect(code, name).not.toMatch(/undefined|\[object|export function connect|(src|href)="\/(photos|fonts)/)
       expect(code, name).not.toMatch(/<style|class(Name)?=/)
-      expect(code, name).toMatch(/--rdev-pop'?: '?#c4b1ff/)
-      expect(code, name).toMatch(/color-scheme: dark;|colorScheme: 'dark'/)
+      // A page in the Flap look has the colors of the look.
+      if (files.look) expect(code, name).toMatch(/look="flap"/)
+      else {
+        expect(code, name).toMatch(/--rdev-pop'?: '?#c4b1ff/)
+        expect(code, name).toMatch(/color-scheme: dark;|colorScheme: 'dark'/)
+      }
       expect(code.includes('connect('), name).toBe(Boolean(files.js))
       if (technology === 'React') expect(code, name).not.toMatch(/ class=|<\/?rdev-|fetchpriority|srcset=|<br>/)
       else expect(code, name).toContain(`'@rdev-studio/styles/sections/${files.name}'`)
@@ -111,4 +115,46 @@ test.describe('with less motion', () => {
     await drawn(page, 'testimonials', 'voice')
     await expect(page.locator('figure:visible blockquote')).toHaveText(/never been so cold/)
   })
+})
+
+test('the board of a hero follows the night, also after it is put back', async ({ page }) => {
+  await drawn(page, 'heroes', 'board')
+  const board = page.locator('rdev-board')
+  await expect(page.getByRole('heading')).toHaveText('NightSwim')
+  await page.getByRole('button', { name: 'Sat 9' }).click()
+  await expect(board).toHaveAttribute('index', '1')
+  await expect(page.getByRole('heading')).toHaveText('PaperMoth')
+  await expect(page.locator('[aria-live] p:visible')).toHaveText(/^Saturday/)
+  await page.locator('rdev-heroes').evaluate((host) => { const { parentNode } = host; host.remove(); parentNode.append(host) })
+  await expect(board).toHaveAttribute('index', '0')
+  await expect(page.locator('[aria-live] p:visible')).toHaveText(/^Friday/)
+})
+
+test('the programme turns to the next week and back', async ({ page }) => {
+  await drawn(page, 'features', 'programme')
+  const rows = page.locator('tbody tr:visible')
+  await expect(rows).toHaveCount(6)
+  await page.getByRole('button', { name: 'Next week' }).click()
+  await expect(rows.last()).toContainText('Tin Roof')
+  await expect(rows.nth(4).locator('rdev-label')).toHaveAttribute('tone', 'accent')
+  await expect(rows.nth(1).locator('rdev-label')).not.toHaveAttribute('tone', /./)
+  await page.getByRole('button', { name: 'This week' }).click()
+  await expect(rows.last()).toContainText('Low Orbit')
+  await expect(rows.nth(4).locator('rdev-label')).toHaveAttribute('tone', 'bad')
+})
+
+test('a section wears the Flap look in the preview and in the code', async ({ page }) => {
+  await go(page, '/effects/pricing/')
+  const section = page.frameLocator('.section-frame').locator('rdev-pricing')
+  await expect(section).not.toHaveAttribute('look', /./)
+  await page.locator('.controls select[name=look]').selectOption('flap')
+  await expect(section).toHaveAttribute('look', 'flap')
+  await expect(section).toHaveCSS('background-color', 'rgb(29, 17, 36)')
+  await page.locator('[data-action=look1]').click()
+  await expect(section).toHaveAttribute('look', 'flap coal')
+  await openCode(page, 'React')
+  await expect(page.locator('#settings-example')).toContainText("import '@rdev-studio/styles/flap'")
+  await expect(page.locator('#settings-example')).toContainText('look="flap coal"')
+  await page.locator('.controls select[name=look]').selectOption('none')
+  await expect(section).not.toHaveAttribute('look', /./)
 })

@@ -1,0 +1,24 @@
+/* The finished look. It loads before the CSS of the page, so the same rule of yours wins. */
+rdev-preset {
+  --_accent: var(--rdev-accent, #ff7a4d); --_on-accent: var(--rdev-on-accent, #101827); --_paper: var(--rdev-paper, #0e1521);
+  --_ink: var(--rdev-ink, #e6ebf5); --_error: var(--rdev-error, #ff8d9c); --_radius: var(--rdev-radius, .4rem);
+  display: block;
+}
+/* The elements inside get the same colors. */
+rdev-preset > form {
+  --rdev-accent: var(--_accent); --rdev-on-accent: var(--_on-accent); --rdev-paper: var(--_paper); --rdev-ink: var(--_ink); --rdev-error: var(--_error); --rdev-radius: var(--_radius);
+  display: grid; gap: .55rem; box-sizing: border-box; width: min(100%, 22rem); padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #2a4067; border-radius: .75rem; background: #121c2d; color: var(--_ink); font-size: 1rem; line-height: 1.4;
+}
+rdev-preset > form * { box-sizing: border-box; }
+rdev-preset > form > label { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-block-start: .75rem; font-size: .9rem; }
+rdev-preset small { color: #afbace; }
+rdev-preset [data-value] { color: var(--_accent); font-variant-numeric: tabular-nums; }
+rdev-preset input { width: 100%; min-width: 0; color: inherit; font: inherit; }
+rdev-preset input[name=title], rdev-preset rdev-file-drop { padding: .65rem .75rem; border: 1px solid #516383; border-radius: .4rem; background: var(--_paper); }
+rdev-preset rdev-file-drop { border-style: dashed; }
+rdev-preset input::file-selector-button { margin-inline-end: .5rem; padding: .35rem .55rem; cursor: pointer; }
+rdev-preset > form > button { margin-top: .55rem; padding: .65rem; border: 1px solid var(--_accent); border-radius: .4rem; background: #19273e; color: #eaeff7; font: inherit; cursor: pointer; }
+rdev-preset > form > button[aria-disabled=true] { cursor: progress; }
+rdev-preset :focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+rdev-preset :is(rdev-receipt, [role=alert]):empty { margin-block: -.275rem; }
+rdev-preset [role=alert] { margin: 0; font-size: .9rem; }

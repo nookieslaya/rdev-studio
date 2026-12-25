@@ -35,7 +35,7 @@ const reactStyle = line => { const [name, ...value] = line.split(':'); return `$
 // Examples are written as HTML. JSX names some attributes differently and closes every tag.
 export const jsx = line => line.replace(/<!--(.*?)-->/g, '{/*$1*/}').replace(/<[^!>][^>]*>/g, tag => tag
   .replace(/ style="([^"]*)"/, (_, css) => ` style={{ ${css.split(/; */).filter(Boolean).map(reactStyle).join(', ')} }}`)
-  .replace(' class=', ' className=').replace(' for=', ' htmlFor=').replace(' srcset=', ' srcSet=').replace(/ tabindex="(\d)"/, ' tabIndex={$1}').replace(' crossorigin=', ' crossOrigin=').replace(' commandfor=', ' commandFor=').replace(/ autofocus(?=[ >])/, ' autoFocus')
+  .replace(' class=', ' className=').replace(' for=', ' htmlFor=').replace(' srcset=', ' srcSet=').replace(/ tabindex="(-?\d)"/, ' tabIndex={$1}').replace(' crossorigin=', ' crossOrigin=').replace(' commandfor=', ' commandFor=').replace(/ autofocus(?=[ >])/, ' autoFocus')
   .replace(/ stroke-(width|linecap|linejoin)=/g, (_, name) => ' stroke' + name[0].toUpperCase() + name.slice(1) + '=')
   .replace(' autocomplete=', ' autoComplete=').replace(/ maxlength="(\d+)"/, ' maxLength={$1}').replace(' inputmode=', ' inputMode=').replace(/^(<input\b(?![^>]* type="(?:radio|checkbox|hidden|submit)").*) value=/, '$1 defaultValue=').replace(/ checked(?=[ >])/, ' defaultChecked')
   .replace(/^<(img|br|hr|input)\b([^>]*?) ?\/?>$/, '<$1$2 />'))
@@ -136,7 +136,8 @@ function shortExample(key, technology, values, own, styles, look) {
   const element = start ? [...(around.length > 1 ? [[start.slice(0, -1)], ...pad(2, around), ['>']] : [[start.slice(0, -1) + (around.length ? ' ' + around[0][0] : '') + '>', around[0]?.[1]]]), ...pad(2, body), [end]] : body
   // Svelte drops styles for attributes that are not in the markup, such as those the element adds itself.
   const css = pad(2, ((technology === 'Svelte' ? parts.css.replace(/&(\[data-[\w-]+\])/g, '&:global($1)') : parts.css).split('\n').map(line => [line, line.match(/^  (--rdev-[\w-]+):/)?.[1]])))
-  const load = [key, ...uses, ...(worn ? ['flap'] : [])].map(name => `import '@rdev-studio/styles/${name}'`)
+  // `complete`: the element brings the others itself.
+  const load = [key, ...(parts.complete ? [] : uses), ...(worn ? ['flap'] : [])].map(name => `import '@rdev-studio/styles/${name}'`)
   if (react) return [
     ...plain([...(ref ? ["import { useRef } from 'react'"] : []), `import { ${[key, ...uses].map(componentName).join(', ')} } from '@rdev-studio/styles/react'`, ...(worn ? ["import '@rdev-studio/styles/flap'"] : []), '', 'export default function Example() {']),
     ...pad(2, plain(script)), ...(script.length ? [['']] : []),

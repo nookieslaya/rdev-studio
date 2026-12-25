@@ -21,3 +21,6 @@ rdev-testimonials:where([layout=guestbook]) figure:where([data-tone=dark]) { bor
 rdev-testimonials:where([layout=guestbook]) blockquote { font-size: clamp(22px, 2.2vw, 30px); font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
 rdev-testimonials:where([layout=guestbook]) figcaption { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 rdev-testimonials:where([layout=guestbook]) figure:where([data-tone=pop]) rdev-avatar { --rdev-pop: var(--rdev-accent); --rdev-on-pop: var(--rdev-on-accent); }
+
+/* Flap: a chosen name and a picture must not wear the color they stand on. */
+rdev-testimonials:is([look~=flap], [look~=flap] *) :is(rdev-segment, rdev-tabs, [data-tone] rdev-avatar) { --chip-1: var(--rdev-ink); }

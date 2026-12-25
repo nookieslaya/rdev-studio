@@ -13,10 +13,11 @@ const plainSite = {...plain, error:'#a81f36', 'error-soft':'#f7d5d6', success:'#
 const known = new Set(Object.keys(plainSite))
 
 // The colors to write: those of the site and those chosen in the panel, without the ones the library has anyway.
-export function changedColors({site, colors = {}}, values) {
-  const own = site ? plainSite : plain, all = {...colors}
+export function changedColors({site, colors = {}, own:start}, values) {
+  const own = {...site ? plainSite : plain, ...start}, all = {...colors}
   for (const [name, value] of values) if (known.has(name.slice(7))) all[name.slice(7)] = value
   const list = Object.entries(all).filter(([name, value]) => own[name] !== value).map(([name, value]) => ['--rdev-' + name, value])
+  for (const [name, value] of values) if (name.startsWith('--fan-')) list.push([name, value])
   // Native parts of forms, such as the arrows of a list, follow a dark paper.
   return isDark(all.paper) ? [...list, ['color-scheme', 'dark']] : list
 }
@@ -31,19 +32,23 @@ const components = html => [...new Set(Array.from(html.matchAll(/<rdev-([\w-]+)/
 
 // One import, the content and the changed colors. `parts` holds the html and, when the page brings data of its own, js.
 export function sectionCode(parts, technology, values = new Map()) {
-  const {name, site} = parts, colors = changedColors(parts, values), react = technology === 'React'
-  const load = `import '@rdev-studio/styles/sections/${name}'`
+  // The Flap look has colors of its own.
+  const look = values.get('look') ?? parts.look, flap = look?.startsWith('flap')
+  const {name, site} = parts, colors = flap ? [] : changedColors(parts, values), react = technology === 'React'
+  // The page of the club brings the look with it.
+  const wear = flap && !parts.look ? `import '@rdev-studio/styles/flap'` : ''
+  const load = `import '@rdev-studio/styles/sections/${name}'${wear && '\n' + wear}`
   const logic = parts.js && assetUrls(parts.js.trim().replace('export function connect', 'function connect'), sectionTag)
   const what = site ? 'page' : 'section'
   const style = !colors.length ? '' : react ? ` style={{ ${colors.map(([key, value]) => `${key === 'color-scheme' ? 'colorScheme' : `'${key}'`}: '${value}'`).join(', ')} }}` : ` style="${colors.map(([key, value]) => `${key}: ${value};`).join(' ')}"`
-  const text = assetUrls(parts.html.trim(), sectionTag)
+  const text = assetUrls((look ? parts.html.replace(/ look="[^"]*"/, '').replace(new RegExp(`<rdev-${name}`), `$& look="${look}"`) : parts.html).trim(), sectionTag)
   const root = (html, attribute) => html.replace(new RegExp(`<(rdev-${name}|${componentName(name)})[^>]*`), '$&' + style + (logic ? ' ' + attribute : ''))
 
   if (react) {
     const names = components(text)
     // A comment above the element would be a second root.
     const [, note, markup] = text.match(/^(?:<!-- ([^]*?) -->\n)?([^]*)$/)
-    return `${logic ? "import { useEffect, useRef } from 'react'\n" : ''}import { ${names.map(componentName).join(', ')} } from '@rdev-studio/styles/react'
+    return `${logic ? "import { useEffect, useRef } from 'react'\n" : ''}import { ${names.map(componentName).join(', ')} } from '@rdev-studio/styles/react'${wear && '\n' + wear}
 
 ${logic ? logic + '\n\n' : ''}${note ? `// ${note}\n` : ''}export default function ${site ? 'Page' : 'Section'}() {
 ${logic ? `  const ${what} = useRef(null)\n  useEffect(() => connect(${what}.current), [])\n\n` : ''}  return (

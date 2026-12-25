@@ -194,7 +194,7 @@ export function customize(id, values, apply, play) {
     for (const s of settings) {
       const v = state[s.name]
       $('#set-' + s.name).classList.toggle('changed', v !== baseline[s.name])
-      $('#set-' + s.name).hidden = !!state.look?.startsWith('flap') && ownedByLook(s)
+      $('#set-' + s.name).hidden = !!state.look?.startsWith('flap') && ownedByLook(s) || s.type === 'choice' && Object.keys(s.options).length < 2
       for (const mode of s.modes || [])
         $('[data-action=mode-' + mode + ']').setAttribute('aria-pressed', mode === 'auto' ? v == null : v === mode)
       const input = field(s)
@@ -321,7 +321,7 @@ export function customize(id, values, apply, play) {
     if (a === 'restore') update(baseline)
     if (a === 'reset') {
       update({ ...presets[0].values, ...kept(state) }, null, true, 0)
-      stage.querySelector('.preset-form')?.reset()
+      stage.querySelector('rdev-preset form')?.reset()
       const autoplay = stage.querySelector('.autoplay-demo')
       if (autoplay) {
         for (const input of autoplay.querySelectorAll('input')) input.value = input.defaultValue

@@ -1,0 +1,27 @@
+/* A music club in the Flap look. */
+rdev-club { --rdev-font-title: var(--club-title, "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif); --section-side: clamp(16px, 3vw, 48px); font-size: 18px; }
+:where(body:has(> rdev-club)) { margin: 0; }
+rdev-club ::selection { background: var(--chip-3); color: var(--rdev-on-accent); }
+rdev-club [id] { scroll-margin-top: 40px; }
+:where(rdev-club) :is(h2, p, ul) { margin: 0; padding: 0; }
+rdev-club a { color: inherit; }
+rdev-club :is(h2, h3) { font-weight: 800; line-height: .9; letter-spacing: -.01em; }
+rdev-club main h2 { font-size: clamp(56px, 8vw, 96px); }
+rdev-club rdev-features tbody :is(th, td:nth-child(2), td:nth-child(4)) { font-weight: 800; font-size: clamp(23px, 2.6vw, 36px); }
+rdev-club rdev-pricing article h3 { font-size: 38px; line-height: 1; }
+rdev-club rdev-pricing article strong { font-size: 96px; font-weight: 800; letter-spacing: 0; }
+rdev-club rdev-pricing > div, rdev-club rdev-pricing > header { max-width: 1400px; margin-inline: auto; }
+rdev-club rdev-pricing { padding-inline: var(--section-side); }
+rdev-club rdev-faq summary > span:first-child { font-weight: 800; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+
+/* Goodbye */
+rdev-club rdev-call-to-action { padding-bottom: 0; background: var(--hinge); }
+@media (min-width: 801px) { rdev-club rdev-call-to-action rdev-board { height: clamp(300px, 30vw, 56svh); } }
+rdev-club rdev-footer { --footer-width: none; background: var(--hinge); }
+rdev-club rdev-footer > footer { padding: 56px var(--section-side) 28px; }
+rdev-club rdev-footer strong { font: 800 56px/.9 var(--rdev-font-title); }
+rdev-club rdev-footer h2 { margin-bottom: 12px; font-family: var(--rdev-font-title); font-size: 28px; line-height: 1; letter-spacing: 0; }
+rdev-club rdev-footer small { align-items: center; }
+rdev-club rdev-footer small rdev-board { margin-inline-start: 10px; }
+/* The names of the switch differ in length. */
+rdev-club rdev-pricing rdev-segment button { flex: auto; }

@@ -25,6 +25,7 @@
   background: linear-gradient(var(--plate) 50%, color-mix(in srgb, var(--plate) 87%, #000) 0);
 }
 
+/* It lifts back until it stands on its edge: any further and it would show as a line above the plate. */
 /* The next color falls over the plate under the pointer, or when it is chosen. "rdev-falls" stands for the list in flap.js.
    `:where` with a small constant weight lets the rules of single elements below win. */
 :where(rdev-falls):not(.a.b) {
@@ -33,14 +34,14 @@
 }
 :where(rdev-falls):not(.a.b)::after {
   content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(var(--fall) 50%, color-mix(in srgb, var(--fall) 87%, #000) 0);
-  transform-origin: 50% 0; rotate: x -100deg; opacity: 0; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s .28s;
+  transform-origin: 50% 0; rotate: x -90deg; opacity: 0; transition: rotate .2s cubic-bezier(.45, 0, .85, .6), opacity 0s .2s;
 }
 :where(rdev-falls):not(.a.b):where([aria-pressed=true], [aria-current], [aria-selected=true]) { --base: var(--chip-1); color: var(--fall-ink); }
 :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):active { --plate: var(--fall); color: var(--fall-ink); }
-:where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):active::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+:where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):active::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 @media (hover: hover) {
   :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):hover { --plate: var(--fall); color: var(--fall-ink); }
-  :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):hover::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+  :where(rdev-falls):not(.a.b):not(:disabled, [aria-disabled=true], [aria-busy=true], [aria-pressed=true], [aria-current], [aria-selected=true], rdev-choice *, rdev-field > *, rdev-card > *):hover::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 }
 
 /* Button */
@@ -86,7 +87,7 @@ rdev-table[data-flap] td > rdev-label, .flap-face > rdev-label { display: flex; 
 :is(rdev-combobox, rdev-calendar, rdev-tags)[data-flap] .rd-field:focus-within { border-color: var(--chip-1); box-shadow: inset 0 0 0 1px var(--chip-1); }
 rdev-field[data-flap] > label { padding: 6px 14px 5px; border-radius: 5px 5px 0 0; }
 rdev-field[data-flap]:focus-within > label, rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label { --plate: var(--fall); color: var(--fall-ink); }
-rdev-field[data-flap]:focus-within > label::after, rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-field[data-flap]:focus-within > label::after, rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 rdev-field[data-flap]:has(:user-invalid, [aria-invalid=true]) > label { --fall: var(--chip-2); box-shadow: none; }
 rdev-field[data-flap] :is(input, select, textarea) { min-height: 54px; }
 rdev-field[data-flap] > label + :is(input, select, textarea) { margin-top: 0; }
@@ -103,7 +104,7 @@ rdev-field[data-flap] :is(input, select, textarea):is(:user-invalid, [aria-inval
 rdev-choice[data-flap] input:is([type=checkbox], [type=radio]) { --base: var(--hinge); border: 1.5px solid color-mix(in srgb, var(--rdev-ink) 55%, var(--hinge)); perspective: 80px; }
 rdev-choice[data-flap] input[type=radio] { border-radius: 50%; }
 rdev-choice[data-flap] input:is(:checked, :indeterminate) { border-color: var(--chip-1); }
-rdev-choice[data-flap] input:is([type=checkbox], [type=radio]):is(:checked, [type=checkbox]:indeterminate)::after, rdev-choice[data-flap][card] label:has(:checked)::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-choice[data-flap] input:is([type=checkbox], [type=radio]):is(:checked, [type=checkbox]:indeterminate)::after, rdev-choice[data-flap][card] label:has(:checked)::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 rdev-choice[data-flap][card] label { --fall: var(--chip-3); }
 rdev-choice[data-flap][card] label:has(:checked) { color: var(--fall-ink); }
 rdev-choice[data-flap][card] label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 1px var(--rdev-ink); }
@@ -152,7 +153,7 @@ rdev-stepper[data-flap][data-typing] .flaps { visibility: hidden; }
 rdev-stepper[data-flap]:defined > input { width: 0; min-width: 100%; height: 100%; }
 rdev-stepper[data-flap] > button { --fall: var(--chip-4); width: .78em; height: 1.24em; border-radius: .08em; }
 rdev-stepper[data-flap] > button:first-of-type { --fall: var(--chip-2); }
-rdev-stepper[data-flap] > button:first-of-type::after { transform-origin: 50% 100%; rotate: x 100deg; }
+rdev-stepper[data-flap] > button:first-of-type::after { transform-origin: 50% 100%; rotate: x 90deg; }
 rdev-stepper[data-flap] > button[aria-disabled=true] { opacity: .45; }
 rdev-passcode[data-flap] .rd-slots { visibility: hidden; height: calc(var(--slot) * 1.5); }
 rdev-passcode[data-flap] > .flaps { --slot: min(76px, (100cqi - 26px - 6px * (var(--count) - 1)) / var(--count)); --flap-width: var(--slot); --flap-height: calc(var(--slot) * 1.5); grid-area: 1 / 1; gap: 6px; font-size: calc(var(--slot) * .86); font-weight: 700; pointer-events: none; }
@@ -200,7 +201,7 @@ rdev-menu[data-flap] > [role=menu] { padding: 4px; border: 0; border-radius: 7px
 rdev-menu[data-flap] [role=menuitem] { min-height: 46px; padding-inline: 14px; font-weight: 600; }
 rdev-menu[data-flap] [role=menuitem]:not(:last-child) { margin-bottom: 4px; }
 rdev-menu[data-flap] [role=menuitem]:is(:focus, :hover) { background: linear-gradient(var(--base) 50%, color-mix(in srgb, var(--base) 87%, #000) 0); color: var(--fall-ink); }
-rdev-menu[data-flap] [role=menuitem]:focus::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-menu[data-flap] [role=menuitem]:focus::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 rdev-menu[data-flap] [data-danger] { --fall: var(--chip-2); color: var(--chip-2); }
 rdev-menu[data-flap] hr { margin: 0; border: 0; height: 4px; }
 rdev-dialog[data-flap] dialog { border-radius: 8px; background: var(--dialog-paper, var(--rdev-ground)); color-scheme: dark; box-shadow: 0 32px 90px #000a; }
@@ -228,21 +229,25 @@ rdev-tabs[data-flap] [role=tab][aria-selected=true] { color: var(--rdev-on-accen
 /* Fold: the color stays over an open question. The plus moves to ::before, because ::after is the falling plate. */
 rdev-fold[data-flap] > details { margin-bottom: 4px; border: 0; }
 rdev-fold[data-flap] > details > summary { min-height: 54px; box-sizing: border-box; padding: 12px 18px; border: 0; font-weight: 600; }
+/* The row is wide, so it is seen from further away. The words change color when the leaving plate has passed them. */
+rdev-fold[data-flap] > details > summary { perspective: 1800px; transition: translate .12s, color 0s .15s; }
+rdev-fold[data-flap] > details > summary:is(:active, [data-open] > *) { transition: translate .12s, color 0s; }
+@media (hover: hover) { rdev-fold[data-flap] > details > summary:hover { transition: translate .12s, color 0s; } }
 rdev-fold[data-flap] > details > summary::before { content: ''; order: 1; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat; transition: rotate .3s; }
 rdev-fold[data-flap] > details > summary::after { width: auto; height: auto; }
 rdev-fold[data-flap] > details > summary + div > div > p { margin: 0; }
 rdev-fold[data-flap] > details[data-open] > summary { --plate: var(--fall); color: var(--fall-ink); }
 rdev-fold[data-flap] > details[data-open] > summary::before { rotate: 135deg; }
-rdev-fold[data-flap] > details[data-open] > summary::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-fold[data-flap] > details[data-open] > summary::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 rdev-fold[data-flap] > details > summary + div > div { box-sizing: border-box; margin-top: 4px; padding: 14px 18px; border-radius: 5px; background: var(--hinge); color: var(--rdev-ink); --fold-shadow: #000; }
 
 /* File Drop: a color falls over the box while a file is above it. */
 :where(rdev-file-drop[data-flap]) { padding: 1.2em 1em; }
 rdev-file-drop[data-flap] { border: 1px dashed color-mix(in srgb, var(--rdev-ink) 55%, var(--hinge)); color-scheme: dark; }
-rdev-file-drop[data-flap]:not([data-file-over], :has(:focus-visible))::after { rotate: x -100deg; opacity: 0; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s .28s; }
+rdev-file-drop[data-flap]:not([data-file-over], :has(:focus-visible))::after { rotate: x -90deg; opacity: 0; transition: rotate .2s cubic-bezier(.45, 0, .85, .6), opacity 0s .2s; }
 rdev-file-drop[data-flap]::after { border: 0; }
 rdev-file-drop[data-flap][data-file-over] { border-color: transparent; color: var(--fall-ink); }
-rdev-file-drop[data-flap][data-file-over]::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-file-drop[data-flap][data-file-over]::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 rdev-file-drop[data-flap]:has(input:focus-visible) { outline: 2px solid var(--chip-1); outline-offset: 2px; }
 rdev-file-drop[data-flap] input::file-selector-button { min-height: 40px; margin-inline-end: 12px; padding: 0 16px; border: 0; border-radius: 5px; background: linear-gradient(var(--chip-1) 50%, color-mix(in srgb, var(--chip-1) 87%, #000) 0); color: var(--rdev-on-accent); font: inherit; font-weight: 600; }
 
@@ -262,10 +267,10 @@ rdev-card[data-flap] > div { --fall: var(--chip-3); border-radius: 0; perspectiv
 rdev-card[data-flap]:not(:has(:is(h2, h3, h4) a)) > div { color: var(--rdev-ink); --plate: var(--base); }
 rdev-card[data-flap]:not(:has(:is(h2, h3, h4) a)) > div::after { content: none; }
 rdev-card[data-flap]:has(:is(h2, h3, h4) a:focus-visible) > div { background-size: auto; color: var(--fall-ink); }
-rdev-card[data-flap]:has(:is(h2, h3, h4) a:focus-visible) > div::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+rdev-card[data-flap]:has(:is(h2, h3, h4) a:focus-visible) > div::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 @media (hover: hover) {
   rdev-card[data-flap]:has(:is(h2, h3, h4) a):hover > div { background-size: auto; color: var(--fall-ink); }
-  rdev-card[data-flap]:has(:is(h2, h3, h4) a):hover > div::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }
+  rdev-card[data-flap]:has(:is(h2, h3, h4) a):hover > div::after { rotate: x 0deg; opacity: 1; transition: rotate .28s cubic-bezier(.2, .9, .25, 1), opacity 0s; }
 }
 rdev-carousel[data-flap] [data-step] { --base: var(--chip-1); --fall: var(--chip-3); color: var(--rdev-on-accent); }
 rdev-empty[data-flap] { border: 0; border-radius: 7px; background: linear-gradient(var(--rdev-paper) 50%, color-mix(in srgb, var(--rdev-paper) 87%, #000) 0); }

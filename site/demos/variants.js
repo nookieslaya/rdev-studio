@@ -1,5 +1,5 @@
 import {fitFan} from '../fit-fan.js'
-import {mountTemplate, templateFiles} from './templates.js'
+import {mountTemplate, heroFiles} from './templates.js'
 import {isSection, mountSection, sectionFiles} from './sections.js'
 import {customize} from '../customize.js'
 import {panels} from './panels.js'
@@ -24,7 +24,7 @@ import toneCss from '../../effects/tone.css?raw'
 import dates from '../../effects/calendar/dates.js?raw'
 import rect from '../../effects/photo-rect.js?raw'
 const sources = import.meta.glob(
-  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,file-drop,magnet,press,bevel,header,footer,grid,carousel,table,chart,breadcrumbs,pagination,skeleton,empty,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
+  '../../effects/{flow,autoplay,card-fan,fragment,echo,ripple,diorama,raster,glow,holo,lenticular,aperture,peel,seam,spotlight,prism,slats,halftone,signature,scale,receipt,preset,file-drop,magnet,press,bevel,header,footer,grid,carousel,table,board,chart,breadcrumbs,pagination,skeleton,empty,button,field,choice,card,label,alert,avatar,combobox,calendar,command,passcode,stepper,tags,tabs,menu,drawer,dialog,tooltip,toast,range,color,switch,progress,transition,roll,shine,press-button,burst,hold,submit,segment,morph,trace,pointer,tug,glimpse,trail,peek,wake,toss,roam,sideways,sidebar,bento,chapters,expand,curtain,squish,canopy,spill,reveal,pile,split,fold,drift,fluid,beams,badge,arc,rotor,bubble,contour,warp,swell,ticker,dock,orbit,dots,aurora,assemble,cipher,counter,stack}/*.{js,css}',
   {
     query: '?raw',
     import: 'default',
@@ -32,17 +32,18 @@ const sources = import.meta.glob(
   },
 )
 const details = {
+  club: ['A music club on one page, in the Flap look: tonight\'s act on a wall of plates, the programme, tickets, house rules with short answers and a goodbye that turns under your hand.', 'Pick another night, then scroll to the end and move over the plates.'],
   company: ['The site of a small travel company: a home page, three trips with booking, and a contact page. The room and the price follow the visitor from page to page.', 'Pick a page above or click the links inside the preview.'],
   shop: ['A shop that shows its things in use instead of on a white wall. Filters, a page for each thing and a bag that remembers what is in it.', 'Click a thing in the preview, choose a kind and put it in the bag.'],
   app: ['The panel of a small office: what needs doing tonight, a table of bookings, and settings. Every decision can be undone.', 'Solve a problem, then press Undo. Bookings open when you click a guest.'],
-  heroes: ['Four openings, each built on one strong photo and one idea: a peak in front of the headline, a wall as the page, a photo that grows as you scroll, and a choice of nights.', 'Pick a layout above, then scroll or click inside the preview.'],
-  features: ['Three ways to say what people get: a mosaic of cards, a story told hour by hour, and a plain list with large words.', 'Pick a layout above. Night by the hour moves as you scroll the preview.'],
+  heroes: ['Six openings, each built on one idea: a peak in front of the headline, a wall as the page, a photo that grows as you scroll, a choice of nights, a board of plates that turns to the next act, and a fan of cards.', 'Pick a layout above, then scroll or click inside the preview.'],
+  features: ['Four ways to say what people get: a mosaic of cards, a story told hour by hour, a plain list with large words, and a programme that turns to the next week.', 'Pick a layout above. Night by the hour moves as you scroll the preview.'],
   pricing: ['Three price lists: joined columns with a switch, a calculator that adds up the trip, and a table that turns into cards on phones.', 'Pick a layout above, then change the room, the nights or the extras.'],
   testimonials: ['Three ways to let guests speak: one large voice at a time, postcards you can swipe, and a full guest book.', 'Pick a layout above, then choose a guest or swipe the postcards.'],
   galleries: ['Three galleries: rows that keep the shape of every photo, a sideways walk, and a pile of prints.', 'Pick a layout above, then scroll, or click the pile.'],
-  faq: ['Three ways to answer: questions beside a heading, questions sorted by topic, and short answers that are always open.', 'Pick a layout above, then open a question.'],
+  faq: ['Four ways to answer: questions beside a heading, questions sorted by topic, short answers that are always open, and a yes or no on plates.', 'Pick a layout above, then open a question.'],
   contact: ['Two ways to be reached: a form next to a photo, and one very large address.', 'Pick a layout above. Try to send the form empty to see its messages.'],
-  'call-to-action': ['Three endings for a page: one loud sentence, an invitation under moving northern lights, and a sign-up in one line.', 'Pick a layout above, then move the pointer over the lights.'],
+  'call-to-action': ['Four endings for a page: one loud sentence, an invitation under moving northern lights, and a sign-up in one line, and a goodbye on plates.', 'Pick a layout above, then move the pointer over the lights.'],
   'flow': ["A ribbon of fine, glowing threads turns slowly behind your content.", "Move the sliders to shape the ribbon.", "flow-stage"],
   'autoplay': ["A drawn pointer moves your sliders to show what they do, and steps aside when someone takes over.", "Watch the pointer, then move a slider yourself.", "autoplay-stage"],
   'card-fan': ["Cards open like a hand. One light runs across all of them, and each foil catches it at its own angle.", "Move the pointer across the cards. On a phone, scroll the page.", "fan-stage card-fan-stage"],
@@ -206,7 +207,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     if (event.target !== el || !event.detail) return
     update(name === 'bento' ? {open:event.detail.index} : {rail:event.detail.rail})
   })
-  if (complete) return templateFiles(name, values)
+  if (name === 'hero') return heroFiles(values)
   const code = (language) =>
     example(name, language, values)
       .map(([line]) => line)
@@ -225,7 +226,7 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
     if (source) files[file] = source
   }
   if (files[name + '.js']?.includes('../photo-rect.js')) files['photo-rect.js'] = rect
-  if (details[name]) return files
+  if (details[name] || name === 'board') return files
   if (['basics', 'page'].includes(category)) {
     if (['label', 'alert'].includes(name)) files['tone.css'] = toneCss
     if (['field', 'choice'].includes(name)) Object.assign(files, {'field.js':sources['../../effects/field/field.js'], 'error.css':errorCss})

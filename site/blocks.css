@@ -124,7 +124,7 @@
 #detail .stage { grid-area: stage; width: 100%; margin-inline: auto; height: auto; min-height: var(--stage-height); max-height: none; }
 #detail .stage::before, #detail .stage::after { content: none; }
 #detail .stage.flow-stage:not(:has(.scene:is(.arc, .bubble, .badge, .rotor, .fluid, .beams))) { height: 100%; }
-#detail .fan-stage > .fan-hero { height: 100%; }
+#detail .fan-stage > rdev-heroes { height: 100%; }
 .stage.mobile { max-width: 390px; }
 .hint { grid-area: hint; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 24px; background: var(--change); font-size: var(--text-14); line-height: 1.35; }
 .tools { grid-area: tools; display: flex; align-items: center; justify-content: end; gap: 6px; min-height: 56px; padding: 6px 12px; background: var(--change); }

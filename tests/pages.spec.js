@@ -50,6 +50,8 @@ for (const { slug, title, blurb } of [
     await expect(page.locator('#detail')).toBeVisible()
     await expect(page.locator('#detail h1').first()).toHaveText(title)
     expect(await page.locator('#settings-example code').evaluate((e) => e.textContent.length)).toBeGreaterThan(40)
+    await expect(page.locator('.frameworks button')).toHaveText(['HTML', 'React', 'Vue', 'Svelte', 'Source'])
+    expect(await page.locator('#settings-example code').textContent()).not.toMatch(/<style|class(Name)?=/)
     expect(await page.locator('#guide > li').count()).toBeGreaterThan(0)
     await expect(page.locator('.properties tbody tr').first()).toBeAttached()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440)

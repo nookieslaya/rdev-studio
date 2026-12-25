@@ -1,6 +1,6 @@
 // Keep the preferred size in panel state and clamp only the preview.
 export function fitFan(stage, host) {
-  const hero = host.matches('.fan-hero')
+  const hero = host.localName === 'rdev-heroes'
   const angle = document.querySelector('[name="--fan-step"]')
   const card = document.querySelector('[name="--fan-card"]')
   const widest = +card.max

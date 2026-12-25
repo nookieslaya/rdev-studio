@@ -1019,6 +1019,14 @@ Object.assign(panels, {
   grid:{controls:[range('--grid-min', 'Smallest column', 120, 360, 10), range('--grid-gap', 'Space between', 0, 48)], presets:[shape('Even', '#ffd35c', 200, 20), shape('Tight', '#ff8fb8', 160, 4), shape('Large', '#93e3bd', 320, 28)]},
   carousel:basic(base, [range('--carousel-size', 'Slide width', 160, 420, 10), range('--carousel-gap', 'Space between', 0, 48), slide], {'--carousel-size':240}),
   table:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [toggle('sortable', 'Sorting'), toggle('stack', 'Cards on phones'), range('--table-space', 'Space', 8, 28), slide], {sortable:true, stack:true}),
+  board:{
+    controls:[range('columns', 'Plates in a row', 10, 18, 1, ''), range('rows', 'Rows', 3, 6, 1, ''), toggle('play', 'Turn under the pointer'), range('--board-gap', 'Space between', 1, 14), range('--board-radius', 'Corners', 0, 20), color('--board-1', 'First slide'), color('--board-3', 'Second slide'), color('--board-2', 'Third slide'), color('--board-light', 'Time'), color('--board-blank', 'Empty plates'), color('--board-ink', 'Letters')].map(control => ({...control, group:control.type === 'color' ? 'Colors' : 'Plates'})),
+    presets:[
+      {name:'Plum', tint:['#1d1124', '#c7b5ff'], values:{play:true}},
+      {name:'Coal', tint:['#181a1e', '#ffb454'], values:{play:true, '--board-1':'#ffb454', '--board-2':'#ff927c', '--board-3':'#ffe48c', '--board-light':'#f5f6f8', '--board-blank':'#30343b', '--board-ink':'#1b1508'}},
+      {name:'Pine', tint:['#10231f', '#b5efc6'], values:{play:true, '--board-1':'#b5efc6', '--board-2':'#ffab8f', '--board-3':'#ffe27a', '--board-light':'#eefaf4', '--board-blank':'#23453c', '--board-ink':'#0b1f1a'}}
+    ]
+  },
   chart:basic(['accent', 'paper', 'ink', 'radius'], [{...choice('type', 'Kind', {bars:'Bars', line:'Lines'}), omitDefault:true}, range('--chart-height', 'Height', 140, 420, 10)]),
   breadcrumbs:basic(['accent', 'paper', 'ink', 'pop', 'on-pop', 'radius'], [slide]),
   pagination:basic(base, [range('page', 'Current page', 1, 24), range('pages', 'Pages', 1, 60), slide], {page:5, pages:24}),
@@ -1053,8 +1061,8 @@ Object.assign(panels, {
     presets:[preset('Card Fan','#2b4a96',{'--fan-glow':'#2b4a96'}), preset('Alpine','#448c9a',{'--fan-step':7,'--fan-glow':'#448c9a',photo2:'ice-cave',photo3:'cabin',photo4:'night-cabin'}), preset('Embers','#ab463a',{'--fan-step':16,'--fan-glow':'#ab463a',photo1:'balloons',photo2:'fox',photo3:'eruption'})],
   },
   hero: {
-    controls:[...fan(true), color('--hero-background','Background'), color('--hero-text','Text'), color('--hero-accent','Accent'), color('--hero-accent-text','Button text')],
-    presets:[preset('Card Fan Hero','#ff7a4d'), preset('Pine','#96eec7',{'--hero-background':'#082720','--hero-accent':'#96eec7','--fan-glow':'#157862'}), preset('Plum','#ffc6de',{'--hero-background':'#301932','--hero-accent':'#ffc6de','--fan-glow':'#873d83'})],
+    controls:[...fan(true), color('--rdev-paper','Background'), color('--rdev-ink','Text'), color('--rdev-accent','Accent'), color('--rdev-on-accent','Button text')],
+    presets:[preset('Card Fan Hero','#ff7a4d'), preset('Pine','#96eec7',{'--rdev-paper':'#082720','--rdev-accent':'#96eec7','--fan-glow':'#157862'}), preset('Plum','#ffc6de',{'--rdev-paper':'#301932','--rdev-accent':'#ffc6de','--fan-glow':'#873d83'})],
   },
   fragment: {
     controls:[range('gap','Gap',0,44), range('rotation','Rotation',0,32,1,'°'), range('speed','Joining time',0,1500,50,'ms'), {...color('--fragment-color','Glow and lightning'), omitDefault:true}, toggle('no-glow','Disable edge glow'), toggle('no-lightning','Disable lightning'), toggle('paused','Pause animation')],
@@ -1082,17 +1090,22 @@ Object.assign(panels, {
   },
 })
 
+const lookOptions = {none:'Normal', flap:'Flap', 'flap coal':'Coal', 'flap pine':'Pine'}
 // The switch above the preview picks the layout. Presets and Shuffle leave it alone.
 for (const [kind, {layouts, site}] of Object.entries(sections)) {
   const forms = ['contact', 'call-to-action'].includes(kind)
   const pick = {...choice('layout', site ? 'Page' : 'Layout', layouts), content:true, keep:true, default:firstLayout(kind)}
+  if (kind === 'club') {
+    panels[kind] = {controls:[pick, {...choice('look', 'Look', {flap:'Flap'}), omitDefault:true, keep:true}], presets:[{name:'Plum', tint:['#1d1124', '#c7b5ff'], values:{}}]}
+    continue
+  }
   if (site) {
     const names = [...base, 'error', 'error-soft', ...(kind === 'app' ? ['success', 'success-soft', 'warning', 'warning-soft'] : [])]
     const values = look => Object.fromEntries(names.map(name => ['--rdev-' + name, name === 'radius' ? parseFloat(look[name]) : look[name]]))
     panels[kind] = {...basic(names, [pick]), presets:Object.entries(siteColors[kind]).map(([name, look]) => ({name, tint:[look.pop, look.accent], values:values(look)}))}
     continue
   }
-  panels[kind] = basic(forms ? [...base, 'error', 'error-soft'] : base, [pick])
+  panels[kind] = basic(forms ? [...base, 'error', 'error-soft'] : base, [pick, {...choice('look', 'Look', lookOptions), omitDefault:true, keep:true}])
 }
 
 addContent(panels)
@@ -1105,7 +1118,7 @@ export const flapColors = [
 ]
 export const ownedByLook = control => control.type === 'color' || ['--rdev-radius', '--avatar-radius', '--tabs-gap'].includes(control.name)
 for (const name of flapped) if (name !== 'sidebar')
-  panels[name].controls.unshift({...choice('look', 'Look', {none:'Normal', flap:'Flap', 'flap coal':'Coal', 'flap pine':'Pine'}), omitDefault:true, keep:true, group:panels[name].controls[0]?.group})
+  panels[name].controls.unshift({...choice('look', 'Look', lookOptions), omitDefault:true, keep:true, group:panels[name].controls[0]?.group})
 
 // Presets keep library defaults for settings they do not name.
 for (const [id, panel] of Object.entries(panels))

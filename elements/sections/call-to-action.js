@@ -4,6 +4,7 @@ import shared from '../../effects/sections/section.css?inline'
 import css from '../../effects/sections/call-to-action.css?inline'
 // Everything the layouts use.
 import '../aurora.js'
+import '../board.js'
 import '../button.js'
 import '../field.js'
 

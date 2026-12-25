@@ -7,22 +7,22 @@ import {origin} from './routes.js'
 import {example, isSlot} from './example.js'
 import {examples} from './examples.js'
 import {codeLines, languageOf} from './highlight.js'
-import {templateFiles} from './demos/templates.js'
 import {isSection, writeSection} from './demos/sections.js'
 import {isExample} from './catalog.js'
+import {templates} from './sections.js'
 
 // The table under the preview, and the code block: the only place that shows code.
 export function connectSettings(section, card, effect, files) {
   const key = effect.slug
   const isPart = row => row[0].startsWith('::part(')
   const code = card.querySelector('pre code')
-  const complete = isExample(effect), ready = isSection(key)
-  const technologies = complete && !ready ? ['HTML','React'] : ['HTML','React','Vue','Svelte']
+  const complete = isExample(effect), ready = isSection(key) || key in templates
+  const technologies = ['HTML','React','Vue','Svelte']
   const tabNames = [...technologies, 'Source']
   let technology = technologies[0]
   try { technology = technologies.find(name => name === localStorage.getItem('rdev-technology')) ?? technology } catch {}
 
-  const write = name => ready ? writeSection(key, name, section.panelValues) : complete ? templateFiles(key, section.panelValues)[name === 'HTML' ? 'Usage' : 'React']
+  const write = name => ready ? writeSection(key, name, section.panelValues)
     : example(key, name, section.panelValues).map(([line]) => line).join('\n')
   // Effects without a short example export their preview, which has no Vue or Svelte version.
   const opens = name => technologies.includes(name) && (ready || key in examples || ['HTML','React'].includes(name))

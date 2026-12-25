@@ -183,3 +183,25 @@ test('a list of commands takes its new height at once when the page loads', asyn
   await page.getByRole('combobox').fill('One')
   await expect.poll(() => page.evaluate(() => window.moves)).toBeGreaterThan(0)
 })
+
+test('a plate leaves a question on its edge and the words stay readable', async ({page}) => {
+  await put(page, '<rdev-fold look="flap"><details><summary>Can I take photos?</summary><div><p>Yes.</p></div></details></rdev-fold><p>Below</p>', ['fold'])
+  const row = page.locator('summary')
+  const now = () => row.evaluate(node => ({ink:getComputedStyle(node).color, rotate:getComputedStyle(node, '::after').rotate}))
+  // Turned further than its edge the plate would show again, above the row.
+  await expect.poll(async () => (await now()).rotate).toBe('x -90deg')
+  const light = 'rgb(251, 243, 255)'
+  await expect.poll(async () => (await now()).ink).toBe(light)
+  await row.hover()
+  await expect.poll(async () => (await now()).rotate).toMatch(/0deg$|^none$/)
+  const dark = (await now()).ink
+  expect(dark).not.toBe(light)
+  // Freeze the first moment of leaving: the plate is still there, so the words are still dark.
+  const leaving = page.evaluate(() => new Promise(done => {
+    const node = document.querySelector('summary')
+    node.addEventListener('pointerleave', () => { const first = getComputedStyle(node).color; done(first) }, {once:true})
+  }))
+  await page.mouse.move(2, 700)
+  expect(await leaving).toBe(dark)
+  await expect.poll(async () => (await now()).ink).toBe(light)
+})

@@ -3,7 +3,8 @@ import {test, expect, go, openCode} from './helpers.js'
 import {example} from '../site/example.js'
 import {examples} from '../site/examples.js'
 import {sectionCode} from '../site/section-code.js'
-import {sections, sectionParts} from '../site/sections.js'
+import {sections, sectionParts, templates} from '../site/sections.js'
+import {effects} from '../site/catalog.js'
 
 const read = path => existsSync('examples/' + path) ? readFileSync('examples/' + path, 'utf8') : undefined
 const element = (key, technology = 'HTML') => example(key, technology, new Map()).map(([line]) => line).join('\n')
@@ -32,6 +33,43 @@ test('copied code has no styles of the preview', () => {
     }
   }
   expect(pricing('plans', 'HTML', new Map([['--rdev-pop', '#c4b1ff']]))).toContain('--rdev-pop: #c4b1ff;')
+})
+
+// Whatever is in the gallery has short code. A new kind of page fails here until it has some.
+test('nothing in the gallery is left with styles, classes or missing imports in its code', () => {
+  for (const {slug} of effects) for (const technology of ['HTML', 'React', 'Vue', 'Svelte']) {
+    const codes = slug in sections ? Object.keys(sections[slug].layouts).map(layout => sectionCode(sectionParts(slug, layout, read), technology))
+      : [slug in templates ? sectionCode(templates[slug](read), technology) : element(slug, technology)]
+    for (const code of codes) {
+      expect(code, slug + technology).not.toMatch(/<style|class(Name)?=|undefined|npm install/)
+      const wide = technology !== 'React' && code.includes('@rdev-studio/styles/sections/')
+      const used = [...new Set(Array.from(code.matchAll(technology === 'React' ? /<([A-Z]\w+)/g : /<rdev-([\w-]+)/g), ([, name]) => name))]
+      // The import of a section, a site or Create Preset brings the elements inside.
+      if (technology === 'React') for (const name of used) expect(code.match(/import \{([^}]*)\} from '@rdev-studio\/styles\/react'/)[1], slug).toMatch(new RegExp('\\b' + name + '\\b'))
+      else if (!wide && slug !== 'preset') for (const name of used) expect(code, slug + technology).toContain(`'@rdev-studio/styles/${name}'`)
+    }
+  }
+})
+
+test('Create Preset is finished on an empty page and saves with a function of the page', async ({page}) => {
+  await paste(page, element('preset'), 'body{padding:20px}')
+  const form = page.locator('rdev-preset > form')
+  await expect.poll(() => css(form, 'display')).toBe('grid')
+  expect(await css(form, 'backgroundColor')).toBe('rgb(18, 28, 45)')
+  await form.locator('[type=range]').fill('80')
+  await expect(form.locator('[data-value]')).toHaveText('80%')
+  await page.evaluate(() => { document.querySelector('rdev-preset').save = async preset => { window.saved = preset } })
+  await form.locator('[name=title]').fill('Dusk')
+  await form.locator('button').click()
+  await expect(form.locator('rdev-receipt')).toHaveText('Preset “Dusk” saved.')
+  expect(await page.evaluate(() => window.saved)).toEqual({name:'Dusk', intensity:80, thumbnail:null})
+  // Taken out and put back, it still saves, once. Without a function it uses the storage of the browser.
+  await page.evaluate(() => { const node = document.querySelector('rdev-preset'), {parentNode} = node; node.remove(); parentNode.append(node); node.save = undefined })
+  await form.locator('button').click()
+  await expect(form.locator('rdev-receipt')).toHaveText('Preset “Dusk” saved.')
+  await page.evaluate(() => { document.querySelector('rdev-preset').save = () => Promise.reject(new Error('Offline')) })
+  await form.locator('button').click()
+  await expect(form.locator('[role=alert]')).toHaveText('Saving failed. Try again.')
 })
 
 test('Menu and Fold look finished on their own', async ({page}) => {
@@ -177,6 +215,8 @@ test('the built library keeps the styles of whole sites', async ({page}) => {
   for (const [kind, layout, part] of [['company', 'lights', 'main form'], ['shop', 'shop', 'main > ul'], ['app', 'tonight', 'main']]) {
     await paste(page, sectionCode(sectionParts(kind, layout, read), 'HTML'))
     await expect.poll(() => css(page.locator(part), 'display'), kind).toBe('grid')
+    // Firefox calls a photo corrupt when the page is left while it loads.
+    await page.waitForLoadState('networkidle')
   }
 })
 

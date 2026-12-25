@@ -39,15 +39,14 @@
 @media (max-width: 480px) { .copy-example span { font-size: 0; } .copy-example { min-width: 40px; min-height: 40px; justify-content: center; } }
 
 /* Opening fan and its template page */
-.hero-card strong { font-family: "Funnel Display", system-ui, sans-serif; }
-.fan-stage { display: block; padding: 0; overflow: hidden; }
-.fan-stage .fan-hero { width: 100%; min-height: inherit; justify-content: center; }
-.fan-stage .hero-copy { padding: 28px 16px 0; }
-.fan-stage .hero-copy p { margin-top: 10px; font-size: var(--text-15); }
-.fan-stage .hero-actions { margin-top: 14px; }
-.fan-stage .fan-hero rdev-card-fan { margin: 8px 0 calc(var(--fan-card) * -.55); }
-.fan-stage .fan-hero::after { height: min(96px, var(--fan-card)); }
-.fan-stage .hero-copy h2 { font-size: var(--text-40); }
+.fan-stage { --rdev-font-title: "Funnel Display", system-ui, sans-serif; display: block; padding: 0; overflow: hidden; }
+.fan-stage rdev-heroes { width: 100%; min-height: inherit; justify-content: center; }
+.fan-stage rdev-heroes > div { padding: 28px 16px 0; }
+.fan-stage rdev-heroes p { margin-top: 10px; font-size: var(--text-15); }
+.fan-stage rdev-heroes > div > div { margin-top: 14px; }
+.fan-stage rdev-heroes rdev-card-fan { margin: 8px 0 calc(var(--fan-card) * -.55); }
+.fan-stage rdev-heroes::after { height: min(96px, var(--fan-card)); }
+.fan-stage rdev-heroes h2 { font-size: var(--text-40); }
 .fan-stage rdev-card-fan { width: 100%; }
 .card-fan-stage { display: grid; align-content: center; height: auto; min-height: 470px; }
 :is(.tile-stage, .card-fan-stage) rdev-card-fan rdev-holo { width: 100%; border-radius: calc(var(--fan-card, min(38vw, 200px)) * .055); box-shadow: 0 16px 34px -12px #01030acc; }
@@ -1036,3 +1035,10 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .workspace:not(.worn) .looks, .workspace.worn :is(#Background, .presets:not(.looks), .settings section:not(:has(.row:not([hidden]))), details.quiet:not(:has(.row:not([hidden])))) { display: none; }
 .stage[look] .account:is(.button-study, .scene *) :is(aside, .plan, .danger) { border-color: transparent; background: var(--rdev-paper); color: var(--rdev-ink); }
 .stage[look] .button-study aside b { background: var(--rdev-accent); color: var(--rdev-on-accent); }
+
+/* Board and Music Club */
+.board-scene { display: grid; gap: 20px; justify-items: center; width: min(100%, 860px); padding: 20px; background: #1d1124; }
+.board-scene rdev-board { width: 100%; margin-bottom: 20px; }
+.board-scene rdev-button { --rdev-accent: #c7b5ff; --rdev-on-accent: #20102a; --rdev-pop: #ffd35c; --rdev-on-pop: #20102a; }
+.mini-club, .mini-board { box-sizing: border-box; height: 100%; padding: 4cqw; background: #1d1124; --board-gap: 2px; --board-radius: 2px; }
+.mini-club rdev-board, .mini-board rdev-board { height: 100%; }

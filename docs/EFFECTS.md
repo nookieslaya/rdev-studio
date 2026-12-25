@@ -147,7 +147,7 @@ Import `@rdev-studio/styles/card-fan`, and `@rdev-studio/styles/holo` for the fo
 
 Cards keep their width, so the outer ones are cut off when the fan has too little room. Add `fit` to `<rdev-card-fan>` (React: `<CardFan fit>`) to shrink them instead. `--fan-card`, or `min(38vw, 200px)` without it, is then the largest width. The calculation assumes 5:7 cards. Style the light with `rdev-card-fan::part(glow)`.
 
-A complete opening section built from these two elements is in `examples/hero` and on the **Card Fan Hero** page of the site.
+A complete opening section built from these two elements is the Card fan layout of Heroes: `<rdev-heroes layout="fan">`, on the **Card Fan Hero** page of the site.
 
 ### Arc
 
@@ -592,6 +592,21 @@ When the path does not fit, the middle steps hide behind a button that shows the
 
 With `href` the numbers are links, without it buttons. A `change` event (React `onChange`) carries `detail.page`; cancel it to stay on the page. Your own children show only without JavaScript. `label` (Pages), `page-label` (Page {page}), `previous-label` (Previous page), `next-label` (Next page).
 
+### Board
+
+```html
+<rdev-board index="0">
+  <div><img src="/photos/singer.webp" alt="A singer at the microphone"><h2>Night<br>Swim</h2><time>21:00</time></div>
+  <div data-tone="3"><img src="/photos/guitar.webp" alt="A guitar player on stage"><h2>Paper<br>Moth</h2><time>20:30</time></div>
+</rdev-board>
+
+<p>Photos: <rdev-board tone="4">Yes</rdev-board></p>
+```
+
+A board of plates, as at a station. Each child is a slide: words at the top, `<time>` or `[data-end]` in the lower corner, the photo on the plates that are left. `index` turns to another slide. `columns` (12) and `rows` (4) set the plates; below 640 pixels there are half as many columns, and long words add rows. `<br>` starts a row, `&shy;` marks where a word may be cut. `data-tone` (1 to 5, or 0 for light) colors a slide. `play` turns the plate under the pointer to a color and back. With plain text inside, the board writes one word in the line, colored by `tone`.
+
+Assistive technology gets the ordinary text of the current slide. With reduced motion the plates change at once. `--board-1` to `--board-5`, `--board-light`, `--board-blank`, `--board-ink`, `--board-gap` (5px), `--board-radius` (6px), `--board-size` (1.6em, a single word). Inside the Flap look the colors come from there.
+
 ### Chart
 
 ```html
@@ -970,6 +985,7 @@ form {
 - **Signature** (`@rdev-studio/styles/signature`, React: `Signature`) — put one text input or textarea inside `<rdev-signature>`. `--signature-thickness` controls the thickness of the line, and `--signature-inset` its distance from the sides of the field. Match the width of the wrapper to the field.
 - **Check Trace**, replaced by [Choice](#choice) (`@rdev-studio/styles/check-trace`, React: `CheckTrace`) — put a native checkbox directly inside `<rdev-check-trace>` and connect it to a label. The effect draws its own mark; you can set the shape, background and border of the checkbox in CSS.
 - **Field Note**, replaced by [Field](#field) (`@rdev-studio/styles/field-note`, React: `FieldNote`) — wrap one input, select or textarea in `<rdev-field-note>`. Set rules such as `required` on the field. The `message` attribute replaces the default browser message. Set the color of the bar with `--rdev-error`.
+- **Create Preset** (`@rdev-studio/styles/preset`, React: `Preset`) — a ready form for a name, an intensity and a photo, with the look and the saving inside. It keeps presets in this browser. Set `save` on the element to a function that stores them on your server: it gets `{name, intensity, thumbnail}` and may return a promise.
 - **Receipt** (`@rdev-studio/styles/receipt`, React: `Receipt`) — put an empty `<rdev-receipt></rdev-receipt>` in the form. After a successful save, set its `textContent`, or in React pass the text as a child. Empty text removes the message. `--rdev-success` controls the color of the mark.
 - **File Drop** (`@rdev-studio/styles/file-drop`, React: `FileDrop`) — wrap one labeled `input[type="file"]`. Dropping a file inside the wrapper updates the native field and fires `input` and `change`. With `multiple`, all dropped files are accepted; without it, only the first. Shape the wrapper with `border-radius`.
 - **Scale** (`@rdev-studio/styles/scale`, React: `Scale`) — wrap a horizontal `input[type="range"]` in `<rdev-scale>`. Set the distance between the tick marks with `--scale-step`.
@@ -1112,27 +1128,30 @@ In React: `import { CallToAction, Button } from '@rdev-studio/styles/react'`.
 
 | Section | Layouts |
 | --- | --- |
-| [Heroes](https://effects.rdev.website/effects/heroes/) | Peak, Yellow wall, Growing photo, Pick a night |
-| [Features](https://effects.rdev.website/effects/features/) | Mosaic, Night by the hour, Ledger |
+| [Heroes](https://effects.rdev.website/effects/heroes/) | Peak, Yellow wall, Growing photo, Pick a night, Board, Card fan |
+| [Features](https://effects.rdev.website/effects/features/) | Mosaic, Night by the hour, Ledger, Programme |
 | [Pricing](https://effects.rdev.website/effects/pricing/) | Joined columns, Build your trip, Compare |
 | [Testimonials](https://effects.rdev.website/effects/testimonials/) | One big voice, Postcards, Guest book |
 | [Galleries](https://effects.rdev.website/effects/galleries/) | Even rows, Sideways walk, Pile of prints |
-| [FAQ](https://effects.rdev.website/effects/faq/) | Side by side, By topic, All open |
+| [FAQ](https://effects.rdev.website/effects/faq/) | Side by side, By topic, All open, Short answers |
 | [Contact](https://effects.rdev.website/effects/contact/) | Photo and form, Big address |
-| [Call to Action](https://effects.rdev.website/effects/call-to-action/) | Shout, Under the lights, One line |
+| [Call to Action](https://effects.rdev.website/effects/call-to-action/) | Shout, Under the lights, One line, Board |
 
 Every section reads the same variables, set on it or anywhere above it: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink`, `--rdev-pop`, `--rdev-on-pop` and `--rdev-radius`. Contact and Call to Action also read `--rdev-error` and `--rdev-error-soft`. Set them once on `:root` and all sections match. Fonts come from your page; `--rdev-font-title` sets another one for headings. Ordinary rules such as `rdev-heroes h1 { … }` change the rest; where the library uses a longer selector, repeat it.
+
+Sections also wear the [Flap look](#flap): import `@rdev-studio/styles/flap` and set `look="flap"`, `flap coal` or `flap pine` on the section or on any parent.
 
 The forms check themselves in the browser. Sending and checking on the server is your part.
 
 ## Ready pages
 
-Three whole sites built from the same elements: `rdev-company`, `rdev-shop` and `rdev-desk` (the App Panel), each from `@rdev-studio/styles/sections/…`. Copy the code page by page from the site or from `examples/pages`. The product page of the shop takes its things from the `goods` property.
+Four whole sites built from the same elements: `rdev-club`, `rdev-company`, `rdev-shop` and `rdev-desk` (the App Panel), each from `@rdev-studio/styles/sections/…`. Copy the code page by page from the site or from `examples/pages`. The product page of the shop takes its things from the `goods` property.
 
 | Site | Pages |
 | --- | --- |
+| [Music Club](https://effects.rdev.website/effects/club/) | Home |
 | [Company Site](https://effects.rdev.website/effects/company/) | Home, Northern lights, Cabin weekend, Long winter, Contact |
 | [Shop](https://effects.rdev.website/effects/shop/) | All things, One thing |
 | [App Panel](https://effects.rdev.website/effects/app/) | Tonight, Bookings, Settings |
 
-The pages link to each other as `index.html`, `lights.html`, `product.html` and so on. Save them under these names or change the links to your own addresses. They read the variables of the sections; the app panel also reads `--rdev-success`, `--rdev-warning` and their `-soft` colors. Prices, the bag and changes in the panel live in the browser only: saving and checking them on the server is your part.
+The pages link to each other as `index.html`, `lights.html`, `product.html` and so on. Save them under these names or change the links to your own addresses. Music Club wears Flap from the start and brings it along; `--club-title` names the font of its headings, Sofia Sans Extra Condensed by default, which you load yourself. The others read the variables of the sections; the app panel also reads `--rdev-success`, `--rdev-warning` and their `-soft` colors. Prices, the bag and changes in the panel live in the browser only: saving and checking them on the server is your part.

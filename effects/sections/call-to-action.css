@@ -12,3 +12,7 @@ rdev-call-to-action:where([layout=lights]) rdev-button { --rdev-accent: var(--rd
 rdev-call-to-action:where([layout=signup]) form { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 24px; padding: 44px var(--_side); border-block: 2px solid var(--rdev-ink); }
 rdev-call-to-action:where([layout=signup]) h2 { flex: 2 1 300px; font-size: clamp(28px, 3vw, 42px); }
 rdev-call-to-action:where([layout=signup]) rdev-field { flex: 1 1 260px; }
+
+/* board */
+rdev-call-to-action:where([layout=board]) { padding: var(--section-side, clamp(16px, 3vw, 48px)); }
+rdev-call-to-action:where([layout=board]) > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 24px; font-size: 20px; }

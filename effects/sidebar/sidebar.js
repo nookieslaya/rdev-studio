@@ -163,12 +163,15 @@ export function connectSidebar(host) {
       update()
     })
     io.observe(host)
-    const ro = new ResizeObserver(update)
+    // Moving the list into the dialog changes the watched rows, so it waits for the next frame.
+    let frame
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update) })
     for (const row of nav.querySelectorAll('a,summary,button')) ro.observe(row)
     ro.observe(nav)
     update()
     return () => {
       ctrl.abort()
+      cancelAnimationFrame(frame)
       attrs.disconnect()
       io.disconnect()
       ro.disconnect()

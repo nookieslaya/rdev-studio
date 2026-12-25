@@ -1,0 +1,33 @@
+<rdev-features layout="programme">
+  <div>
+    <h2 id="programme">On the board</h2>
+    <rdev-segment role="group" aria-label="Week">
+      <button type="button" value="this" aria-pressed="true">This week</button>
+      <button type="button" value="next" aria-pressed="false">Next week</button>
+    </rdev-segment>
+  </div>
+  <rdev-table>
+    <table aria-labelledby="programme">
+      <thead>
+        <tr><th scope="col">Night</th><th scope="col">Act</th><th scope="col">Sound</th><th scope="col">Doors</th><th scope="col">Tickets</th></tr>
+      </thead>
+      <!-- One tbody for each week. The switch puts the chosen one in the first. -->
+      <tbody>
+        <tr><th scope="row">Tue 5</th><td>Open Mic</td><td>Anyone</td><td>19:00</td><td><rdev-label tone="good">Free</rdev-label></td></tr>
+        <tr><th scope="row">Wed 6</th><td>Tall Grass</td><td>Folk</td><td>20:00</td><td><rdev-label tone="warning">14 left</rdev-label></td></tr>
+        <tr><th scope="row">Thu 7</th><td>Cold Tea</td><td>Post-punk</td><td>20:30</td><td><rdev-label>On sale</rdev-label></td></tr>
+        <tr><th scope="row">Fri 8</th><td>Night Swim</td><td>Shoegaze</td><td>21:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+        <tr><th scope="row">Sat 9</th><td>Paper Moth</td><td>Blues</td><td>20:30</td><td><rdev-label tone="bad">Sold out</rdev-label></td></tr>
+        <tr><th scope="row">Sun 10</th><td>Low Orbit</td><td>Techno</td><td>22:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+      </tbody>
+      <tbody hidden>
+        <tr><th scope="row">Tue 12</th><td>Quiz</td><td>Anyone</td><td>19:00</td><td><rdev-label tone="good">Free</rdev-label></td></tr>
+        <tr><th scope="row">Wed 13</th><td>Salt Lamp</td><td>Jazz</td><td>20:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+        <tr><th scope="row">Thu 14</th><td>Big Coat</td><td>Hip-hop</td><td>21:00</td><td><rdev-label tone="warning">6 left</rdev-label></td></tr>
+        <tr><th scope="row">Fri 15</th><td>Moss</td><td>Ambient</td><td>21:30</td><td><rdev-label>On sale</rdev-label></td></tr>
+        <tr><th scope="row">Sat 16</th><td>Red Bus</td><td>Funk</td><td>21:00</td><td><rdev-label tone="accent">New date</rdev-label></td></tr>
+        <tr><th scope="row">Sun 17</th><td>Tin Roof</td><td>Country</td><td>20:00</td><td><rdev-label>On sale</rdev-label></td></tr>
+      </tbody>
+    </table>
+  </rdev-table>
+</rdev-features>

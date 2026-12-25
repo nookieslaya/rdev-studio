@@ -1,0 +1,28 @@
+/* `--_wide` is the width of the widest letter, measured by the script. */
+:host {
+  /* The Flap look brings its own chips; without it these are the colors of Plum. */
+  --_1: var(--board-1, var(--chip-1, #c7b5ff)); --_2: var(--board-2, var(--chip-2, #ff8fb8)); --_3: var(--board-3, var(--chip-3, #ffd35c)); --_4: var(--board-4, var(--chip-4, #92e4bd)); --_5: var(--board-5, var(--chip-5, #9ecfff));
+  --_light: var(--board-light, #fbf3ff); --_blank: var(--board-blank, var(--flap-paper, #38243f)); --_ink: var(--board-ink, #20102a); --_gap: var(--board-gap, 5px); --_round: var(--board-radius, 6px);
+  display: block; min-width: 0; font-family: var(--rdev-font-title, inherit); font-weight: 800; letter-spacing: 0; font-style: normal; text-transform: none; text-align: start;
+}
+:host([hidden]) { display: none; }
+.words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plates { display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--columns), minmax(0, 1fr)); gap: var(--_gap); width: 100%; min-width: 0; max-width: 100%; height: 100%; aspect-ratio: calc(var(--columns) * .8) / var(--rows); container-type: size; cursor: default; user-select: none; -webkit-user-select: none; }
+.plate { position: relative; perspective: 700px; }
+/* New halves under a resting pointer must not start another turn. */
+.plate > * { pointer-events: none; }
+.half, .leaf, .face { position: absolute; inset: 0; }
+.half { overflow: hidden; border-radius: var(--_round); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.up { clip-path: inset(0 0 calc(50% + var(--_hinge, .75px))); }
+.low { clip-path: inset(calc(50% + var(--_hinge, .75px)) 0 0); }
+.leaf { z-index: 2; transform-style: preserve-3d; }
+.leaf .low { transform: rotateX(180deg); }
+.face { display: grid; place-items: center; background: var(--c, var(--_blank)) 0 0 / 100% 100% no-repeat; color: var(--_ink); font-size: min(92cqh / var(--rows), 84cqw / var(--columns) / var(--_wide, 1)); line-height: 1; forced-color-adjust: none; }
+.face b { font-weight: inherit; translate: 0 .04em; }
+.low > .face::after { content: ''; position: absolute; inset: 0; background: #0000001f; }
+
+/* One short word in a line of text. */
+:host([data-line]) { display: inline-block; vertical-align: middle; font-size: var(--board-size, 1.6em); line-height: 1; }
+:host([data-line][hidden]) { display: none; }
+:host([data-line]) .plates { --_gap: 3px; --_round: 4px; --_hinge: .25px; display: inline-grid; grid-template: calc(1em / .73) / repeat(var(--columns), calc(1.25em * var(--_wide, 1))); width: auto; height: auto; aspect-ratio: auto; container-type: normal; vertical-align: top; }
+:host([data-line]) .face { font-size: inherit; }

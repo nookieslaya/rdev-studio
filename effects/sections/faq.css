@@ -25,3 +25,20 @@ rdev-faq:where([layout=short]) rdev-grid > div { display: grid; align-content: s
 rdev-faq:where([layout=short]) p { color: var(--quiet, var(--_quiet)); }
 rdev-faq:where([layout=short]) rdev-grid > div:where([data-tone=pop]) { background: var(--rdev-pop); color: var(--rdev-on-pop); }
 rdev-faq:where([layout=short]) rdev-grid > div:where([data-tone=pop]) p { color: inherit; }
+
+/* answers */
+rdev-faq:where([layout=answers]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 40px clamp(32px, 6vw, 96px); padding: var(--_room) max(var(--_side), 50% - 700px); }
+rdev-faq:where([layout=answers]) > div { position: sticky; top: 60px; align-self: start; display: grid; gap: 20px; justify-items: start; }
+rdev-faq:where([layout=answers]) > div p { max-width: 30ch; }
+rdev-faq:where([layout=answers]) summary { gap: 20px; min-height: 76px; padding: 10px 0; border-top: 1px solid var(--_line); cursor: pointer; }
+rdev-faq:where([layout=answers]) summary > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: var(--rdev-font-title, inherit); font-weight: 650; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.15; }
+rdev-faq:where([layout=answers]) summary rdev-board { flex: none; }
+rdev-faq:where([layout=answers]) summary + div p { padding: 4px 0 24px; }
+rdev-faq:where([layout=answers][look~=flap], [look~=flap] [layout=answers]) summary { padding: 10px 20px; border-top: 0; }
+rdev-faq:where([layout=answers][look~=flap], [look~=flap] [layout=answers]) summary + div p { padding: 14px 20px 24px; }
+@media (max-width: 800px) {
+  rdev-faq:where([layout=answers]) { grid-template-columns: minmax(0, 1fr); }
+  rdev-faq:where([layout=answers]) > div { position: static; }
+  rdev-faq:where([layout=answers]) summary { gap: 12px; min-height: 68px; }
+  rdev-faq:where([layout=answers]) summary rdev-board { --board-size: 1.35em; }
+}

@@ -16,3 +16,6 @@ rdev-section > * {
   --rdev-pop: var(--_pop); --rdev-on-pop: var(--_on-pop); --rdev-radius: var(--_radius);
   --rdev-error: var(--_error); --rdev-error-soft: var(--_error-soft);
 }
+/* In the Flap look the section is the dark ground and the parts on it are plates. */
+rdev-section:is([look~=flap], [look~=flap] *) { --_paper: var(--rdev-ground); --_line: color-mix(in srgb, var(--_ink) 26%, var(--_paper)); --_error: var(--rdev-error); --_error-soft: var(--flap-paper); }
+rdev-section:is([look~=flap], [look~=flap] *) > * { --rdev-paper: var(--flap-paper); }

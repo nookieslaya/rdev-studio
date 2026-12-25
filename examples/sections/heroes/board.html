@@ -1,0 +1,32 @@
+<rdev-heroes layout="board">
+  <rdev-board>
+    <div data-tone="1">
+      <img src="/photos/singer.webp" alt="A singer in a blue jacket at the microphone" srcset="/photos/singer-960.webp 960w, /photos/singer.webp 2200w" sizes="100vw" fetchpriority="high" style="object-position: 60% 40%">
+      <h1>Night<br>Swim</h1>
+      <time>21:00</time>
+    </div>
+    <div data-tone="3">
+      <img src="/photos/guitar.webp" alt="A guitar player on stage in a cloud of light" srcset="/photos/guitar-960.webp 960w, /photos/guitar.webp 2200w" sizes="100vw" fetchpriority="low" style="object-position: 20% 60%">
+      <h1>Paper<br>Moth</h1>
+      <time>20:30</time>
+    </div>
+    <div data-tone="2">
+      <img src="/photos/decks.webp" alt="A hand over a turntable in pink light" srcset="/photos/decks-960.webp 960w, /photos/decks.webp 2200w" sizes="100vw" fetchpriority="low" style="object-position: 50% 50%">
+      <h1>Low<br>Orbit</h1>
+      <time>22:00</time>
+    </div>
+  </rdev-board>
+  <div>
+    <div aria-live="polite">
+      <p>Friday, doors at 21:00. Slow guitars and a lot of smoke.</p>
+      <p hidden>Saturday, doors at 20:30. One guitar, one amp, no setlist.</p>
+      <p hidden>Sunday, doors at 22:00. Records only, until the last tram.</p>
+    </div>
+    <rdev-segment role="group" aria-label="Night">
+      <button type="button" value="friday" aria-pressed="true">Fri 8</button>
+      <button type="button" value="saturday" aria-pressed="false">Sat 9</button>
+      <button type="button" value="sunday" aria-pressed="false">Sun 10</button>
+    </rdev-segment>
+    <rdev-button size="large"><a href="#">Get a ticket</a></rdev-button>
+  </div>
+</rdev-heroes>

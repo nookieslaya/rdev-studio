@@ -3,6 +3,7 @@ import {transformWithOxc} from 'vite'
 import {panels} from '../site/demos/panels.js'
 import {properties} from '../site/props.js'
 import {componentName} from '../site/example.js'
+import {assetUrls} from '../site/cdn.js'
 import {readFileSync} from 'node:fs'
 import {test, expect, go, effects, openCode} from './helpers.js'
 import {isExample, retired} from '../site/catalog.js'
@@ -37,7 +38,7 @@ test('open current HTML and React settings at phone width', async ({page}) => {
     expect([...data.keys()].filter(key => key.startsWith('project[files]')).sort()).toEqual(paths.map(path => 'project[files][' + path + ']').sort())
     const code = file(react ? 'src/Example.jsx' : 'index.html')
     expect(code).toContain(react ? 'gap={40}' : 'gap="40"')
-    expect(code).toContain('https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.39.0/public/photos/cabin.webp')
+    expect(code).toContain(assetUrls('/photos/cabin.webp'))
     const pkg = JSON.parse(file('package.json'))
     expect(pkg.dependencies['@rdev-studio/styles']).toBe(version)
     expect(JSON.parse(data.get('project[dependencies]'))).toEqual(pkg.dependencies)
@@ -66,14 +67,19 @@ test('exported templates keep edits and work', async ({page}) => {
       await page.locator('.stackblitz').click()
       await expect.poll(() => posts.length).toBe(i + 1)
     }
-    const file = path => posts[0].get('project[files][' + path + ']')
     for (const path of ['src/main.jsx', 'src/Example.jsx']) await transformWithOxc(posts[1].get('project[files][' + path + ']'), path)
-    const {preview, errors} = await draw(page, file, {width:900, height:700})
+    // The project holds the code of the page. Its imports come from the package.
+    const preview = await page.context().newPage(), errors = []
+    preview.on('pageerror', error => errors.push(error.message))
+    await preview.route(/\/lib\/.+\.js$/, route => route.fulfill({path:new URL(route.request().url()).pathname.slice(1), contentType:'text/javascript'}))
+    await preview.route(/cdn\.jsdelivr\.net\/.+\/public\//, route => route.fulfill({path:'public/' + route.request().url().split('/public/')[1]}))
+    await preview.route('**/project.html', route => route.fulfill({contentType:'text/html', body:posts[0].get('project[files][index.html]').replace(/@rdev-studio\/styles\/([\w/-]+)/g, '/lib/$1.js')}))
+    await preview.goto('/project.html')
     if (slug === 'hero') {
-      await expect(preview.locator('h2')).toHaveText('Slow travel')
+      await expect(preview.locator('h1')).toHaveText('Slow travel')
       await expect(preview.locator('rdev-card-fan rdev-holo')).toHaveCount(5)
     } else {
-      const form = preview.locator('.preset-form')
+      const form = preview.locator('rdev-preset > form')
       await expect(form.locator('button')).toHaveCount(1)
       expect(await form.evaluate(el => getComputedStyle(el).getPropertyValue('--rdev-accent').trim())).toBe('#d1f68a')
       await form.locator('[name=title]').fill('Sunset')
@@ -85,15 +91,15 @@ test('exported templates keep edits and work', async ({page}) => {
   }
 })
 
-test('templates offer complete projects and omit shadcn', async ({page}) => {
-  for (const slug of ['hero', 'preset']) {
-    await go(page, '/effects/' + slug + '/')
-    await openCode(page, 'HTML')
-    await expect(page.locator('.stackblitz')).toHaveCount(1)
-    await expect(page.locator('.frameworks button')).toHaveText(['HTML','React','Source'])
-    await expect(page.locator('#settings-example')).toContainText(slug === 'hero' ? 'fan-hero' : 'connectPreset')
-    await expect(page.locator('#source')).not.toContainText('shadcn')
-  }
+test('the template with a page of its own offers complete projects and omits shadcn', async ({page}) => {
+  await go(page, '/effects/hero/')
+  await openCode(page, 'HTML')
+  await expect(page.locator('.stackblitz')).toHaveCount(1)
+  await expect(page.locator('.frameworks button')).toHaveText(['HTML','React','Vue','Svelte','Source'])
+  await expect(page.locator('#settings-example')).toContainText('<rdev-heroes layout="fan">')
+  await page.locator('[data-action=preset1]').click()
+  await expect(page.locator('#settings-example')).toContainText('--rdev-paper: #082720; --rdev-accent: #96eec7; --fan-glow: #157862; color-scheme: dark;')
+  await expect(page.locator('#source')).not.toContainText('shadcn')
 })
 
 test('registry lists standalone components for every effect', async ({request}) => {
@@ -132,7 +138,7 @@ test('registry lists standalone components for every effect', async ({request}) 
   }
 })
 
-const assets = 'https://cdn.jsdelivr.net/gh/nookieslaya/rdev-studio@v0.39.0/public/'
+const assets = assetUrls('/photos/').replace('photos/', '')
 const library = `https://cdn.jsdelivr.net/npm/@rdev-studio/styles@${version}/lib/`
 
 async function draw(page, file, size) {

@@ -1,4 +1,4 @@
-import {siteColors} from './sections.js'
+import {sections, siteColors} from './sections.js'
 import {flapped} from '../effects/flap/flap.js'
 // Public settings of every element, keyed by its name without the rdev- prefix.
 // Row: [name in HTML or CSS, React prop, accepted values, default, description].
@@ -47,6 +47,7 @@ const sectionLook = [
   ['--rdev-radius', null, 'length', '0px', 'Corner radius of cards, photos and fields.'],
 ]
 // Whole sites start with colors of their own, taken from their photos.
+const flapRow = ['look', 'look', 'flap | flap coal | flap pine', 'none', 'Dark plates that turn over when something changes. Works on the section or on any parent, after `import \'@rdev-studio/styles/flap\'`.']
 const siteLook = (values, names = []) => [
   ...sectionLook.map(([name, prop, type, , text]) => [name, prop, type, values[name.slice(7)], text.replace('section', 'page')]),
   ...['error', 'error-soft', ...names].map(name => ['--rdev-' + name, null, 'color', values[name], stateWords[name]])
@@ -111,6 +112,24 @@ export const properties = {
     says('previous-label', 'Previous page', 'Name of the back button.'),
     says('next-label', 'Next page', 'Name of the forward button.'),
     slide, ...basic
+  ],
+  board: [
+    ['index', 'index', 'number', '0', 'The slide on the board. The first one is 0.'],
+    ['columns', 'columns', 'number', '12', 'Plates in a row. On a board narrower than 640 pixels half as many.'],
+    ['rows', 'rows', 'number', '4', 'Rows of plates. Longer words add rows.'],
+    ['play', 'play', 'attribute present', 'off', 'A plate under the pointer or a finger turns to a color and back.'],
+    ['tone', 'tone', '0 | 1 | 2 | 3 | 4 | 5', '1', 'Color of a single word. On a slide write data-tone. 0 is the light plate.'],
+    ['--board-1', null, 'color', '#c7b5ff', 'First color of the plates.'],
+    ['--board-2', null, 'color', '#ff8fb8', 'Second color.'],
+    ['--board-3', null, 'color', '#ffd35c', 'Third color.'],
+    ['--board-4', null, 'color', '#92e4bd', 'Fourth color.'],
+    ['--board-5', null, 'color', '#9ecfff', 'Fifth color.'],
+    ['--board-light', null, 'color', '#fbf3ff', 'The light plates, used for the time.'],
+    ['--board-blank', null, 'color', '#38243f', 'Plates without a letter.'],
+    ['--board-ink', null, 'color', '#20102a', 'The letters.'],
+    ['--board-gap', null, 'length', '5px', 'Space between the plates.'],
+    ['--board-radius', null, 'length', '6px', 'Corner radius of a plate.'],
+    ['--board-size', null, 'length', '1.6em', 'Size of the letters of a single word.']
   ],
   chart: [
     ['type','type','bars | line','bars','Bars or lines.'],
@@ -559,18 +578,21 @@ export const properties = {
   ],
   heroes:sectionLook, features:sectionLook, pricing:sectionLook, testimonials:sectionLook, galleries:sectionLook, faq:sectionLook,
   contact:sectionForm, 'call-to-action':sectionForm,
+  club:[['look', 'look', 'flap | flap coal | flap pine', 'flap', 'The colors: Plum, Coal or Pine.'], ['--club-title', null, 'font', '"Sofia Sans Extra Condensed"', 'Font of the headings and the plates.']],
   company:siteLook(siteColors.company.Cabin), shop:siteLook(siteColors.shop.Tent), app:siteLook(siteColors.app.Ice, ['success', 'success-soft', 'warning', 'warning-soft']),
   hero: [
-    ['--hero-background', null, 'color', '#0b1220', 'Background of the section.'],
-    ['--hero-text', null, 'color', '#eef3fb', 'Color of the text.'],
-    ['--hero-accent', null, 'color', '#ff7a4d', 'Color of the main button.'],
-    ['--hero-accent-text', null, 'color', '#1d0c05', 'Text color of the main button.'],
+    ['--rdev-paper', null, 'color', '#0b1220', 'Background of the section.'],
+    ['--rdev-ink', null, 'color', '#eef3fb', 'Color of the text.'],
+    ['--rdev-accent', null, 'color', '#ff7a4d', 'Color of the main button.'],
+    ['--rdev-on-accent', null, 'color', '#1d0c05', 'Text color of the main button.'],
     ['--fan-glow', null, 'color', '#2b4a96', 'Color of the light behind the cards.'],
     ['--fan-card', null, 'length', 'clamp(210px, 12vw + 140px, 370px)', 'Width of a card.'],
     ['--fan-step', null, 'angle', '12deg', 'Angle between neighboring cards.']
   ],
   preset: [accent('Shared color of every field in the form.', '#ff7a4d')]
 }
+
+for (const [kind, {site}] of Object.entries(sections)) if (!site) properties[kind] = [...properties[kind], flapRow]
 
 // Sidebar wears it too, but its preview is a light page.
 for (const name of flapped) if (name !== 'sidebar') properties[name] = [...properties[name], ['look', 'look', 'flap | flap coal | flap pine', 'none', 'Dark plates that turn over when something changes. Works on the element or on any parent, after `import \'@rdev-studio/styles/flap\'`.']]
@@ -620,5 +642,5 @@ export const parts = {
   drift: [['width, aspect-ratio', 'your CSS', null, 'Size of the frame. The photo moves inside it.']],
   press: [['<img>', 'inside', null, 'The photo that bends under the finger.']],
   halftone: [['<img> or a heading', 'inside', null, 'What gets printed in dots.']],
-  preset: [['save', 'second argument of connectPreset', null, 'Your own function that stores the form.']]
+  preset: [['save', 'property of the element', null, 'Your own function that stores the form. It gets the name, the intensity and the photo, and may return a promise.']]
 }

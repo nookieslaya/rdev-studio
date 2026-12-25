@@ -27,3 +27,18 @@ rdev-features:where([layout=ledger]) dd { color: var(--_quiet); }
   rdev-features:where([layout=ledger]), rdev-features:where([layout=ledger]) dl > div { grid-template-columns: minmax(0, 1fr); }
   rdev-features:where([layout=ledger]) > div { position: static; }
 }
+
+/* programme */
+rdev-features:where([layout=programme]) { padding: var(--_room) max(var(--_side), 50% - 700px); }
+rdev-features:where([layout=programme]) > div:first-child { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
+rdev-features:where([layout=programme]) rdev-segment button { flex: auto; padding: 0 18px; font: inherit; font-weight: 650; }
+rdev-features:where([layout=programme]) table { width: 100%; }
+rdev-features:where([layout=programme]) tbody :is(th, td) { height: 68px; font-size: 18px; }
+rdev-features:where([layout=programme]) tbody :is(th, td:nth-child(2), td:nth-child(4)) { font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(20px, 2.1vw, 28px); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+  rdev-features:where([layout=programme]) :is(th, td):nth-child(3) { display: none; }
+  rdev-features:where([layout=programme]) tbody :is(th, td) { height: 60px; font-size: 14px; }
+  rdev-features:where([layout=programme]) tbody :is(th, td:nth-child(2), td:nth-child(4)) { font-size: clamp(13px, 3.7vw, 20px); }
+  /* The repeated name wins over the wider cells of the Flap look. */
+  rdev-features[layout=programme][layout][layout][layout] rdev-table :is(th, td:not(:has(> rdev-label)), td > rdev-label) { padding-inline: 7px; }
+}

@@ -381,6 +381,15 @@ export const examples = {
       ...[['Northern lights', '2027-02-12', 'February 12', 6, '€840'], ['Cabin weekend', '2027-03-05', 'March 5', 2, '€310'], ['Desert stars', '2027-04-09', 'April 9', 11, '€990'], ['Blue ice', '2027-01-22', 'January 22', 4, '€520']]
         .flatMap(([name, day, leaves, places, price]) => ['    <tr>', `      <th scope="row">${name}</th>`, `      <td data-value="${day}">${leaves}</td>`, `      <td data-number>${places}</td>`, `      <td data-number>${price}</td>`, '    </tr>']), '  </tbody>', '</table>']
   }),
+  board:() => ({
+    uses:['button'], after:button('Next act', ' @click="next"'),
+    script:['function next() {', '  element.index = (element.index + 1) % 3', '}'],
+    children:[
+      '<div data-tone="1">', '  ' + image('singer', 'A singer at the microphone', ' style="object-position: 60% 40%"'), '  <h2>Night<br>Swim</h2>', '  <time>21:00</time>', '</div>',
+      '<div data-tone="3">', '  ' + image('guitar', 'A guitar player on stage in a cloud of light', ' style="object-position: 20% 60%"'), '  <h2>Paper<br>Moth</h2>', '  <time>20:30</time>', '</div>',
+      '<div data-tone="2">', '  ' + image('decks', 'A hand over a turntable in pink light', ' style="object-position: 50% 50%"'), '  <h2>Low<br>Orbit</h2>', '  <time>22:00</time>', '</div>',
+    ]
+  }),
   chart:() => ({
     children:['<table>', '  <caption>Nights sold</caption>', '  <thead>', '    <tr>', '      <th scope="col">Month</th>', '      <th scope="col">This winter</th>', '      <th scope="col">Last winter</th>', '    </tr>', '  </thead>', '  <tbody>',
       ...[['Oct', 58, 49], ['Nov', 96, 72], ['Dec', 141, 118], ['Jan', 163, 127], ['Feb', 187, 139], ['Mar', 122, 131]]
@@ -498,6 +507,22 @@ export const examples = {
   magnet:get => ({
     host:'role="radiogroup" aria-labelledby="size"', before:[`<p id="size">${word(get('caption'))}</p>`], children:control('magnet')(get).children
   }),
+  preset:() => ({complete:true, uses:['field', 'signature', 'scale', 'file-drop', 'receipt'], children:[
+    '<form aria-label="Create preset">',
+    '  <rdev-field>',
+    '    <label for="preset-name">Preset name</label>',
+    '    <rdev-signature><input id="preset-name" name="title" required pattern=".*\\S.*" maxlength="100" placeholder="e.g. Soft light"></rdev-signature>',
+    '    <p data-error>Enter a preset name.</p>',
+    '  </rdev-field>',
+    '  <label for="preset-power">Intensity <span data-value aria-hidden="true">60%</span></label>',
+    '  <rdev-scale><input id="preset-power" type="range" name="power" min="0" max="100" value="60" aria-valuetext="60%"></rdev-scale>',
+    '  <label for="preset-image">Thumbnail <small>optional</small></label>',
+    '  <rdev-file-drop><input id="preset-image" type="file" name="image" accept="image/*"></rdev-file-drop>',
+    '  <button type="submit">Save preset</button>',
+    '  <rdev-receipt></rdev-receipt>',
+    '  <p role="alert"></p>',
+    '</form>'
+  ]}),
   receipt(get) {
     const message = `'${get('confirmation').replace(/[\\']/g, '\\$&').replaceAll('<', '\\u003c')}'`
     return {

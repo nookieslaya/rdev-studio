@@ -1,3 +1,4 @@
+// Without a function of yours the preset stays in this browser.
 function savePreset(preset) {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('rdev-studio-presets', 1)
@@ -14,7 +15,9 @@ function savePreset(preset) {
   })
 }
 
-export function connectPreset(form, save = savePreset) {
+export function connectPreset(host) {
+  const form = host.querySelector('form')
+  if (!form) return
   const events = new AbortController()
   const options = {signal: events.signal}
   const button = form.querySelector('button[type=submit]')
@@ -45,7 +48,7 @@ export function connectPreset(form, save = savePreset) {
     button.setAttribute('aria-disabled', 'true')
     button.textContent = 'Saving…'
     try {
-      await save(preset)
+      await (host.save ?? savePreset)(preset)
       receipt.textContent = `Preset “${preset.name}” saved.`
     } catch {
       error.textContent = 'Saving failed. Try again.'

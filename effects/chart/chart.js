@@ -162,7 +162,9 @@ export function connectChart(host) {
   const changes = new MutationObserver(draw)
   changes.observe(table, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['data-value']})
   changes.observe(host, {attributes:true, attributeFilter:['type', 'table-label', 'chart-label', 'hint-label']})
-  const size = new ResizeObserver(fit)
+  // Fitting changes the watched box, so it waits for the next frame.
+  let frame
+  const size = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit) })
   size.observe(names)
   // The marks grow once, when the chart comes into view.
   const seen = new IntersectionObserver(entries => {
@@ -170,7 +172,7 @@ export function connectChart(host) {
   }, {threshold:.2})
   seen.observe(plot)
   return () => {
-    changes.disconnect(); size.disconnect(); seen.disconnect()
+    changes.disconnect(); size.disconnect(); seen.disconnect(); cancelAnimationFrame(frame)
     view.remove(); toggle.remove()
     delete host.dataset.ready
     host.removeAttribute('data-table')

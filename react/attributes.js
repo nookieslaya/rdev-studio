@@ -255,6 +255,7 @@ export const Table = ({sortable, stack, ...props}) => ({...words(props), sortabl
 export const Breadcrumbs = words
 export const Pagination = words
 export const Chart = words
+export const Board = ({play, ...props}) => ({...props, play: flag(play)})
 export const Skeleton = ({loading, ...props}) => ({...words(props), loading: flag(loading)})
 export const Button = ({icon, ...props}) => ({...props, icon: flag(icon)})
 

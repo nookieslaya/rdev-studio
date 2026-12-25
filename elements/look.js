@@ -1,6 +1,6 @@
 const sheets = new WeakMap()
 // Ready sections dress the elements inside them on their own.
-const ready = ['heroes', 'features', 'pricing', 'testimonials', 'galleries', 'faq', 'contact', 'call-to-action', 'company', 'shop', 'desk'].map(name => `rdev-${name} *`).join()
+const ready = ['heroes', 'features', 'pricing', 'testimonials', 'galleries', 'faq', 'contact', 'call-to-action', 'company', 'club', 'shop', 'desk'].map(name => `rdev-${name} *`).join()
 
 // The finished look goes first in the page, so any later rule of the same strength wins over it.
 export function addLook(host, css) {

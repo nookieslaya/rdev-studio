@@ -28,10 +28,12 @@ function clipped(stages) {
       if (el.parentElement.closest('.norda-scroll,.layout-mini') || (el.closest('details:not([open])') && !el.closest('summary'))) continue
       // The slides outside a Carousel are cut off by its row.
       if (el.parentElement.closest('rdev-carousel > :first-child')) continue
+      // The words of a board are for screen readers; the plates show them.
+      if (el.parentElement.closest('rdev-board')) continue
       const r = el.getBoundingClientRect()
       if (r.width < 3 || r.height < 3) continue
       // The lower edges of hero cards deliberately disappear into the stage.
-      const sink = el.closest('.fan-hero rdev-card-fan,.hero-tile rdev-card-fan') && !el.closest('strong')
+      const sink = el.closest('rdev-heroes rdev-card-fan,.hero-tile rdev-card-fan') && !el.closest('strong')
       // On a low stage the strap of Badge starts above it. The card itself is checked.
       const strap = el.matches('.lanyard, rdev-badge')
       const overflow = Math.round(

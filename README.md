@@ -7,7 +7,7 @@
     </picture>
   </a>
   <h3>Effects you want to touch.</h3>
-  <p>108 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
+  <p>110 interactive effects as native HTML elements.<br>For plain HTML, React, Vue and Svelte.</p>
   <p>
     <a href="https://www.npmjs.com/package/@rdev-studio/styles"><img alt="npm version" src="https://img.shields.io/npm/v/%40rdev-studio%2Fstyles?style=flat&label=npm&color=27272a&labelColor=18181b"></a>
     <a href="https://github.com/nookieslaya/rdev-studio/blob/main/LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-27272a?style=flat&labelColor=18181b"></a>
@@ -92,7 +92,7 @@ import { Holo } from '@rdev-studio/styles/react'
 **Without a build step**
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.48.1/lib/holo.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.49.0/lib/holo.js"></script>
 ```
 
 ## Make it yours

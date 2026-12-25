@@ -16,6 +16,7 @@ const behaviors = import.meta.glob('./demos/behaviors/*.js', {eager:true})
 const path = './demos/behaviors/' + behavior + '.js'
 rememberStage($('.stage'), behaviors[path] && path)
 await import('../elements/index.js')
+if (selected === 'hero') await import('../elements/sections/heroes.js')
 behaviors[path]?.connect($('.stage'))
 connectSide($('.side'), current)
 

@@ -1,6 +1,6 @@
 {
   "name": "@rdev-studio/styles",
-  "version": "0.48.1",
+  "version": "0.49.0",
   "description": "Interactive effects as native HTML elements.",
   "main": "./lib/index.js",
   "scripts": {
@@ -66,6 +66,7 @@
     "./sections/faq": "./lib/sections/faq.js",
     "./sections/contact": "./lib/sections/contact.js",
     "./sections/call-to-action": "./lib/sections/call-to-action.js",
+    "./sections/club": "./lib/sections/club.js",
     "./sections/company": "./lib/sections/company.js",
     "./sections/shop": "./lib/sections/shop.js",
     "./sections/desk": "./lib/sections/desk.js",
@@ -79,6 +80,7 @@
     "./check-trace": "./lib/check-trace.js",
     "./field-note": "./lib/field-note.js",
     "./receipt": "./lib/receipt.js",
+    "./preset": "./lib/preset.js",
     "./file-drop": "./lib/file-drop.js",
     "./bevel": "./lib/bevel.js",
     "./press": "./lib/press.js",
@@ -135,6 +137,7 @@
     "./breadcrumbs": "./lib/breadcrumbs.js",
     "./pagination": "./lib/pagination.js",
     "./chart": "./lib/chart.js",
+    "./board": "./lib/board.js",
     "./skeleton": "./lib/skeleton.js",
     "./empty": "./lib/empty.js",
     "./button": "./lib/button.js",

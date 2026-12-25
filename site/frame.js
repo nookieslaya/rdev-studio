@@ -2,7 +2,9 @@ import './fonts.css'
 import '../elements/index.js'
 import '../elements/sections/company.js'
 import '../elements/sections/shop.js'
+import '../elements/sections/club.js'
 import '../elements/sections/desk.js'
+import '../elements/flap.js'
 import {drawSection, isSection} from './demos/sections.js'
 import {sections, firstLayout} from './sections.js'
 
@@ -19,13 +21,15 @@ window.draw = (kind, values) => {
     waiting = [kind, values]
     return
   }
-  const {layout, html, css} = drawSection(kind, values)
+  const {layout, html, css, look, tag} = drawSection(kind, values)
   style.textContent = css
   // The page below a short section takes the same paper.
   document.documentElement.style.background = values.get('--rdev-paper') ?? ''
   now = {kind, values, layout}
   const path = kind + '/' + layout, {query, hash} = next ?? {}
-  if (shown === path && !next) return
+  // Another look turns over what is already there.
+  const wear = () => { const box = main.querySelector(tag); look ? box.setAttribute('look', look) : box.removeAttribute('look'); if (look) document.documentElement.style.background = getComputedStyle(box).getPropertyValue('--rdev-ground') }
+  if (shown === path && !next) return wear()
   shown = path
   next = null
   disconnect?.()
@@ -37,6 +41,7 @@ window.draw = (kind, values) => {
   }
   // A site reads the address of its page, here the one of the link.
   main.innerHTML = query ? html.replace(/<rdev-[\w-]+/, `$& data-address="${query.replace(/[^\w?=&-]/g, '')}"`) : html
+  wear()
   scrollTo(0, 0)
   disconnect = scripts[`../examples/${sections[kind].site ? 'pages' : 'sections'}/${path}.js`]?.connect(main.firstElementChild, new URLSearchParams(query))
   if (hash) main.querySelector(hash)?.scrollIntoView()
@@ -60,6 +65,6 @@ document.addEventListener('submit', event => event.preventDefault())
 
 const {section, ...values} = Object.fromEntries(new URLSearchParams(location.search))
 if (isSection(section)) {
-  const safe = Object.entries(values).filter(([name, value]) => name === 'layout' || /^--rdev-[\w-]+$/.test(name) && /^(#[\da-f]{6}|\d+px)$/i.test(value))
+  const safe = Object.entries(values).filter(([name, value]) => name === 'layout' || name === 'look' && /^flap( coal| pine)?$/.test(value) || /^--rdev-[\w-]+$/.test(name) && /^(#[\da-f]{6}|\d+px)$/i.test(value))
   window.draw(section, new Map(safe))
 }

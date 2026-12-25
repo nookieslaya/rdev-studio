@@ -2,22 +2,30 @@
 // Whole sites work the same way: their layouts are the pages of one site, in examples/pages/<kind>/<page>.
 // The styles and the scripts are in the library, in effects/sections, so the code holds only the content.
 export const sections = {
-  heroes:{layouts:{peak:'Peak', wall:'Yellow wall', grow:'Growing photo', night:'Pick a night'}},
-  features:{layouts:{mosaic:'Mosaic', hours:'Night by the hour', ledger:'Ledger'}},
+  heroes:{layouts:{peak:'Peak', wall:'Yellow wall', grow:'Growing photo', night:'Pick a night', board:'Board', fan:'Card fan'}},
+  features:{layouts:{mosaic:'Mosaic', hours:'Night by the hour', ledger:'Ledger', programme:'Programme'}},
   pricing:{layouts:{plans:'Joined columns', calculator:'Build your trip', compare:'Compare'}},
   testimonials:{layouts:{voice:'One big voice', postcards:'Postcards', guestbook:'Guest book'}},
   galleries:{layouts:{rows:'Even rows', walk:'Sideways walk', pile:'Pile of prints'}},
-  faq:{layouts:{beside:'Side by side', topics:'By topic', short:'All open'}},
+  faq:{layouts:{beside:'Side by side', topics:'By topic', short:'All open', answers:'Short answers'}},
   contact:{layouts:{form:'Photo and form', address:'Big address'}},
-  'call-to-action':{layouts:{shout:'Shout', lights:'Under the lights', signup:'One line'}},
+  'call-to-action':{layouts:{shout:'Shout', lights:'Under the lights', signup:'One line', board:'Board'}},
+  club:{site:true, look:'flap', layouts:{home:'Home'}},
   company:{site:true, layouts:{home:'Home', lights:'Northern lights', weekend:'Cabin weekend', winter:'Long winter', contact:'Contact'}},
   shop:{site:true, layouts:{shop:'All things', product:'One thing'}},
   app:{site:true, element:'desk', layouts:{tonight:'Tonight', bookings:'Bookings', settings:'Settings'}}
 }
 // `read` returns the text of a file in examples/, or undefined.
 export function sectionParts(kind, layout, read) {
-  const {site, element = kind} = sections[kind], path = `${site ? 'pages' : 'sections'}/${kind}/${layout}`
-  return {name:element, site, colors:site ? Object.values(siteColors[kind])[0] : {}, html:read(path + '.html'), js:read(path + '.js')}
+  const {site, element = kind, look} = sections[kind], path = `${site ? 'pages' : 'sections'}/${kind}/${layout}`
+  return {name:element, site, look, colors:site && siteColors[kind] ? Object.values(siteColors[kind])[0] : {}, html:read(path + '.html'), js:read(path + '.js')}
+}
+// A layout with a page of its own and more settings. `own` holds the colors it has without any of yours.
+export const templates = {
+  hero:(read, headline = 'Your headline goes here') => {
+    const parts = sectionParts('heroes', 'fan', read)
+    return {...parts, html:parts.html.replace('Your headline goes here', () => headline), own:{accent:'#ff7a4d', 'on-accent':'#1d0c05', paper:'#0b1220', ink:'#eef3fb'}}
+  }
 }
 export const firstLayout = kind => Object.keys(sections[kind].layouts)[0]
 

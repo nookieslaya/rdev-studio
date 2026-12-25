@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.49.0
+
+- Music Club, a whole page in the Flap look: tonight's act on a wall of plates, the programme, tickets, house rules and a goodbye that turns under your hand. Import `@rdev-studio/styles/sections/club`, or take `Club` in React.
+
+- Board, a new element: words and photos on plates that turn over, as at a station. `<rdev-board tone="4">Yes</rdev-board>` writes a single word in a line of text.
+
+- Card Fan Hero and Create Preset have short code too: `<rdev-heroes layout="fan">` and the new element `<rdev-preset>`, with nothing but an import and your content. Set `save` on the form to store presets on your server.
+
+- Five new layouts: Board and Card fan in Heroes, Programme in Features, Short answers in FAQ and Board in Call to Action.
+
+- The ready sections wear the Flap look. Pick it under Look on the page of a section, or set `look="flap"`, `flap coal` or `flap pine` on the section or on any parent.
+
+- In the Flap look a plate that leaves no longer shows a line above itself, and the words of a question stay readable until it is gone.
+
+- Chart and Sidebar no longer report a ResizeObserver error in Safari.
+
 ## 0.48.1
 
 - Version 0.48.0 was not published. Its changes arrive with this one.
