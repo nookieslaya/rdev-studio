@@ -46,6 +46,10 @@ These come from Wikimedia Commons, where their page confirms CC0 1.0.
 | `houses.webp` | Jonatan Pie | https://commons.wikimedia.org/wiki/File:Something_green_in_the_sky_(Unsplash).jpg |
 | `canyon.webp` | Jonatan Pie | https://commons.wikimedia.org/wiki/File:Enlightened_(Unsplash).jpg |
 | `lights.webp` | Vincent Guth | https://commons.wikimedia.org/wiki/File:Northern_Lights_above_Iceland_(Unsplash).jpg |
+| `singer.webp` | Aiden Marples | https://commons.wikimedia.org/wiki/File:Rapper_silhouette_(Unsplash).tiff |
+| `guitar.webp` | Francisco Moreno | https://commons.wikimedia.org/wiki/File:Kubilete_2017_(Unsplash).jpg |
+| `decks.webp` | Marcela Laskoski | https://commons.wikimedia.org/wiki/File:DJ_at_work_(Unsplash).jpg |
+| `crowd.webp` | Arkady Lifshits | https://commons.wikimedia.org/wiki/File:Put_your_hands_in_the_air_(Unsplash).jpg |
 | `tromso.webp` | Adithya Ananth | https://commons.wikimedia.org/wiki/File:Green_Northern_Lights_Tromsø_(Unsplash).jpg |
 
 A number at the end of a name, as in `fire-2400.webp`, is the width of the same photo in another size.
