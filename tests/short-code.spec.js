@@ -138,9 +138,10 @@ for (const [kind, layout] of layouts) test(`pasted ${kind}/${layout} is finished
   page.on('pageerror', error => errors.push(error.message))
   // The photos come from this repository, not from the network.
   await page.route(/cdn\.jsdelivr\.net\/.+\/public\//, route => route.fulfill({path:'public/' + route.request().url().split('/public/')[1]}))
-  await paste(page, sectionCode(parts, 'HTML'))
+  // A wide font, because the system font of a visitor may be one.
+  await paste(page, sectionCode(parts, 'HTML'), 'body{font-family:Verdana,"DejaVu Sans",sans-serif}')
   const host = page.locator('body > rdev-' + parts.name)
-  for (const width of [1200, 360]) {
+  for (const width of [1200, 360, 320]) {
     await page.setViewportSize({width, height:800})
     await expect.poll(async () => (await host.boundingBox()).height).toBeGreaterThan(100)
     await expect(host.locator('h1, h2, img').filter({visible:true}).first()).toBeVisible()

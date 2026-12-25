@@ -184,7 +184,7 @@ const look = {
   tags: { box: 'rdev-tags', height: 50 },
   range: { box: 'rdev-range', height: 20 },
   color: { box: 'rdev-color', height: 30 },
-  switch: { box: 'rdev-switch', height: 18 },
+  switch: { box: 'rdev-switch', height: 16 },
   progress: { box: 'rdev-progress', height: 4 },
   autoplay: { box: 'rdev-autoplay', height: 100, photos: 1 },
   'file-drop': { box: 'rdev-file-drop', height: 60 },

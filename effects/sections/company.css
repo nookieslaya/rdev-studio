@@ -47,7 +47,7 @@ rdev-company:where([layout=trip]) > main > section strong { font-family: var(--r
 rdev-company:where([layout=trip]) > main > section a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
 
 @media (max-width: 900px) {
-  rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--_side); background: color-mix(in srgb, var(--rdev-pop) 26%, var(--rdev-paper)); }
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--_side); background: color-mix(in srgb, var(--rdev-pop) 26%, var(--rdev-paper)); }
   rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) strong { display: block; font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
   rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) a { white-space: nowrap; }
   rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) { grid-template-columns: minmax(0, 1fr); }

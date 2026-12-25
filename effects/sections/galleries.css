@@ -23,5 +23,5 @@ rdev-galleries:where([layout=pile]) rdev-stack { justify-self: center; width: mi
 rdev-galleries:where([layout=pile]) rdev-stack img { border-radius: var(--rdev-radius); }
 rdev-galleries:where([layout=pile]) > div { display: grid; gap: 20px; justify-items: start; padding: var(--_side); }
 @media (max-width: 800px) {
-  rdev-galleries:where([layout=pile]) { grid-template-columns: minmax(0, 1fr); padding-block: 56px 0; }
+  rdev-galleries:where([layout=pile]) { grid-template-columns: minmax(0, 1fr); padding-block: 56px 0; overflow-x: clip; }
 }

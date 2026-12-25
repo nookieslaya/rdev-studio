@@ -12,7 +12,7 @@ rdev-contact:where([layout=form]) form > rdev-button { justify-self: start; }
 /* address */
 rdev-contact:where([layout=address]) { padding: var(--_room) var(--_side); background: var(--_pop); color: var(--_on-pop); }
 rdev-contact:where([layout=address]) :is(h1, h2) { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.02em; }
-rdev-contact:where([layout=address]) > a { display: block; margin: 18px 0 clamp(44px, 7vw, 96px); font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(26px, 8.4vw, 132px); line-height: 1; letter-spacing: -.04em; text-decoration-thickness: .05em; text-underline-offset: .14em; }
+rdev-contact:where([layout=address]) > a { display: block; margin: 18px 0 clamp(44px, 7vw, 96px); font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(26px, 8.4vw, 132px); line-height: 1; letter-spacing: -.04em; text-decoration-thickness: .05em; text-underline-offset: .14em; overflow-wrap: anywhere; }
 rdev-contact:where([layout=address]) > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
 rdev-contact:where([layout=address]) p { max-width: 26ch; }
 rdev-contact:where([layout=address]) rdev-avatar { --rdev-pop: var(--rdev-accent); --rdev-on-pop: var(--rdev-on-accent); display: block; margin-bottom: 10px; }
