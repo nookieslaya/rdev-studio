@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.48.0
 
 - The code to copy is short now: an import and your content, for all 108 elements. There are no classes and no CSS to clean up; the finished look comes with the element. A setting appears in the code when it differs from the library.
 
