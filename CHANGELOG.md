@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- The code to copy is short now: an import and your content, for all 108 elements. There are no classes and no CSS to clean up; the finished look comes with the element. A setting appears in the code when it differs from the library.
+
+- The look is yours to change: a rule with two tags such as `rdev-bento article { … }` wins, and a class on a tag turns the look off there. See [Finished look](docs/EFFECTS.md#finished-look).
+
+- The ready sections and the three whole sites are elements now, so their code is an import and the content, half as long as before. Import `@rdev-studio/styles/sections/heroes`, `features`, `pricing`, `testimonials`, `galleries`, `faq`, `contact`, `call-to-action`, `company`, `shop` or `desk`, or take `Heroes`, `Features` and so on in React. Colors come from the `--rdev-` variables, fonts from your page. Sections you copied earlier work as before.
+
+- A link clicked in the preview of a whole site before its photos are loaded also turns the switch and the code.
+
+- Roll, Shine, Press, Burst, Hold, Submit, Morph, Trace and Spill take a Button inside: `<rdev-shine><rdev-button><button>…</button></rdev-button></rdev-shine>`.
+
+- Dock has `colorful`: a different background for each icon. Toss takes `--pill-1` to `--pill-4` for its plain buttons.
+
+- Color and Range take `--color-ink` and `--range-ink` for the text on a dark field.
+
+- Swell keeps its letters still: they no longer tremble while the weight changes.
+
+- **Changed look:** elements with plain tags inside, without a class and without CSS of your own, used to look bare and now look finished. This concerns the effects that arrange your content, the backgrounds with a heading inside, Menu, Fold, Segment, Magnet and File Drop. The ready sections and sites stay as they were. To keep an element bare, give it a class.
+
 ## 0.47.0
 
 - Flap, a dark look for 39 elements. Add `import '@rdev-studio/styles/flap'` and `look="flap"` on an element or on any parent: values sit on plates that turn over when they change. Two more color sets, `flap coal` and `flap pine`, and variables for your own. Pick it under Look on the page of an element.

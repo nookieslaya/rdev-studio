@@ -3,45 +3,51 @@ import {assetUrls, sectionTag} from './cdn.js'
 
 const indent = (text, depth) => text.replace(/^(?=.)/gm, ' '.repeat(depth))
 
-// The colors of the section are written into its own CSS, so the copied code needs no other changes.
-export function sectionCss({base, css}, values) {
-  let text = base
-  for (const [name, value] of values) if (name.startsWith('--rdev-')) text = text.replace(new RegExp(`(${name}: )[^;]+`), '$1' + value)
-  const paper = values.get('--rdev-paper')
+const isDark = paper => {
   const [r, g, b] = paper ? [1, 3, 5].map(at => parseInt(paper.slice(at, at + 2), 16)) : [255, 255, 255]
-  // Native parts of forms, such as the arrows of a list, follow a dark paper.
-  if (r * .3 + g * .59 + b * .11 < 110) text = text.replace('.section {\n', '.section {\n  color-scheme: dark;\n')
-  return text + '\n' + css
+  return r * .3 + g * .59 + b * .11 < 110
 }
+// What the sections look like without any color of yours.
+const plain = {accent:'#2b1036', 'on-accent':'#ffffff', paper:'#ffffff', ink:'#2b1036', pop:'#ff8fb8', 'on-pop':'#2b1036', radius:'0px', error:'#b3203a', 'error-soft':'#ffb4c4'}
+const plainSite = {...plain, error:'#a81f36', 'error-soft':'#f7d5d6', success:'#12684a', 'success-soft':'#cde9d8', warning:'#7d4700', 'warning-soft':'#fbe3bd'}
+const known = new Set(Object.keys(plainSite))
+
+// The colors to write: those of the site and those chosen in the panel, without the ones the library has anyway.
+export function changedColors({site, colors = {}}, values) {
+  const own = site ? plainSite : plain, all = {...colors}
+  for (const [name, value] of values) if (known.has(name.slice(7))) all[name.slice(7)] = value
+  const list = Object.entries(all).filter(([name, value]) => own[name] !== value).map(([name, value]) => ['--rdev-' + name, value])
+  // Native parts of forms, such as the arrows of a list, follow a dark paper.
+  return isDark(all.paper) ? [...list, ['color-scheme', 'dark']] : list
+}
+
+const reactTags = (html, names) => names.reduce((text, name) => text.replace(new RegExp(`(</?)rdev-${name}(?![\\w-])([^>]*)`, 'g'),
+  (_, start, rest) => start + componentName(name) + rest.replace(/="(-?[\d.]+)"/g, '={$1}')), jsx(html))
+  .replaceAll(' fetchpriority=', ' fetchPriority=')
+  .replaceAll(' srcset=', ' srcSet=')
+  .replace(/ rows="(\d+)"/g, ' rows={$1}')
 
 const components = html => [...new Set(Array.from(html.matchAll(/<rdev-([\w-]+)/g), ([, name]) => name))].sort()
 
-// `parts` holds the files of one layout: html, css, base and, when it has a script, js.
+// One import, the content and the changed colors. `parts` holds the html and, when the page brings data of its own, js.
 export function sectionCode(parts, technology, values = new Map()) {
-  const html = assetUrls(parts.html.trim(), sectionTag), css = assetUrls(sectionCss(parts, values), sectionTag).trim()
-  const names = components(html)
+  const {name, site} = parts, colors = changedColors(parts, values), react = technology === 'React'
+  const load = `import '@rdev-studio/styles/sections/${name}'`
   const logic = parts.js && assetUrls(parts.js.trim().replace('export function connect', 'function connect'), sectionTag)
-  const what = parts.site ? 'page' : 'section'
-  const load = names.map(name => `import '@rdev-studio/styles/${name}'`).join('\n')
-  // The first tag is the section or the page itself.
-  const root = (text, attribute) => logic ? text.replace(/^<\w+/, '$& ' + attribute) : text
+  const what = site ? 'page' : 'section'
+  const style = !colors.length ? '' : react ? ` style={{ ${colors.map(([key, value]) => `${key === 'color-scheme' ? 'colorScheme' : `'${key}'`}: '${value}'`).join(', ')} }}` : ` style="${colors.map(([key, value]) => `${key}: ${value};`).join(' ')}"`
+  const text = assetUrls(parts.html.trim(), sectionTag)
+  const root = (html, attribute) => html.replace(new RegExp(`<(rdev-${name}|${componentName(name)})[^>]*`), '$&' + style + (logic ? ' ' + attribute : ''))
 
-  if (technology === 'React') {
-    const markup = names.reduce((text, name) => text.replace(new RegExp(`(</?)rdev-${name}(?![\\w-])([^>]*)`, 'g'),
-      (_, start, rest) => start + componentName(name) + rest.replace(/="(-?[\d.]+)"/g, '={$1}')), jsx(html))
-      .replaceAll(' fetchpriority=', ' fetchPriority=')
-      .replace(/ rows="(\d+)"/g, ' rows={$1}')
+  if (react) {
+    const names = components(text)
+    // A comment above the element would be a second root.
+    const [, note, markup] = text.match(/^(?:<!-- ([^]*?) -->\n)?([^]*)$/)
     return `${logic ? "import { useEffect, useRef } from 'react'\n" : ''}import { ${names.map(componentName).join(', ')} } from '@rdev-studio/styles/react'
 
-${logic ? logic + '\n\n' : ''}export default function ${parts.site ? 'Page' : 'Section'}() {
+${logic ? logic + '\n\n' : ''}${note ? `// ${note}\n` : ''}export default function ${site ? 'Page' : 'Section'}() {
 ${logic ? `  const ${what} = useRef(null)\n  useEffect(() => connect(${what}.current), [])\n\n` : ''}  return (
-    <>
-      <style>{\`
-${indent(css, 8)}
-      \`}</style>
-
-${indent(root(markup, `ref={${what}}`), 6)}
-    </>
+${indent(root(reactTags(markup, names), `ref={${what}}`), 4)}
   )
 }`
   }
@@ -55,39 +61,20 @@ onBeforeUnmount(() => disconnect())`].filter(Boolean).join('\n'), 2)}
 </script>
 
 <template>
-${indent(root(html, `ref="${what}"`), 2)}
-</template>
-
-<style>
-${indent(css, 2)}
-</style>`
-  if (technology === 'Svelte') {
-    const [fonts, rules] = [css.match(/^(?:@font-face .*\n)*/)[0].trim(), css.replace(/^(?:@font-face .*\n)*/, '').trim()]
-    return `<script>
+${indent(root(text, `ref="${what}"`), 2)}
+</template>`
+  if (technology === 'Svelte') return `<script>
 ${indent([logic && "import { onMount } from 'svelte'", load, logic && '\n' + logic + `
 
 let ${what}
 onMount(() => connect(${what}))`].filter(Boolean).join('\n'), 2)}
 </script>
 
-${root(html, `bind:this={${what}}`)}
-
-<style>
-${indent(fonts, 2)}
-
-  /* The elements add their own tags and attributes, so Svelte must keep every rule. */
-  :global {
-${indent(rules, 4)}
-  }
-</style>`
-  }
+${root(text, `bind:this={${what}}`)}`
+  const bare = root(text, '').replace(/ (?=>)/, '')
   return `<script type="module">
-${indent(load + (logic ? '\n\n' + logic + `\n\nconnect(document.querySelector('.${parts.site ? 'site' : 'section'}'))` : ''), 2)}
+${indent(load + (logic ? '\n\n' + logic + `\n\nconnect(document.querySelector('rdev-${name}'))` : ''), 2)}
 </script>
 
-<style>
-${indent(css, 2)}
-</style>
-
-${html}`
+${bare}`
 }

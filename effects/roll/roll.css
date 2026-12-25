@@ -46,3 +46,5 @@ rdev-roll :is(button, a):is(:hover, :focus-visible) .roll-copy span {
   }
 }
 rdev-roll > :is(button,a):focus-visible { outline: 2px solid var(--roll-focus, Highlight); outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-roll > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; }

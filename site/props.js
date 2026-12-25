@@ -174,6 +174,7 @@ export const properties = {
     ['popup','popup','attribute present','absent','Keep the suggested colors in a small popup.'],
     ['--color-edge',null,'color','color-mix(in srgb,currentColor 28%,transparent)','Edge color.'],
     ['--color-ring',null,'color','currentColor','Ring color.'],
+    ['--color-ink',null,'color','inherit','Text of the field.'],
     ['--color-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
     ['--color-popup',null,'color','Canvas','Popup background.'],
   ],
@@ -240,6 +241,7 @@ export const properties = {
     ['--range-fill',null,'color','var(--rdev-accent,currentColor)','Fill color.'],
     ['--range-track',null,'color','color-mix(in srgb,currentColor 22%,transparent)','Track color.'],
     ['--range-thumb',null,'color','white','Thumb color.'],
+    ['--range-ink',null,'color','inherit','Text of the number field.'],
     ['--range-field',null,'color','color-mix(in srgb,currentColor 6%,transparent)','Field color.'],
   ],
   'switch': [
@@ -359,6 +361,7 @@ export const properties = {
   dock: [
     ['size', 'size', '1+', '72', 'Expanded size in pixels.'],
     ['reach', 'reach', '1+', '200', 'Wave radius in pixels.'],
+    ['colorful', 'colorful', 'attribute present', 'absent', 'A different background for each icon.'],
     ['--dock-item', 'item', 'background', '#3979ee', 'Icon background.'],
     ['--dock-item-radius', 'itemRadius', 'radius', '26%', 'Corner radius.'],
     ['--dock-item-size', 'itemSize', 'length', '44px', 'Resting size.'],

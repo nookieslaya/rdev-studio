@@ -1,0 +1,4 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-transition:where(:not([class])) > figure:where(:not([class], .section *)) { margin: 0; }
+rdev-transition:where(:not([class])) > :where(figure) > img:where(:not([class], .section *)) { display: block; width: 100%; aspect-ratio: 2; border-radius: 18px; object-fit: cover; }
+rdev-transition:where(:not([class])) > :is(h1, h2):where(:not([class], .section *)) { margin: 12px 0 0; font-size: 20px; }

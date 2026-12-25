@@ -1,15 +1,24 @@
 import './fonts.css'
 import '../elements/index.js'
+import '../elements/sections/company.js'
+import '../elements/sections/shop.js'
+import '../elements/sections/desk.js'
 import {drawSection, isSection} from './demos/sections.js'
 import {sections, firstLayout} from './sections.js'
 
 const scripts = import.meta.glob('../examples/{sections,pages}/**/*.js', {eager:true})
 let main = document.querySelector('main')
 const style = document.head.appendChild(document.createElement('style'))
-let shown, disconnect, now, next
+let shown, disconnect, now, next, waiting
 
 // Only a new layout rebuilds the section. New colors leave typed text and open answers alone.
 window.draw = (kind, values) => {
+  // In Safari the script may run before the frame has a size, and everything would be measured twice.
+  if (!innerWidth) {
+    if (!waiting) requestAnimationFrame(() => { const last = waiting; waiting = null; window.draw(...last) })
+    waiting = [kind, values]
+    return
+  }
   const {layout, html, css} = drawSection(kind, values)
   style.textContent = css
   // The page below a short section takes the same paper.
@@ -26,7 +35,8 @@ window.draw = (kind, values) => {
     main.replaceWith(box)
     main = box
   }
-  main.innerHTML = html
+  // A site reads the address of its page, here the one of the link.
+  main.innerHTML = query ? html.replace(/<rdev-[\w-]+/, `$& data-address="${query.replace(/[^\w?=&-]/g, '')}"`) : html
   scrollTo(0, 0)
   disconnect = scripts[`../examples/${sections[kind].site ? 'pages' : 'sections'}/${path}.js`]?.connect(main.firstElementChild, new URLSearchParams(query))
   if (hash) main.querySelector(hash)?.scrollIntoView()
@@ -42,7 +52,8 @@ document.addEventListener('click', event => {
   if (!page) return hash && main.querySelector(hash)?.scrollIntoView()
   const layout = page === 'index' ? firstLayout(now.kind) : page
   next = {query, hash}
-  if (layout !== now.layout && window.turn) window.turn(layout)
+  const turn = window.parent !== window && window.parent.turnLayout
+  if (layout !== now.layout && turn) turn(layout)
   else window.draw(now.kind, new Map([...now.values, ['layout', layout]]))
 })
 document.addEventListener('submit', event => event.preventDefault())

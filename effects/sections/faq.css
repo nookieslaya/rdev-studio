@@ -1,0 +1,27 @@
+/* beside */
+rdev-faq:where([layout=beside]) { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px var(--_side); padding: var(--_room) max(var(--_side), 50% - 568px); }
+rdev-faq:where([layout=beside]) > div { position: sticky; top: 40px; align-self: start; display: grid; gap: 20px; }
+rdev-faq:where([layout=beside]) summary { padding: 20px 0; border-top: 1px solid var(--_line); font-family: var(--rdev-font-title, inherit); font-weight: 650; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.25; cursor: pointer; }
+rdev-faq:where([layout=beside]) summary + div p { padding: 16px 20px; border-radius: var(--rdev-radius); background: var(--rdev-pop); color: var(--rdev-on-pop); }
+@media (max-width: 800px) {
+  rdev-faq:where([layout=beside]) { grid-template-columns: minmax(0, 1fr); }
+  rdev-faq:where([layout=beside]) > div { position: static; }
+}
+
+/* topics */
+rdev-faq:where([layout=topics]) { padding: var(--_room) max(var(--_side), 50% - 380px); }
+rdev-faq:where([layout=topics]) h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+rdev-faq:where([layout=topics]) rdev-tabs { --tabs-color: var(--rdev-accent); }
+rdev-faq:where([layout=topics]) rdev-tabs > div:first-child { margin-bottom: 24px; }
+rdev-faq:where([layout=topics]) button { min-height: 48px; border: 0; background: none; color: inherit; font-family: inherit; font-weight: 650; font-size: 19px; line-height: normal; cursor: pointer; }
+rdev-faq:where([layout=topics]) summary { padding: 20px 0; border-top: 1px solid var(--_line); font-family: var(--rdev-font-title, inherit); font-weight: 650; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.25; cursor: pointer; }
+rdev-faq:where([layout=topics]) summary + div p { padding: 16px 20px; border-radius: var(--rdev-radius); background: var(--rdev-pop); color: var(--rdev-on-pop); }
+
+/* short */
+rdev-faq:where([layout=short]) { padding: var(--_room) max(var(--_side), 50% - 568px); }
+rdev-faq:where([layout=short]) h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+rdev-faq:where([layout=short]) rdev-grid { --grid-min: 300px; --grid-gap: 0px; }
+rdev-faq:where([layout=short]) rdev-grid > div { display: grid; align-content: start; gap: 12px; justify-items: start; padding: 28px; border-top: 1px solid var(--line, var(--_line)); }
+rdev-faq:where([layout=short]) p { color: var(--quiet, var(--_quiet)); }
+rdev-faq:where([layout=short]) rdev-grid > div:where([data-tone=pop]) { background: var(--rdev-pop); color: var(--rdev-on-pop); }
+rdev-faq:where([layout=short]) rdev-grid > div:where([data-tone=pop]) p { color: inherit; }

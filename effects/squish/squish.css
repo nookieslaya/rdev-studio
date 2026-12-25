@@ -1,5 +1,6 @@
+:where(rdev-squish){display:block}
 rdev-squish{
- display:block;position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;
+ position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;
  --squish-oil:#ffefb5;--squish-a:#3445bb;--squish-b:#ed3164;--squish-c:var(--squish-a);
  background:
  radial-gradient(ellipse 10% 12% at 87% 45%,var(--squish-b) 95%,transparent),

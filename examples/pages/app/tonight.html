@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-desk layout="tonight">
   <rdev-sidebar>
     <nav aria-label="Desk">
       <a href="index.html" aria-current="page">
@@ -14,62 +14,62 @@
         <span>Settings</span>
       </a>
     </nav>
-    <main class="desk">
-      <header class="top">
+    <main>
+      <header>
         <h1>Friday, February 12</h1>
         <p>Four groups go out tonight. The sky clears after nine.</p>
       </header>
-      <div class="todo">
+      <div>
         <rdev-alert tone="warning">
           <strong>Lake group has no driver</strong>
           <p>Jonas called in sick. They leave at 20:30.</p>
           <rdev-button size="small">
-            <button type="button" class="solve" data-group="Lake" data-done="Erik drives the Lake group">Give it to Erik</button>
+            <button type="button" data-group="Lake" data-done="Erik drives the Lake group">Give it to Erik</button>
           </rdev-button>
         </rdev-alert>
         <rdev-alert tone="warning">
           <strong>Fjord group is two pairs of boots short</strong>
           <p>Sizes 39 and 44. They leave at 22:00.</p>
           <rdev-button size="small">
-            <button type="button" class="solve" data-group="Fjord" data-done="Two pairs set aside for the Fjord group">Take from the shop</button>
+            <button type="button" data-group="Fjord" data-done="Two pairs set aside for the Fjord group">Take from the shop</button>
           </rdev-button>
         </rdev-alert>
       </div>
-      <div class="split">
+      <div>
         <section aria-labelledby="out">
           <h2 id="out">Going out</h2>
-          <ol class="groups">
+          <ol>
             <li>
               <time>20:30</time>
               <strong>Lake</strong>
               <span>8 of 8 places</span>
               <rdev-label tone="warning">No driver</rdev-label>
-              <span class="guide"><rdev-avatar><span aria-hidden="true">I</span></rdev-avatar>Ida</span>
+              <span><rdev-avatar><span aria-hidden="true">I</span></rdev-avatar>Ida</span>
             </li>
             <li>
               <time>21:00</time>
               <strong>Ridge</strong>
               <span>6 of 8 places</span>
               <rdev-label tone="good">Ready</rdev-label>
-              <span class="guide"><rdev-avatar><span aria-hidden="true">S</span></rdev-avatar>Sara</span>
+              <span><rdev-avatar><span aria-hidden="true">S</span></rdev-avatar>Sara</span>
             </li>
             <li>
               <time>21:15</time>
               <strong>Forest</strong>
               <span>11 of 12 places</span>
               <rdev-label tone="good">Ready</rdev-label>
-              <span class="guide"><rdev-avatar><span aria-hidden="true">J</span></rdev-avatar>Jan</span>
+              <span><rdev-avatar><span aria-hidden="true">J</span></rdev-avatar>Jan</span>
             </li>
             <li>
               <time>22:00</time>
               <strong>Fjord</strong>
               <span>6 of 8 places</span>
               <rdev-label tone="warning">Boots missing</rdev-label>
-              <span class="guide"><rdev-avatar><span aria-hidden="true">N</span></rdev-avatar>Nils</span>
+              <span><rdev-avatar><span aria-hidden="true">N</span></rdev-avatar>Nils</span>
             </li>
           </ol>
         </section>
-        <section class="sky" aria-labelledby="sky">
+        <section aria-labelledby="sky">
           <h2 id="sky">Clear sky</h2>
           <rdev-chart>
             <table>
@@ -114,8 +114,8 @@
           </rdev-chart>
         </section>
       </div>
-      <section class="nights" aria-labelledby="nights">
-        <div class="row">
+      <section aria-labelledby="nights" data-price="280">
+        <div>
           <h2 id="nights">Nights sold</h2>
           <rdev-segment role="group" aria-label="Show">
             <button type="button" value="nights" aria-pressed="true">Nights</button>
@@ -180,4 +180,4 @@
     </main>
   </rdev-sidebar>
   <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
-</div>
+</rdev-desk>

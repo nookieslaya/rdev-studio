@@ -1,0 +1,60 @@
+/* peak */
+rdev-heroes:where([layout=peak]) { position: relative; display: grid; align-items: end; height: clamp(620px, 100svh, 1000px); overflow: clip; isolation: isolate; background: var(--_pop); color: var(--_on-pop); }
+rdev-heroes:where([layout=peak]) h1 { position: absolute; inset: 0 0 auto; z-index: -2; font-size: 29.5vw; line-height: .95; letter-spacing: -.04em; text-align: center; white-space: nowrap; }
+rdev-heroes:where([layout=peak]) img { position: absolute; bottom: 0; left: 50%; z-index: -1; width: max(100% + 8px, 1150px); max-width: none; height: auto; translate: -50% 11%; }
+rdev-heroes:where([layout=peak]) > div { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; padding: 0 var(--_side) 26px; color: #fff; }
+rdev-heroes:where([layout=peak]) p { max-width: 36ch; font-size: 20px; }
+rdev-heroes:where([layout=peak]) rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; }
+@media (min-width: 1700px) {
+  rdev-heroes:where([layout=peak]) img { translate: -50% 14.5%; }
+}
+@media (max-width: 800px) {
+  rdev-heroes:where([layout=peak]) h1 { top: 7%; font-size: 30vw; }
+  rdev-heroes:where([layout=peak]) img { bottom: 120px; width: 1000px; translate: -38% 0; }
+  rdev-heroes:where([layout=peak])::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 290px; background: linear-gradient(#0000, #000 45%); }
+}
+
+/* wall */
+/* The colors come from the photo. */
+rdev-heroes:where([layout=wall]) { position: relative; height: clamp(620px, 100svh, 1000px); overflow: clip; background: #fdc700; color: #171200; }
+rdev-heroes:where([layout=wall]) img { position: absolute; inset: 0; object-position: 100% 100%; }
+rdev-heroes:where([layout=wall]) > div { position: relative; display: grid; gap: 22px; justify-items: start; padding: clamp(28px, 4vw, 56px) var(--_side); }
+rdev-heroes:where([layout=wall]) h1 { margin-left: -.05em; font-size: clamp(76px, 18.5vw, 330px); line-height: .82; letter-spacing: -.04em; }
+rdev-heroes:where([layout=wall]) p { max-width: 34ch; font-size: 20px; font-weight: 550; }
+rdev-heroes:where([layout=wall]) rdev-button { --rdev-accent: #171200; --rdev-on-accent: #fff; --rdev-pop: #fff; --rdev-on-pop: #171200; }
+@media (max-width: 800px) {
+  rdev-heroes:where([layout=wall]) h1 { font-size: 30vw; }
+}
+
+/* grow */
+rdev-heroes:where([layout=grow]), rdev-heroes:where([layout=grow]) rdev-expand { background: var(--_pop); color: var(--_on-pop); }
+rdev-heroes:where([layout=grow]) h1 { font-size: 10.5vw; line-height: 1; letter-spacing: -.04em; }
+rdev-heroes:where([layout=grow]) article { box-sizing: border-box; align-self: end; display: grid; gap: 16px; justify-items: start; width: 100%; padding: 140px var(--_side) 48px; background: linear-gradient(transparent, #04141ce0 55%); color: #fff; }
+rdev-heroes:where([layout=grow]) h2 { max-width: 14ch; }
+rdev-heroes:where([layout=grow]) rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; }
+@media (min-width: 801px) {
+  rdev-heroes:where([layout=grow]) h1 span { position: relative; left: -.16em; }
+  rdev-heroes:where([layout=grow]) h1 span + span { left: -.1em; }
+}
+@media (max-width: 800px) {
+  rdev-heroes:where([layout=grow]) h1 { font-size: 21vw; }
+}
+
+/* night */
+rdev-heroes:where([layout=night]) { position: relative; height: clamp(640px, 100svh, 1000px); overflow: clip; background: #0b1220; color: #fff; }
+rdev-heroes:where([layout=night]) rdev-tabs { --tabs-color: var(--rdev-pop); --tabs-edge: #ffffff66; --tabs-gap: 0px; position: absolute; inset: 0; display: block; }
+rdev-heroes:where([layout=night]) rdev-tabs > :first-child { position: absolute; inset: auto var(--_side) 26px; z-index: 3; display: flex; overflow-x: auto; scrollbar-width: none; }
+rdev-heroes:where([layout=night]) rdev-tabs [role=tab] { flex: 1 0 auto; min-height: 64px; padding: 0 18px 0 0; border: 0; background: none; color: #fff; font-family: var(--rdev-font-title, inherit); font-weight: 650; font-size: clamp(20px, 2vw, 30px); line-height: 1.1; letter-spacing: -.02em; text-align: left; cursor: pointer; }
+rdev-heroes:where([layout=night]) rdev-tabs > div:where(:not([hidden], :first-child)) { position: absolute; inset: 0; display: block; margin: 0; padding: 0; }
+rdev-heroes:where([layout=night]) rdev-tabs > div:where(:not(:first-child))::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 35%, #050a14d9), linear-gradient(75deg, #050a14b8, #0000 62%); }
+rdev-heroes:where([layout=night]) rdev-reveal { display: block; height: 100%; }
+rdev-heroes:where([layout=night]) rdev-tabs p { position: absolute; right: var(--_side); bottom: 132px; z-index: 2; text-align: right; }
+rdev-heroes:where([layout=night]) strong { display: block; font-size: 20px; }
+rdev-heroes:where([layout=night]) > div { position: absolute; bottom: 132px; left: var(--_side); z-index: 2; display: grid; gap: 26px; justify-items: start; pointer-events: none; }
+rdev-heroes:where([layout=night]) > div rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; pointer-events: auto; }
+rdev-heroes:where([layout=night]) h1 { max-width: 9ch; }
+@media (max-width: 800px) {
+  rdev-heroes:where([layout=night]) rdev-tabs p { inset: 24px 20px auto; text-align: left; }
+  rdev-heroes:where([layout=night]) > div { right: 20px; }
+  rdev-heroes:where([layout=night]) h1 { font-size: 52px; }
+}

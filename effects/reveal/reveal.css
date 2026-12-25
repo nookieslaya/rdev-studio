@@ -1,1 +1,1 @@
-rdev-reveal { display: block; }
+:where(rdev-reveal) { display: block; }

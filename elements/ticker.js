@@ -1,5 +1,7 @@
 import { connectTicker } from '../effects/ticker/ticker.js'
 import css from '../effects/ticker/ticker.css?inline'
+import look from '../effects/ticker/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-ticker')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-ticker')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectTicker(this)
       }
       disconnectedCallback() {

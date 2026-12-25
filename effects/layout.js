@@ -41,7 +41,7 @@ export function layout(host, settings, mount) {
         undo.push(() => {
           if (style) {
             node.style.setProperty(name, old, priority)
-            if (!hadStyle && !node.style.length) node.removeAttribute('style')
+            if (!hadStyle && !node.getAttribute('style')) node.removeAttribute('style')
           } else write(old)
         })
       }

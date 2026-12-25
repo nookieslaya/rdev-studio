@@ -1,0 +1,6 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-orbit:where(:not([class], .section *)):where(:has(> :is(h2, h3):not([class]))) {
+  box-sizing: border-box; width: min(100%, 340px); padding: 36px; border-radius: 26px; background: #15172a; color: #fff; line-height: 1.5; text-align: center;
+  & > :is(h2, h3):where(:not([class], .section *)) { margin: 12px 0; font-size: 48px; line-height: 1; }
+  & > button:where(:not([class], .section *)) { width: 100%; padding: 14px; border: 0; border-radius: 99px; background: #323255; color: #fff; font: inherit; }
+}

@@ -1,0 +1,10 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-curtain:where(:not([class], .section *)):where(:has(> main:not([class]))) {
+  background: #181616; font-size: 20px; line-height: 1.4;
+  /* The cover has to be solid. */
+  & > main:where(:not([class], .section *)) { box-sizing: border-box; min-height: 120vh; padding: 8vw 5vw; border-radius: 0 0 48px 48px; background: #ff9582; color: #181616; }
+  & > :where(main) > h1:where(:not([class], .section *)) { margin: 0 0 12vh; font-size: 12vw; line-height: .9; letter-spacing: -.04em; }
+  & > footer:where(:not([class], .section *)) { display: grid; align-content: space-between; box-sizing: border-box; min-height: 80vh; padding: 5vw; color: #fff4db; }
+  & > :where(footer) > strong:where(:not([class], .section *)) { font-size: 20vw; line-height: 1; letter-spacing: -.04em; }
+  & > :where(footer) a:where(:not([class], .section *)) { color: inherit; }
+}

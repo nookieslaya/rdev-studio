@@ -93,7 +93,7 @@ export const content = {
     ],
   },
   roll: {
-    controls: [t('text', 'Button text', 'Browse prints', 24), c('photo', 'Photo', 'wave', pick('wave', 'ice-cave', 'balloons', 'aurora'))],
+    controls: [t('text', 'Button text', 'Browse prints', 24), c('photo', 'Preview photo', 'wave', pick('wave', 'ice-cave', 'balloons', 'aurora'))],
     edit(v, root) {
       text(root.querySelector('rdev-roll button'), v.get('text'))
       photo(root.querySelector('.shop > img'), v.get('photo'))
@@ -105,7 +105,7 @@ export const content = {
     ],
   },
   'press-button': {
-    controls: [t('text', 'Button text', '15 s', 12), c('photo', 'Photo', 'jellyfish', pick('jellyfish', 'wave', 'milky-way', 'lorikeet'))],
+    controls: [t('text', 'Button text', '15 s', 12), c('photo', 'Preview photo', 'jellyfish', pick('jellyfish', 'wave', 'milky-way', 'lorikeet'))],
     edit(v, root) {
       const button = root.querySelector('rdev-press-button button')
       const label = v.get('text')

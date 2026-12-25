@@ -431,7 +431,7 @@ Wrap a header that holds a logo, a `<nav>` with links and an optional action. Be
 
 ### Dock
 
-Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`. Set expanded `size` and wave `reach` in pixels. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`. Import `Dock` from `@rdev-studio/styles/react`.
+Place links or buttons inside `<rdev-dock style="--dock-item: royalblue">` for one background across all icons. Override one with `<button style="--dock-item: coral">`. Use a color, gradient, image or `none`. Set expanded `size` and wave `reach` in pixels. Add `colorful` for a different background on each icon. Use `--dock-item-size`, `--dock-item-radius`, `--dock-icon`, `--dock-icon-size`, `--dock-gap` and `--dock-bar` for the layout and colors. Style the strip and tooltip with `::part(bar)` and `::part(label)`. Import `Dock` from `@rdev-studio/styles/react`.
 
 ### Bubble
 
@@ -814,6 +814,15 @@ Set progress.value from 0 to 100, or set max and use your own scale. Remove valu
 
 `duration` (320, 0–1500) — Duration in milliseconds. `--progress-fill` (#2257ca, color) — Fill. `--progress-done` (#00835a, color) — Finished.
 
+### Finished look
+
+An element with plain tags inside looks finished without any CSS. The look is only a starting point:
+
+- Your own rule with two tags wins: `rdev-bento article { background: white }`. The order of the files does not matter much, because the look loads first.
+- A class on a tag turns the look off for that tag. A class on the element turns it off for the whole element, so put a class for spacing on a box around it.
+- A CSS reset such as `button { background: none }` does not remove it. Rules inside a CSS layer (`@layer`) are weaker than the look.
+- Fonts come from your page.
+
 ### Shared look
 
 Combobox, Calendar, Passcode, Stepper, Tags and Command take their look from the same variables. Set them once on `:root` or on any parent: `--rdev-accent` (#006954), `--rdev-on-accent` (#ffffff), `--rdev-paper` (#ffffff), `--rdev-ink` (#1c2420) and `--rdev-radius` (10px). Every visible word can be replaced with a `-label` attribute, for example in another language.
@@ -902,7 +911,7 @@ Label a native color input. Separate six-digit hex swatches with spaces or comma
 <rdev-color swatches="#52ffc9 #9652ed #2962dc #ff6163"><input type="color" aria-label="Accent" name="accent" value="#52ffc9"></rdev-color>
 ```
 
-`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor). `--color-popup` (Canvas). Add `popup` to keep the swatches in a small popup. Percentages mix with transparent.
+`--color-edge` (28% currentColor). `--color-ring` (currentColor). `--color-field` (6% currentColor). `--color-ink` (inherit), the text of the field. `--color-popup` (Canvas). Add `popup` to keep the swatches in a small popup. Percentages mix with transparent.
 
 ### Range
 
@@ -912,7 +921,7 @@ Label a native range input and set min, max, step and value on it. Add default f
 <rdev-range chip default="40" unit="%"><input type="range" aria-label="Opacity" name="opacity" min="0" max="100" step="5" value="65"></rdev-range>
 ```
 
-`--range-fill` (var(--rdev-accent,currentColor)). `--range-track` (22% currentColor). `--range-thumb` (white). `--range-field` (6% currentColor). Percentages mix with transparent.
+`--range-fill` (var(--rdev-accent,currentColor)). `--range-track` (22% currentColor). `--range-thumb` (white). `--range-field` (6% currentColor). `--range-ink` (inherit), the text of the number field. Percentages mix with transparent.
 
 ### Switch
 
@@ -1088,7 +1097,18 @@ Use a uniform corner radius. Pointer entry sets the origin. Keyboard focus draws
 
 ## Ready sections
 
-Whole parts of a page, built from the elements above. They are not elements of the package: copy the code from the site or from `examples/sections` and change it as you like.
+Whole parts of a page, built from the elements above. Each kind is an element of its own: import it, put the content inside and choose a `layout`. The code to copy is on the site and in `examples/sections`.
+
+```html
+<script type="module">import '@rdev-studio/styles/sections/call-to-action'</script>
+
+<rdev-call-to-action layout="shout">
+  <h2>The next clear night is in February</h2>
+  <rdev-button size="large"><a href="#">Hold a place</a></rdev-button>
+</rdev-call-to-action>
+```
+
+In React: `import { CallToAction, Button } from '@rdev-studio/styles/react'`.
 
 | Section | Layouts |
 | --- | --- |
@@ -1101,13 +1121,13 @@ Whole parts of a page, built from the elements above. They are not elements of t
 | [Contact](https://effects.rdev.website/effects/contact/) | Photo and form, Big address |
 | [Call to Action](https://effects.rdev.website/effects/call-to-action/) | Shout, Under the lights, One line |
 
-Every section reads the same variables at the top of its CSS: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink`, `--rdev-pop`, `--rdev-on-pop` and `--rdev-radius`. Contact and Call to Action also read `--rdev-error` and `--rdev-error-soft`. Give all sections of a page the same values and they match.
+Every section reads the same variables, set on it or anywhere above it: `--rdev-accent`, `--rdev-on-accent`, `--rdev-paper`, `--rdev-ink`, `--rdev-pop`, `--rdev-on-pop` and `--rdev-radius`. Contact and Call to Action also read `--rdev-error` and `--rdev-error-soft`. Set them once on `:root` and all sections match. Fonts come from your page; `--rdev-font-title` sets another one for headings. Ordinary rules such as `rdev-heroes h1 { … }` change the rest; where the library uses a longer selector, repeat it.
 
 The forms check themselves in the browser. Sending and checking on the server is your part.
 
 ## Ready pages
 
-Three whole sites built from the same elements. Copy the code page by page from the site or from `examples/pages`.
+Three whole sites built from the same elements: `rdev-company`, `rdev-shop` and `rdev-desk` (the App Panel), each from `@rdev-studio/styles/sections/…`. Copy the code page by page from the site or from `examples/pages`. The product page of the shop takes its things from the `goods` property.
 
 | Site | Pages |
 | --- | --- |

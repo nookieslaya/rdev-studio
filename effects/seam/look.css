@@ -1,0 +1,2 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-seam:where(:not([class])) > img:where(:not([class], .section *)) { height: clamp(156px, 24vw, 300px); border-radius: 3px; object-fit: cover; }

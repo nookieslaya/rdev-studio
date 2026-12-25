@@ -1,0 +1,4 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-canopy:where(:not([class])) > :where(header) > a:where(:not([class]), .canopy-cta) { color: inherit; text-decoration: none; }
+rdev-canopy:where(:not([class])) > :where(header) > b:where(:not([class], .section *)) { font-size: 24px; }
+rdev-canopy:where(:not([class])) > :where(header) > a:where(nav ~ :not([class]), .canopy-cta) { padding: 14px 20px; border-radius: 99px; background: #ff5630; color: #260b04; font-weight: 600; }

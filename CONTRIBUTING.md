@@ -20,15 +20,15 @@ Run `npm install` and `npm run dev`. Open the local address Vite prints.
 3. Describe how to add and customize the effect in `site/effect-guide.js`, under the same name. The interaction hint comes from the preview; a longer page description and hint go in `details` in `site/demos/variants.js`.
 4. List its attributes and CSS variables in `site/props.js`.
 5. Write its short example in `site/examples.js`. The code card and Open in StackBlitz both use it, so it is written once and comes out as HTML, React, Vue and Svelte.
-   - Pasted into an empty page, it looks like a small version of the preview: two to four items, the needed styles, a height where the effect needs one and room to scroll.
+   - Pasted into an empty page, it looks like a small version of the preview: two to four items and nothing but content. No classes and no `<style>`: put the look in `effects/<name>/look.css` and pass it to the element. Write it for tags without a class, with the strength of two tags (`:where()` for the rest). One size, such as a width, may stand in `style`.
    - Every Customize setting changes the code, including content and colors. `get(name)` returns the current value; pass typed text through `escapeField`.
-   - Name colors and parts as the panel does: “Main pills” becomes `.pill.main`. Use classes, not `:nth-child`, when colors follow a setting.
+   - A button inside an effect is the library's own `rdev-button`.
    - Explain unusual attributes in a short comment. If the element does nothing on its own, add a `script` that calls its method or handles its event.
    - Copy the closest pattern: Toss (styles), Toast (JavaScript), Pile (scrolling) or Contour (background). Add a line for the effect to `look` in `tests/package.spec.js`.
 
    Older effects still use `content` and `sceneStyles` in `site/example.js` and export their preview. Move them to `site/examples.js` when you change them.
 
-Page sections are built from the library's own elements: first the component, then the section made from it. Ready sections go to `examples/sections/<kind>/<layout>` as an HTML and a CSS file, plus a small JavaScript file that exports `connect(section)` only when the elements cannot do the work alone. Add the layout to `site/sections.js`. Whole sites work the same way in `examples/pages/<kind>/<page>`; their `connect(page, address)` also gets the query of the address. The page writes the code for React, Vue and Svelte from these files, so keep one tag on a line and use classes instead of inline styles. The shared colors and type are in `examples/sections/base.css`.
+Page sections are built from the library's own elements: first the component, then the section made from it. The content of a ready section goes to `examples/sections/<kind>/<layout>.html`: `<rdev-<kind> layout="<layout>">` with plain tags, no classes and no `<style>`. Its look is in `effects/sections/<kind>.css`, its script in `effects/sections/<kind>.js`, the element in `elements/sections/<kind>.js`. Add the layout to `site/sections.js`; a new kind also to `vite.library.js`, `package.json`, `react/index.js`, `react/index.d.ts` and the list in `elements/look.js`. Whole sites work the same way in `examples/pages/<kind>/<page>`. The page writes the code for React, Vue and Svelte from these files, so keep one tag on a line. What all sections share is in `colors.css` and `section.css` beside it.
 
 All photos are CC0. Their authors and sources are listed in [CREDITS.md](public/photos/CREDITS.md).
 

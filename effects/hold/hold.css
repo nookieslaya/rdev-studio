@@ -50,3 +50,5 @@ rdev-hold .hold-check svg {
   }
 }
 rdev-hold > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-hold > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; overflow: hidden; }

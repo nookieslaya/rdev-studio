@@ -1,0 +1,8 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-dock:where(:not([class])):where([colorful]) > button {
+  &:where(:nth-of-type(5n + 1)) { --dock-item: #3369de; }
+  &:where(:nth-of-type(5n + 2)) { --dock-item: #cd3866; }
+  &:where(:nth-of-type(5n + 3)) { --dock-item: #b86908; }
+  &:where(:nth-of-type(5n + 4)) { --dock-item: #07816d; }
+  &:where(:nth-of-type(5n + 5)) { --dock-item: #8152c7; }
+}

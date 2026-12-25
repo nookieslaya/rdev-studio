@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-expand:where(:not([class], .section *)):where(:has(> div:not([class]) > img)) {
+  background: #fce5cc; color: #662810; font-size: 20px; line-height: 1.4;
+  & > :where(div) > :is(h1, h2):where(:not([class], .section *)) { margin: 0; font: italic 14vw/1 Georgia, serif; letter-spacing: -.04em; }
+  & > :where(div) > article:where(:not([class], .section *)) { box-sizing: border-box; align-self: end; width: 100%; padding: 96px 6vw 64px; background: linear-gradient(transparent, #000a 40%); color: #fff; }
+  & :where(div > article) > :is(h2, h3):where(:not([class], .section *)) { margin: 0 0 16px; font: italic clamp(36px, 5vw, 72px)/1 Georgia, serif; letter-spacing: -.04em; }
+}

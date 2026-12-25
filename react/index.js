@@ -26,6 +26,17 @@ const register = {
   burst: () => import('@rdev-studio/styles/burst'),
   tabs: () => import('@rdev-studio/styles/tabs'),
   menu: () => import('@rdev-studio/styles/menu'),
+  pricing: () => import('@rdev-studio/styles/sections/pricing'),
+  heroes: () => import('@rdev-studio/styles/sections/heroes'),
+  features: () => import('@rdev-studio/styles/sections/features'),
+  testimonials: () => import('@rdev-studio/styles/sections/testimonials'),
+  galleries: () => import('@rdev-studio/styles/sections/galleries'),
+  faq: () => import('@rdev-studio/styles/sections/faq'),
+  contact: () => import('@rdev-studio/styles/sections/contact'),
+  'call-to-action': () => import('@rdev-studio/styles/sections/call-to-action'),
+  company: () => import('@rdev-studio/styles/sections/company'),
+  shop: () => import('@rdev-studio/styles/sections/shop'),
+  desk: () => import('@rdev-studio/styles/sections/desk'),
   drawer: () => import('@rdev-studio/styles/drawer'),
   dialog: () => import('@rdev-studio/styles/dialog'),
   tooltip: () => import('@rdev-studio/styles/tooltip'),
@@ -424,6 +435,19 @@ export const Segment = forwardRef(function Segment({onChange, ...props}, ref) {
   }, [onChange])
   return createElement(SegmentElement, {...props, ref: host})
 })
+
+/** A ready section. */
+export const Pricing = effectComponent('pricing')
+export const Heroes = effectComponent('heroes')
+export const Features = effectComponent('features')
+export const Testimonials = effectComponent('testimonials')
+export const Galleries = effectComponent('galleries')
+export const Faq = effectComponent('faq')
+export const Contact = effectComponent('contact')
+export const CallToAction = effectComponent('call-to-action')
+export const Company = effectComponent('company')
+export const Shop = effectComponent('shop')
+export const Desk = effectComponent('desk')
 
 export const Morph = effectComponent('morph')
 

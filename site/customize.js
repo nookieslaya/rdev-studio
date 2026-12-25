@@ -84,7 +84,7 @@ export function customize(id, values, apply, play) {
     baseline = defaults,
     dragging = null,
     grouped = false,
-    changesOnly = false
+    changesOnly = true
   const kept = (from) => Object.fromEntries(settings.filter((s) => s.keep).map((s) => [s.name, from[s.name]]))
   const snapshot = () => ({ state, origin, baseline })
   function restore(from, to) {
@@ -145,9 +145,11 @@ export function customize(id, values, apply, play) {
   $('.controls').insertAdjacentHTML('afterend', '<rdev-toast id="notice"></rdev-toast>')
   $('.settings-head .copy-example').insertAdjacentHTML(
     'beforebegin',
-    `<rdev-segment id="scope" role="group" aria-label="Code settings" title="Changes only includes values that differ from library defaults"><button value="all" aria-pressed="true">All settings</button><button value="changes" aria-label="Changes only — differs from library defaults" aria-pressed="false">Changes only</button></rdev-segment>`,
+    `<rdev-segment id="scope" role="group" aria-label="Code settings" title="Changes only includes values that differ from library defaults"><button value="all" aria-pressed="false">All settings</button><button value="changes" aria-label="Changes only — differs from library defaults" aria-pressed="true">Changes only</button></rdev-segment>`,
   )
   const field = (s) => $('#set-' + s.name + ' [name]')
+  // The first preset names the colors of the page, or a focus color for the background of its scene.
+  const same = (s, v) => v === presets[0].values[s.name] && (/^Canvas/.test(s.raw) || /(-focus|^--ring)$/.test(s.name))
   function serialize(input, changes = false) {
     const result = new Map()
     for (const s of settings) {
@@ -155,7 +157,7 @@ export function customize(id, values, apply, play) {
       if (s.omitDefault && v === s.default) continue
       if (input.look?.startsWith('flap') && ownedByLook(s)) continue
       if ((s.name === 'label' && id === 'autoplay' || s.name === 'message' || s.name === 'aria-label') && !v) continue
-      if (v == null || v === false || (changes && v === s.default)) continue
+      if (v == null || v === false || (changes && (v === s.default || same(s, v)))) continue
       if (s.modes && v === 'colorful') {
         result.set('colorful', true)
         if (!changes) result.set(s.name, s.default)

@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-autoplay:where(:not([class])) > label:where(:not([class], .section *)) { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 16px; }
+rdev-autoplay:where(:not([class])) > :where(label) > input:where(:not([class], .section *)) { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--rdev-accent, #ff7a4d); }

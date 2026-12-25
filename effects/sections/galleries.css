@@ -1,0 +1,27 @@
+/* rows */
+/* The width of a photo follows its proportions, so every row fills the page and no photo is cut. */
+rdev-galleries:where([layout=rows]) { display: grid; gap: 10px; padding: 10px; }
+rdev-galleries:where([layout=rows]) > div { display: flex; gap: 10px; }
+rdev-galleries:where([layout=rows]) rdev-drift { --ratio: 1.5; flex: var(--ratio) 1 0; min-width: 0; aspect-ratio: var(--ratio); border-radius: var(--rdev-radius); overflow: hidden; }
+@media (max-width: 800px) {
+  rdev-galleries:where([layout=rows]) > div { flex-wrap: wrap; }
+  rdev-galleries:where([layout=rows]) rdev-drift { flex-basis: calc(var(--ratio) * 110px); }
+  rdev-galleries:where([layout=rows]) rdev-drift:first-child { flex-basis: 100%; }
+}
+
+/* walk */
+rdev-galleries:where([layout=walk]), rdev-galleries:where([layout=walk]) rdev-sideways { background: var(--_pop); color: var(--_on-pop); }
+rdev-galleries:where([layout=walk]) h2 { box-sizing: border-box; align-self: center; width: min(80vw, 460px); padding-inline: var(--_side); }
+rdev-galleries:where([layout=walk]) figure { margin-right: 28px; }
+rdev-galleries:where([layout=walk]) img { width: min(76vw, 780px); height: 64vh; }
+rdev-galleries:where([layout=walk]) figure:nth-of-type(even) img { width: min(70vw, 420px); }
+rdev-galleries:where([layout=walk]) figcaption { padding-top: 10px; }
+
+/* pile */
+rdev-galleries:where([layout=pile]) { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 40px; min-height: 680px; }
+rdev-galleries:where([layout=pile]) rdev-stack { justify-self: center; width: min(66vw, 360px); aspect-ratio: 4 / 5; }
+rdev-galleries:where([layout=pile]) rdev-stack img { border-radius: var(--rdev-radius); }
+rdev-galleries:where([layout=pile]) > div { display: grid; gap: 20px; justify-items: start; padding: var(--_side); }
+@media (max-width: 800px) {
+  rdev-galleries:where([layout=pile]) { grid-template-columns: minmax(0, 1fr); padding-block: 56px 0; }
+}

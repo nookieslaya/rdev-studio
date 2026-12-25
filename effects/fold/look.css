@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, `rdev-fold summary { … }` wins, and a class on the tag turns it off. */
+rdev-fold:where(:not([class])) > :where(details) > summary:where(:not([class])) { padding: var(--fold-space, 18px) 0; border-top: 1px solid var(--fold-edge, color-mix(in srgb, currentColor 25%, transparent)); font-weight: 600; }
+rdev-fold:where(:not([class])) > :where(details) p:where(details > p, summary + div > div > p):where(:not([class])) { max-width: 65ch; margin: 0 0 var(--fold-space, 18px); }

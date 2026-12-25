@@ -1,0 +1,14 @@
+/* shout */
+rdev-call-to-action:where([layout=shout]) { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; padding: var(--_room) var(--_side); background: var(--_pop); color: var(--_on-pop); }
+rdev-call-to-action:where([layout=shout]) h2 { max-width: 11ch; font-size: clamp(44px, 8.6vw, 96px); }
+
+/* lights */
+rdev-call-to-action:where([layout=lights]) rdev-aurora { display: grid; align-items: end; min-height: 560px; background: #0c162a; color: #eef3fb; }
+rdev-call-to-action:where([layout=lights]) rdev-aurora > div { padding: var(--_side); }
+rdev-call-to-action:where([layout=lights]) h2 { margin-bottom: 26px; font-size: clamp(44px, 8vw, 96px); }
+rdev-call-to-action:where([layout=lights]) rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; }
+
+/* signup */
+rdev-call-to-action:where([layout=signup]) form { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 24px; padding: 44px var(--_side); border-block: 2px solid var(--rdev-ink); }
+rdev-call-to-action:where([layout=signup]) h2 { flex: 2 1 300px; font-size: clamp(28px, 3vw, 42px); }
+rdev-call-to-action:where([layout=signup]) rdev-field { flex: 1 1 260px; }

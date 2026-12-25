@@ -1,5 +1,6 @@
 // Ready sections: one page for each kind, with a few layouts. The files are in examples/sections/<kind>/<layout>.
 // Whole sites work the same way: their layouts are the pages of one site, in examples/pages/<kind>/<page>.
+// The styles and the scripts are in the library, in effects/sections, so the code holds only the content.
 export const sections = {
   heroes:{layouts:{peak:'Peak', wall:'Yellow wall', grow:'Growing photo', night:'Pick a night'}},
   features:{layouts:{mosaic:'Mosaic', hours:'Night by the hour', ledger:'Ledger'}},
@@ -11,12 +12,12 @@ export const sections = {
   'call-to-action':{layouts:{shout:'Shout', lights:'Under the lights', signup:'One line'}},
   company:{site:true, layouts:{home:'Home', lights:'Northern lights', weekend:'Cabin weekend', winter:'Long winter', contact:'Contact'}},
   shop:{site:true, layouts:{shop:'All things', product:'One thing'}},
-  app:{site:true, layouts:{tonight:'Tonight', bookings:'Bookings', settings:'Settings'}}
+  app:{site:true, element:'desk', layouts:{tonight:'Tonight', bookings:'Bookings', settings:'Settings'}}
 }
 // `read` returns the text of a file in examples/, or undefined.
 export function sectionParts(kind, layout, read) {
-  const {site} = sections[kind], path = `${site ? 'pages' : 'sections'}/${kind}/${layout}`
-  return {site, base:read(site ? `pages/${kind}/base.css` : 'sections/base.css'), html:read(path + '.html'), css:read(path + '.css'), js:read(path + '.js')}
+  const {site, element = kind} = sections[kind], path = `${site ? 'pages' : 'sections'}/${kind}/${layout}`
+  return {name:element, site, colors:site ? Object.values(siteColors[kind])[0] : {}, html:read(path + '.html'), js:read(path + '.js')}
 }
 export const firstLayout = kind => Object.keys(sections[kind].layouts)[0]
 

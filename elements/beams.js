@@ -1,5 +1,7 @@
 import { connectBeams } from '../effects/beams/beams.js'
 import css from '../effects/beams/beams.css?inline'
+import look from '../effects/beams/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-beams')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-beams')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectBeams(this)
       }
       disconnectedCallback() {

@@ -83,7 +83,7 @@ function connectStudio() {
   const code = find('code', studio)
   const technology = find('.studio-code rdev-segment')
   const values = new Map([...dials.map(dial => [dial[0], String(dial[5])]), ...tints.map(([name,, color]) => [name, color])])
-  find('.studio-live').innerHTML = `<style>@scope (.studio-live) { ${look.css} }</style><rdev-flow>${look.children.join('')}</rdev-flow>`
+  find('.studio-live').innerHTML = `<style>@scope (.studio-live) { ${look.css} }</style><rdev-flow class="own">${look.children.join('')}</rdev-flow>`
   find('rdev-autoplay', studio).innerHTML = dials.map(([name, label, min, max, step, value, go]) =>
     `<div class="dialrow">${label}<rdev-range chip><input type="range" aria-label="${label}" name="${name}" min="${min}" max="${max}" step="${step}" value="${value}" data-autoplay="${go}"></rdev-range></div>`).join('')
   find('.colors', studio).innerHTML = tints.map(([name, label, value]) =>

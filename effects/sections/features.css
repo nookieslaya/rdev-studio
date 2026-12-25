@@ -1,0 +1,29 @@
+/* mosaic */
+rdev-features:where([layout=mosaic]) { padding: var(--_room) max(var(--_side), 50% - 568px); }
+rdev-features:where([layout=mosaic]) h2 { margin-bottom: clamp(28px, 4vw, 52px); }
+rdev-features:where([layout=mosaic]) rdev-grid { --grid-min: min(100%, 265px); --grid-gap: 14px; grid-auto-rows: minmax(200px, auto); }
+rdev-features:where([layout=mosaic]) article { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px; border: 1px solid var(--line, var(--_line)); border-radius: var(--rdev-radius); }
+rdev-features:where([layout=mosaic]) article:where(:has(> rdev-drift)) { position: relative; justify-content: end; min-height: 380px; padding: 0; border: 0; overflow: hidden; }
+rdev-features:where([layout=mosaic]) article > rdev-drift { position: absolute; inset: 0; }
+rdev-features:where([layout=mosaic]) article > rdev-drift + h3 { position: relative; align-self: start; padding: 14px 18px; background: var(--rdev-paper); font-size: clamp(24px, 3vw, 38px); }
+rdev-features:where([layout=mosaic]) article:where([data-tone=pop]) { border-color: transparent; background: var(--rdev-pop); color: var(--rdev-on-pop); }
+rdev-features:where([layout=mosaic]) article:where([data-tone=dark]) { border-color: transparent; background: var(--rdev-accent); color: var(--rdev-on-accent); }
+rdev-features:where([layout=mosaic]) article:where([data-full]) { flex-flow: row wrap; align-items: center; }
+
+/* hours */
+rdev-features:where([layout=hours]) rdev-chapters { background: var(--rdev-paper); color: var(--rdev-ink); }
+rdev-features:where([layout=hours]) article { padding: 24px var(--_side); }
+rdev-features:where([layout=hours]) time { font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(56px, 9vw, 130px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+rdev-features:where([layout=hours]) h2 { margin: 20px 0 10px; font-size: clamp(26px, 3vw, 42px); }
+
+/* ledger */
+rdev-features:where([layout=ledger]) { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px var(--_side); padding: var(--_room) max(var(--_side), 50% - 568px); }
+rdev-features:where([layout=ledger]) > div { position: sticky; top: 40px; align-self: start; display: grid; gap: 24px; justify-items: start; }
+rdev-features:where([layout=ledger]) dl > div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px 28px; padding: 30px 0; border-top: 1px solid var(--_line); }
+rdev-features:where([layout=ledger]) dl > div:last-child { border-bottom: 1px solid var(--_line); }
+rdev-features:where([layout=ledger]) dt { font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -.02em; }
+rdev-features:where([layout=ledger]) dd { color: var(--_quiet); }
+@media (max-width: 800px) {
+  rdev-features:where([layout=ledger]), rdev-features:where([layout=ledger]) dl > div { grid-template-columns: minmax(0, 1fr); }
+  rdev-features:where([layout=ledger]) > div { position: static; }
+}

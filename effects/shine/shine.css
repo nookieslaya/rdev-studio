@@ -33,3 +33,5 @@ rdev-shine .shine-light {
   }
 }
 rdev-shine > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-shine > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; overflow: hidden; }

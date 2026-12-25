@@ -230,6 +230,7 @@ rdev-fold[data-flap] > details { margin-bottom: 4px; border: 0; }
 rdev-fold[data-flap] > details > summary { min-height: 54px; box-sizing: border-box; padding: 12px 18px; border: 0; font-weight: 600; }
 rdev-fold[data-flap] > details > summary::before { content: ''; order: 1; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat, linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat; transition: rotate .3s; }
 rdev-fold[data-flap] > details > summary::after { width: auto; height: auto; }
+rdev-fold[data-flap] > details > summary + div > div > p { margin: 0; }
 rdev-fold[data-flap] > details[data-open] > summary { --plate: var(--fall); color: var(--fall-ink); }
 rdev-fold[data-flap] > details[data-open] > summary::before { rotate: 135deg; }
 rdev-fold[data-flap] > details[data-open] > summary::after { rotate: x 0deg; opacity: 1; transition-delay: 0s; }

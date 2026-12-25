@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, `rdev-menu button { … }` wins, and a class on the tag turns it off. */
+rdev-menu:where(:not([class]))>button:where(:not([class])){min-height:44px;padding:0 18px;border:0;border-radius:var(--rdev-radius,10px);background:var(--rdev-accent,#006954);color:var(--rdev-on-accent,#fff);font:inherit;font-weight:600;cursor:pointer}
+rdev-menu:where(:not([class])) :where([role=menuitem]) svg:where(:not([class],[width])){flex:none;width:18px;height:18px}

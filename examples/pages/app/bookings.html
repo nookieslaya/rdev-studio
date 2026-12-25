@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-desk layout="bookings">
   <rdev-sidebar>
     <nav aria-label="Desk">
       <a href="index.html">
@@ -14,9 +14,9 @@
         <span>Settings</span>
       </a>
     </nav>
-    <main class="desk">
-      <header class="top"><h1>Bookings</h1></header>
-      <form class="find">
+    <main>
+      <header><h1>Bookings</h1></header>
+      <form>
         <rdev-field>
           <label for="q">Find a guest</label>
           <input id="q" type="search" autocomplete="off">
@@ -43,7 +43,7 @@
           </thead>
           <tbody>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Maja Lind</button></th>
+              <th scope="row"><button type="button">Maja Lind</button></th>
               <td>Northern lights</td>
               <td data-value="2027-02-12">Feb 12</td>
               <td data-number>1</td>
@@ -51,7 +51,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Waiting">
-              <th scope="row"><button type="button" class="guest">Tom Baker</button></th>
+              <th scope="row"><button type="button">Tom Baker</button></th>
               <td>Cabin weekend</td>
               <td data-value="2027-02-13">Feb 13</td>
               <td data-number>2</td>
@@ -59,7 +59,7 @@
               <td><rdev-label tone="warning">Waiting</rdev-label></td>
             </tr>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Ines Duarte</button></th>
+              <th scope="row"><button type="button">Ines Duarte</button></th>
               <td>Long winter</td>
               <td data-value="2027-02-14">Feb 14</td>
               <td data-number>3</td>
@@ -67,7 +67,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Cancelled">
-              <th scope="row"><button type="button" class="guest">Leo Marsh</button></th>
+              <th scope="row"><button type="button">Leo Marsh</button></th>
               <td>Northern lights</td>
               <td data-value="2027-02-15">Feb 15</td>
               <td data-number>4</td>
@@ -75,7 +75,7 @@
               <td><rdev-label tone="bad">Cancelled</rdev-label></td>
             </tr>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Ola Nygård</button></th>
+              <th scope="row"><button type="button">Ola Nygård</button></th>
               <td>Cabin weekend</td>
               <td data-value="2027-02-16">Feb 16</td>
               <td data-number>1</td>
@@ -83,7 +83,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Waiting">
-              <th scope="row"><button type="button" class="guest">Ada Kowal</button></th>
+              <th scope="row"><button type="button">Ada Kowal</button></th>
               <td>Long winter</td>
               <td data-value="2027-02-17">Feb 17</td>
               <td data-number>2</td>
@@ -91,7 +91,7 @@
               <td><rdev-label tone="warning">Waiting</rdev-label></td>
             </tr>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Noor Haddad</button></th>
+              <th scope="row"><button type="button">Noor Haddad</button></th>
               <td>Northern lights</td>
               <td data-value="2027-02-18">Feb 18</td>
               <td data-number>3</td>
@@ -99,7 +99,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Cancelled">
-              <th scope="row"><button type="button" class="guest">Felix Braun</button></th>
+              <th scope="row"><button type="button">Felix Braun</button></th>
               <td>Cabin weekend</td>
               <td data-value="2027-02-19">Feb 19</td>
               <td data-number>4</td>
@@ -107,7 +107,7 @@
               <td><rdev-label tone="bad">Cancelled</rdev-label></td>
             </tr>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Rosa Vidal</button></th>
+              <th scope="row"><button type="button">Rosa Vidal</button></th>
               <td>Long winter</td>
               <td data-value="2027-02-20">Feb 20</td>
               <td data-number>1</td>
@@ -115,7 +115,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Waiting">
-              <th scope="row"><button type="button" class="guest">Emil Strand</button></th>
+              <th scope="row"><button type="button">Emil Strand</button></th>
               <td>Northern lights</td>
               <td data-value="2027-02-21">Feb 21</td>
               <td data-number>2</td>
@@ -123,7 +123,7 @@
               <td><rdev-label tone="warning">Waiting</rdev-label></td>
             </tr>
             <tr data-state="Confirmed">
-              <th scope="row"><button type="button" class="guest">Yuki Mori</button></th>
+              <th scope="row"><button type="button">Yuki Mori</button></th>
               <td>Cabin weekend</td>
               <td data-value="2027-02-22">Feb 22</td>
               <td data-number>3</td>
@@ -131,7 +131,7 @@
               <td><rdev-label tone="good">Confirmed</rdev-label></td>
             </tr>
             <tr data-state="Cancelled">
-              <th scope="row"><button type="button" class="guest">Clara Dunn</button></th>
+              <th scope="row"><button type="button">Clara Dunn</button></th>
               <td>Long winter</td>
               <td data-value="2027-02-23">Feb 23</td>
               <td data-number>4</td>
@@ -144,9 +144,9 @@
       <rdev-empty kind="search" hidden>
         <h2>No such booking</h2>
         <p>Check the spelling or show all bookings.</p>
-        <rdev-button><button type="button" class="reset">Show all</button></rdev-button>
+        <rdev-button><button type="button">Show all</button></rdev-button>
       </rdev-empty>
-      <rdev-drawer class="booking">
+      <rdev-drawer>
         <button type="button" data-open-drawer hidden>Open</button>
         <dialog aria-labelledby="who">
           <h2 id="who"></h2>
@@ -155,9 +155,9 @@
             <label for="note">Note for the guide</label>
             <textarea id="note" rows="3"></textarea>
           </rdev-field>
-          <div class="row">
-            <rdev-button><button type="button" class="confirm">Confirm</button></rdev-button>
-            <rdev-button kind="danger"><button type="button" class="cancel">Cancel booking</button></rdev-button>
+          <div>
+            <rdev-button><button type="button" value="Confirmed" data-done="Booking confirmed">Confirm</button></rdev-button>
+            <rdev-button kind="danger"><button type="button" value="Cancelled" data-done="Booking cancelled">Cancel booking</button></rdev-button>
           </div>
           <rdev-button kind="text"><button type="button" data-close>Close</button></rdev-button>
         </dialog>
@@ -165,4 +165,4 @@
     </main>
   </rdev-sidebar>
   <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
-</div>
+</rdev-desk>

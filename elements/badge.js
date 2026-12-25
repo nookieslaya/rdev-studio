@@ -1,5 +1,7 @@
 import { connectBadge } from '../effects/badge/badge.js'
 import css from '../effects/badge/badge.css?inline'
+import look from '../effects/badge/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-badge')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-badge')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectBadge(this)
       }
       disconnectedCallback() {

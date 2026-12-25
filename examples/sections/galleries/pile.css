@@ -1,7 +1,0 @@
-.pile { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 40px; min-height: 680px; }
-.pile rdev-stack { justify-self: center; width: min(66vw, 360px); aspect-ratio: 4 / 5; }
-.pile rdev-stack img { border-radius: var(--rdev-radius); }
-.pile > div { display: grid; gap: 20px; justify-items: start; padding: var(--side); }
-@media (max-width: 800px) {
-  .pile { grid-template-columns: minmax(0, 1fr); padding-block: 56px 0; }
-}

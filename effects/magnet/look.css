@@ -1,0 +1,6 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-magnet:where(:not([class], .section *)):where(:has(> label:not([class]))) {
+  display: flex; gap: 3px; box-sizing: border-box; padding: 4px; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); border-radius: 8px;
+  & > label:where(:not([class], .section *)) { flex: 1; padding: .65em; border-radius: 4px; text-align: center; }
+  & > :where(label) > input:where(:not([class], .section *)) { accent-color: var(--rdev-accent, currentColor); }
+}

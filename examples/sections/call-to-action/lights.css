@@ -1,4 +1,0 @@
-.lights rdev-aurora { display: grid; align-items: end; min-height: 560px; background: #0c162a; color: #eef3fb; }
-.lights rdev-aurora > div { padding: var(--side); }
-.lights h2 { margin-bottom: 26px; font-size: clamp(44px, 8vw, 96px); }
-.lights rdev-button { --rdev-accent: var(--rdev-pop); --rdev-on-accent: var(--rdev-on-pop); --rdev-pop: #fff; --rdev-on-pop: #14121f; }

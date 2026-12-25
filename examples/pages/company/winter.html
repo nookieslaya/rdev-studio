@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-company layout="trip">
   <rdev-header>
     <header>
       <a href="index.html">Nordlys</a>
@@ -11,17 +11,17 @@
       <rdev-button size="small"><a href="lights.html#book">Book</a></rdev-button>
     </header>
   </rdev-header>
-  <main class="trip">
-    <div class="cover">
-      <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="high" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
+  <main>
+    <div>
+      <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="high" style="object-position: 85% 70%" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
       <h1>Five nights, two places</h1>
     </div>
-    <div class="quick">
+    <div>
       <p><strong>€1,290</strong> for five nights</p>
       <rdev-button><a href="#book">Pick your dates</a></rdev-button>
     </div>
-    <div class="plan">
-      <div class="days">
+    <div>
+      <div>
         <rdev-breadcrumbs>
           <nav aria-label="Breadcrumbs">
             <ol>
@@ -31,14 +31,14 @@
             </ol>
           </nav>
         </rdev-breadcrumbs>
-        <p class="lead">Three nights in the cabin, two in a heated tent further north.</p>
+        <p>Three nights in the cabin, two in a heated tent further north.</p>
         <article>
           <h2>Friday</h2>
           <div>
             <h3>Settle in</h3>
             <p>We pick you up in Tromsø at three. The cabin is warm and so is the soup.</p>
             <rdev-drift>
-              <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+              <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" style="object-position: 62% 88%" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
             </rdev-drift>
           </div>
         </article>
@@ -48,7 +48,7 @@
             <h3>Meet the dogs</h3>
             <p>Eleven of them, all louder than you expect. They pull, you steer.</p>
             <rdev-drift>
-              <img src="/photos/husky.webp" alt="A husky in a harness" loading="lazy" class="at-dog" srcset="/photos/husky.webp 1500w, /photos/husky-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+              <img src="/photos/husky.webp" alt="A husky in a harness" loading="lazy" style="object-position: 62% 50%" srcset="/photos/husky.webp 1500w, /photos/husky-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
             </rdev-drift>
           </div>
         </article>
@@ -68,7 +68,7 @@
             <h3>Walk into the ice</h3>
             <p>A frozen canyon by lamp light, then north to the tents.</p>
             <rdev-drift>
-              <img src="/photos/canyon.webp" alt="A person with a lamp between snowy cliffs at night" loading="lazy" class="at-lamp" srcset="/photos/canyon-960.webp 960w, /photos/canyon.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
+              <img src="/photos/canyon.webp" alt="A person with a lamp between snowy cliffs at night" loading="lazy" style="object-position: 50% 100%" srcset="/photos/canyon-960.webp 960w, /photos/canyon.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw">
             </rdev-drift>
           </div>
         </article>
@@ -93,13 +93,13 @@
           </div>
         </article>
       </div>
-      <form class="book" id="book" data-cost="1290" data-nights="5">
+      <form id="book" data-cost="1290" data-nights="5" data-night="180">
         <h2>Book this trip</h2>
         <rdev-calendar>
           <input type="date" name="from" aria-label="From" value="2027-02-12">
           <input type="date" name="to" aria-label="To" value="2027-02-17">
         </rdev-calendar>
-        <div class="people">
+        <div>
           <rdev-stepper><input id="people" name="people" type="number" min="1" max="8" value="2"></rdev-stepper>
           <label for="people">people</label>
         </div>
@@ -110,15 +110,15 @@
             <label><input type="radio" name="room" value="230"><span>Own room, €230 more each</span></label>
           </fieldset>
         </rdev-choice>
-        <p class="sum">
+        <p>
           <rdev-counter prefix="€" duration="500" value="2580">€2,580</rdev-counter>
           <span aria-live="polite">for 2 people, 5 nights</span>
         </p>
         <rdev-button size="large"><button type="submit">Hold these places</button></rdev-button>
-        <p class="small">Five nights are in the price, every extra night is €180 each. Held free for seven days.</p>
+        <p>Five nights are in the price, every extra night is €180 each. Held free for seven days.</p>
       </form>
     </div>
-    <section class="others">
+    <section>
       <h2>Other ways to spend a winter night</h2>
       <a href="lights.html">
         <strong>Northern lights</strong>
@@ -157,4 +157,4 @@
       </small>
     </footer>
   </rdev-footer>
-</div>
+</rdev-company>

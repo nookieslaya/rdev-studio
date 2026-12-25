@@ -1,0 +1,73 @@
+/* The base of a whole site. */
+rdev-desk { --_error: var(--rdev-error, #a81f36); --_error-soft: var(--rdev-error-soft, #f7d5d6); }
+rdev-desk { --_success: var(--rdev-success, #12684a); --_success-soft: var(--rdev-success-soft, #cde9d8); --_warning: var(--rdev-warning, #7d4700); --_warning-soft: var(--rdev-warning-soft, #fbe3bd); }
+rdev-desk > * { --rdev-success: var(--_success); --rdev-success-soft: var(--_success-soft); --rdev-warning: var(--_warning); --rdev-warning-soft: var(--_warning-soft); }
+:where(rdev-desk) :is(h1, h2, h3, p, figure, blockquote, dl, dd, ul, ol) { margin: 0; padding: 0; }
+:where(rdev-desk) :is(h1, h2, h3, blockquote) { font-family: var(--rdev-font-title, inherit); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+:where(rdev-desk) h1 { font-size: clamp(46px, 8vw, 96px); }
+:where(rdev-desk) h2 { font-size: clamp(36px, 5.2vw, 68px); }
+:where(rdev-desk) h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+:where(rdev-desk) p { max-width: 60ch; text-wrap: pretty; }
+:where(rdev-desk) a { color: inherit; }
+:where(rdev-desk) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+rdev-desk [hidden] { display: none !important; }
+:where(body:has(> rdev-desk)) { margin: 0; }
+
+rdev-desk rdev-sidebar { --sidebar-highlight: var(--rdev-pop); --sidebar-highlight-ink: var(--rdev-on-pop); --sidebar-width: 236px; --sidebar-paper: color-mix(in srgb, var(--rdev-ink) 5%, var(--rdev-paper)); min-height: 100vh; }
+rdev-desk rdev-sidebar > dialog { background: color-mix(in srgb, var(--rdev-ink) 5%, var(--rdev-paper)); }
+rdev-desk rdev-sidebar nav > i:first-child { border-radius: min(var(--rdev-radius), 8px); }
+rdev-desk main { display: grid; align-content: start; gap: 34px; box-sizing: border-box; max-width: 1240px; padding: clamp(24px, 3.4vw, 48px) clamp(20px, 3.6vw, 56px) 80px; font-size: 16px; line-height: 1.45; }
+rdev-desk main h1 { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+rdev-desk main h2 { font-size: 22px; line-height: 1.1; letter-spacing: -.02em; }
+rdev-desk main > header p { margin-top: 8px; color: var(--_quiet); font-size: 18px; }
+rdev-desk main rdev-segment { --track: color-mix(in srgb, var(--rdev-ink) 10%, var(--rdev-paper)); max-width: 100%; }
+rdev-desk main rdev-segment button { flex: none; padding: 0 15px; font-family: inherit; font-weight: 600; font-size: 15px; line-height: normal; }
+
+/* Tonight */
+rdev-desk:where([layout=tonight]) main > div:where(:has(> rdev-alert)) { display: grid; gap: 10px; }
+rdev-desk:where([layout=tonight]) main > div:where(:has(> section)) { display: grid; grid-template-columns: 1.6fr 1fr; gap: 34px clamp(28px, 4vw, 60px); }
+rdev-desk:where([layout=tonight]) main ol { margin-top: 12px; list-style: none; }
+rdev-desk:where([layout=tonight]) main ol li { display: grid; grid-template-columns: 66px minmax(70px, 1fr) 1fr 1fr auto; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--_line); }
+rdev-desk:where([layout=tonight]) main ol time { font-variant-numeric: tabular-nums; }
+rdev-desk:where([layout=tonight]) main ol strong { font-size: 18px; }
+rdev-desk:where([layout=tonight]) main ol rdev-label { justify-self: start; }
+rdev-desk:where([layout=tonight]) main ol > li > span:where(:has(rdev-avatar)) { display: flex; align-items: center; gap: 10px; min-width: 84px; }
+rdev-desk:where([layout=tonight]) main ol rdev-avatar { --avatar-size: 34px; }
+rdev-desk:where([layout=tonight]) main > div > section rdev-chart { --chart-height: 190px; margin-top: 18px; }
+rdev-desk:where([layout=tonight]) main > section > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+@media (max-width: 900px) {
+  rdev-desk:where([layout=tonight]) main > div:where(:has(> section)) { grid-template-columns: minmax(0, 1fr); }
+  rdev-desk:where([layout=tonight]) main ol li { grid-template-columns: 60px 1fr auto; padding: 10px 0; }
+  rdev-desk:where([layout=tonight]) main ol > li > span:where(:not(:has(rdev-avatar))) { grid-area: 2 / 2; font-size: 14px; }
+  rdev-desk:where([layout=tonight]) main ol rdev-label { grid-area: 1 / 3 / 3; }
+  rdev-desk:where([layout=tonight]) main ol > li > span:where(:has(rdev-avatar)) { display: none; }
+}
+
+/* Bookings */
+rdev-desk:where([layout=bookings]) main > form { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; }
+rdev-desk:where([layout=bookings]) main > form rdev-field { flex: 0 1 320px; }
+rdev-desk:where([layout=bookings]) main tbody th > button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+rdev-desk:where([layout=bookings]) main > rdev-drawer dialog { background: var(--rdev-paper); color: var(--rdev-ink); }
+rdev-desk:where([layout=bookings]) main > rdev-drawer h2 { margin-bottom: 18px; font-size: 34px; }
+rdev-desk:where([layout=bookings]) main > rdev-drawer dl { margin-bottom: 20px; }
+rdev-desk:where([layout=bookings]) main > rdev-drawer dl div { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--_line); }
+rdev-desk:where([layout=bookings]) main dialog > div { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+/* On a phone a guest takes two lines: who and state, then trip, day and price. */
+@media (max-width: 560px) {
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody tr { display: grid; grid-template-columns: auto auto 1fr; column-gap: 12px; padding: 10px 16px; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody tr > * { display: block; padding: 6px 0; text-align: start; white-space: nowrap; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody td[data-label]::before { display: none; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody th { grid-column: 1 / 3; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody td:nth-child(4) { display: none; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody td:nth-child(5) { justify-self: end; font-weight: 650; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] tbody td:nth-child(6) { grid-area: 1 / 3; place-self: center end; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] thead tr { align-items: center; padding-inline: 16px; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] thead tr::before { content: 'Sort by'; color: var(--_quiet); }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] thead th { padding-inline: 10px; }
+  rdev-desk:where([layout=bookings]) main rdev-table[stack] thead th:is(:nth-child(2), :nth-child(4), :nth-child(6)) { display: none; }
+}
+
+/* Settings */
+rdev-desk:where([layout=settings]) main > form { display: grid; gap: 40px; max-width: 620px; }
+rdev-desk:where([layout=settings]) main > form section { display: grid; gap: 20px; }
+rdev-desk:where([layout=settings]) main > form > rdev-button { justify-self: start; }

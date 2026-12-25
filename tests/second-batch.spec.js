@@ -132,7 +132,7 @@ test('Dock controls update per-icon and shared example backgrounds', async ({ pa
     ),
   ).toBe(5)
   const code = page.locator('#settings-example code')
-  await expect(code).toContainText('> :nth-child(1) { --dock-item: #')
+  await expect(code).toContainText('colorful')
   await page.getByRole('button', { name: 'No background', exact:true }).click()
   await expect(code).toContainText('--dock-item: none')
   await expect(dock.locator('button').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')

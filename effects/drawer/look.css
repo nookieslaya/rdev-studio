@@ -1,0 +1,2 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-drawer:where(:not([class])) > :where(dialog) > img:where(:not([class], .section *)) { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; object-fit: cover; }

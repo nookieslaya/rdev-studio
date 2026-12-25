@@ -11,6 +11,8 @@ declare module 'react' {
   interface ButtonHTMLAttributes<T> {commandFor?: string, command?: string}
   // `flap`, `flap coal` or `flap pine` on an element or any parent. Import the `flap` module of the package once.
   interface HTMLAttributes<T> {look?: string}
+  // The shared colors can be set on any tag above the elements.
+  interface CSSProperties {[variable: `--rdev-${string}`]: string | number | undefined}
 }
 
 type Style = CSSProperties & {[variable: `--${string}`]: string | number}
@@ -195,6 +197,7 @@ export const Ticker: Effect<{
 }>
 
 export const Dock: Effect<{
+  colorful?: boolean
   size?: number
   reach?: number
   item?: string
@@ -513,3 +516,27 @@ export const Menu: Effect<{align?: 'start' | 'end'}>
 
 /** Wrap one or more data-open-drawer buttons and a direct, labelled dialog with a data-close button. Native showModal handles focus containment and Escape. Backdrop dismissal requires a press and click outside. Closing returns focus to the opener. `side` accepts left, bottom or right (default and fallback). At 560px or narrower all sides become bottom sheets. CSS defaults are `--drawer-width: 420px`, `--drawer-paper: Canvas`, `--drawer-ink: CanvasText`, `--drawer-veil: #09151188`. */
 export const Drawer: Effect<{side?: 'left' | 'right' | 'bottom'}>
+
+/** A ready section: put its markup inside, see the Pricing page. `night` is the price of one night for one person in the calculator. */
+export const Pricing: Effect<{layout?: 'plans' | 'calculator' | 'compare', night?: number}>
+/** A ready section: put its markup inside. */
+export const Heroes: Effect<{layout?: 'peak' | 'wall' | 'grow' | 'night'}>
+/** A ready section: put its markup inside. */
+export const Features: Effect<{layout?: 'mosaic' | 'hours' | 'ledger'}>
+/** A ready section: put its markup inside. */
+export const Testimonials: Effect<{layout?: 'voice' | 'postcards' | 'guestbook'}>
+/** A ready section: put its markup inside. */
+export const Galleries: Effect<{layout?: 'rows' | 'walk' | 'pile'}>
+/** A ready section: put its markup inside. */
+export const Faq: Effect<{layout?: 'beside' | 'topics' | 'short'}>
+/** A ready section: put its markup inside. */
+export const Contact: Effect<{layout?: 'form' | 'address'}>
+/** A ready section: put its markup inside. */
+export const CallToAction: Effect<{layout?: 'shout' | 'lights' | 'signup'}>
+/** A ready site: put its markup inside. */
+export const Company: Effect<{layout?: 'home' | 'trip' | 'contact'}>
+/** A ready site: put its markup inside. */
+export const Desk: Effect<{layout?: 'tonight' | 'bookings' | 'settings'}>
+/** A ready shop. `goods` holds the things of the product page; set it on the element. */
+type Thing = {name: string, cost: number, photo: string, srcset?: string, position?: string, alt: string, line: string, kinds: [name: string, cost?: number, facts?: Record<string, string>][], facts: Record<string, string>}
+export const Shop: Effect<{layout?: 'shop' | 'product'}, HTMLElement & {goods?: Record<string, Thing>}>

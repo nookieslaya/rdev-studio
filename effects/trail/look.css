@@ -1,0 +1,5 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-trail:where(:not([class], .section *)):where(:has(> :is(h1, h2):not([class]))) {
+  place-items: center; min-height: 520px; background: #ff602a; color: #181307;
+  & > :is(h1, h2):where(:not([class], .section *)) { margin: 0; font-size: clamp(64px, 17vw, 220px); font-weight: 900; line-height: .95; letter-spacing: -.04em; text-align: center; }
+}

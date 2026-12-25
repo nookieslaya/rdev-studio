@@ -1,12 +1,12 @@
-<section class="section plans">
-  <div class="top">
+<rdev-pricing layout="plans">
+  <header>
     <h2>Two, three or five nights</h2>
     <rdev-segment role="group" aria-label="Room">
       <button type="button" value="shared" aria-pressed="true">Shared room</button>
       <button type="button" value="own" aria-pressed="false">Own room</button>
     </rdev-segment>
-  </div>
-  <div class="columns">
+  </header>
+  <div>
     <article>
       <h3>Weekend</h3>
       <p>Two nights in the cabin.</p>
@@ -17,7 +17,7 @@
       </ul>
       <rdev-button kind="quiet"><a href="#">Choose weekend</a></rdev-button>
     </article>
-    <article class="best">
+    <article data-best>
       <h3>Northern lights</h3>
       <p>Three nights by the fjord.</p>
       <strong><rdev-counter prefix="€" duration="500" value="840" data-shared="840" data-own="980">€840</rdev-counter></strong>
@@ -41,4 +41,4 @@
       <rdev-button kind="quiet"><a href="#">Choose long winter</a></rdev-button>
     </article>
   </div>
-</section>
+</rdev-pricing>

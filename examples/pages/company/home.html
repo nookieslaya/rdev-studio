@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-company layout="home">
   <rdev-header>
     <header>
       <a href="index.html">Nordlys</a>
@@ -12,38 +12,38 @@
     </header>
   </rdev-header>
   <main>
-    <section class="section night">
+    <rdev-heroes layout="night">
       <rdev-tabs>
         <div aria-label="Trips">
-          <button type="button">Northern lights</button>
-          <button type="button">Cabin weekend</button>
-          <button type="button">Long winter</button>
+          <button type="button" data-href="lights.html">Northern lights</button>
+          <button type="button" data-href="weekend.html">Cabin weekend</button>
+          <button type="button" data-href="winter.html">Long winter</button>
         </div>
-        <div class="place">
+        <div>
           <rdev-reveal effect="wipe" duration="700">
             <img src="/photos/lights.webp" alt="Green northern lights over snowy hills" fetchpriority="high" srcset="/photos/lights-960.webp 960w, /photos/lights.webp 2400w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
           </rdev-reveal>
           <p><strong>Northern lights</strong> Three nights from Tromsø, Norway.<br>From €840</p>
         </div>
-        <div class="place">
+        <div>
           <rdev-reveal effect="wipe" duration="700">
-            <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" fetchpriority="low" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
+            <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" fetchpriority="low" style="object-position: 62% 88%" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
           </rdev-reveal>
           <p><strong>Cabin weekend</strong> Two nights from Tromsø, Norway.<br>From €310</p>
         </div>
-        <div class="place">
+        <div>
           <rdev-reveal effect="wipe" duration="700">
-            <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="low" class="at-tents" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
+            <img src="/photos/camp.webp" alt="Yellow tents in the snow below high mountains" fetchpriority="low" style="object-position: 85% 70%" srcset="/photos/camp-960.webp 960w, /photos/camp.webp 2200w" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw">
           </rdev-reveal>
           <p><strong>Long winter</strong> Five nights from Tromsø, Norway.<br>From €1,290</p>
         </div>
       </rdev-tabs>
-      <div class="over">
+      <div>
         <h1>Where will you sleep tonight?</h1>
         <rdev-button size="large"><a href="lights.html">See this trip</a></rdev-button>
       </div>
-    </section>
-    <section class="section ledger">
+    </rdev-heroes>
+    <rdev-features layout="ledger">
       <div>
         <h2>Everything is in the price</h2>
         <rdev-button kind="quiet"><a href="#">What to pack</a></rdev-button>
@@ -66,8 +66,8 @@
           <dd>No lights on your trip? Come back free the same winter.</dd>
         </div>
       </dl>
-    </section>
-    <section class="section hours">
+    </rdev-features>
+    <rdev-features layout="hours">
       <rdev-chapters>
         <article>
           <img src="/photos/mug.webp" alt="Hands in wool gloves holding hot coffee" loading="lazy" srcset="/photos/mug.webp 1500w, /photos/mug-2400.webp 2400w" sizes="(max-width: 800px) 130vw, 60vw">
@@ -82,22 +82,22 @@
           <p>It starts low in the north. Lamps off, voices down.</p>
         </article>
         <article>
-          <img src="/photos/canyon.webp" alt="A person with a lamp between snowy cliffs at night" loading="lazy" class="at-lamp" srcset="/photos/canyon-960.webp 960w, /photos/canyon.webp 2400w" sizes="(max-width: 800px) 130vw, 60vw">
+          <img src="/photos/canyon.webp" alt="A person with a lamp between snowy cliffs at night" loading="lazy" style="object-position: 50% 100%" srcset="/photos/canyon-960.webp 960w, /photos/canyon.webp 2400w" sizes="(max-width: 800px) 130vw, 60vw">
           <time>02:00</time>
           <h2>Everyone looks up</h2>
           <p>The lights are gone, the stars are not. There is tea in the sledge.</p>
         </article>
       </rdev-chapters>
-    </section>
-    <section class="section plans" id="prices">
-      <div class="top">
+    </rdev-features>
+    <rdev-pricing layout="plans" id="prices">
+      <header>
         <h2>Two, three or five nights</h2>
         <rdev-segment role="group" aria-label="Room">
           <button type="button" value="shared" aria-pressed="true">Shared room</button>
           <button type="button" value="own" aria-pressed="false">Own room</button>
         </rdev-segment>
-      </div>
-      <div class="columns">
+      </header>
+      <div>
         <article>
           <h3>Cabin weekend</h3>
           <p>Two nights in the cabin.</p>
@@ -108,7 +108,7 @@
           </ul>
           <rdev-button kind="quiet"><a href="weekend.html#book">Choose weekend</a></rdev-button>
         </article>
-        <article class="best">
+        <article data-best>
           <h3>Northern lights</h3>
           <p>Three nights by the fjord.</p>
           <strong><rdev-counter prefix="€" duration="500" value="840" data-shared="840" data-own="980">€840</rdev-counter></strong>
@@ -132,8 +132,8 @@
           <rdev-button kind="quiet"><a href="winter.html#book">Choose long winter</a></rdev-button>
         </article>
       </div>
-    </section>
-    <section class="section voice">
+    </rdev-pricing>
+    <rdev-testimonials layout="voice">
       <h2>What guests say</h2>
       <rdev-tabs>
         <div aria-label="Guests">
@@ -159,8 +159,8 @@
           <figcaption>Leo, Long winter</figcaption>
         </figure>
       </rdev-tabs>
-    </section>
-    <section class="section walk">
+    </rdev-testimonials>
+    <rdev-galleries layout="walk">
       <rdev-sideways>
         <h2>Where our guides look up</h2>
         <figure>
@@ -184,15 +184,15 @@
           <figcaption>Utah, April</figcaption>
         </figure>
       </rdev-sideways>
-    </section>
-    <section class="section lights">
+    </rdev-galleries>
+    <rdev-call-to-action layout="lights">
       <rdev-aurora level="0.45">
         <div>
           <h2>Come and look up</h2>
           <rdev-button size="large"><a href="lights.html">Choose a night</a></rdev-button>
         </div>
       </rdev-aurora>
-    </section>
+    </rdev-call-to-action>
   </main>
   <rdev-footer>
     <footer>
@@ -221,4 +221,4 @@
       </small>
     </footer>
   </rdev-footer>
-</div>
+</rdev-company>

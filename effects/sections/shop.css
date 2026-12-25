@@ -1,0 +1,87 @@
+/* The base of a whole site. */
+rdev-shop { --_error: var(--rdev-error, #a81f36); --_error-soft: var(--rdev-error-soft, #f7d5d6); }
+:where(rdev-shop) :is(h1, h2, h3, p, figure, blockquote, dl, dd, ul, ol) { margin: 0; padding: 0; }
+:where(rdev-shop) :is(h1, h2, h3, blockquote) { font-family: var(--rdev-font-title, inherit); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+:where(rdev-shop) h1 { font-size: clamp(46px, 8vw, 96px); }
+:where(rdev-shop) h2 { font-size: clamp(36px, 5.2vw, 68px); }
+:where(rdev-shop) h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+:where(rdev-shop) p { max-width: 60ch; text-wrap: pretty; }
+:where(rdev-shop) a { color: inherit; }
+:where(rdev-shop) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+rdev-shop [hidden] { display: none !important; }
+:where(body:has(> rdev-shop)) { margin: 0; }
+rdev-shop :is(rdev-header, rdev-footer) { --header-width: calc(100% - 2 * var(--_side) + 40px); --footer-width: calc(100% - 2 * var(--_side) + 40px); }
+
+/* The bag and the photos of things */
+rdev-shop dialog { background: var(--rdev-paper); color: var(--rdev-ink); }
+rdev-shop dialog > h2 { margin-bottom: 18px; font-size: 34px; }
+rdev-shop dialog > h2 + div > div { display: grid; grid-template-columns: 78px 1fr auto; gap: 6px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--_line); line-height: 1.3; }
+rdev-shop dialog > h2 + div > div img { width: 78px; height: 78px; border-radius: min(var(--rdev-radius), 8px); }
+rdev-shop dialog > h2 + div > div small { display: block; color: var(--_quiet); font-size: 14px; }
+rdev-shop dialog > h2 + div button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; font-weight: 500; font-size: 14px; line-height: normal; text-decoration: underline; cursor: pointer; }
+rdev-shop dialog > rdev-empty + div { display: grid; gap: 14px; margin: 18px 0 6px; }
+rdev-shop dialog > rdev-empty + div p { display: flex; justify-content: space-between; max-width: none; font-size: 20px; font-weight: 650; }
+
+rdev-shop ul:where(:has(> li > a > span > img)) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; list-style: none; }
+rdev-shop ul:where(:has(> li > a > span > img)) li { grid-column: span 2; }
+rdev-shop ul:where(:has(> li > a > span > img)) a { position: relative; display: block; text-decoration: none; }
+rdev-shop ul:where(:has(> li > a > span > img)) a > span:where(:first-child) { display: block; height: clamp(260px, 30vw, 460px); border-radius: var(--rdev-radius); overflow: hidden; }
+rdev-shop ul:where(:has(> li > a > span > img)) img { transition: scale 700ms cubic-bezier(.2, .9, .25, 1); }
+rdev-shop ul:where(:has(> li > a > span > img)) a:is(:hover, :focus-visible) img { scale: 1.045; }
+rdev-shop ul:where(:has(> li > a > span > img)) a > span:where(:last-child) { position: absolute; bottom: 0; left: 0; display: flex; align-items: baseline; gap: 14px; padding: 12px 18px; border-start-end-radius: var(--rdev-radius); background: var(--rdev-paper); color: var(--rdev-ink); transition: background .25s, color .25s; }
+rdev-shop ul:where(:has(> li > a > span > img)) a:is(:hover, :focus-visible) > span:where(:last-child) { background: var(--rdev-pop); color: var(--rdev-on-pop); }
+rdev-shop ul:where(:has(> li > a > span > img)) strong { font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: 21px; line-height: 1.1; letter-spacing: -.02em; }
+rdev-shop ul:where(:has(> li > a > span > img)) b { font-weight: 500; }
+@media (max-width: 900px) {
+  rdev-shop ul:where(:has(> li > a > span > img)) { grid-template-columns: minmax(0, 1fr); }
+  rdev-shop ul:where(:has(> li > a > span > img)) li:nth-child(n) { grid-column: auto; }
+  rdev-shop ul:where(:has(> li > a > span > img)) a > span:where(:first-child) { height: 74vw; }
+}
+@media (max-width: 560px) {
+  rdev-shop rdev-header > header { gap: 0 6px; }
+  rdev-shop rdev-header > header > a:first-child span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  rdev-shop ul:where(:has(> li > a > span > img)) img { transition: none; }
+}
+
+/* All things */
+rdev-shop:where([layout=shop]) > main { padding: clamp(36px, 5vw, 72px) var(--_side) var(--_room); }
+rdev-shop:where([layout=shop]) > main > div:where(:first-child) { display: grid; grid-template-columns: 1.7fr 1fr; align-items: end; gap: 24px 60px; margin-bottom: clamp(32px, 4vw, 56px); }
+rdev-shop:where([layout=shop]) > main h1 { font-size: clamp(42px, 5.8vw, 82px); }
+rdev-shop:where([layout=shop]) ul:where(:has(> li > a > span > img)):where(:not([data-some])) > li:is(:nth-child(-n + 2), :nth-child(n + 6)) { grid-column: span 3; }
+rdev-shop:where([layout=shop]) > main > form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-bottom: 20px; }
+rdev-shop:where([layout=shop]) > main > form rdev-segment { --track: color-mix(in srgb, var(--rdev-ink) 10%, var(--rdev-paper)); }
+rdev-shop:where([layout=shop]) > main > form rdev-segment button { flex: none; padding: 0 16px; font-family: inherit; font-weight: 600; font-size: 15px; line-height: normal; }
+rdev-shop:where([layout=shop]) > main > form > div { display: flex; flex: 0 1 340px; align-items: center; gap: 12px; white-space: nowrap; }
+rdev-shop:where([layout=shop]) > main > form > div rdev-range { flex: 1; min-width: 0; }
+rdev-shop:where([layout=shop]) > main > form output { margin-left: auto; }
+@media (max-width: 900px) {
+  rdev-shop:where([layout=shop]) > main > div:where(:first-child) { grid-template-columns: minmax(0, 1fr); }
+  rdev-shop:where([layout=shop]) ul:where(:has(> li > a > span > img)):where(:not([data-some])) > li:nth-child(n) { grid-column: auto; }
+  rdev-shop:where([layout=shop]) > main > form output { margin: 0; }
+}
+@media (max-width: 560px) {
+  rdev-shop:where([layout=shop]) > main > form rdev-segment button { padding: 0 8px; font-size: 14px; }
+}
+
+/* One thing */
+rdev-shop:where([layout=product]) > main { display: grid; grid-template-columns: 1.35fr 1fr; min-height: calc(100svh - 74px); }
+rdev-shop:where([layout=product]) > main > div:where(:first-child) { position: relative; min-height: 520px; }
+rdev-shop:where([layout=product]) > main > div:where(:first-child) img { position: sticky; top: 74px; height: calc(100svh - 74px); }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) { display: grid; align-content: center; gap: 22px; padding: 48px clamp(24px, 4vw, 64px); }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) h1 { font-size: clamp(42px, 5vw, 76px); }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) h1 + p { font-size: 20px; }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) > rdev-counter { display: block; font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -.03em; }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) form { display: grid; gap: 22px; }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) fieldset > div { display: grid; gap: 4px; }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) form > div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+rdev-shop:where([layout=product]) dl div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--_line); }
+rdev-shop:where([layout=product]) > main > div:where(:last-child) summary { padding: 14px 0; border-top: 1px solid var(--_line); font-weight: 650; cursor: pointer; }
+rdev-shop:where([layout=product]) > section { padding: var(--_room) var(--_side); }
+rdev-shop:where([layout=product]) > section h2 { margin-bottom: 28px; }
+@media (max-width: 900px) {
+  rdev-shop:where([layout=product]) > main { grid-template-columns: minmax(0, 1fr); }
+  rdev-shop:where([layout=product]) > main > div:where(:first-child) { min-height: 0; }
+  rdev-shop:where([layout=product]) > main > div:where(:first-child) img { position: static; height: 62svh; }
+}

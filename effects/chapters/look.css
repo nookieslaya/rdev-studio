@@ -1,0 +1,8 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-chapters:where(:not([class], .section *)):where(:has(> article:not([class]) > time)) {
+  background: #10141e; color: #eff3ff; font-size: 19px; line-height: 1.7;
+  & > article:where(:not([class], .section *)) { padding: 24px 6vw; }
+  & > :where(article) > time:where(:not([class], .section *)) { color: #f8b878; font-size: clamp(56px, 8vw, 120px); line-height: 1; letter-spacing: -.04em; }
+  & > :where(article) > :is(h2, h3):where(:not([class], .section *)) { margin: 24px 0 8px; font-size: clamp(26px, 3vw, 44px); line-height: 1.2; }
+  & > :where(article) > p:where(:not([class], .section *)) { margin: 0; }
+}

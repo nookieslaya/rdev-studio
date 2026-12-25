@@ -1,0 +1,6 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-split:where(:not([class], .section *)):where(:has(> figure:not([class]) > figcaption)) {
+  height: 520px; border-radius: 24px;
+  & > :where(figure) > figcaption:where(:not([class], .section *)) { position: absolute; bottom: 24px; left: 24px; padding: 8px 14px; border-radius: 99px; background: #031413bb; color: #fff; }
+  & > :where(figure:where(:nth-of-type(2))) > figcaption:where(:not([class], .section *)) { right: 24px; left: auto; }
+}

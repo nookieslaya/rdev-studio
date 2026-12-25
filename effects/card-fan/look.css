@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-card-fan:where(:not([class])) > rdev-holo:where(:not([class], .section *)) { border-radius: 12px; box-shadow: 0 16px 34px -12px #01030acc; }
+rdev-card-fan:where(:not([class])) > :where(rdev-holo) > img:where(:not([class], .section *)) { aspect-ratio: 5 / 7; object-fit: cover; }

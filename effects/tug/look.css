@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-tug:where(:not([class])) > a:where(:not([class], .section *)):where(:has(> svg:only-child)) { width: 58px; aspect-ratio: 1; border-radius: 50%; color: inherit; }
+rdev-tug:where(:not([class])) > :where(a) > svg:where(:not([class], .section *)):where(:only-child) { width: 24px; fill: none; stroke: currentColor; }

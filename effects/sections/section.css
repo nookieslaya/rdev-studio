@@ -1,0 +1,9 @@
+/* Loaded before the CSS of the page and no stronger than `rdev-section h2`, so the same rule of yours wins. */
+rdev-section :is(h1, h2, h3, p, figure, blockquote, dl, dd, ul) { margin: 0; padding: 0; }
+rdev-section :is(h1, h2, h3, blockquote) { font-family: var(--rdev-font-title, inherit); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+rdev-section h1 { font-size: clamp(46px, 8vw, 96px); }
+rdev-section h2 { font-size: clamp(36px, 5.2vw, 68px); }
+rdev-section h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+rdev-section p { max-width: 60ch; text-wrap: pretty; }
+rdev-section :where(a) { color: inherit; }
+rdev-section :where(img) { display: block; width: 100%; height: 100%; object-fit: cover; }

@@ -1,0 +1,6 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-glimpse:where(:not([class], .section *)):where(:has(> a:not([class]))) {
+  padding: 8px 24px; background: #f6f2e7; color: #29271e;
+  & > a:where(:not([class], .section *)) { display: flex; align-items: center; gap: 16px; min-height: 64px; border-bottom: 1px solid #a6a396; color: inherit; font: 16px ui-monospace, monospace; text-decoration: none; }
+  & > :where(a) > strong:where(:not([class], .section *)) { flex: 1; font: clamp(24px, 5vw, 44px)/1 Georgia, serif; }
+}

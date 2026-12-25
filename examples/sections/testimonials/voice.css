@@ -1,5 +1,0 @@
-.voice { min-height: 520px; padding: var(--room) var(--side); background: var(--rdev-accent); color: var(--rdev-on-accent); }
-.voice h2 { margin-bottom: 28px; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.02em; }
-.voice rdev-tabs { --tabs-color: currentColor; --tabs-edge: color-mix(in srgb, currentColor 30%, transparent); }
-.voice button { min-height: 44px; border: 0; background: none; color: inherit; font: 600 19px Onest, system-ui, sans-serif; cursor: pointer; }
-.voice blockquote { max-width: 15ch; margin-block: 44px 28px; font-size: clamp(40px, 7vw, 96px); }

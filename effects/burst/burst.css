@@ -41,3 +41,5 @@ rdev-burst [aria-pressed='true'] svg {
   }
 }
 rdev-burst > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-burst > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; }

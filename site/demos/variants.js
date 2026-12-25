@@ -91,6 +91,8 @@ export function initVariantDemo({ slug: name, title, category, blurb, stage }) {
   }
   const complete = name === 'hero' || name === 'preset'
   const el = complete ? mountTemplate(name) : document.createElement('rdev-' + name)
+  // The scene has its own look.
+  if (['flow', 'ticker'].includes(name)) el.className = 'own'
   document.title = title + ' · rdev/studio'
   document.querySelector('h1').textContent = title
   document.querySelector('.intro p').textContent = details[name]?.[0] ?? blurb + '.'

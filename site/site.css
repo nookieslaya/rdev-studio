@@ -148,7 +148,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .scene h3 { margin:18px 0; font-size:min(10cqw,68px,8vh); line-height:1; letter-spacing:-.04em; }
 .scene small:not(rdev-range *) { font-size:clamp(11px,2cqw,14px); letter-spacing:.1em; }
 /* Only a default: each scene can give its buttons their own color. */
-.scene:where(:not(.dock,.bubble,.canopy,.spill,.sidebar,.bento)) button:where(:not(rdev-color *)) { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
+.scene:where(:not(.menu,.dock,.bubble,.canopy,.spill,.sidebar,.bento)) button:where(:not(rdev-color *)) { padding:12px 22px; background:#dfdcff; color:#181232; border-radius:40px; }
 .stage rdev-contour { --ground:#efebd7; color:#183d31; background:var(--ground); }
 .scene.contour { text-align:left; color:inherit; padding:min(7%,32px); background:linear-gradient(90deg,var(--ground),transparent); height:100%; display:flex; flex-direction:column; justify-content:center; align-items:start; }
 .scene.contour button { background:#ff743e; }
@@ -261,9 +261,6 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 .norda figcaption, .tile-stage rdev-split figcaption { position:absolute; bottom:6%; left:5%; padding:8px 14px; border-radius:99px; background:#031413bb; color:white; }
 .norda figure:nth-child(2) figcaption, .tile-stage rdev-split figure:nth-child(2) figcaption { left:auto; right:5%; }
 .fold .norda > div { width:85%; max-width:640px; padding-block:calc(var(--stage-height)*.03); text-align:left; }
-.norda summary { padding:2% 0; font-size:min(4.5cqw,var(--stage-height)*.05); border-top:1px solid #10211f44; }
-.norda .answer { background:#b9d4f2; padding:min(14px,var(--stage-height)*.022) 16px; font-size:clamp(13px,var(--stage-height)*.029,15px); line-height:1.45; border-radius:14px; margin-bottom:10px; }
-.norda .answer p { margin:0; }
 .drift .norda a { width:min(80%,var(--stage-height)*.8); text-align:left; }
 .norda rdev-drift { height:calc(var(--stage-height)*.66); border-radius:24px; margin-bottom:14px; }
 .tile-stage .norda-scroll { position:absolute; inset:0; scrollbar-width:none; background:url(/photos/cabin-2x.webp) center/cover; }
@@ -870,10 +867,8 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 }
 
 .ui-demo { width:min(90%,340px);margin:auto; color:#20251f; font:16px system-ui }
-.ui-demo :is(rdev-menu > button, [data-open-drawer], [data-close]) { background:#234f42;color:white;padding:10px 22px;border:0;border-radius:32px;cursor:pointer;font:600 15px system-ui }
-.ui-demo rdev-menu { --menu-paper:#fffef7; --menu-ink:#20251f; --menu-edge:#cccfc4 }
-.ui-demo rdev-menu > div button { background:none; border-radius:9px; font:15px system-ui; justify-content:flex-start }
-.ui-demo rdev-menu > div button:is(:hover,:focus) { background:#ecece4 }
+.stage:not([look]) .ui-demo rdev-menu { --rdev-accent: initial; --rdev-on-accent: initial; }
+.ui-demo :is([data-open-drawer], [data-close]) { background:#234f42;color:white;padding:10px 22px;border:0;border-radius:32px;cursor:pointer;font:600 15px system-ui }
 .ui-demo rdev-drawer { --drawer-paper:#fffef7; --drawer-ink:#20251f }
 .ui-demo rdev-drawer dialog { font:16px system-ui; text-align:left }
 .ui-demo rdev-drawer dialog img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px }
@@ -1035,8 +1030,7 @@ rdev-dock > button { background:var(--dock-item,#3979ee); color:var(--dock-icon,
 /* A chosen look brings its own ground. */
 .stage[look], .stage [data-ground] { border-color: transparent !important; background: var(--rdev-ground) !important; color: var(--rdev-ink) !important; }
 .stage[look]::before { content: none; }
-.stage[look] :is(.ui-demo :is(rdev-menu > button, [data-open-drawer], [data-close]), .rift > :not(rdev-toast) > button, .rift > rdev-press-button > button, .rift dialog button) { border-radius: 5px; background: var(--rdev-accent); color: var(--rdev-on-accent); }
-.stage[look] .answer { margin: 0; padding: 0; background: none; }
+.stage[look] :is(.ui-demo :is([data-open-drawer], [data-close]), .rift > :not(rdev-toast) > button, .rift > rdev-press-button > button, .rift dialog button) { border-radius: 5px; background: var(--rdev-accent); color: var(--rdev-on-accent); }
 .stage[look] .ui-demo rdev-drawer { --drawer-paper: initial; --drawer-ink: initial; }
 .stage[look] .ui-demo rdev-drawer dialog p { color: inherit; }
 .workspace:not(.worn) .looks, .workspace.worn :is(#Background, .presets:not(.looks), .settings section:not(:has(.row:not([hidden]))), details.quiet:not(:has(.row:not([hidden])))) { display: none; }

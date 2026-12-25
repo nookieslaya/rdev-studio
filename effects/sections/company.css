@@ -1,0 +1,56 @@
+/* The base of a whole site. */
+rdev-company { --_error: var(--rdev-error, #a81f36); --_error-soft: var(--rdev-error-soft, #f7d5d6); }
+:where(rdev-company) :is(h1, h2, h3, p, figure, blockquote, dl, dd, ul, ol) { margin: 0; padding: 0; }
+:where(rdev-company) :is(h1, h2, h3, blockquote) { font-family: var(--rdev-font-title, inherit); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+:where(rdev-company) h1 { font-size: clamp(46px, 8vw, 96px); }
+:where(rdev-company) h2 { font-size: clamp(36px, 5.2vw, 68px); }
+:where(rdev-company) h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; }
+:where(rdev-company) p { max-width: 60ch; text-wrap: pretty; }
+:where(rdev-company) a { color: inherit; }
+:where(rdev-company) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+rdev-company [hidden] { display: none !important; }
+:where(body:has(> rdev-company)) { margin: 0; }
+rdev-company :is(rdev-header, rdev-footer) { --header-width: calc(100% - 2 * var(--_side) + 40px); --footer-width: calc(100% - 2 * var(--_side) + 40px); }
+
+/* Home: the ready sections, a little tighter. */
+rdev-company rdev-heroes { height: clamp(600px, calc(100svh - 72px), 960px); }
+@media (max-width: 560px) {
+  rdev-company rdev-heroes rdev-tabs [role=tab] { padding-right: 7px; font-size: clamp(14px, 4.05vw, 16px); letter-spacing: -.03em; }
+}
+rdev-company rdev-call-to-action rdev-aurora { --aurora-from: #1f8a63; --aurora-to: #1d5568; background: #0b1d24; }
+
+/* A trip */
+rdev-company:where([layout=trip]) > main > div:where(:first-child) { position: relative; display: grid; align-items: end; height: min(78svh, 760px); overflow: clip; background: #05060c; color: #fff; }
+rdev-company:where([layout=trip]) > main > div:where(:first-child) img { position: absolute; inset: 0; }
+rdev-company:where([layout=trip]) > main > div:where(:first-child)::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(#0000, #05060cd9); }
+rdev-company:where([layout=trip]) > main > div:where(:first-child) h1 { position: relative; z-index: 1; max-width: 11ch; padding: 0 var(--_side) 34px; }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) { display: none; }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 40px clamp(32px, 6vw, 100px); padding: 36px max(var(--_side), 50% - 640px) var(--_room); }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) rdev-breadcrumbs + p { margin: 26px 0 40px; font-family: var(--rdev-font-title, inherit); font-weight: 650; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.025em; }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) article { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 30px 0; border-top: 1px solid var(--_line); }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) article h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) article p { margin: 8px 0 20px; color: var(--_quiet); }
+rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) rdev-drift { aspect-ratio: 16 / 9; border-radius: var(--rdev-radius); overflow: hidden; }
+
+rdev-company:where([layout=trip]) form { position: sticky; top: 24px; align-self: start; display: grid; gap: 20px; padding: 28px; border-radius: var(--rdev-radius); background: color-mix(in srgb, var(--rdev-pop) 26%, var(--rdev-paper)); scroll-margin-top: 24px; }
+rdev-company:where([layout=trip]) form h2 { font-size: 34px; }
+rdev-company:where([layout=trip]) form > div:where(:has(> rdev-stepper)) { display: flex; align-items: center; gap: 14px; font-size: 19px; }
+rdev-company:where([layout=trip]) form > p > rdev-counter { font-family: var(--rdev-font-title, inherit); }
+rdev-company:where([layout=trip]) form > p:where(:has(> rdev-counter)) { font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -.04em; }
+rdev-company:where([layout=trip]) form > p > span { font-family: inherit; font-weight: 500; font-size: 16px; line-height: normal; letter-spacing: 0; }
+rdev-company:where([layout=trip]) form > p:where(:last-child) { font-size: 15px; }
+
+rdev-company:where([layout=trip]) > main > section { padding: var(--_room) max(var(--_side), 50% - 640px); background: var(--rdev-accent); color: var(--rdev-on-accent); }
+rdev-company:where([layout=trip]) > main > section h2 { max-width: 14ch; margin-bottom: 36px; }
+rdev-company:where([layout=trip]) > main > section a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding: 22px 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); text-decoration: none; }
+rdev-company:where([layout=trip]) > main > section strong { font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: clamp(26px, 3.4vw, 48px); line-height: 1; letter-spacing: -.03em; }
+rdev-company:where([layout=trip]) > main > section a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+
+@media (max-width: 900px) {
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--_side); background: color-mix(in srgb, var(--rdev-pop) 26%, var(--rdev-paper)); }
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) strong { display: block; font-family: var(--rdev-font-title, inherit); font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(2)) a { white-space: nowrap; }
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
+  rdev-company:where([layout=trip]) > main > div:where(:nth-child(3)) article { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  rdev-company:where([layout=trip]) form { position: static; margin-inline: calc(var(--_side) * -1); padding-inline: var(--_side); border-radius: 0; }
+}

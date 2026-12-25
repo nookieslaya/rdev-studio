@@ -147,7 +147,7 @@ const scenes = {
 <rdev-spill>
 <a href="mailto:office@bayform.example?subject=New%20project"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg>Start a project</span></a></rdev-spill></rdev-tug></section></div>`],
   glimpse: ["Hover or focus a row", `<div class="study"><div class="mast"><h2>Meridian</h2> Expedition archive </div>
-<rdev-glimpse>
+<rdev-glimpse class="own">
 <a href="/photos/ice-cave.webp"><img src="/photos/ice-cave.webp" alt="" /><span>Vatnajökull</span><small>Iceland</small><time>2025</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
 <a href="/photos/milky-way.webp"><img src="/photos/milky-way.webp" alt="" /><span>Atacama</span><small>Chile</small><time>2024</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
 <a href="/photos/balloons.webp"><img src="/photos/balloons.webp" alt="" /><span>Cappadocia</span><small>Türkiye</small><time>2023</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
@@ -157,7 +157,7 @@ const scenes = {
 <a href="/photos/eruption.webp"><img src="/photos/eruption.webp" alt="" /><span>Reykjanes</span><small>Iceland</small><time>2019</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a>
 <a href="/photos/cabin.webp"><img src="/photos/cabin.webp" alt="" /><span>Lapland</span><small>Finland</small><time>2018</time><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a></rdev-glimpse></div>`],
   trail: ["Move or swipe across the poster", `<div class="study">
-<rdev-trail tabindex="0" aria-label="Festival photographs"><img src="/photos/fox.webp" alt="" /><img src="/photos/tiger.webp" alt="" /><img src="/photos/lorikeet.webp" alt="" /><img src="/photos/jellyfish.webp" alt="" /><img src="/photos/sun-parrot.webp" alt="" /><div class="mast">Wildlife photography festival</div><h2>Wild eyes</h2><footer> 12–15 June 2027 · Bristol<rdev-spill>
+<rdev-trail class="own" tabindex="0" aria-label="Festival photographs"><img src="/photos/fox.webp" alt="" /><img src="/photos/tiger.webp" alt="" /><img src="/photos/lorikeet.webp" alt="" /><img src="/photos/jellyfish.webp" alt="" /><img src="/photos/sun-parrot.webp" alt="" /><div class="mast">Wildlife photography festival</div><h2>Wild eyes</h2><footer> 12–15 June 2027 · Bristol<rdev-spill>
 <a href="mailto:entries@wildeyes.example">Submit a photo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></svg></a></rdev-spill></footer></rdev-trail></div>`],
   peek: ["Drag to reveal night or press Enter", `<div class="study">
 <rdev-peek label="Switch between day and night"><div><img src="/photos/volcano-morning.webp" alt="Mountain landscape" /><h2>Wake up<br /><i>slow.</i></h2></div><div><img src="/photos/cabin-2x.webp" alt="Mountain cabin under the aurora" /><div class="night">Stay up<br /><i>late.</i></div></div></rdev-peek><div class="mast"><strong><svg viewBox="0 0 50 30" aria-hidden="true"><path d="M1 28 17 3 33 28H1M16 28 32 3 48 28H16" fill="none" stroke="currentColor" stroke-width="2" /></svg> Ember Lodge</strong>
@@ -170,10 +170,10 @@ const scenes = {
   toss: ["Drag a shape and let go", `<div class="study"><div class="mast"><h2>Small batch soda</h2><span>Made in Bristol</span></div>
 <rdev-toss>${tossItems()}</rdev-toss><footer> Throw the ingredients around or tap one to ask about a flavour. </footer></div>`],
   roam: ["Drag or use the arrow keys", `<div class="study"><div class="mast"><h2>Field Notes</h2> Photo archive </div>
-<rdev-roam tabindex="0" role="region" aria-label="Photo archive. Drag or use arrow keys.">
+<rdev-roam class="own" tabindex="0" role="region" aria-label="Photo archive. Drag or use arrow keys.">
 ${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/photos/${name}.webp" alt="" />${label}</a>`).join('\n')}</rdev-roam><aside>Tap to explore · Drag or use arrow keys</aside>
 <rdev-spill><button data-roam-exit> Exit explore mode </button></rdev-spill></div>`],
-  sideways: ["Scroll to move sideways ↓", `<div class="layout-scroll norda-scroll"><rdev-sideways><figure><img src="/photos/volcano.webp" alt="The crater"><figcaption><em>The crater</em><br>Iceland<br><a href="/photos/volcano.webp">View print</a></figcaption></figure>
+  sideways: ["Scroll to move sideways ↓", `<div class="layout-scroll norda-scroll"><rdev-sideways class="own"><figure><img src="/photos/volcano.webp" alt="The crater"><figcaption><em>The crater</em><br>Iceland<br><a href="/photos/volcano.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/eruption.webp" alt="New rock"><figcaption><em>New rock</em><br>Iceland<br><a href="/photos/eruption.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/ice-cave.webp" alt="Blue vault"><figcaption><em>Blue vault</em><br>Iceland<br><a href="/photos/ice-cave.webp">View print</a></figcaption></figure>
 <figure><img src="/photos/wave.webp" alt="Breakwater"><figcaption><em>Breakwater</em><br>North Atlantic<br><a href="/photos/wave.webp">View print</a></figcaption></figure>
@@ -199,17 +199,17 @@ ${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/phot
 </tbody></table></div>
 <h2 id="paper">Paper stock</h2><p>350 gsm silk · 420 sheets left<br>120 gsm recycled · 860 sheets left</p>
 <h2 id="pickup">Collections</h2><p>Atlas Books and Rook Press will collect at the front desk before 5 pm.</p></div></rdev-sidebar></div>`],
-  bento: ["Choose a portrait", `<div class="layout-scroll norda-scroll"><div class="layout-page"><rdev-bento><article><button><img src="/photos/tiger.webp" alt=""><b><i>Ravi</i></b><span>Bengal tiger</span></button><p>Ravi spends hot afternoons in the pool. His striped coat helps him disappear into tall grass.</p></article>
+  bento: ["Choose a portrait", `<div class="layout-scroll norda-scroll"><div class="layout-page"><rdev-bento class="own"><article><button><img src="/photos/tiger.webp" alt=""><b><i>Ravi</i></b><span>Bengal tiger</span></button><p>Ravi spends hot afternoons in the pool. His striped coat helps him disappear into tall grass.</p></article>
 <article><button><img src="/photos/fox.webp" alt=""><b><i>Fern</i></b><span>Red fox</span></button><p>Fern caches spare food under leaves. Her ears can pick up the movement of mice under snow.</p></article>
 <article><button><img src="/photos/lorikeet.webp" alt=""><b><i>Pip</i></b><span>Rainbow lorikeet</span></button><p>Pip uses the brush at the tip of his tongue to collect nectar from flowers.</p></article>
 <article><button><img src="/photos/sun-parrot.webp" alt=""><b><i>Mango</i></b><span>Sun conure</span></button><p>Mango calls across the aviary at breakfast. Wild conures use these calls to stay together in flight.</p></article>
 <article><button><img src="/photos/jellyfish.webp" alt=""><b><i>The drift</i></b><span>Moon jellies</span></button><p>A group of jellyfish is called a bloom. Gentle currents keep our colony suspended in the water.</p></article>
 </rdev-bento></div></div>`],
-  chapters: ["Scroll through the night ↓", `<div class="layout-scroll norda-scroll"><rdev-chapters><article><img src="/photos/night-seat.webp" alt="Sleeper train seat"><time>21:00</time><h2>The platform slips away</h2><p>A whistle cuts through the talk in the corridor. The woman opposite waves at someone I can’t see. Our reflections follow us past the last lit windows of Vienna. I put my ticket inside my book and leave the page unread.</p></article>
+  chapters: ["Scroll through the night ↓", `<div class="layout-scroll norda-scroll"><rdev-chapters class="own"><article><img src="/photos/night-seat.webp" alt="Sleeper train seat"><time>21:00</time><h2>The platform slips away</h2><p>A whistle cuts through the talk in the corridor. The woman opposite waves at someone I can’t see. Our reflections follow us past the last lit windows of Vienna. I put my ticket inside my book and leave the page unread.</p></article>
 <article><img src="/photos/night-cabin.webp" alt="Sleeper train cabin"><time>02:00</time><h2>Somewhere in the Alps</h2><p>The silence wakes me. We have stopped beside a wall of stone, close enough to touch. A door clicks shut two cars down. Then a small tug runs the length of the train and the glass of water starts to tremble again.</p></article>
 <article><img src="/photos/night-bunk.webp" alt="Sleeper train bunk"><time>07:00</time><h2>Breakfast on the lagoon</h2><p>There is coffee in a paper cup and a warm roll in a bag hanging from the door. I fold the blanket and pull up the blind. Water on both sides, a thin line of poles, then the first roofs of Venice.</p></article>
 </rdev-chapters></div>`],
-  expand: ["Scroll to open the view ↓", `<div class="layout-scroll norda-scroll"><rdev-expand></rdev-expand></div>`],
+  expand: ["Scroll to open the view ↓", `<div class="layout-scroll norda-scroll"><rdev-expand class="own"></rdev-expand></div>`],
   curtain: ["Scroll to lift the cover ↓", `<div class="layout-scroll norda-scroll"><rdev-curtain><div class="layout-page"><h1>Have a project<br>in mind?</h1>
 <section><h2>New work</h2><p>Tell us what you’re making, when it needs to launch and what you’d like us to design.</p><a href="mailto:work@formline.example">work@formline.example</a></section>
 <section><h2>Studio visits</h2><p>Unit 6, 42 King Street<br>Manchester M2 6BA</p>Monday to Thursday by appointment</section>
@@ -241,17 +241,16 @@ ${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/phot
 <a class="trip" href="#reveal"><img src="/photos/volcano.webp" alt="Volcano at dawn"><div><h3>First light</h3><span>7 days</span></div></a>
 </rdev-reveal></div></div>`],
   pile: ['Scroll to stack the cards', `<div class="norda"><div class="norda-scroll"><h3>A day with us ↓</h3><rdev-pile>
-<article style="--bg:#0f3a35"><section><strong>09:00</strong><div><h3>Sleep in</h3><p>Nights are long here, so mornings are slow. Breakfast stays on the table until ten.</p></div></section><img src="/photos/fox.webp" alt="Fox resting in dry grass"></article>
-<article style="--bg:#ff5630;--fg:#2a0a02"><section><strong>13:00</strong><div><h3>Walk out</h3><p>Two or three hours on foot with a guide who grew up nearby. We lend you the boots.</p></div></section><img src="/photos/eruption.webp" alt="Volcanic eruption"></article>
-<article style="--bg:#b9d4f2;--fg:#0c2340"><section><strong>18:00</strong><div><h3>Eat together</h3><p>One long table, local food and the forecast for the night. Then we pick a spot.</p></div></section><img src="/photos/wave.webp" alt="Ocean wave in the sun"></article>
-<article style="--bg:#1c1b45"><section><strong>23:00</strong><div><h3>Look up</h3><p>We drive until the last street lamp is gone. Blankets, tea and nothing else to do.</p></div></section><img src="/photos/aurora.webp" alt="Northern lights over a forest"></article>
+<article class="own" style="--bg:#0f3a35"><section><strong>09:00</strong><div><h3>Sleep in</h3><p>Nights are long here, so mornings are slow. Breakfast stays on the table until ten.</p></div></section><img src="/photos/fox.webp" alt="Fox resting in dry grass"></article>
+<article class="own" style="--bg:#ff5630;--fg:#2a0a02"><section><strong>13:00</strong><div><h3>Walk out</h3><p>Two or three hours on foot with a guide who grew up nearby. We lend you the boots.</p></div></section><img src="/photos/eruption.webp" alt="Volcanic eruption"></article>
+<article class="own" style="--bg:#b9d4f2;--fg:#0c2340"><section><strong>18:00</strong><div><h3>Eat together</h3><p>One long table, local food and the forecast for the night. Then we pick a spot.</p></div></section><img src="/photos/wave.webp" alt="Ocean wave in the sun"></article>
+<article class="own" style="--bg:#1c1b45"><section><strong>23:00</strong><div><h3>Look up</h3><p>We drive until the last street lamp is gone. Blankets, tea and nothing else to do.</p></div></section><img src="/photos/aurora.webp" alt="Northern lights over a forest"></article>
 </rdev-pile></div></div>`],
   split: ['Drag the line or press the arrow keys', `<div class="norda"><rdev-split><figure><img class="plain" src="/photos/aurora.webp" alt="Northern lights as the eye sees them, pale and gray" draggable="false"><figcaption>Your eye</figcaption></figure><figure><img src="/photos/aurora.webp" alt="The same lights in a photo, green and purple" draggable="false"><figcaption>Camera</figcaption></figure></rdev-split></div>`],
   fold: ['Select a question', `<div class="norda"><div><h3>Good to know</h3><rdev-fold>
-<details open><summary>What if we see no lights?</summary><div class="answer"><p>It happens. You come back free the same winter.</p></div></details>
-<details><summary>How cold does it get?</summary><div class="answer"><p>Between −5 and −25 °C. We lend you a down jacket, boots and mittens, so pack only base layers.</p></div></details>
-<details><summary>Can I come alone?</summary><div class="answer"><p>Yes, about half of our guests do. You get your own room at no extra cost and share the table with everyone else.</p></div></details>
-<details><summary>Do I need a good camera?</summary><div class="answer"><p>A recent phone is enough. The guide will help you set a long exposure and lend you a tripod.</p></div></details>
+<details open><summary>What if we see no lights?</summary><p>It happens. You come back free the same winter.</p></details>
+<details><summary>How cold does it get?</summary><p>Between −5 and −25 °C. We lend you a down jacket, boots and mittens.</p></details>
+<details><summary>Can I come alone?</summary><p>Yes, about half of our guests do. You get your own room at no extra cost.</p></details>
 </rdev-fold></div></div>`],
   drift: ['Hover or focus the trip', `<div class="norda"><a href="#cabin" id="cabin"><rdev-drift><img src="/photos/cabin-2x.webp" alt="Cabin under the northern lights"></rdev-drift><strong>Cabin nights</strong>　5 days</a></div>`],
   fluid: [
@@ -268,7 +267,7 @@ ${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/phot
   ],
   arc: [
     'Drag or use the arrow keys',
-    `<article><small>FIELD NOTES　 /　 2026</small><rdev-arc status="Photo {index} of {total}"><figure><img src="/photos/balloons.webp" alt=""><figcaption>Cappadocia</figcaption></figure><figure><img src="/photos/cabin-2x.webp" alt=""><figcaption>Lapland</figcaption></figure><figure><img src="/photos/eruption.webp" alt=""><figcaption>Iceland</figcaption></figure><figure><img src="/photos/tiger.webp" alt=""><figcaption>Bengal</figcaption></figure><figure><img src="/photos/lorikeet.webp" alt=""><figcaption>Queensland</figcaption></figure><figure><img src="/photos/jellyfish.webp" alt=""><figcaption>Okinawa</figcaption></figure></rdev-arc></article>`,
+    `<article><small>FIELD NOTES　 /　 2026</small><rdev-arc class="own" status="Photo {index} of {total}"><figure><img src="/photos/balloons.webp" alt=""><figcaption>Cappadocia</figcaption></figure><figure><img src="/photos/cabin-2x.webp" alt=""><figcaption>Lapland</figcaption></figure><figure><img src="/photos/eruption.webp" alt=""><figcaption>Iceland</figcaption></figure><figure><img src="/photos/tiger.webp" alt=""><figcaption>Bengal</figcaption></figure><figure><img src="/photos/lorikeet.webp" alt=""><figcaption>Queensland</figcaption></figure><figure><img src="/photos/jellyfish.webp" alt=""><figcaption>Okinawa</figcaption></figure></rdev-arc></article>`,
   ],
   rotor: [
     'Hover to pause or choose Next word',
@@ -292,7 +291,7 @@ ${archive.map(([name, label]) => `<a href="/photos/${name}.webp"><img src="/phot
   ],
   ticker: [
     'Scroll to change direction or hover to pause',
-    '<small>NATURE GALLERY　 /　 OPEN AIR</small><slot></slot><rdev-ticker></rdev-ticker>',
+    '<small>NATURE GALLERY　 /　 OPEN AIR</small><slot></slot><rdev-ticker class="own"></rdev-ticker>',
   ],
   dock: [
     'Move over the icons or use the arrow keys',

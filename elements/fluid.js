@@ -1,5 +1,7 @@
 import { connectFluid } from '../effects/fluid/fluid.js'
 import css from '../effects/fluid/fluid.css?inline'
+import look from '../effects/fluid/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-fluid')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-fluid')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectFluid(this)
       }
       disconnectedCallback() {

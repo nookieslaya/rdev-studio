@@ -1,5 +1,7 @@
 import {connectAutoplay} from '../effects/autoplay/autoplay.js'
 import css from '../effects/autoplay/autoplay.css?inline'
+import look from '../effects/autoplay/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-autoplay')) {
   customElements.define('rdev-autoplay', class extends HTMLElement {
@@ -14,7 +16,10 @@ if (globalThis.customElements && !customElements.get('rdev-autoplay')) {
         </div>`
     }
     attributeChangedCallback() { this.shadowRoot.querySelector('span').textContent = this.getAttribute('label') || 'rdev' }
-    connectedCallback() { this.#dispose = connectAutoplay(this, this.shadowRoot.querySelector('div')) }
+    connectedCallback() {
+      addLook(this, look)
+      this.#dispose = connectAutoplay(this, this.shadowRoot.querySelector('div'))
+    }
     disconnectedCallback() { this.#dispose?.() }
   })
 }

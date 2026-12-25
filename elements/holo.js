@@ -1,5 +1,7 @@
 import {connectHolo} from '../effects/holo/holo.js'
 import css from '../effects/holo/holo.css?inline'
+import look from '../effects/holo/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-holo')) {
   customElements.define('rdev-holo', class extends HTMLElement {
@@ -10,6 +12,7 @@ if (globalThis.customElements && !customElements.get('rdev-holo')) {
       this.attachShadow({mode:'open'}).innerHTML = `<style>${css}</style><div class="viewport"><div class="card" part="card"><slot></slot><div class="foil" part="foil" aria-hidden="true"><div></div></div><div class="glare" part="glare" aria-hidden="true"></div></div></div>`
     }
     connectedCallback() {
+        addLook(this, look)
       if (!this.hasAttribute('tabindex')) this.tabIndex = 0
       this.#effect = connectHolo(this, this.shadowRoot.querySelector('.card'))
     }

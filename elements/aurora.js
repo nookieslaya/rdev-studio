@@ -1,5 +1,7 @@
 import { connectAurora } from '../effects/aurora/aurora.js'
 import css from '../effects/aurora/aurora.css?inline'
+import look from '../effects/aurora/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-aurora')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-aurora')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectAurora(this)
       }
       disconnectedCallback() {

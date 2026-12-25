@@ -38,6 +38,7 @@ export function connectSwell(host) {
           glyph.style.fontWeight = from
           glyph.style.transform = ''
         }
+        for (const l of letters) l.scale = 1
         for (const l of letters) l.width = l.box.getBoundingClientRect().width
         for (const l of letters) {
           l.box.style.width = l.width + 'px'
@@ -93,7 +94,8 @@ export function connectSwell(host) {
         })
         if (variable) {
           for (const l of letters) l.glyph.style.fontWeight = from + (to - from) * l.value
-          for (const l of letters) l.scale = l.width / (l.glyph.getBoundingClientRect().width || 1)
+          // The measured width still has the scale of the last frame.
+          for (const l of letters) l.scale *= l.width / (l.glyph.getBoundingClientRect().width || l.width || 1)
         }
         for (const l of letters)
           l.glyph.style.transform = variable

@@ -1,0 +1,5 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-aurora:where(:not([class], .section *)):where(:has(> :is(h1, h2):not([class]))) {
+  display: grid; align-items: end; box-sizing: border-box; min-height: 420px; padding: 40px; background: #0c162a; color: #eef3fb;
+  & > :is(h1, h2):where(:not([class], .section *)) { max-width: 14ch; margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; }
+}

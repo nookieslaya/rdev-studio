@@ -5,11 +5,11 @@
 @property --spill-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
 rdev-spill { display: inline-flex; }
 /* Page CSS usually sets `background` and `transition` on buttons, which would switch the effect off. */
-rdev-spill > * {
+rdev-spill > :where(:not(rdev-button)), rdev-spill > rdev-button > :is(button, a) {
   background-image: radial-gradient(circle at var(--spill-x, 50%) var(--spill-y, 50%), var(--spill-color, #111) calc(var(--spill-r) - 1px), transparent var(--spill-r)), var(--spill-base, none) !important;
   transition: --spill-r var(--rdev-duration, 550ms) cubic-bezier(.3,.8,.3,1), color .25s, background-color .25s, box-shadow .25s, scale .2s !important;
 }
-rdev-spill > [data-spilled] { color: var(--spill-ink, #fff) !important; }
+rdev-spill > [data-spilled], rdev-spill > rdev-button > [data-spilled] { color: var(--spill-ink, #fff) !important; }
 rdev-spill > :active:enabled, rdev-spill > a:active { scale: .96; }
 rdev-spill svg { transition: translate .4s cubic-bezier(.3,1.3,.3,1); }
 rdev-spill [data-spilled] svg { translate: var(--spill-shift, 5px) 0; }

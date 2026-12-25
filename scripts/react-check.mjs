@@ -23,6 +23,7 @@ const tarball = join(dir, run('npm', ['pack', '--silent', '--pack-destination', 
 // 2. One component per effect, as the effect page shows it: plain, and with every setting the page offers.
 mkdirSync(join(dir, 'src/examples'), {recursive: true})
 const keys = Object.keys(properties).filter(key => {
+  if (key in sections) return false
   const source = readFileSync(join(root, 'react/index.js'), 'utf8')
   return new RegExp(`export const ${componentName(key)}\\b`).test(source)
 })
@@ -50,10 +51,10 @@ let layouts = 0
 for (const [kind, {layouts: list}] of Object.entries(sections)) for (const layout of Object.keys(list)) {
   const parts = sectionParts(kind, layout, sectionFile)
   const name = `Section${++layouts}Example`
-  writeFileSync(join(dir, 'src/examples', name + '.tsx'), (parts.site ? '// @ts-nocheck: the scripts of whole pages are plain JavaScript.\n' : '') + sectionCode(parts, 'React')
+  writeFileSync(join(dir, 'src/examples', name + '.tsx'), sectionCode(parts, 'React')
     .replace(/export default function (Section|Page)\(\)/, `export default function ${name}()`)
     .replace('useRef(null)', 'useRef<any>(null)')
-    .replace('function connect(section)', 'function connect(section: any)')
+    .replace('function connect(page)', 'function connect(page: any)')
     .replace(/= (event|value) =>/g, '= ($1: any) =>'))
   // Checked by the first element of the section.
   names.push([name, parts.html.match(/<rdev-([\w-]+)/)[1]])

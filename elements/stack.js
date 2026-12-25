@@ -1,5 +1,7 @@
 import { connectStack } from '../effects/stack/stack.js'
 import css from '../effects/stack/stack.css?inline'
+import look from '../effects/stack/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-stack')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-stack')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectStack(this)
       }
       disconnectedCallback() {

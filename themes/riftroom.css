@@ -121,6 +121,7 @@
   --drawer-paper:var(--rr-surface); --drawer-ink:var(--rr-ink); --drawer-veil:var(--dialog-veil);
   --canopy-background:var(--rr-surface); --canopy-ink:var(--rr-ink); --canopy-top-ink:var(--rr-ink);
   & rdev-fold details{border-top:1px solid var(--rr-border);padding-block:8px}
+  & rdev-fold summary{border:0!important;padding:0!important}
   & rdev-fold summary:is(:hover,:focus-visible)::after{color:var(--rr-accent)}
   & rdev-fold p{color:var(--rr-muted);margin:6px 0}
   & .rdev-choice:hover:enabled{outline:3px solid var(--soft);outline-offset:1px}

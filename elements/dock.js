@@ -1,5 +1,7 @@
 import { connectDock } from '../effects/dock/dock.js'
 import css from '../effects/dock/dock.css?inline'
+import look from '../effects/dock/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-dock')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-dock')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectDock(this)
       }
       disconnectedCallback() {

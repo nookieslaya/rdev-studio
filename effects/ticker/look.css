@@ -1,0 +1,3 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-ticker:where(:not([class], .section *)):where(:has(> span:not([class]))) { padding-block: 12px; background: #143a32; color: #daff96; font-size: clamp(40px, 9vw, 96px); font-weight: 500; line-height: 1.1; }
+rdev-ticker:where(:not([class])) > img:where(:not([class], .section *)) { width: 240px; height: 200px; border-radius: 12px; object-fit: cover; }

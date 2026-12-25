@@ -1,5 +1,7 @@
 import { connectContour } from '../effects/contour/contour.js'
 import css from '../effects/contour/contour.css?inline'
+import look from '../effects/contour/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-contour')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-contour')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectContour(this)
       }
       disconnectedCallback() {

@@ -32,7 +32,8 @@ export const Motion = Base => class extends Base {
     const saved = keys.map(key => [key, el.style.getPropertyValue(key), el.style.getPropertyPriority(key)])
     this.restores.push(() => {
       for (const [key, value, priority] of saved) el.style.setProperty(key, value, priority)
-      if (empty && !el.style.length) el.removeAttribute('style')
+      // Reading the attribute first makes Chrome really remove an empty one.
+      if (empty && !el.getAttribute('style')) el.removeAttribute('style')
     })
   }
   on(target, event, fn, opts = {}) {

@@ -1,5 +1,7 @@
 import { connectArc } from '../effects/arc/arc.js'
 import css from '../effects/arc/arc.css?inline'
+import look from '../effects/arc/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-arc')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-arc')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectArc(this)
       }
       disconnectedCallback() {

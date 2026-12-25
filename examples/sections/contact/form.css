@@ -1,9 +1,0 @@
-.reach { display: grid; grid-template-columns: 1fr 1fr; }
-.reach > img { height: 0; min-height: 100%; }
-.reach form { display: grid; gap: 20px; min-width: 0; padding: var(--room) var(--side); }
-.reach h2 { margin-bottom: 10px; font-size: clamp(32px, 4vw, 54px); }
-.reach form > rdev-button { justify-self: start; }
-@media (max-width: 800px) {
-  .reach { grid-template-columns: minmax(0, 1fr); }
-  .reach > img { height: 260px; min-height: 0; }
-}

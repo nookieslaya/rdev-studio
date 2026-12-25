@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-peek:where(:not([class], .section *)):where(:has(> div:not([class]) > img)) {
+  color: #fff8e9;
+  & > div:where(:not([class], .section *)) { position: relative; display: grid; align-items: center; min-height: 480px; background: #0006; }
+  & > :where(div) > img:where(:not([class], .section *)) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+  & > :where(div) > :is(h1, h2):where(:not([class], .section *)) { margin: 0 5%; font: clamp(56px, 10vw, 120px)/.9 Georgia, serif; letter-spacing: -.04em; }
+}

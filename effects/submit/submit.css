@@ -61,3 +61,7 @@ rdev-submit .submit-mark svg {
   }
 }
 rdev-submit > :is(button,a):focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-submit > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; }
+rdev-submit[data-state] > rdev-button > button:disabled { clip-path: inset(0 calc(50% - 24px) round 50%); color: transparent; opacity: 1; }
+rdev-submit[data-state='error'] > rdev-button > button:disabled { background: var(--error, var(--rdev-error, #a51e39)); }

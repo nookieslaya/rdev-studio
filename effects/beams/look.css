@@ -1,0 +1,6 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-beams:where(:not([class], .section *)):where(:has(> :is(h1, h2):not([class]))) {
+  display: grid; align-content: end; box-sizing: border-box; min-height: 480px; padding: 24px 5vw 40px; color: #fff; font-size: 18px; line-height: 1.5;
+  & > :is(h1, h2):where(:not([class], .section *)) { margin: 8px 0; font-size: clamp(40px, 8vw, 80px); line-height: 1.1; letter-spacing: -.04em; }
+  & > p:where(:not([class], .section *)) { max-width: 45ch; margin: 0; color: #e1ebff; }
+}

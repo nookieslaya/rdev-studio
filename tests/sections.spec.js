@@ -11,33 +11,30 @@ const parts = (kind, layout) => sectionParts(kind, layout, read)
 const layouts = Object.entries(sections).flatMap(([kind, { layouts }]) => Object.keys(layouts).map((layout) => [kind, layout]))
 const drawn = async (page, kind, layout) => {
   await page.goto(`/frame/?section=${kind}&layout=${layout}`)
-  await expect(page.locator('body > :is(main, div) > .section')).toBeVisible()
+  await expect(page.locator('main > *, body > div > *').first()).toBeVisible()
 }
 
 test('every layout has complete code for each technology', () => {
   expect(layouts).toHaveLength(34)
   for (const [kind, layout] of layouts) {
     const files = parts(kind, layout)
-    const tags = [...new Set(Array.from(files.html.matchAll(/<rdev-([\w-]+)/g), ([, name]) => name))]
     for (const technology of ['HTML', 'React', 'Vue', 'Svelte']) {
       const code = sectionCode(files, technology, new Map([['--rdev-paper', '#101418'], ['--rdev-pop', '#c4b1ff']]))
       const name = `${kind}/${layout} ${technology}`
       expect(code, name).not.toMatch(/undefined|\[object|export function connect|(src|href)="\/(photos|fonts)/)
-      expect(code, name).toContain('--rdev-pop: #c4b1ff;')
-      expect(code, name).toContain('color-scheme: dark;')
+      expect(code, name).not.toMatch(/<style|class(Name)?=/)
+      expect(code, name).toMatch(/--rdev-pop'?: '?#c4b1ff/)
+      expect(code, name).toMatch(/color-scheme: dark;|colorScheme: 'dark'/)
       expect(code.includes('connect('), name).toBe(Boolean(files.js))
-      if (technology === 'React') expect(code, name).not.toMatch(/ class=|<\/?rdev-|fetchpriority|<br>/)
-      else for (const tag of tags) expect(code, name).toContain(`'@rdev-studio/styles/${tag}'`)
+      if (technology === 'React') expect(code, name).not.toMatch(/ class=|<\/?rdev-|fetchpriority|srcset=|<br>/)
+      else expect(code, name).toContain(`'@rdev-studio/styles/sections/${files.name}'`)
     }
   }
 })
 
 // The photos come from the repository, so they have to be there before a release.
 test('every photo and font of a section has a working address', async ({ request }) => {
-  const found = new Set(layouts.flatMap(([kind, layout]) => sectionCode(parts(kind, layout), 'HTML').match(/https:\/\/cdn[^"') ]+/g)).filter((url) => !url.includes('${')))
-  // The product page writes these addresses in its script.
-  const photos = [...found].find((url) => url.includes('/photos/')).replace(/[^/]+$/, '')
-  for (const [, photo, other] of parts('shop', 'product').js.matchAll(/photo:'([\w-]+)', sizes:\[\d+, '([\w-]+)'/g)) for (const name of [photo, other]) found.add(photos + name + '.webp')
+  const found = new Set(layouts.flatMap(([kind, layout]) => sectionCode(parts(kind, layout), 'HTML').match(/https:\/\/cdn[^"') ]+/g) ?? []).filter((url) => !url.includes('${')))
   expect(found.size).toBeGreaterThan(15)
   const answers = await Promise.all([...found].map(async (url) => [url, (await request.head(url)).status()]))
   expect(answers.filter(([, status]) => status !== 200)).toEqual([])
@@ -56,17 +53,17 @@ for (const [kind, layout] of layouts)
 test('the layout switch changes the preview, the code and the address, and presets keep it', async ({ page }) => {
   await go(page, '/effects/pricing/')
   const frame = page.frameLocator('.section-frame')
-  await expect(frame.locator('.plans')).toBeVisible()
+  await expect(frame.locator('rdev-pricing[layout=plans]')).toBeVisible()
   await page.locator('.layouts button', { hasText: 'Build your trip' }).click()
-  await expect(frame.locator('.calculator')).toBeVisible()
+  await expect(frame.locator('rdev-pricing[layout=calculator]')).toBeVisible()
   await expect(page).toHaveURL(/layout=calculator/)
   await openCode(page, 'Svelte')
-  await expect(page.locator('#settings-example')).toContainText('onMount(() => connect(section))')
+  await expect(page.locator('#settings-example')).toContainText('layout="calculator"')
   await page.locator('[data-action=preset2]').click()
-  await expect(frame.locator('.calculator')).toBeVisible()
-  await expect(page.locator('#settings-example')).toContainText('color-scheme: dark')
+  await expect(frame.locator('rdev-pricing[layout=calculator]')).toBeVisible()
+  await expect(page.locator('#settings-example')).toContainText('--rdev-paper:')
   await page.reload()
-  await expect(frame.locator('.calculator')).toBeVisible()
+  await expect(frame.locator('rdev-pricing[layout=calculator]')).toBeVisible()
   await expect(page.locator('.layouts [aria-pressed=true]')).toHaveText('Build your trip')
 })
 
@@ -81,26 +78,26 @@ test('new colors keep what was typed in the preview', async ({ page }) => {
 
 test('unknown values in the address fall back', async ({ page }) => {
   await page.goto('/frame/?section=heroes&layout=nothing&--rdev-pop=red;}body{display:none')
-  await expect(page.locator('main > .peak')).toBeVisible()
+  await expect(page.locator('rdev-heroes[layout=peak]')).toBeVisible()
   expect(await page.locator('style').last().evaluate((style) => style.textContent)).not.toContain('display:none')
 })
 
 test('prices follow the room, the nights, the people and the extras', async ({ page }) => {
   await drawn(page, 'pricing', 'plans')
   await page.getByRole('button', { name: 'Own room' }).click()
-  await expect(page.locator('.best rdev-counter')).toHaveAttribute('value', '980')
+  await expect(page.locator('[data-best] rdev-counter')).toHaveAttribute('value', '980')
   await drawn(page, 'pricing', 'calculator')
   await page.locator('#nights').fill('5')
   await page.getByLabel('Camera and tripod').check()
   await expect(page.locator('output rdev-counter')).toHaveAttribute('value', String(5 * 2 * 190 + (90 + 45) * 2))
-  await expect(page.locator('.stay')).toHaveText('5 nights, 2 people')
+  await expect(page.locator('dt').first()).toHaveText('Nights: 5 · People: 2')
 })
 
 test('one night shows at a time and an empty form shows its messages', async ({ page }) => {
   await drawn(page, 'heroes', 'night')
   await page.getByRole('tab', { name: 'Milky Way' }).click()
-  await expect(page.locator('.place:visible')).toHaveCount(1)
-  await expect(page.locator('.place:visible')).toContainText('Utah')
+  await expect(page.locator('rdev-tabs > [role=tabpanel]:visible')).toHaveCount(1)
+  await expect(page.locator('rdev-tabs > [role=tabpanel]:visible')).toContainText('Utah')
   await drawn(page, 'contact', 'form')
   await page.getByRole('button', { name: 'Send the message' }).click()
   await expect(page.getByText('Enter your name.')).toBeVisible()

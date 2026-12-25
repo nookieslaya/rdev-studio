@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-squish:where(:not([class], .section *)):where(:has(> :is(h1, h2):not([class]))) {
+  display: grid; align-content: center; justify-items: start; gap: 20px; box-sizing: border-box; min-height: 480px; padding: 24px 5vw; color: #171739; font-size: 20px; font-weight: 600;
+  & > :is(h1, h2):where(:not([class], .section *)) { margin: 0; font-size: clamp(48px, 9vw, 96px); line-height: .9; letter-spacing: -.04em; }
+  & > p:where(:not([class], .section *)) { margin: 0; }
+  & > a:where(:not([class], .section *)) { padding: 16px 24px; border-radius: 99px; background: #171739; color: #fff; text-decoration: none; }
+}

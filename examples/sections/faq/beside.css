@@ -1,8 +1,0 @@
-.beside { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px var(--side); padding: var(--room) max(var(--side), 50vw - 568px); }
-.beside > div { position: sticky; top: 40px; align-self: start; display: grid; gap: 20px; }
-.beside summary { padding: 20px 0; border-top: 1px solid var(--line); font: 650 clamp(19px, 1.8vw, 24px)/1.25 "Funnel Display", system-ui, sans-serif; cursor: pointer; }
-.beside .answer { padding: 16px 20px; border-radius: var(--rdev-radius); background: var(--rdev-pop); color: var(--rdev-on-pop); }
-@media (max-width: 800px) {
-  .beside { grid-template-columns: minmax(0, 1fr); }
-  .beside > div { position: static; }
-}

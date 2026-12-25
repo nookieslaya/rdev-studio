@@ -121,9 +121,12 @@ export const Toss = Base =>
     }
     clean() {
       this.removeAttribute('data-live')
-      for (const el of this.children)
+      for (const el of this.children) {
         for (const key of ['--x', '--y', '--angle', '--squash'])
           el.style.removeProperty(key)
+        // Reading the attribute first makes Chrome really remove an empty one.
+        if (!el.getAttribute('style')) el.removeAttribute('style')
+      }
     }
     layout() {
       this.pause()

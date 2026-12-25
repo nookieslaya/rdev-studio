@@ -2,7 +2,8 @@ export function connectSpill(host) {
   const controller = new AbortController()
   const {signal} = controller
 
-  const target = host.firstElementChild
+  const first = host.firstElementChild
+  const target = first?.matches('rdev-button') ? first.firstElementChild : first
   if (!target) return
   const at = (e, fill) => {
     if (fill && target.matches(":disabled")) return

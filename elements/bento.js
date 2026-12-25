@@ -1,6 +1,7 @@
 import { registerFormEffect } from './register-form.js'
 import { connectBento } from '../effects/bento/bento.js'
 import css from '../effects/bento/bento.css?inline'
+import look from '../effects/bento/look.css?inline'
 
 registerFormEffect(
   'rdev-bento',
@@ -17,4 +18,5 @@ registerFormEffect(
         else this.setAttribute('open', value)
       }
     },
+  look,
 )

@@ -1,0 +1,8 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-sidebar:where(:not([class], .section *)):where(:has(> main:not([class]))) {
+  background: #f3f5f9; color: #202e45; font-size: 15px; line-height: 1.45;
+  & > main:where(:not([class], .section *)) { padding: 32px 4vw; }
+  & > :where(main) > h1:where(:not([class], .section *)) { margin: 0 0 24px; font-size: 34px; letter-spacing: -.04em; }
+  & > :where(main) > ul:where(:not([class], .section *)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  & :where(main > ul) > li:where(:not([class], .section *)) { padding: 16px; border-top: 4px solid #4267cf; border-radius: 10px; background: #fff; }
+}

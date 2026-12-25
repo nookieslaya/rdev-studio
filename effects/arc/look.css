@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-arc:where(:not([class], .section *)):where(:has(> figure:not([class]))) {
+  padding-block: 24px; background: #143a32; color: #fff; font-weight: 600;
+  & > figure:where(:not([class], .section *)) { width: min(240px, 60vw); aspect-ratio: 4 / 5; margin: 0; border: 3px solid #eef3fb; border-radius: 16px; overflow: hidden; }
+  & > :where(figure) > img:where(:not([class], .section *)) { width: 100%; height: 100%; object-fit: cover; }
+  & > :where(figure) > figcaption:where(:not([class], .section *)) { position: absolute; inset: auto 0 0; padding: 40px 14px 14px; background: linear-gradient(transparent, #000b); }
+}

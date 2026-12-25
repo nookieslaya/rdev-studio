@@ -1,6 +1,7 @@
 import { registerFormEffect } from './register-form.js'
 import { connectSidebar } from '../effects/sidebar/sidebar.js'
 import css from '../effects/sidebar/sidebar.css?inline'
+import look from '../effects/sidebar/look.css?inline'
 
 registerFormEffect(
   'rdev-sidebar',
@@ -15,4 +16,5 @@ registerFormEffect(
         this.toggleAttribute('rail', value === '' || !!value)
       }
     },
+  look,
 )

@@ -1,0 +1,10 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-toss:where(:not([class], .section *)):where(:has(> button:not([class]))) {
+  height: 420px; border-radius: 32px; background: #ffbcdd; font-size: 28px; font-weight: 800; line-height: 1;
+  & > :is(button, strong, span):where(:not([class], .section *)) { padding: .55em .9em; border: 0; border-radius: 99em; background: var(--pill-1, #fb583b); color: var(--pill-1-ink, #220f1c); font: inherit; }
+  & > button:where(:not([class], .section *)):where(:nth-of-type(4n + 2)) { background: var(--pill-2, #cdff56); color: var(--pill-2-ink, #220f1c); }
+  & > button:where(:not([class], .section *)):where(:nth-of-type(4n + 3)) { background: var(--pill-3, #ffdf39); color: var(--pill-3-ink, #220f1c); }
+  & > button:where(:not([class], .section *)):where(:nth-of-type(4n)) { background: var(--pill-4, #5831cc); color: var(--pill-4-ink, #fff); }
+  & > strong:where(:not([class], .section *)):where([data-fixed]) { background: #321827; color: #fff1c8; font-size: 2em; }
+  & svg:where(:not([class], .section *)) { display: block; width: 1.2em; height: 1.2em; }
+}

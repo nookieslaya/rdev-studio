@@ -1,5 +1,7 @@
 import { connectDots } from '../effects/dots/dots.js'
 import css from '../effects/dots/dots.css?inline'
+import look from '../effects/dots/look.css?inline'
+import {addLook} from './look.js'
 
 if (globalThis.customElements && !customElements.get('rdev-dots')) {
   customElements.define(
@@ -13,6 +15,7 @@ if (globalThis.customElements && !customElements.get('rdev-dots')) {
       }
 
       connectedCallback() {
+        addLook(this, look)
         this.#effect = connectDots(this)
       }
       disconnectedCallback() {

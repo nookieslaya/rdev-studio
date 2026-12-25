@@ -69,3 +69,6 @@ rdev-morph .morph-play.active path:nth-child(2) {
   }
 }
 rdev-morph > :is(button,a):focus-visible { outline: 2px solid var(--morph-focus, Highlight); outline-offset: 3px; }
+/* A Button inside keeps its own size and color; the effect replaces its hover fill. */
+rdev-morph > rdev-button > :is(button, a) { --fill: var(--base); --over: var(--text); position: relative; }
+rdev-morph:defined > rdev-button > :is(button, a) > svg { display: none; }

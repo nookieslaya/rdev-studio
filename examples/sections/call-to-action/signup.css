@@ -1,3 +1,0 @@
-.signup form { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 24px; padding: 44px var(--side); border-block: 2px solid var(--rdev-ink); }
-.signup h2 { flex: 2 1 300px; font-size: clamp(28px, 3vw, 42px); }
-.signup rdev-field { flex: 1 1 260px; }

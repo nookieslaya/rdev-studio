@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-badge:where(:not([class], .section *)):where(:has(> div:not([class]) > strong)) {
+  padding-bottom: 48px; background: #ff865d;
+  & > div:where(:not([class], .section *)) { box-sizing: border-box; width: 240px; min-height: 300px; padding: 20px; background: #fcf9eb; color: #171634; font-size: 15px; line-height: 1.3; }
+  & > :where(div) > img:where(:not([class], .section *)) { display: block; width: 100%; height: 140px; margin: 14px 0; border-radius: 6px; object-fit: cover; }
+  & > :where(div) > strong:where(:not([class], .section *)) { display: block; font-size: 32px; line-height: 1.1; }
+}

@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-company layout="contact">
   <rdev-header>
     <header>
       <a href="index.html">Nordlys</a>
@@ -12,18 +12,18 @@
     </header>
   </rdev-header>
   <main>
-    <section class="section address">
+    <rdev-contact layout="address">
       <h1>A person will answer</h1>
-      <a class="mail" href="mailto:hello@nordlys.example">hello@nordlys.example</a>
+      <a href="mailto:hello@nordlys.example">hello@nordlys.example</a>
       <div>
         <p>Storgata 12<br>Tromsø</p>
         <p>Monday to Friday<br>9:00 to 16:00</p>
         <p><rdev-avatar><span role="img" aria-label="Ida Moen">IM</span></rdev-avatar> Ida plans the trips and picks up the phone.</p>
         <rdev-button size="large"><a href="#phone">Ask Ida to call you</a></rdev-button>
       </div>
-    </section>
-    <section class="section reach">
-      <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" class="at-house" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 800px) 100vw, 70vw">
+    </rdev-contact>
+    <rdev-contact layout="form">
+      <img src="/photos/houses.webp" alt="Lit houses in the snow under green northern lights" loading="lazy" style="object-position: 62% 88%" srcset="/photos/houses-960.webp 960w, /photos/houses.webp 2400w" sizes="(max-width: 800px) 100vw, 70vw">
       <form>
         <h2>Tell us when you are free</h2>
         <rdev-field>
@@ -57,8 +57,8 @@
         </rdev-field>
         <rdev-button size="large"><button type="submit">Send the message</button></rdev-button>
       </form>
-    </section>
-    <section class="section beside" id="questions">
+    </rdev-contact>
+    <rdev-faq layout="beside" id="questions">
       <div>
         <h2>Good to know</h2>
         <p>Something else? <a href="mailto:hello@nordlys.example">Write to Ida</a>, she answers the same day.</p>
@@ -66,26 +66,26 @@
       <rdev-fold>
         <details open>
           <summary>What if we see no lights?</summary>
-          <div><p class="answer">It happens. You come back free the same winter.</p></div>
+          <div><p>It happens. You come back free the same winter.</p></div>
         </details>
         <details>
           <summary>How cold does it get?</summary>
-          <div><p class="answer">Between −5 and −25 °C. We lend you a down jacket, boots and mittens.</p></div>
+          <div><p>Between −5 and −25 °C. We lend you a down jacket, boots and mittens.</p></div>
         </details>
         <details>
           <summary>Can I come alone?</summary>
-          <div><p class="answer">Yes, about half of our guests do.</p></div>
+          <div><p>Yes, about half of our guests do.</p></div>
         </details>
         <details>
           <summary>When do I pay?</summary>
-          <div><p class="answer">A fifth when you book, the rest a month before the trip.</p></div>
+          <div><p>A fifth when you book, the rest a month before the trip.</p></div>
         </details>
         <details>
           <summary>Can I change the date?</summary>
-          <div><p class="answer">Yes, free of charge until 30 days before.</p></div>
+          <div><p>Yes, free of charge until 30 days before.</p></div>
         </details>
       </rdev-fold>
-    </section>
+    </rdev-faq>
   </main>
   <rdev-footer>
     <footer>
@@ -114,4 +114,4 @@
       </small>
     </footer>
   </rdev-footer>
-</div>
+</rdev-company>

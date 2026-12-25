@@ -107,7 +107,7 @@
 .side :is(a, summary):hover { background: var(--find-hover); }
 .side .back { min-height: 44px; font-weight: 550; }
 .side rdev-fold { --fold-shadow: var(--fold); }
-.side summary { justify-content: flex-start; padding: 6px 24px; font-size: var(--text-20); font-weight: 650; line-height: 1.4; letter-spacing: -.025em; }
+.side summary { border: 0; justify-content: flex-start; padding: 6px 24px; font-size: var(--text-20); font-weight: 650; line-height: 1.4; letter-spacing: -.025em; }
 .side summary::after { display: none; }
 .side ul { margin: 0; padding: 0 0 12px; list-style: none; }
 .side li a[aria-current] { background: var(--key); color: var(--key-find); font-weight: 600; scroll-initial-target: nearest; }

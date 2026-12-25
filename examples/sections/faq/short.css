@@ -1,7 +1,0 @@
-.short { padding: var(--room) max(var(--side), 50vw - 568px); }
-.short h2 { margin-bottom: clamp(28px, 4vw, 52px); }
-.short rdev-grid { --grid-min: 300px; --grid-gap: 0px; }
-.short rdev-grid > div { display: grid; align-content: start; gap: 12px; justify-items: start; padding: 28px; border-top: 1px solid var(--line); }
-.short p { color: var(--quiet); }
-.short .pop { background: var(--rdev-pop); color: var(--rdev-on-pop); }
-.short .pop p { color: inherit; }

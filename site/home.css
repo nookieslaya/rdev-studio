@@ -124,7 +124,7 @@
 .fields .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fields rdev-range { width: 100%; margin-top: 8px; }
 .answers { width: min(84%, 460px); padding: 8px 24px; background: #fff; }
-.answers summary { padding: 16px 0; font-size: 1.15rem; font-weight: 650; }
+.answers summary { border-color: #2b103638; padding: 16px 0; font-size: 1.15rem; font-weight: 650; }
 .answers p { margin: 0; padding-bottom: 18px; }
 
 

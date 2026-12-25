@@ -1,0 +1,18 @@
+/* Shared by ready sections.
+   Colors come from --rdev- variables set on the section or anywhere above it. Fonts come from the page. */
+rdev-section {
+  --_accent: var(--rdev-accent, #2b1036); --_on-accent: var(--rdev-on-accent, #fff); --_paper: var(--rdev-paper, #fff); --_ink: var(--rdev-ink, #2b1036);
+  --_pop: var(--rdev-pop, #ff8fb8); --_on-pop: var(--rdev-on-pop, #2b1036); --_radius: var(--rdev-radius, 0px);
+  --_error: var(--rdev-error, #b3203a); --_error-soft: var(--rdev-error-soft, #ffb4c4);
+  --_line: color-mix(in srgb, var(--_ink) 22%, var(--_paper));
+  --_quiet: color-mix(in srgb, var(--_ink) 76%, var(--_paper));
+  --_side: var(--section-side, clamp(20px, 5vw, 72px)); --_room: var(--section-room, clamp(56px, 9vw, 120px));
+  display: block; box-sizing: border-box; container-type: inline-size; background: var(--_paper); color: var(--_ink); font-size: 17px; line-height: 1.5;
+}
+rdev-section[hidden] { display: none; }
+/* The elements inside get the same colors. */
+rdev-section > * {
+  --rdev-accent: var(--_accent); --rdev-on-accent: var(--_on-accent); --rdev-paper: var(--_paper); --rdev-ink: var(--_ink);
+  --rdev-pop: var(--_pop); --rdev-on-pop: var(--_on-pop); --rdev-radius: var(--_radius);
+  --rdev-error: var(--_error); --rdev-error-soft: var(--_error-soft);
+}

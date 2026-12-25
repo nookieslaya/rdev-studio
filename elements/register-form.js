@@ -1,5 +1,7 @@
+import {addLook} from './look.js'
+
 // Keep native fields in light DOM so labels, validation and form submission work.
-export function registerFormEffect(tag, css, connect, extend = (Base) => Base) {
+export function registerFormEffect(tag, css, connect, extend = (Base) => Base, look = '') {
   if (!globalThis.customElements || customElements.get(tag)) return
   const sheets = new WeakMap()
   customElements.define(
@@ -14,6 +16,7 @@ export function registerFormEffect(tag, css, connect, extend = (Base) => Base) {
             sheet.textContent = css
             ;(root.head ?? root).append(sheet)
             sheets.set(root, sheet)
+            if (look) addLook(this, look)
           }
           this.#dispose = connect?.(this)
         }

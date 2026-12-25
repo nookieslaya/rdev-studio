@@ -1,0 +1,7 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-reveal:where(:not([class], .section *)):where(:has(> article:not([class]) > img)) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px;
+  & > article:where(:not([class], .section *)) { font-size: 18px; line-height: 1.4; }
+  & > :where(article) > img:where(:not([class], .section *)) { display: block; width: 100%; height: 260px; border-radius: 18px; object-fit: cover; }
+  & > :where(article) > :is(h2, h3):where(:not([class], .section *)) { margin: 12px 0 0; font-size: 28px; line-height: 1.2; }
+}

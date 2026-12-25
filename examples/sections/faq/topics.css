@@ -1,7 +1,0 @@
-.topics { padding: var(--room) max(var(--side), 50vw - 380px); }
-.topics h2 { margin-bottom: clamp(28px, 4vw, 52px); }
-.topics rdev-tabs { --tabs-color: var(--rdev-accent); }
-.topics rdev-tabs > div:first-child { margin-bottom: 24px; }
-.topics button { min-height: 48px; border: 0; background: none; color: inherit; font: 650 19px Onest, system-ui, sans-serif; cursor: pointer; }
-.topics summary { padding: 20px 0; border-top: 1px solid var(--line); font: 650 clamp(19px, 1.8vw, 24px)/1.25 "Funnel Display", system-ui, sans-serif; cursor: pointer; }
-.topics .answer { padding: 16px 20px; border-radius: var(--rdev-radius); background: var(--rdev-pop); color: var(--rdev-on-pop); }

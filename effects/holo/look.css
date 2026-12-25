@@ -1,0 +1,13 @@
+/* The finished look. It loads before the CSS of the page: a reset does not remove it, your own rule with two tags wins, and a class on the tag turns it off. The ready sections bring their own. */
+rdev-holo:where(:not([class], .section *)):where(:has(> article:not([class]))) { width: min(100%, 290px); border-radius: 4.6% / 3.3%; }
+/* A collectible card: a title, a photo, two words, a text and a last line. */
+rdev-holo:where(:not([class])) > article:where(:not([class], .section *)) {
+  container-type: inline-size; position: relative; aspect-ratio: 5 / 7; background: linear-gradient(150deg, #f0d79a, #a8793c, #f3dda6, #8c6230); color: #f1ecd9;
+  &::before { content: ''; position: absolute; inset: 3.4cqi; background: linear-gradient(160deg, #1f4a3d, #0d211c); }
+}
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > :is(h2, h3, img, div, p, small):where(:not([class], .section *)) { position: absolute; inset-inline: 7.5cqi; display: flex; justify-content: space-between; align-items: center; margin: 0; }
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > :is(h2, h3):where(:not([class], .section *)) { top: 5cqi; font-size: 8cqi; line-height: 1.4; }
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > img:where(:not([class], .section *)) { top: 18cqi; width: 85cqi; height: 78cqi; object-fit: cover; }
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > div:where(:not([class], .section *)) { top: 99cqi; font-size: 4.5cqi; }
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > p:where(:not([class], .section *)) { top: 108cqi; font-size: 5cqi; line-height: 1.3; }
+rdev-holo:where(:not([class])) > :where(article:where(:not([class], .section *))) > small:where(:not([class], .section *)) { bottom: 6cqi; font-size: 4cqi; }

@@ -1,4 +1,4 @@
-<div class="section site">
+<rdev-desk layout="settings">
   <rdev-sidebar>
     <nav aria-label="Desk">
       <a href="index.html">
@@ -14,9 +14,9 @@
         <span>Settings</span>
       </a>
     </nav>
-    <main class="desk">
-      <header class="top"><h1>Settings</h1></header>
-      <form class="settings">
+    <main>
+      <header><h1>Settings</h1></header>
+      <form data-done="Settings saved">
         <section>
           <h2>Your desk</h2>
           <rdev-field>
@@ -32,7 +32,7 @@
         </section>
         <section>
           <h2>Going out</h2>
-          <label class="line" for="clouds"><span>Do not go when clouds cover more than</span></label>
+          <label for="clouds"><span>Do not go when clouds cover more than</span></label>
           <rdev-range chip unit="%"><input id="clouds" type="range" min="20" max="100" step="5" value="70"></rdev-range>
           <rdev-choice>
             <fieldset>
@@ -48,4 +48,4 @@
     </main>
   </rdev-sidebar>
   <rdev-toast><div role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div></rdev-toast>
-</div>
+</rdev-desk>
