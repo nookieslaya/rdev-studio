@@ -31,9 +31,9 @@ for (const name of ['bubble', 'split', 'sidebar', 'bento', 'segment', 'tabs']) e
 function typed(component) {
   const start = types.indexOf(`export const ${component}: Effect<`) + `export const ${component}: Effect<`.length
   const declaration = types.slice(start, types.indexOf('\n', types.indexOf('>', start))).replace(/>\s*$/, '')
-  const node = declaration.match(/,\s*(\w+)$/)?.[1]
+  const split = declaration.match(/,\s*(\w+|HTMLElement & \{.*\})$/), node = split?.[1]
   const own = types.split('\n').filter(line => { const name = line.match(/^type (\w+) =/)?.[1]; return name && new RegExp(`\\b${name}\\b`).test(declaration) })
-  return {props:node ? declaration.slice(0, declaration.lastIndexOf(',')) : declaration, node:node ?? 'HTMLElement', own}
+  return {props:node ? declaration.slice(0, split.index) : declaration, node:node ?? 'HTMLElement', own}
 }
 
 function adapter(name) {
@@ -41,6 +41,8 @@ function adapter(name) {
   const {props, node, own} = typed(component)
   const [prop, event] = events[name] ?? []
   const base = types.slice(0, types.indexOf('type Effect')).replace('ForwardRefExoticComponent, ', '').replace(', RefAttributes', '')
+    // TypeScript allows this index signature once in a project, and each copied file would repeat it.
+    .replace(/  \/\/ The shared colors[^\n]*\n  interface CSSProperties [^\n]*\n/, '')
   const map = attributes[component]?.toString()
   // Small helpers of react/attributes.js that this map calls.
   const helpers = map ? ['words', 'flag'].filter(helper => map.includes(helper + '(') || attributes[component] === attributes[helper]) : []

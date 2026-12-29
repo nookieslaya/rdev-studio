@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Two or more components copied with shadcn build together in a TypeScript project. Each file repeated a type that TypeScript allows only once. Board and Create Preset no longer arrive with a syntax error.
+
 ## 0.49.0
 
 - Music Club, a whole page in the Flap look: tonight's act on a wall of plates, the programme, tickets, house rules and a goodbye that turns under your hand. Import `@rdev-studio/styles/sections/club`, or take `Club` in React.

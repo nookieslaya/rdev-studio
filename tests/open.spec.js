@@ -125,6 +125,7 @@ test('registry lists standalone components for every effect', async ({request}) 
     if (name === 'squish') expect(wrapper).toContain('press(x: number')
     if (['bubble','split','sidebar','bento'].includes(name)) expect(wrapper).toContain("addEventListener('change'")
     if (name === 'badge') expect(wrapper).toContain('strap-text')
+    if (['board','preset'].includes(name)) expect(wrapper).toMatch(/forwardRef<HTMLElement & \{/)
     if (name === 'dock') expect(wrapper).toContain('--dock-item-radius')
     // Everything the React file calls and names is in it.
     for (const helper of ['words', 'flag']) if (wrapper.includes(helper + '(')) expect(wrapper).toContain('const ' + helper + ':')
@@ -134,6 +135,8 @@ test('registry lists standalone components for every effect', async ({request}) 
     expect(element).toContain(version)
     expect(wrapper.startsWith("'use client'")).toBe(true)
     expect(wrapper).toContain("import('./element.js')")
+    // A second copied component would repeat it, and TypeScript refuses that.
+    expect(wrapper).not.toContain('interface CSSProperties')
     expect(element + wrapper.replace("import('./element.js')", '')).not.toMatch(/\?inline|@rdev-studio\/styles|(?:from|import)\s*\(?['"]\./)
   }
 })
