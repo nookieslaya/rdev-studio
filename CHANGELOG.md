@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.49.1
 
 - Two or more components copied with shadcn build together in a TypeScript project. Each file repeated a type that TypeScript allows only once. Board and Create Preset no longer arrive with a syntax error.
 

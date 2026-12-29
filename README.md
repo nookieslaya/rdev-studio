@@ -92,7 +92,7 @@ import { Holo } from '@rdev-studio/styles/react'
 **Without a build step**
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.49.0/lib/holo.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@rdev-studio/styles@0.49.1/lib/holo.js"></script>
 ```
 
 ## Make it yours
