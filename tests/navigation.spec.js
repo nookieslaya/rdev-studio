@@ -106,9 +106,14 @@ test('home category links open the right number of effects', async ({ page }) =>
   const targets = []
   for (const button of await page.locator('.kinds ul button').all()) {
     await button.click()
+    // Firefox reports a font that is still loading when its frame goes away.
+    if (await page.locator('.kind-live iframe').count()) {
+      await expect(page.locator('.kind-live iframe').contentFrame().locator('main > *, body > div > *').first()).toBeVisible()
+      await page.locator('.kind-live iframe').contentFrame().locator('html').evaluate(() => document.fonts.ready.then(() => true))
+    }
     targets.push([await page.locator('.kind > .text-link').getAttribute('href'), Number(await button.locator('small').textContent())])
   }
-  expect(targets).toHaveLength(12)
+  expect(targets).toHaveLength(Object.keys(categories).length)
   for (const [url, count] of targets) {
     await page.goto(url)
     await expect(page.locator('.tile:visible')).toHaveCount(count)
@@ -229,7 +234,7 @@ for (const width of [360, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await go(page)
     const buttons = page.locator('.kinds ul button')
-    expect((await buttons.evaluateAll(nodes => nodes.map(n => n.value))).sort()).toEqual(Object.keys(categories).filter(id => !['templates', 'pages'].includes(id)).sort())
+    expect((await buttons.evaluateAll(nodes => nodes.map(n => n.value))).sort()).toEqual(Object.keys(categories).sort())
     const live = page.locator('.kind-live')
     for (const button of await buttons.all()) {
       await button.click()
@@ -237,7 +242,8 @@ for (const width of [360, 820, 1440]) {
       await expect(page.locator('.kinds [aria-pressed=true]')).toHaveCount(1)
       const slug = (await page.locator('.kind-name a').getAttribute('href')).split('/')[2]
       expect(effects.find(effect => effect.slug === slug).category).toBe(await button.getAttribute('value'))
-      await expect(live.locator('rdev-' + slug)).toBeVisible()
+      const frame = live.locator('iframe')
+      await expect((await frame.count() ? frame.contentFrame() : live).locator('rdev-' + slug)).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   })

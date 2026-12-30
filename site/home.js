@@ -121,6 +121,8 @@ function connectStudio() {
 
 // One live sample for every category: the effect, its background and its content.
 const word = (name, text, look) => `<rdev-${name} class="${look}">${text}</rdev-${name}>`
+// A section or a page needs a window of its own. It never scrolls, so the page under it still does.
+const frame = (section, title, attributes = '') => `<iframe class="fill" src="/frame/?section=${section}" title="Preview: ${title}" scrolling="no" ${attributes}></iframe>`
 const samples = {
   photo:['slats', '#ffad70', `<rdev-slats class="shot">${photo('balloons', 'Hot air balloons at sunset')}</rdev-slats>`],
   photos:['arc', '#173932', `<rdev-arc>${deck}</rdev-arc>`],
@@ -133,7 +135,10 @@ const samples = {
   page:['pagination', '#ffd35c', '<div class="fields"><rdev-pagination page="4" pages="12"></rdev-pagination></div>'],
   buttons:['burst', '#ffdfcd', '<rdev-burst><button type="button" aria-pressed="false">Save to favorites</button></rdev-burst>'],
   interface:['fold', '#cfe0ee', '<rdev-fold class="answers"><details open><summary>Can I come alone?</summary><p>Yes, about half of our guests do.</p></details><details><summary>Do I need a good camera?</summary><p>A phone with a night mode is enough.</p></details></rdev-fold>'],
-  forms:['range', '#ffc857', '<div class="fields"><div>Opacity<rdev-range chip unit="%" default="40"><input type="range" aria-label="Opacity" value="65"></rdev-range></div><div class="row">Accent<rdev-color><input type="color" aria-label="Accent" value="#9652ed"></rdev-color></div><label class="row">Include GPS<rdev-switch><input type="checkbox" role="switch" checked></rdev-switch></label></div>']
+  forms:['range', '#ffc857', '<div class="fields"><div>Opacity<rdev-range chip unit="%" default="40"><input type="range" aria-label="Opacity" value="65"></rdev-range></div><div class="row">Accent<rdev-color><input type="color" aria-label="Accent" value="#9652ed"></rdev-color></div><label class="row">Include GPS<rdev-switch><input type="checkbox" role="switch" checked></rdev-switch></label></div>'],
+  templates:['heroes', '#1b2a44', frame('heroes&layout=night', 'Heroes')],
+  // Only its first screen shows, so its links stay out of the Tab order.
+  pages:['club', '#1d1124', frame('club', 'Music Club', 'inert')]
 }
 function connectKinds() {
   const section = find('.kinds')
@@ -154,7 +159,7 @@ function connectKinds() {
     const link = find('.kind > .text-link')
     link.href = galleryUrl({category:id})
     link.textContent = `See all ${count(id)} in ${categories[id]}`
-    if (id !== 'forms') requestAnimationFrame(() => play(live.firstElementChild))
+    if (id !== 'forms' && live.firstElementChild.localName !== 'iframe') requestAnimationFrame(() => play(live.firstElementChild))
   }
   const pick = event => {
     const button = event.target.closest('button')
@@ -163,7 +168,7 @@ function connectKinds() {
   list.addEventListener('click', pick)
   list.addEventListener('pointerover', pick)
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) { observer.disconnect(); show('photo') }
+    if (entry.isIntersecting) { observer.disconnect(); if (!open) show('photo') }
   }, {rootMargin:'200px'})
   observer.observe(section)
 }
